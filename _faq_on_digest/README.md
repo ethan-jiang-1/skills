@@ -1,5 +1,3 @@
-# _faq_on_digest
+# FAQ on Digest
 
-FAQ-style Q&A based on the digest content in `_digest/`.
-
-Questions that arise from reading and interpreting the skills, with answers that connect ideas across the project.
+基于 `_digest/` 解读产生的常见问题，问答形式。每个文件一个问题。
