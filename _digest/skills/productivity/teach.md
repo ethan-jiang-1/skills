@@ -1,0 +1,56 @@
+# teach
+
+## 一句话
+
+把当前目录变成一个**状态化教学工作空间**，通过多 session 的课程、参考文档和学习记录来教授一个主题。
+
+## 调用方式
+
+- **user-invoked**（`disable-model-invocation: true`）
+- 参数：可选（`argument-hint: "What would you like to learn about?"`）——用户想学什么
+
+## 核心机制
+
+`teach` 在当前目录建立一个结构化的教学空间：
+
+```
+./
+├── MISSION.md           ← 为什么学这个（教学目标）
+├── RESOURCES.md         ← 高质量外部资源清单
+├── NOTES.md             ← 用户偏好和备忘
+├── lessons/             ← 核心产出：自包含的 HTML 课程
+│   └── 0001-<name>.html
+├── learning-records/    ← 学习记录（类似 ADR）
+│   └── 0001-<name>.md
+├── reference/           ← 速查参考（cheat sheet、glossary）
+│   └── *.html
+└── assets/              ← 跨课程复用的组件（样式、quiz widget、模拟器）
+    └── *.css, *.js, ...
+```
+
+教学哲学基于三个认知科学概念：
+- **Fluency vs Storage Strength**：流畅感（当下能回忆）≠ 持久记忆。用 retrieval practice、spacing、interleaving 来建立真正的 storage strength。
+- **Zone of Proximal Development**：每次课程在"刚好够挑战"的区间。读 `learning-records` 来判断用户当前水平。
+- **Knowledge → Skills → Wisdom**：知识来自高质量资源 → 技能通过交互式练习获得 → 智慧来自社区和实践。
+
+## 设计意图
+
+`teach` 和 `handoff` 解决的是同一个根本问题：**agent 状态如何在 session 之间持久化**。但 `teach` 的方向不同——不是交接给另一个 agent，而是**持续服务同一个学习者**。
+
+关键设计选择：
+- **MISSION.md 优先**：在写任何课程之前，先搞清楚用户为什么学。没有明确使命的教是空洞的。
+- **课程是 HTML**：不是 markdown。因为课程需要漂亮的排版、交互式 quiz、模拟器等——用户会反复回来复习。
+- **assets/ 复用**：不重复造轮子。样式表是第一个 asset，之后每门课共享。
+- **不信任参数知识**：明确要求从外部高质量资源获取知识，而不是依赖模型的训练数据。
+
+## 依赖关系
+
+- **依赖**：自身的 4 个 format 文件（`MISSION-FORMAT.md`、`RESOURCES-FORMAT.md`、`LEARNING-RECORD-FORMAT.md`、`GLOSSARY-FORMAT.md`）——这些是 disclosed reference，在 skill 目录内。
+- **被依赖**：无。
+- **独立可用**：是。整个 skill 目录拷出去就能用。
+
+## 关键洞察
+
+1. **这是一个"元 skill"——它不是教某个具体主题，而是定义了一套教学方法论**。任何主题都可以套进这个框架。它和 `writing-great-skills`（定义怎么写 skill）在同一个抽象层次。
+2. **Fluency vs Storage Strength 的区分是整个教学设计的基础**。很多 AI 教学工具追求"当下看起来很懂"，但 `teach` 追求的是长期保留。这个区分来自认知心理学（Bjork 的研究），不是 AI 领域的概念——说明这个 skill 的设计者引入了外部学科的成熟理论。
+3. **zone of proximal development 的实现方式很务实**：通过读 `learning-records` 来判断。不是靠模型猜测用户的水平，而是靠积累的记录——又一次体现了"状态持久化"这个核心主题。
