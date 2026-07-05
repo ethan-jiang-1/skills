@@ -1,0 +1,76 @@
+# 设计哲学
+
+## 一句话
+
+这个 skill 体系的根本追求是 **predictability（可预测性）**——agent 每次走同样的**流程**，而不是产出同样的结果。所有设计决策都从这条根上长出来。
+
+## 根本美德：Predictability
+
+来自 `writing-great-skills` 的第一句话：
+
+> "A skill exists to wrangle determinism out of a stochastic system."
+
+一个 skill 的目标不是消除模型的创造力，而是让**行为路径**可预期。同样是 interview，每次问的问题会因为具体情况不同而不同——但每次都是"一次一个问题、每题带答案、能读代码就不问"。流程不变，输出可变。
+
+## 核心张力：Context Load vs Cognitive Load
+
+来自 invocation 模型的二分法：
+
+- Model-invoked → 模型记住 → 付出 context load（description 占窗口）
+- User-invoked → 人记住 → 付出 cognitive load（人的记忆）
+
+每个 skill 的设计起点都是这个选择。而这个体系给出的答案是：**默认 user-invoked，只有模型真的需要自主触达时才 model-invoked。**
+
+这导致了 thin-wrapper 模式的产生——同一个逻辑需要一个 user-invoked 入口（零 context load）和一个 model-invoked 引擎（可被其他 skill 复用）。
+
+## 信息层级：Progressive Disclosure
+
+不是所有内容都应该在 `SKILL.md` 里。内容越往下推，越不占 context——但越难被触达。这个张力是每个 skill 内容组织的核心：
+
+```
+SKILL.md body (总是加载)
+  └── 指向 disclosed reference (按需加载)
+       └── 指向外部 reference (按需加载，不属于任何 skill)
+```
+
+推多少、推什么——这是写 skill 时最难的判断。
+
+## Single Source of Truth
+
+每个含义只存在于一个地方。改行为就是改一个地方。这是 `writing-great-skills` 的核心 pruning 原则。
+
+例子：
+- `grilling` 是面试逻辑的 single source of truth——`grill-me` 和 `grill-with-docs` 都不重复它。
+- `GLOSSARY.md` 是 skill-writing 术语的 single source of truth——`writing-great-skills` 只引用不重复定义。
+
+## Leading Words
+
+利用模型预训练中已存在的紧凑概念（如 "lesson"、"red"、"tight"、"relentless"）来锚定行为。不是发明新词，而是激活已有的精确概念。
+
+双重收益：
+- 在 body 中锚定**执行**：agent 每次看到这个词触发同样的行为模式
+- 在 description 中锚定**调用**：用户 prompt 中的词能更可靠地触发 skill
+
+## 失败模式即设计约束
+
+`writing-great-skills` 列出的五种失败模式其实是五条设计约束：
+
+1. **Premature completion** → 每个步骤要有 checkable 的 completion criterion
+2. **Duplication** → single source of truth
+3. **Sediment** → 持续 pruning
+4. **Sprawl** → progressive disclosure
+5. **No-op** → 每句话都要通过"删掉它行为会变吗"的测试
+
+## Dependency 表达：Prose over Paths
+
+来自 `invocation.md`：
+
+> "Dependencies are expressed as `/skill`-style prose invocation, not deep `../other-skill/FILE.md` cross-references."
+
+这意味着 skill 之间的依赖是**符号引用**（名字），不是**物理引用**（文件路径）。好处是：skill 可以被重命名、移动、或替换，只要 `/skill-name` 不变，其他 skill 不知道也不关心。
+
+## 关键洞察
+
+1. **这个体系的设计哲学是一致且自洽的**。从 invocation 模型到信息层级到 dependency 表达方式，每个决策都指向同一个目标：让 agent 的行为可预测。
+2. **"predictability ≠ determinism" 是一个被反复强调的区分**。不是让模型每次都输出同样的内容——那不可能也不应该。而是让模型的**决策路径**每次都一样。
+3. **这个体系的方法论是可迁移的**。`writing-great-skills` 定义的写 skill 的原则——leading words、progressive disclosure、single source of truth——不只适用于这个 repo，而是任何写 AI agent skill 的人都可以用的。

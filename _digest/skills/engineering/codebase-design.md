@@ -1,0 +1,51 @@
+# codebase-design
+
+## 一句话
+
+定义了一套精确的**深模块设计词汇**（module、interface、depth、seam、adapter、leverage、locality），让 agent 在架构设计时有统一的操作性语言。
+
+## 调用方式
+
+- **model-invoked**（无 `disable-model-invocation`，trigger：设计模块接口、找 deepening 机会、决定 seam 放哪、让代码更可测试）
+- 参数：无
+
+## 核心机制
+
+这是一个纯 reference skill——全是概念定义和原则，没有步骤。核心概念：
+
+| 术语 | 定义 | 避免说 |
+|---|---|---|
+| **Module** | 任何有接口和实现的东西（函数、类、包、跨层切片），故意 scale-agnostic | unit、component、service |
+| **Interface** | 调用者需要知道的一切：类型签名 + 不变量 + 排序约束 + 错误模式 + 性能特征 | API、signature（太窄） |
+| **Depth** | 接口后隐藏的行为量 / 接口复杂度。深模块 = 小接口 + 大实现 | — |
+| **Seam** | 可以不编辑那个地方就能改变行为的位置（Feathers） | boundary（DDD 重载） |
+| **Adapter** | 在 seam 处满足接口的具体东西。描述角色而非实质 | — |
+| **Leverage** | 调用者从 depth 中得到的好处：单位接口学习成本换更多能力 | — |
+| **Locality** | 维护者从 depth 中得到的好处：修改、bug、知识集中在模块内 | — |
+
+核心原则：
+- **Depth is a property of the interface, not the implementation.**
+- **The deletion test**：删除这个模块，复杂度是集中还是转移？
+- **The interface is the test surface.** 调用者和测试跨越同一个 seam。
+- **One adapter = hypothetical seam. Two adapters = real one.** 不要为不会变化的东西引入 seam。
+
+## 设计意图
+
+这个 skill 的存在本身就是 "agent 也需要词汇" 的宣言。没有精确的词汇，agent 在讨论架构时会滑向模糊的词（component、service、layer），而模糊的词导致模糊的决策。
+
+最值得注意的是 **Rejected framings** 部分——明确记录了考虑过但故意拒绝的设计：
+- 拒绝 Ousterhout 的 depth-as-ratio-of-lines（因为会奖励 padding 实现）
+- 拒绝 "interface" = TypeScript 的 `interface` 关键字（太窄）
+- 拒绝 "boundary"（因为 DDD 的 bounded context 已经占用了）
+
+## 依赖关系
+
+- **依赖**：自身的 `DEEPENING.md` 和 `DESIGN-IT-TWICE.md`（disclosed reference）
+- **被依赖**：`tdd`、`improve-codebase-architecture` 都使用它的词汇
+- **独立可用**：是。拷出去就能用。
+
+## 关键洞察
+
+1. **"Rejected framings" section 是最诚实的设计文档**。它告诉你 not just what we chose, but what we explicitly decided against and why。这是工程师之间传递设计意图的方式。
+2. **词汇的选择不是中立的**。"module" 故意 scale-agnostic——一个函数和一个包都可以是 module。这个选择让深模块的思维既适用于微观设计（单个函数签名）也适用于宏观设计（服务边界）。
+3. **DESIGN-IT-TWICE.md 是一个 meta-pattern**：用 parallel sub-agent 同时探索多个接口设计，然后比较。这是利用 agent 的并行能力来做设计探索——人类设计师很难做到真正独立的多个方案，但并行 agent 可以。
