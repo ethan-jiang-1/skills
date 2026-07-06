@@ -1,0 +1,11 @@
+# A
+
+**不需要特殊配置。目录放对位置就自动生效。**
+
+`SKILL.md` 的 `name` 字段直接变成 slash command——`name: grill-me` 就是 `/grill-me`。没有注册步骤、不需要改 settings.json、不需要装插件。
+
+这是 Agent Skills 开放标准（Linux Foundation 下属 Agentic AI Foundation）的设计意图——skill 是自描述的文件，agent 启动时扫描发现目录，自动注册为 slash command。
+
+这个 repo 的 `link-skills.sh` 只做一件事：建 symlink。连到 `~/.claude/skills/`（给 Claude Code）和 `~/.agents/skills/`（给其他遵循标准的 agent）。没有任何其他配置操作。
+
+**但是**：不同 agent 扫描的目录不同。放错目录就看不到。详见补充文件。
