@@ -1,16 +1,41 @@
 # A
 
-**装 3 个就够了：`grill-me` + `grilling` + `ask-matt`。其余按需随用随装。**
+**起步装 `grill-me` + `grilling` + `ask-matt`，但工程师实际需要的不止这些。按使用频率分三层：**
+
+## 第一层：每天必用（7 个）
 
 ```bash
 cp -r skills/productivity/grill-me ~/.claude/skills/grill-me
 cp -r skills/productivity/grilling ~/.claude/skills/grilling
 cp -r skills/engineering/ask-matt ~/.claude/skills/ask-matt
+cp -r skills/engineering/implement ~/.claude/skills/implement
+cp -r skills/engineering/tdd ~/.claude/skills/tdd
+cp -r skills/engineering/code-review ~/.claude/skills/code-review
+cp -r skills/engineering/diagnosing-bugs ~/.claude/skills/diagnosing-bugs
 ```
 
-为什么这 3 个：
+`grill-me` 面试任何想法 → `implement`（内部驱动 `tdd` + `code-review`）构建 → `diagnosing-bugs` 修 bug。这是一条完整的日常循环。`ask-matt` 在你不确定时指路。
 
-- **`grill-me` + `grilling`** — 最常用的入口。任何想法、计划、设计，`/grill-me` 开始面试。这两个是最先会被用到的 skill。
-- **`ask-matt`** — 动态路由器。遇到任何其他情况，`/ask-matt`，它告诉你去哪个 skill。你不需要记住 20 个 skill 的名字和用途。
+## 第二层：常用（3 个）
 
-如果 `ask-matt` 指到一个你没装的 skill——当场 `cp -r` 那个目录过去，几秒钟的事。这套体系的设计意图就是**按需发现，不是全量预装**。`ask-matt` 是 router pattern 的典范——一个 user-invoked skill 解决所有 cognitive load。
+```bash
+cp -r skills/engineering/grill-with-docs ~/.claude/skills/grill-with-docs
+cp -r skills/engineering/domain-modeling ~/.claude/skills/domain-modeling
+cp -r skills/productivity/handoff ~/.claude/skills/handoff
+```
+
+有 codebase 时用 `grill-with-docs`（比 `grill-me` 多了持久化的领域建模）。session 太长或换 agent 时用 `handoff`。
+
+## 第三层：按需随用随装（10 个）
+
+- 大功能拆解 → `to-prd` + `to-issues` + `setup-matt-pocock-skills`
+- 管理外部 issue → `triage`
+- 快速验证想法 → `prototype`
+- 调研 → `research`
+- 模块设计 → `codebase-design`
+- 架构健康检查 → `improve-codebase-architecture`
+- 合并冲突 → `resolving-merge-conflicts`
+- 学东西 → `teach`
+- 写 skill → `writing-great-skills`
+
+这些不是每天用的——碰到了再装，`ask-matt` 会告诉你什么时候需要。
