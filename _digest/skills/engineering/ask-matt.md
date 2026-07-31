@@ -41,6 +41,7 @@
 - `/grill-me` — 无 codebase 的面试入口
 - `/prototype` — 需要实际跑起来才能回答的问题（也可作旁路）
 - `/research` — 后台调研
+- `/resolving-merge-conflicts` — 合并冲突（"永远 resolve，绝不 abort"）
 - `/teach` — 状态化学习
 - `/writing-great-skills` — 写 skill 的元技能
 

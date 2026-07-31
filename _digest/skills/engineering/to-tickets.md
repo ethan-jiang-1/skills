@@ -48,9 +48,9 @@
 
 ## 依赖关系
 
-- **依赖**：`setup-matt-pocock-skills`（硬依赖——需要知道 tracker 和标签）
+- **依赖**：`setup-matt-pocock-skills`（条件依赖——发真实 tracker 需要它跑过一次；本地文件输出路径零依赖，随时可用）
 - **被依赖**：产出的 ticket 被 `implement` 消费；是 `to-spec` 的下游（spec → tickets）
-- **独立可用**：需要先跑 setup
+- **独立可用**：可以（本地文件模式不需要 setup）
 
 ## 关键洞察
 

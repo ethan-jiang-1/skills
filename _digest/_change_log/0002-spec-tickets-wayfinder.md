@@ -52,7 +52,7 @@
 | README 安装拆分 | #681 | 安装路径按受众分三条：Claude Code 插件（`claude plugins install mattpocock-skills`）、Codex/其他 agent（`npx skills add`）、tinkerer（同样命令但强调可编辑可 fork）；明确"两种哲学：订阅 vs fork" | 安装心智模型重构 |
 | `AGENTS.md` | — | 变为指向 CLAUDE.md 的 symlink | 一套文档双 agent 使用 |
 | `CLAUDE.md` / `CONTEXT.md` | — | invocation 模型加入 openai.yaml policy；CONTEXT 术语 issue→ticket、新增 Decision ticket 词条 | 项目约定同步 |
-| code-review、resolving-merge-conflicts 升级为 model-invoked | #539 | 从 in-progress/misc 毕业进 engineering promoted | promoted 集合扩大 |
+| code-review、resolving-merge-conflicts 补齐 promoted 接线 | #539 | 二者目录基线时已在 `skills/engineering/`，此 PR 补齐了 README / plugin.json 里的 promoted 引用（finish-promoted-wiring） | promoted 集合正式化 |
 | 新 in-progress skill | #505 #572 #586 | `setup-ts-deep-modules`、`to-questionnaire`、`batch-grill-me` 进入 in-progress（未 promoted，不影响解读但值得留意） | 孵化中 |
 
 ## 对 `_digest/` 的影响

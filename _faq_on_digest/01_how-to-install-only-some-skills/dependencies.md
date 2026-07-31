@@ -4,7 +4,7 @@
 
 ## 硬依赖（需要先跑 setup）
 
-这些 skill 依赖 `setup-matt-pocock-skills` 产出的配置文件（`docs/agents/issue-tracker.md` 等）：`triage`、`to-tickets`、`to-spec`、`code-review`、`wayfinder`。
+这些 skill 依赖 `setup-matt-pocock-skills` 产出的配置文件（`docs/agents/issue-tracker.md` 等）：`triage`、`to-tickets`、`to-spec`、`code-review`。`wayfinder` 是**软依赖**——没跑 setup 时它会回退到本地 markdown tracker，不是必须的。
 
 ## 调用依赖（wrapper → engine）
 
@@ -24,7 +24,7 @@
 |---|---|
 | 面试一个想法 | `grilling` |
 | idea → ship 全流程 | `setup-matt-pocock-skills` + `grill-with-docs` + `grilling` + `domain-modeling` + `to-spec` + `to-tickets` + `implement` + `tdd` + `code-review` |
-| 大型迷雾项目规划 | `wayfinder` + `grilling` + `domain-modeling` + `research` + `prototype`（依赖 setup） |
+| 大型迷雾项目规划 | `wayfinder` + `grilling` + `domain-modeling` + `research` + `prototype`（setup 未配置时 wayfinder 回退到本地 markdown） |
 | 修 bug | `diagnosing-bugs`（独立） |
 | 整理 issue | `setup-matt-pocock-skills` + `triage` + `grilling` + `domain-modeling` |
 | 写更好的 skill | `writing-great-skills`（独立） |

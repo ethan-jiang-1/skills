@@ -21,7 +21,7 @@
 - `invocation-model.md`
 - `skill-anatomy.md`
 
-### `_digest/skills/engineering/`（17 个文件）
+### `_digest/skills/engineering/`（16 个文件）
 
 ask-matt、code-review、codebase-design、diagnosing-bugs、domain-modeling、grill-with-docs、implement、improve-codebase-architecture、prototype、research、resolving-merge-conflicts、setup-matt-pocock-skills、tdd、to-issues、to-prd、triage
 
@@ -47,7 +47,7 @@ grill-me、grilling、handoff、teach、writing-great-skills
 | 子目录 | 影响程度 | 说明 |
 |---|---|---|
 | `system/`（4 文件） | 🟢 基线 | 已覆盖当前系统机制 |
-| `skills/engineering/`（17 文件） | 🟢 基线 | 已覆盖当前 engineering skill；2 个已知缺口见上 |
+| `skills/engineering/`（16 文件） | 🟢 基线 | 已覆盖基线全部 16 个 engineering skill；唯一缺口是 in-progress 的 wayfinder 毕业后需新增解读（见 0002） |
 | `skills/productivity/`（5 文件） | 🟢 基线 | 已覆盖当前 productivity skill |
 | `patterns/`（2 文件） | 🟢 基线 | 已覆盖 thin-wrapper 和 disclosed-reference |
 

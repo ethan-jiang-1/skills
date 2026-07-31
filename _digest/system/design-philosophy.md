@@ -69,7 +69,7 @@ README 的 "Why These Skills Exist" 给出了这个体系被建造的四个动�
 1. **Agent didn't do what I want**（对齐失败）→ `grill-me` / `grill-with-docs`：先面试对齐再动手
 2. **Agent is way too verbose**（话太多）→ 领域语言 / `domain-modeling`：让 agent 和领域专家说同一种语言
 3. **The code doesn't work**（代码坏了）→ `tdd` / `diagnosing-bugs`：先写会失败的测试、建 tight feedback loop
-4. **We built a ball of mud**（一坨泥球）→ `codebase-design`：深模块、设计优先
+4. **We built a ball of mud**（一坨泥球）→ `improve-codebase-architecture`：扫描并深化浅模块（`codebase-design` 提供"深模块"这套词汇）
 
 ## Bucket 成熟度模型
 
