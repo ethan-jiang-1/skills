@@ -31,7 +31,7 @@
 - 无持久化（除非问题本身涉及数据库）
 - 不写测试、不做错误处理（只做到能跑）
 - 每次操作后输出完整状态
-- **Capture it when done**——把验证后的决策 fold 进真正的代码（进 main），但原型本体（含落选变体、switcher、TUI shell）**提交到 throwaway branch 作为 primary source**，在实现 issue 上留一个指向该 branch 的 context 指针。main 只保留验证过的决策。旧版是"用完即删"，现在是"决策进 main，原型归档"。
+- **Capture it when done**——把验证后的决策 fold 进真正的代码（进 main），但原型本体（含落选变体、switcher、TUI shell）**提交到 throwaway branch 作为 primary source**，在实现 ticket 上留一个指向该 branch 的 context 指针。main 只保留验证过的决策。旧版是"用完即删"，现在是"决策进 main，原型归档"。
 
 ## 设计意图
 

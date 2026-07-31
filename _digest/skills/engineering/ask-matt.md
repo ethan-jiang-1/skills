@@ -38,7 +38,7 @@
 **Context 管理：**
 - 主流程 1-3 步在一个 context window 内完成（smart zone: ~120k tokens）
 - 接近上限时 `/handoff`，不要 push degraded
-- `/implement` 每个 issue 开独立 session
+- `/implement` 每个 ticket 开独立 session
 
 ## 设计意图
 

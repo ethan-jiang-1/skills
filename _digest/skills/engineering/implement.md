@@ -35,7 +35,7 @@ Commit your work to the current branch.
 关键设计选择：
 - **不定义"怎么实现"**——委托给 `tdd` 和 `code-review`。`implement` 的职责是编排，不是执行。
 - **pre-agreed seams**——测试的缝（seam）应该在 spec 或 earlier discussion 中已经约定好了。`implement` 不做新的设计决策。
-- **结束时 commit**——这是明确的一步。不是为了"保存进度"，而是标志着这个 issue 的工作完成。
+- **结束时 commit**——这是明确的一步。不是为了"保存进度"，而是标志着这个 ticket 的工作完成。
 
 ## 依赖关系
 

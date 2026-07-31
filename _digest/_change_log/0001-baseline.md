@@ -38,10 +38,9 @@ grill-me、grilling、handoff、teach、writing-great-skills
 
 01 如何只安装部分 skill、02 太多 skill 会过载吗、03 skill 需要特殊配置吗、04 正确的安装方式、05 严肃工程师的完整安装
 
-## 已知覆盖缺口（后续同步时需留意）
+## 覆盖情况
 
-- `skills/engineering/setup-matt-pocock-skills.md` 对应的 skill 已不在 promoted bucket——解读可能过时
-- `skills/engineering/to-issues.md` / `to-prd.md` 对应的 skill 处于 in-progress 状态——解读可能过时
+基线时 **promoted bucket（engineering 16 + productivity 5 = 21）全部有 digest 覆盖**，无缺口。非 promoted bucket（in-progress / misc / personal / deprecated）**有意不覆盖**——digest 只解读 promoted skill。其中 in-progress 的 `wayfinder` 在后续同步中毕业进入 engineering，需要新增解读（见 0002）。
 
 ## 对 `_digest/` 的影响
 
