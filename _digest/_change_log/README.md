@@ -1,0 +1,47 @@
+# Change Log / 上游同步记录
+
+这个目录记录每次从上游 [mattpocock/skills](https://github.com/mattpocock/skills) 同步到本地的变更摘要。
+
+## 为什么需要这个
+
+上游项目以 PR 流的形式持续演进——新的 skill 加入、现有 skill 重写、bucket 组织调整。这些变更会影响 `_digest/` 中的解读文章和 `_faq_on_digest/` 中的 FAQ 条目。没有一份同步记录，就无法知道哪些解读已经过时、哪些 FAQ 答案不再准确。
+
+## 每条记录包含
+
+- 同步窗口（日期范围 + 上游 PR 范围 + commit hash 跨度）
+- 核心主题概括（这一批变更在做什么）
+- 按文件域的变更拆解（具体哪些 skill / 基础设施变了）
+- 对 `_digest/` 三个子目录的影响评估（🟢🟡🔴）
+- 对 `_faq_on_digest/` 的影响评估
+- 优先级建议（先修什么、后修什么）
+
+## 命名约定
+
+```
+NNNN-{descriptor}.md
+```
+
+- `NNNN`：递增序号，4 位补零（0001、0002、…）
+- `{descriptor}`：简短的同步窗口描述（kebab-case），例如基线用 `baseline`，同步用日期范围或关键主题
+
+补充文件（执行计划、审计）用下划线前缀，与主变更记录区分排序：
+- `_plan-N-{描述}.md` — 分阶段更新本地文档的执行计划
+- 只有同步影响面很大时才需要单独的执行计划文件；常规同步的影响分析直接内联在变更记录里
+
+## 目录结构
+
+```
+_change_log/
+├── README.md
+├── _TEMPLATE.md              # 空模板，供后续同步复用
+├── 0001-baseline.md          # 基线记录：首次记录时的上游状态
+└── 0002-...                  # 后续每次同步
+```
+
+## 每次同步的流程
+
+1. 配置 upstream remote（首次）: `git remote add upstream https://github.com/mattpocock/skills.git`
+2. 同步上游: `git checkout main && git fetch upstream && git merge upstream/main`
+3. 把新内容并入本地工作分支: `git checkout ethan && git merge main`
+4. 研究上游 merge diff，按模板写新一条变更记录（编号递增）
+5. 按影响表和优先级建议更新 `_digest/` 与 `_faq_on_digest/`

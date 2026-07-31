@@ -14,7 +14,8 @@ _digest/
 ├── skills/          ← 逐 skill 深度解读（按 bucket 镜像）
 │   ├── productivity/
 │   └── engineering/
-└── patterns/        ← 跨 skill 的反复出现的设计模式
+├── patterns/        ← 跨 skill 的反复出现的设计模式
+└── _change_log/     ← 上游同步记录：每次同步改了什么、影响哪些解读
 ```
 
 ## 阅读路径
@@ -26,3 +27,5 @@ _digest/
 ## 姊妹目录
 
 `_faq_on_digest/` — 基于这些解读产生的 FAQ，问答形式。
+
+`_digest/_change_log/` — 上游同步记录。每次从 [mattpocock/skills](https://github.com/mattpocock/skills) 同步后，记录改了什么、对 `_digest/` 和 `_faq_on_digest/` 的影响，以及更新优先级。见 [`_change_log/README.md`](./_change_log/README.md)。
