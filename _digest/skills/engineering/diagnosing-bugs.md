@@ -35,7 +35,7 @@
 **后续阶段**（有了 loop 之后才进入）：
 - Phase 2: Reproduce + minimise（缩到最小复现）
 - Phase 3: Hypothesise（3-5 个可证伪假设，排序，给用户看）
-- Phase 4: Instrument（一次只改一个变量，debug log 打 tag）
+- Phase 4: Instrument（一次只改一个变量，debug log 打 tag）。**Perf branch**：性能回归时日志通常误导——直接建 baseline 测量（timing harness、performance.now()、profiler、query plan），然后 bisect。**先测后修**，不是先打日志。
 - Phase 5: Fix + regression test（在正确的 seam 上写回归测试）
 - Phase 6: Cleanup + post-mortem（删 debug log、扔 prototype、在 commit message 里记录正确假设）
 
@@ -50,8 +50,8 @@
 
 ## 依赖关系
 
-- **依赖**：无硬依赖。读 `CONTEXT.md` 和 ADR 是 soft dependency。HITL 模式依赖同目录的 `hitl-loop.template.sh`。
-- **被依赖**：`improve-codebase-architecture`（post-mortem 可选 handoff）
+- **依赖**：无硬依赖。读 `CONTEXT.md` 和 ADR 是 soft dependency。HITL 模式依赖同目录 `scripts/` 下的 `hitl-loop.template.sh`。
+- **被依赖**：无（没有其他 skill 调用它）。注意方向：post-mortem 阶段是它 **hand off 给** `improve-codebase-architecture`，不是反过来。
 - **独立可用**：是。拷出去就能用。
 
 ## 关键洞察

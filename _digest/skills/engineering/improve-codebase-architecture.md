@@ -32,7 +32,7 @@
 - **Problem** — 当前架构为什么造成摩擦
 - **Solution** — 平实的英文描述
 - **Benefits** — 用 locality 和 leverage 解释，以及测试怎么改善
-- **Before/After 可视化** — 手绘图，展示浅→深
+- **Before/After 可视化** — 手绘图，展示浅→深。五种图模式：Mermaid graph、手绘 boxes-and-arrows、cross-section、mass diagram、call-graph collapse。**硬规则：如果图需要一段话才能看懂，重画图。**
 - **Recommendation strength** — Strong / Worth exploring / Speculative
 
 术语纪律极其严格：必须用 `codebase-design` 的词汇（module、interface、seam、depth），禁止用 component、service、API、boundary。

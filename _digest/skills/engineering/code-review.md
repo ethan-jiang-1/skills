@@ -13,7 +13,7 @@
 
 五步流程：
 
-1. **Pin the fixed point** — 确定比较基准，用 three-dot diff（`git diff <fixed>...HEAD`）
+1. **Pin the fixed point** — 确定比较基准，用 three-dot diff（`git diff <fixed>...HEAD`）。**先 fail-fast 验证**：确认 fixed point 能解析（`git rev-parse`）且 diff 非空——坏 ref 或空 diff 应该在这里失败，而不是在两个并行 sub-agent 里浪费跑一轮
 2. **Identify the spec source** — 从 commit message 中的 issue 引用、用户参数、或 `docs/`/`specs/`/`.scratch/` 中找到 spec
 3. **Identify the standards sources** — repo 里的 `CODING_STANDARDS.md`、`CONTRIBUTING.md`，加上内置的 12 种 Fowler 代码坏味 baseline
 4. **Spawn both sub-agents in parallel** — Standards agent 和 Spec agent 同时跑

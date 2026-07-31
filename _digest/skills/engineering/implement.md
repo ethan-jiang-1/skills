@@ -11,7 +11,7 @@
 
 ## 核心机制
 
-整个 `SKILL.md` 的 body 极短，只有 5 行：
+整个 `SKILL.md` 的 body 极短，就是这几条指令：
 
 ```
 Implement the work described by the user in the spec or tickets.
@@ -24,9 +24,10 @@ Commit your work to the current branch.
 
 这是一个**编排器（orchestrator）**——它自己不定义怎么做，而是组织子 skill 的执行顺序：
 1. `/tdd` → red-green 循环，一次一个切片
-2. 持续 typecheck + 单文件测试
-3. `/code-review` → Standards + Spec 两轴审查
-4. commit
+2. 持续 typecheck + 单文件测试（经常跑）
+3. 结束时**跑一次完整测试套件**（全量只在最后）
+4. `/code-review` → Standards + Spec 两轴审查
+5. commit
 
 ## 设计意图
 

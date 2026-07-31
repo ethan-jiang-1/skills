@@ -28,6 +28,7 @@
 **匝道（外部输入 → 主流程）：**
 - 积压的 bug/request → `/triage` → agent-ready tickets → `/implement`
 - 东西坏了 → `/diagnosing-bugs` → 修好后可选 hand off 给 `/improve-codebase-architecture`
+- **边界**：triage 只处理你没创建、原始进入的东西。`/to-tickets` 产出的 ticket 已经 agent-ready——**不要 triage**。
 
 **代码健康（维护）：**
 - `/improve-codebase-architecture` → 找到 deepening 候选项 → 产生 idea → 进入主流程的 `/grill-with-docs`
@@ -49,6 +50,7 @@
 **跨 session（context 管理）：**
 - `/handoff`（fork）— 压缩当前上下文成文档，交给一个全新的 agent session
 - compact（续）— 在同一 session 内压缩继续
+- **不要在 phase 中途 compact**——agent 会迷失方向。handoff 是 fork，compact 是续，别混用
 - 主流程 1-3 步在一个 context window 内完成（smart zone: ~120k tokens）
 - 接近上限时 `/handoff`，不要 push degraded
 - `/implement` 每个 ticket 开独立 session

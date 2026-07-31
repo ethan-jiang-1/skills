@@ -7,7 +7,7 @@
 | **主流程** | 无（只有 `implement` 执行端） | 完整：grill → spec → tickets → implement |
 | **issue 管理** | 无 | `triage` + `to-tickets` + `to-spec` |
 | **代码健康** | 无 | `improve-codebase-architecture` + `codebase-design` |
-| **context 开销** | ~300 tokens（3 个 model-invoked） | ~900 tokens（9 个 model-invoked） |
+| **context 开销** | ~400 tokens（4 个 model-invoked） | ~900 tokens（9 个 model-invoked） |
 
 ## 怎么选
 

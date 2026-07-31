@@ -20,7 +20,7 @@
    - **B: Triage label vocabulary** — **`triage` 未安装则整节跳过**。安装时只问一个问题："keep default labels?（推荐 yes）"。五个角色定义从 SKILL.md 移到了 seed template。
    - **C: Domain docs** — **默认 single-context**（根目录一个 CONTEXT.md + docs/adr/），不提问；只有发现 monorepo 信号才提供多上下文选项。
 3. **Confirm and edit** — 给用户看草稿，允许修改。
-4. **Write** — 编辑 `CLAUDE.md` 或 `AGENTS.md`（选已存在的那个），写入 `## Agent skills` 块。然后创建 `docs/agents/issue-tracker.md`，`docs/agents/triage-labels.md` 条件性创建（依赖 triage 安装）、`docs/agents/domain.md`。
+4. **Write** — 编辑 `CLAUDE.md` 或 `AGENTS.md`（选已存在的那个），写入 `## Agent skills` 块。**如果该块已存在，就地更新而不是追加重复**——不要覆盖用户对周围 section 的编辑。然后创建 `docs/agents/issue-tracker.md`，`docs/agents/triage-labels.md` 条件性创建（依赖 triage 安装）、`docs/agents/domain.md`。
 5. **Done** — 告诉用户哪些 skill 现在会读这些文件。
 
 ## 设计意图

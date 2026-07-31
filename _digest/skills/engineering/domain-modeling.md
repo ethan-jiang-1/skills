@@ -18,7 +18,7 @@
 3. **Discuss concrete scenarios** — 发明边缘场景来探测概念之间的边界。
 4. **Cross-reference with code** — 用户说的和代码做的不一致？指出来。
 5. **Update CONTEXT.md inline** — 术语一确定就立刻写进去，不攒着。
-6. **Offer ADRs sparingly** — 只有同时满足三个条件才写 ADR：不可逆、没有上下文会令人惊讶、经过了真实的权衡。
+6. **Offer ADRs sparingly** — 只有同时满足三个条件才写 ADR：难逆转（"Hard to reverse"——改主意的成本有意义，不是绝对不可逆）、没有上下文会令人惊讶、经过了真实的权衡。ADR-FORMAT.md 给了 7 类具体符合条件的决策做操作参照：架构形状、集成模式、带锁定的技术选择、边界/范围决策、刻意偏离显而易见路径、代码里看不见的约束、非显而易见的被拒备选方案。
 
 文件结构支持单上下文和多上下文（monorepo）两种模式。
 
@@ -36,7 +36,7 @@
 ## 依赖关系
 
 - **依赖**：自身的 `ADR-FORMAT.md` 和 `CONTEXT-FORMAT.md`（disclosed reference）
-- **被依赖**：`grill-with-docs`、`triage`、`improve-codebase-architecture` 都内部调用它；所有 skill 都读它产出的 `CONTEXT.md`
+- **被依赖**：`grill-with-docs`、`triage`、`improve-codebase-architecture` 都内部调用它；多个 skill（tdd、diagnosing-bugs、to-tickets、triage 等）都会读它产出的 `CONTEXT.md`
 - **独立可用**：是。拷出去就能用。
 
 ## 关键洞察

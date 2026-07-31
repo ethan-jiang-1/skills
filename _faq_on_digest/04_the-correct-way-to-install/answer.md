@@ -28,7 +28,7 @@ cp -r skills/productivity/handoff ~/.claude/skills/handoff
 
 有 codebase 时用 `grill-with-docs`（比 `grill-me` 多了持久化的领域建模）。session 太长或换 agent 时用 `handoff`。
 
-## 第三层：按需随用随装（11 个）
+## 第三层：按需随用随装（12 个）
 
 - 大功能拆解 → `to-spec` + `to-tickets` + `setup-matt-pocock-skills`
 - 大型迷雾项目规划 → `wayfinder`（+ `research`、`prototype` 配合）

@@ -59,9 +59,10 @@ Wayfinder 解决的是"一个 session 装不下"的问题。它刻意**不交付
 关键设计选择：
 - **"Plan, don't do" 是最根本的边界**——它是规划框架，不是执行框架。真正构建走主流程。
 - **迷雾是被刻意保留的不完整**——"fog or ticket" 测试：能不能把问题表述成精确的问题？不能就留在迷雾里，不预切未知。
-- **map 是 index，不是 store**——决策活在 tickets 里，map 只存 gist 和链接。"refer by name"：永远用链接的标题而不是裸 ID。
+- **map 是 index，不是 store**——决策活在 tickets 里，map 只存 gist 和链接。"refer by name"：永远用链接的标题而不是裸 ID。**资产（解决 ticket 时产出的文件）从 issue 链接，不粘贴进 body。**
 - **HITL/AFK 分类治理了 agent 的自主权限**——research（AFK）让 agent 全自主，grilling（HITL）强制真人参与。
 - **destination-first**——命名目的地这一步 fix 了 scope。迷雾、out-of-scope、frontier 全都绕着 destination 转。
+- **并行 session**——用户可能并行跑多个无 blocker 的 ticket，所以 tracker 可能被其他 session 并发编辑。别假设它是稳定的。
 
 ## 依赖关系
 

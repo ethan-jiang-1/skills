@@ -26,6 +26,10 @@ Red → Green 循环，但有精确的约束——测试必须写在预先确认
 2. **Tautological** — 断言用和代码相同的方式重新计算期望值（`expect(add(a,b)).toBe(a+b)`）。
 3. **Horizontal slicing** — 先写全部测试、再写全部实现。这测试的是**你想象中的**行为，不是真实行为。
 
+### 两个补充规则
+- **Mock 用 SDK 风格接口**：每个外部操作建一个具体函数，而不是一个带条件逻辑的通用 fetcher。
+- **测试名用领域词汇**：探索代码库时先读 `CONTEXT.md`（如果存在），让测试名和接口词汇匹配项目的领域语言——来自 codebase-design 的词汇。
+
 ### 循环规则
 - Red before green — 先写失败的测试
 - One slice at a time — 一个 seam、一个测试、一个最小实现

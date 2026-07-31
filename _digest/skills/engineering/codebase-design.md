@@ -37,6 +37,14 @@
 - **The interface is the test surface.** 调用者和测试跨越同一个 seam。
 - **One adapter = hypothetical seam. Two adapters = real one.** 不要为不会变化的东西引入 seam。
 
+**怎么实际 deepen（DEEPENING.md 的操作核心）：** 按依赖类型分类，每类有对应的测试策略：
+1. **In-process**（merge、直接通过接口测试）——直接深化，无碍
+2. **Local-substitutable**（有 stand-in 可替换）——可深化
+3. **Ports & adapters**（port + 真实/测试 adapter）——在 seam 处深化
+4. **True external / mock**（注入的 port + mock adapter）——用 mock 在边界测试
+
+以及 **"replace, don't layer"**：浅模块的旧单元测试在深化后的模块接口测试存在后就成了 waste——**删掉旧测试，在深化的模块接口处写新测试**。接口就是测试面。
+
 ## 设计意图
 
 这个 skill 的存在本身就是 "agent 也需要词汇" 的宣言。没有精确的词汇，agent 在讨论架构时会滑向模糊的词（component、service、layer），而模糊的词导致模糊的决策。

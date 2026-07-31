@@ -28,10 +28,10 @@
 五步流程：
 
 1. **Gather context** — 从对话或传入的引用（spec 路径、issue URL）收集上下文
-2. **Explore codebase** — 理解当前状态、领域词汇、ADR，找 prefactor 机会
+2. **Explore codebase（可选）** — 理解当前状态、领域词汇、ADR，找 prefactor 机会
 3. **Draft 垂直切片** — 每个 ticket 显式声明 blocking edges（"哪些 ticket 必须先完成"）。**wide refactor 例外**：当改动是机械性的、横跨整个 codebase（如改列名）时，走 **expand-contract** 模式——expand（新形式与旧形式并存）、migrate（按 blast radius 分批迁移）、contract（清掉旧形式）。分批无法各自保持绿时用 **integration branch**。
 4. **Quiz 用户** — 展示每个 ticket 的标题、blocked by、**what it delivers**，迭代粒度与 blocking edges。核心问题："does each ticket only depend on tickets that genuinely gate it?"
-5. **Publish** — 要么写成本地文件（`.scratch/<feature-slug>/issues/<NN>-<slug>.md`，按依赖顺序编号，带 `Status: ready-for-agent`），要么发到真实 tracker（用原生 blocking 关系）。打 `ready-for-agent` 标签。
+5. **Publish** — 要么写成本地文件（`.scratch/<feature-slug>/issues/<NN>-<slug>.md`，按依赖顺序编号，带 `Status: ready-for-agent`），要么发到真实 tracker（用原生 blocking 关系）。打 `ready-for-agent` 标签。**不要 close 或修改任何 parent issue**——即使传入了 parent 的 URL。
 
 发布后工作从 **frontier** 开始：任何 blocker 全完成的 ticket。
 

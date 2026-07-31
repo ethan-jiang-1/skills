@@ -15,7 +15,7 @@ Skill 的核心内容在 `SKILL.md` 里，但辅助内容推到同目录的其�
 
 | Skill | Reference 文件 | 什么时候加载 |
 |---|---|---|
-| `writing-great-skills` | `GLOSSARY.md` (17KB) | 遇到黑体术语时查阅 |
+| `writing-great-skills` | `GLOSSARY.md` (18KB) | 遇到黑体术语时查阅 |
 | `codebase-design` | `DEEPENING.md`, `DESIGN-IT-TWICE.md` | 需要 deepening 方法论或设计探索时 |
 | `prototype` | `LOGIC.md`, `UI.md` | 判断问题类型后加载对应分支 |
 | `tdd` | `tests.md`, `mocking.md` | 需要测试示例或 mock 指南时 |
