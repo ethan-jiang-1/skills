@@ -17,12 +17,15 @@
 1. `/grill-with-docs` — 面试 + 建领域模型（有 codebase）
 2. 可选：`/prototype` 旁路（通过 `/handoff` bridge 进出）
 3. 分叉：
-   - 多 session → `/to-prd` → `/to-issues` → 每个 issue 独立 `/implement`
+   - 多 session → `/to-spec` → `/to-tickets` → 每个 ticket 独立 `/implement`
    - 单 session → 直接 `/implement`
 4. `/implement` 内部驱动 `/tdd`，最后跑 `/code-review`
 
+**大型迷雾工作（greenfield / 大功能，一个 session 装不下）：**
+- → `/wayfinder` — 把工作画成 decision ticket 的地图，一次解决一个。这是体系里认知负荷最高的 flow。map 清晰后 hand off 回主流程的 `/to-spec`（→ `/to-tickets` → `/implement`）。和 `/grill-with-docs`（单 session 的 idea）对照：wayfinder 产的是 decisions 不是 deliverables。
+
 **匝道（外部输入 → 主流程）：**
-- 积压的 bug/request → `/triage` → agent-ready issues → `/implement`
+- 积压的 bug/request → `/triage` → agent-ready tickets → `/implement`
 - 东西坏了 → `/diagnosing-bugs` → 修好后可选 hand off 给 `/improve-codebase-architecture`
 
 **代码健康（维护）：**
@@ -55,5 +58,5 @@
 ## 关键洞察
 
 1. **它是整个体系中唯一能看到全局的 skill**。每个 skill 只知道自己的职责和它调用的 skill。`ask-matt` 知道所有 skill 以及它们之间怎么协作。
-2. **"Flow" 的概念比 "list" 强大得多**。不是"这里有 20 个 skill 你随便挑"，而是"你现在的情况 → 走这条路 → 第一步、第二步、第三步"。Flow 降低了选择成本。
+2. **"Flow" 的概念比 "list" 强大得多**。不是"这里有 22 个 skill 你随便挑"，而是"你现在的情况 → 走这条路 → 第一步、第二步、第三步"。Flow 降低了选择成本。
 3. **Context hygiene 部分把 context window 当作一等资源来管理**。smart zone 的概念、handoff vs compact 的区分、单 session 内不中断——这些不是 afterthought，而是被编码进了主流程的设计中。

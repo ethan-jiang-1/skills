@@ -2,7 +2,7 @@
 
 ## 一句话
 
-每个 skill 就是一个目录，里面至少有一个 `SKILL.md`。这个文件由三部分组成：**frontmatter**（元数据）、**description**（触发/描述）、**body**（执行内容）。
+每个 skill 就是一个目录，里面至少有一个 `SKILL.md`（由 **frontmatter**、**description**、**body** 三部分组成），从这次上游同步开始还伴随一个 `agents/openai.yaml`（Codex 元数据）。
 
 ## Frontmatter
 
@@ -17,8 +17,23 @@ argument-hint: "..."       # 可选。用户传参时的提示文本
 
 - `name`：唯一必须的字段。这是 `/skill-name` 中的名字。
 - `description`：user-invoked 时是人看的（浏览 slash command 列表时展示），model-invoked 时是模型看的（每轮在 context 里）。
-- `disable-model-invocation: true`：不设 = model-invoked（默认），设了 = user-invoked。
+- `disable-model-invocation: true`：不设 = model-invoked（默认），设了 = user-invoked。对应的 Codex 层是 `agents/openai.yaml` 里的 `policy.allow_implicit_invocation: false`。
 - `argument-hint`：如果 skill 接受参数（如 `handoff`、`teach`），这个文本提示用户输入什么。
+
+## agents/openai.yaml（Codex 元数据）
+
+每个 skill 目录现在都有这个伴随文件（详见 `invocation-model.md`）：
+
+```yaml
+interface:
+  display_name: "To Tickets"
+  short_description: "Split a plan into tracer-bullet tickets"
+policy:
+  allow_implicit_invocation: false   # 仅 user-invoked
+```
+
+- `interface.display_name` / `interface.short_description`：Codex skill picker 的 UI 元数据。
+- `policy.allow_implicit_invocation`：user-invoked skill 的 Codex 层开关，与 frontmatter 的 `disable-model-invocation` 保持同步。
 
 ## Description 的写法
 
@@ -40,7 +55,7 @@ argument-hint: "..."       # 可选。用户传参时的提示文本
 ### Steps（步骤型）
 有序的操作指令。每个步骤有 **completion criterion**——agent 能检查"我做完这一步了吗"的条件。
 
-例子：`diagnosing-bugs`（Phase 1-6）、`triage`（Step 1-5）、`to-issues`（Step 1-5）。
+例子：`diagnosing-bugs`（Phase 1-6）、`triage`（Step 1-5）、`to-tickets`（Step 1-5）。
 
 ### Reference（参考型）
 概念定义、规则、原则。没有步骤，agent 按需查阅。

@@ -21,6 +21,10 @@
 - 哪些纯函数被抽出来只是为了测试，但真正的 bug 藏在它们怎么被调用里？
 - 应用 **deletion test**：删掉这个模块，复杂度是集中了还是只是转移了？
 
+**Scope before you scan — YAGNI**：深化一个模块的收益体现在"未来改它更容易"，所以把权重放在**最近频繁变更**的部分。先决定看哪里，再看：
+- 用户指了方向（模块/子系统/痛点）→ 直接用，跳过推断
+- 否则走一段 commit 历史（`git log --oneline`）找代码库的热点
+
 ### 2. Present — HTML 报告
 
 写一个自包含的 HTML 文件到 OS temp 目录（Tailwind CDN + Mermaid CDN），每个候选项一张卡片：
@@ -35,7 +39,7 @@
 
 ### 3. Grilling loop
 
-用户选定候选项后，运行 `grilling` 走设计树，`domain-modeling` 在旁记录术语和决策。如果用户 reject 了一个候选项且有 "load-bearing reason"，记录为 ADR 防止未来重新建议。
+用户选定候选项后，运行 `grilling` 走决策树，`domain-modeling` 在旁记录术语和决策。如果用户 reject 了一个候选项且有 "load-bearing reason"，记录为 ADR 防止未来重新建议。
 
 ## 设计意图
 

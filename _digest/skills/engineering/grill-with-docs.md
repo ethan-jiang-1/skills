@@ -20,7 +20,7 @@
 
 ## 设计意图
 
-在 `ask-matt` 的主流程中，`grill-with-docs` 是第一步——它是 idea → ship 流程的**起点**。和 `grill-me`（无 codebase、无持久化）不同，`grill-with-docs` 假设你**在一个有代码库的项目中**，并且产出的决策需要被后续步骤（`to-prd`、`to-issues`、`implement`）消费。
+在 `ask-matt` 的主流程中，`grill-with-docs` 是第一步——它是 idea → ship 流程的**起点**。和 `grill-me`（无 codebase、无持久化）不同，`grill-with-docs` 假设你**在一个有代码库的项目中**，并且产出的决策需要被后续步骤（`to-spec`、`to-tickets`、`implement`）消费。
 
 关键设计选择：
 - **不自己写面试逻辑**——委托给 `grilling`。这是 thin-wrapper 模式的又一个实例。

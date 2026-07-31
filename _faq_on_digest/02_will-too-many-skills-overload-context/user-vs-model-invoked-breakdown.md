@@ -2,9 +2,9 @@
 
 ## 按 invocation 模式分类
 
-### User-invoked（零 context load，14 个）
+### User-invoked（零 context load，13 个）
 
-`ask-matt`、`grill-with-docs`、`grill-me`、`handoff`、`teach`、`writing-great-skills`、`triage`、`improve-codebase-architecture`、`setup-matt-pocock-skills`、`to-issues`、`to-prd`、`implement`
+`ask-matt`、`grill-with-docs`、`grill-me`、`handoff`、`teach`、`writing-great-skills`、`triage`、`improve-codebase-architecture`、`setup-matt-pocock-skills`、`to-spec`、`to-tickets`、`wayfinder`、`implement`
 
 这些 skill 的 description 在模型视角里**不存在**。只有你输入 `/skill-name` 时才会加载 body。装多少都不占 context。
 

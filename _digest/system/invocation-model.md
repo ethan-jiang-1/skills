@@ -9,11 +9,26 @@
 | | user-invoked | model-invoked |
 |---|---|---|
 | **触发方式** | 只有人输入 `/skill-name` | 人可以输入，模型也可以自主触发 |
-| **frontmatter** | `disable-model-invocation: true` | 不设置（默认） |
+| **Claude Code frontmatter** | `disable-model-invocation: true` | 不设置（默认） |
+| **Codex 层（`agents/openai.yaml`）** | `policy.allow_implicit_invocation: false` | 不设 policy 块（默认允许隐式调用） |
 | **description 受众** | 人（浏览 slash command 列表时看到） | 模型（每轮都在 context 里） |
 | **context load** | 零 | 有（description 占用每轮的 context window） |
 | **cognitive load** | 有（人必须记住这个 skill 存在） | 零（模型替你记住） |
 | **能被其他 skill 调用吗** | 不能（任何 skill 都无法触达另一个 user-invoked skill） | 能 |
+
+## 双 harness 层（Claude Code + Codex）
+
+从这次上游同步开始，每个 skill 除了 `SKILL.md` 还有一个 `agents/openai.yaml` 伴随文件：
+
+```yaml
+interface:
+  display_name: "Ask Matt"          # Codex skill picker 里的显示名
+  short_description: "Find the right skill or workflow"
+policy:
+  allow_implicit_invocation: false  # 仅 user-invoked skill 有
+```
+
+两个 harness 各自用自己的方式把 user-invoked skill 排除在模型可达范围之外——Claude Code 用 `disable-model-invocation: true`，Codex 用 `policy.allow_implicit_invocation: false`。**两边必须保持同步**：一个 skill 要么在两个 harness 里都是 user-invoked，要么都不是。`agents/openai.yaml` 的 `interface` 字段是给 Codex 的 UI 元数据（skill picker 里显示什么名字、什么描述）。
 
 ## 核心权衡：context load vs cognitive load
 

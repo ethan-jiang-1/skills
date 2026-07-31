@@ -2,59 +2,68 @@
 
 ## 一句话
 
-"安装"就是往 `~/.claude/skills/` 里放一个指向 skill 目录的 **symlink**。没了。
+从"往 `~/.claude/skills/` 放 symlink"演变成了**两条哲学、三种路径**：Claude Code 走**订阅式插件**（托管整包、自动更新），Codex 和其他 agent 走 **`npx skills` 可选安装**（编辑式、可 fork）。底层机制没变——都是往正确的目录放一个含 `SKILL.md` 的目录——但分发方式分叉了。
 
-## 直接拷过去就行
+## 三条路径
 
-对。你完全可以把一个 skill 目录直接拷到 `~/.claude/skills/<skill-name>/`，Claude Code 就能用了。因为 Claude Code 的发现机制极其朴素：
+### 路径 1：Claude Code 插件（订阅式）
 
-> 启动时扫描 `~/.claude/skills/`，找到所有包含 `SKILL.md` 的子目录。
+```bash
+claude plugins install mattpocock-skills
+# 或在 session 里：/plugin install mattpocock-skills
+```
 
-它不在乎这个目录是怎么来的——symlink、手动复制、`git clone` 丢进去、都行。只要目录里有一个合法的 `SKILL.md`，就是一个有效的 skill。
+它在 Claude Code 的官方 marketplace 里，无需先添加任何源，**更新自动到达**。装的是**整包**——全部 22 个 promoted skill，作为一个托管、只读的 bundle。这是"订阅"哲学：你 subscribe 而不是 fork。
 
-## 那 `npx skills@latest add` 到底干了什么
+### 路径 2：`npx skills`（可选安装）
 
-你说的"装"指的是这个命令。它做的事情：
+```bash
+npx skills@latest add mattpocock/skills
+```
 
-1. 从 GitHub 拉下 `mattpocock/skills` 这个 repo
-2. 读 `plugin.json`，展示一个 skill 列表让你勾选
-3. 对你勾选的每个 skill，在 `~/.claude/skills/<skill-name>` 建一个 symlink，指向 repo 里的 skill 目录
+给 Codex 和其他 agent 用。会弹选择器让你**勾选要哪些 skill**、装到哪些 agent 上。确保 `setup-matt-pocock-skills` 在勾选列表里（它是体系的根依赖）。原生 Codex 插件在 roadmap 上（见 `.agents/adr/0002`）。
 
-就这三步。没有编译、没有注册表、没有 npm install、没有后台服务。`skills.sh` 这个 CLI 本质上是一个**交互式 symlink 创建器**。
+### 路径 3：tinkerer（编辑式）
 
-## 两条路径，同一结果
+```bash
+npx skills@latest add mattpocock/skills
+# 但目的是 fork 和编辑
+```
 
-| 怎么做的 | 给谁用 | 产物 |
-|---|---|---|
-| `npx skills@latest add mattpocock/skills` | 最终用户 | `~/.claude/skills/<name>` → repo 目录（symlink） |
-| `scripts/link-skills.sh` | 维护者 | 同上，但一次性链接所有 skill（含非 promoted） |
-| 手动 `cp -r` | 随便谁 | `~/.claude/skills/<name>/SKILL.md`（真实文件） |
+同一个命令，但姿势不同：它把 skill 作为**普通文件**写进你的 repo——你可以改、可以 fork。`npx skills update` 可以拉上游的最新变更。这是"fork"哲学：你拥有这些文件。
 
-三条路径的结果对 Claude Code 来说**完全等价**。它不区分 symlink 和真实目录。
+> **别两条都装**——会得到每个 skill 两遍。Claude Code 插件（订阅整包）和 `npx skills`（编辑式）二选一。
 
-## plugin.json 的角色
+## 底层机制（三条路径共享）
+
+无论哪条路径，本质都一样：Claude Code 启动时扫描 skill 目录，找到所有含 `SKILL.md` 的子目录。它不在乎目录是 symlink、是拷的、还是插件装的——只要有一个合法的 `SKILL.md` 就是有效的 skill。
+
+## plugin.json / marketplace.json 的角色
 
 ```json
 {
   "name": "mattpocock-skills",
-  "skills": [
-    "./skills/engineering/ask-matt",
-    "./skills/productivity/grill-me",
-    ...
-  ]
+  "version": "1.2.0",
+  "skills": ["./skills/engineering/ask-matt", "./skills/productivity/grill-me", ...]
 }
 ```
 
-这个文件**只被 `skills.sh` CLI 读**。Claude Code 不看它。它的唯一作用就是告诉 CLI："这个 repo 里哪些 skill 是可以展示给用户安装的"。
+- **`plugin.json` 的 `skills` 数组** = 插件恰好分发的那组 promoted skill（engineering + productivity 全部）。
+- **`marketplace.json`** = 让这个 repo 自托管成一个 Claude Code marketplace（名字 `mattpocock`，只列一个插件）。
+- **版本**：plugin.json 的 `version` 与 package.json 同步——Claude 用插件 version 决定已安装用户什么时候看到更新。
+- `misc/`、`personal/`、`in-progress/`、`deprecated/` 里的 skill 不在插件里——不是不能工作，只是不被 promoted。手动放过去照样能用。
 
-`misc/`、`personal/`、`in-progress/`、`deprecated/` 里的 skill 不出现在 `plugin.json` 里——不是它们不能工作，只是它们不被 promoted。你手动拷过去照样能用。
+## 本仓库自己的安装脚本
 
-## 更新也不需要"重装"
+`scripts/link-skills.sh` 是**维护者专用**的 dev 工具：把 repo 里所有 skill 一次性 symlink 进 `~/.claude/skills` 和 `~/.agents/skills`。每个条目是指向本 repo 的 symlink，所以 `git pull` 后已安装的 skill 保持最新——适合 fork 了这个 repo 的人。
 
-因为 symlink 指向 repo 内部，`git pull` 之后 skill 自动就是最新的。手动复制的目录需要手动重新复制——这是 symlink 相比 `cp` 的唯一优势。
+## 版本化与更新
+
+上游从这次同步开始用 changeset 正式发版（v1.0.0 / v1.0.1 / v1.1.0），`CHANGELOG.md` 记录每版变更。版本标签和 plugin version 是"我什么时候能看到更新"的机制。
 
 ## 关键洞察
 
-1. **"安装"这个词太重了**。这里没有依赖解析、没有版本锁定、没有编译构建。就是在正确的位置放一个正确的文件。你直接 `cp -r skills/engineering/tdd ~/.claude/skills/tdd` 就能用。
-2. **skill 的"可移植性"来自它的自包含设计**。每个 skill 目录是一个独立单元——一个 `SKILL.md` 加上可选的 disclosed reference 文件。只要目录完整，拷到哪都能跑。
-3. **`skills.sh` CLI 的价值不在技术上，在发现上**——它让你不需要手动去 GitHub 找 repo、不需要知道 skill 目录结构、不需要手动建 symlink。但这一切你手动做也完全没问题。
+1. **"安装"这个词仍然太重了**。没有依赖解析、没有编译构建。就是在正确的位置放正确的文件。插件路径只是把"放文件"这个动作托管给了 Claude Code 自己。
+2. **两条哲学的分歧点在于"谁拥有文件"**。订阅式 = Claude 管理、只读、自动更新；fork 式 = 你拥有、可编辑、手动更新。这不是技术差异，是所有权差异。
+3. **`npx skills` CLI 的价值不在技术上，在发现上**——它让你不需要手动去 GitHub 找 repo、不需要知道目录结构。但这一切手动做也完全没问题。
+4. **AGENTS.md 变成了 CLAUDE.md 的 symlink**——一套约定文档同时服务 Claude 和 Codex，这与"双 harness 分发"（每个 skill 都有 agents/openai.yaml）是同一件事的两面。

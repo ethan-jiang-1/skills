@@ -53,13 +53,14 @@ SKILL.md body (总是加载)
 
 ## 失败模式即设计约束
 
-`writing-great-skills` 列出的五种失败模式其实是五条设计约束：
+`writing-great-skills` 列出的六种失败模式其实是六条设计约束：
 
 1. **Premature completion** → 每个步骤要有 checkable 的 completion criterion
 2. **Duplication** → single source of truth
 3. **Sediment** → 持续 pruning
 4. **Sprawl** → progressive disclosure
 5. **No-op** → 每句话都要通过"删掉它行为会变吗"的测试
+6. **Negation** → 不靠禁止靠正向描述（被禁止的行为会被拉进 context 变得更可用——粉红大象效应）
 
 ## Dependency 表达：Prose over Paths
 

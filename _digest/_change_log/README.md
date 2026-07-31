@@ -35,7 +35,8 @@ _change_log/
 ├── README.md
 ├── _TEMPLATE.md              # 空模板，供后续同步复用
 ├── 0001-baseline.md          # 基线记录：首次记录时的上游状态
-└── 0002-...                  # 后续每次同步
+├── 0002-spec-tickets-wayfinder.md  # 规划管线重塑 + wayfinder 毕业 + 插件化发布
+└── 0003-...                  # 后续每次同步
 ```
 
 ## 每次同步的流程

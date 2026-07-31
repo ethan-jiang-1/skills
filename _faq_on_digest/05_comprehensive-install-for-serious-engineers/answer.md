@@ -12,22 +12,23 @@
 cp -r skills/engineering/setup-matt-pocock-skills ~/.claude/skills/setup-matt-pocock-skills
 ```
 
-然后**立刻跑一次**：`/setup-matt-pocock-skills`。它会配置 issue tracker、triage labels、domain docs 布局。后续的 `to-prd`、`to-issues`、`triage`、`code-review` 都依赖它产出的配置文件。不跑这一步，后面几个 skill 跑不起来。
+然后**立刻跑一次**：`/setup-matt-pocock-skills`。它会配置 issue tracker、triage labels、domain docs 布局。后续的 `to-spec`、`to-tickets`、`wayfinder`、`triage`、`code-review` 都依赖它产出的配置文件。不跑这一步，后面几个 skill 跑不起来。
 
-### Step 2：主流程 —— idea → ship（7 个）
+### Step 2：主流程 —— idea → ship（9 个）
 
 ```bash
 cp -r skills/productivity/grilling ~/.claude/skills/grilling
 cp -r skills/engineering/grill-with-docs ~/.claude/skills/grill-with-docs
 cp -r skills/engineering/domain-modeling ~/.claude/skills/domain-modeling
-cp -r skills/engineering/to-prd ~/.claude/skills/to-prd
-cp -r skills/engineering/to-issues ~/.claude/skills/to-issues
+cp -r skills/engineering/to-spec ~/.claude/skills/to-spec
+cp -r skills/engineering/to-tickets ~/.claude/skills/to-tickets
+cp -r skills/engineering/wayfinder ~/.claude/skills/wayfinder
 cp -r skills/engineering/implement ~/.claude/skills/implement
 cp -r skills/engineering/tdd ~/.claude/skills/tdd
 cp -r skills/engineering/code-review ~/.claude/skills/code-review
 ```
 
-这是 `ask-matt` 定义的主流程：面试想法(`grill-with-docs`)→ 产出 PRD(`to-prd`)→ 拆 issue(`to-issues`)→ 逐个构建(`implement` 驱动 `tdd` + `code-review`)。`domain-modeling` 在面试过程中维护 CONTEXT.md 和 ADR。
+这是 `ask-matt` 定义的主流程：面试想法(`grill-with-docs`)→ 产出 spec(`to-spec`)→ 拆 tickets(`to-tickets`)→ 逐个构建(`implement` 驱动 `tdd` + `code-review`)。`domain-modeling` 在面试过程中维护 CONTEXT.md 和 ADR。`wayfinder` 是主流程旁的大型工作导航框架——一个 session 装不下的绿场项目先进 `wayfinder` 画地图，map 清晰后 hand off 回 `to-spec`。
 
 ### Step 3：匝道 —— 处理外部输入（2 个）
 
@@ -60,6 +61,8 @@ cp -r skills/engineering/ask-matt ~/.claude/skills/ask-matt
 
 `grill-me` 和 `handoff` 是跨 session 工具。`research` 后台调研。`resolving-merge-conflicts` 处理合并。`ask-matt` 是总路由——任何时候不知道该走哪个 skill，输入 `/ask-matt`。
 
-## 总计：18 个 skill
+## 总计：20 个 skill
 
 工程/产品 skill 全装了。没装的只有：`teach`（学新东西）、`writing-great-skills`（写 skill 的元技能）——这两个和日常软件开发不直接相关，需要时装。
+
+> **另一个选项**：Claude Code 用户可以直接 `claude plugins install mattpocock-skills` 装整包（22 个全装、自动更新）。本方案的价值在于按工作流顺序理解这 20 个怎么串起来——即使最后用插件，这个理解也成立。

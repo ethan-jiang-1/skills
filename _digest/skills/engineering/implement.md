@@ -2,7 +2,7 @@
 
 ## 一句话
 
-主流程的**执行终点**——拿到一个 PRD + issue，用 TDD 构建，用 code-review 验证，然后 commit。
+主流程的**执行终点**——拿到一个 spec + ticket，用 TDD 构建，用 code-review 验证，然后 commit。
 
 ## 调用方式
 
@@ -14,7 +14,7 @@
 整个 `SKILL.md` 只有 7 行：
 
 ```
-Implement the work described by the user in the PRD or issues.
+Implement the work described by the user in the spec or tickets.
 Use /tdd where possible, at pre-agreed seams.
 Run typechecking regularly, single test files regularly,
 and the full test suite once at the end.
@@ -30,11 +30,11 @@ Commit your work to the current branch.
 
 ## 设计意图
 
-在 `ask-matt` 的主流程中，`implement` 是最后一步。它假设前面的 `grill-with-docs` → `to-prd` → `to-issues` 已经把问题分解为 agent-ready 的独立 issue，`implement` 只负责执行一个 issue。
+在 `ask-matt` 的主流程中，`implement` 是最后一步。它假设前面的 `grill-with-docs` → `to-spec` → `to-tickets` 已经把问题分解为 agent-ready 的独立 ticket，`implement` 只负责执行一个 ticket。
 
 关键设计选择：
 - **不定义"怎么实现"**——委托给 `tdd` 和 `code-review`。`implement` 的职责是编排，不是执行。
-- **pre-agreed seams**——测试的缝（seam）应该在 PRD 或 earlier discussion 中已经约定好了。`implement` 不做新的设计决策。
+- **pre-agreed seams**——测试的缝（seam）应该在 spec 或 earlier discussion 中已经约定好了。`implement` 不做新的设计决策。
 - **结束时 commit**——这是明确的一步。不是为了"保存进度"，而是标志着这个 issue 的工作完成。
 
 ## 依赖关系
@@ -46,5 +46,5 @@ Commit your work to the current branch.
 ## 关键洞察
 
 1. **`implement` 的简洁是它最大的优点**。它不重复 `tdd` 或 `code-review` 的内容——它只定义"先做什么、再做什么、什么时候算完"。这是 single source of truth 的实践。
-2. **它是主流程中唯一会修改代码的步骤**。前面的 `grill-with-docs`、`to-prd`、`to-issues` 都在产出文档和 issue——`implement` 是写代码的那个。
-3. **"commit at the end"不是可有可无的**。它关闭了这个 issue 的工作循环——commit message 中应该包含 PRD 和 issue 的引用，让后续的考古者能追溯到原始需求。
+2. **它是主流程中唯一会修改代码的步骤**。前面的 `grill-with-docs`、`to-spec`、`to-tickets` 都在产出文档和 ticket——`implement` 是写代码的那个。
+3. **"commit at the end"不是可有可无的**。它关闭了这个 ticket 的工作循环——commit message 中应该包含 spec 和 ticket 的引用，让后续的考古者能追溯到原始需求。

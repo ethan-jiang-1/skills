@@ -1,6 +1,6 @@
 # 补充：完整工作流全景
 
-装完这 18 个 skill 之后，你拥有的是这样一条流水线：
+装完这 20 个 skill 之后，你拥有的是这样一条流水线：
 
 ```
                     /setup-matt-pocock-skills（只跑一次）
@@ -15,12 +15,12 @@
               │               │               │
               │       ┌───────┴───────┐       │
               │       ▼               ▼       │
-              │   /to-prd          /handoff   │
-              │   （对话→PRD）      /prototype │
+              │   /to-spec         /handoff   │
+              │   （对话→spec）      /prototype │
               │       │           （可选旁路）  │
               │       ▼               │       │
-              │   /to-issues          │       │
-              │   （拆垂直切片）       │       │
+              │   /to-tickets         │       │
+              │   （拆垂直切片tickets）│       │
               │       │               │       │
               └───────┴───────────────┘       │
                           │                   │
@@ -30,13 +30,25 @@
                           │                   │
                           ▼                   ▼
                     代码合入，循环结束
+
+   大型迷雾工作（一个 session 装不下）
+              │
+              ▼
+         /wayfinder（画决策地图，一次解决一个 ticket）
+              │
+              ▼
+         map 清晰 → hand off 回 /to-spec → 汇入主流程
 ```
 
 ## 三条路径
 
-1. **主路径（idea → ship）**：`grill-with-docs` → `to-prd` → `to-issues` → `implement`。大部分新功能走这条路。
-2. **匝道 A（外部输入）**：`triage` → agent-ready issue → `implement`。处理别人报的 bug 或 feature request。
+1. **主路径（idea → ship）**：`grill-with-docs` → `to-spec` → `to-tickets` → `implement`。大部分新功能走这条路。
+2. **匝道 A（外部输入）**：`triage` → agent-ready ticket → `implement`。处理别人报的 bug 或 feature request。
 3. **匝道 B（紧急修复）**：`diagnosing-bugs` → tight loop → fix。修好之后如果根因是架构问题，hand off 给 `improve-codebase-architecture`。
+
+## 大型工作导航（wayfinder）
+
+绿场项目或大到装不下一个 session 的功能：先 `/wayfinder` 把工作画成一张 decision ticket 地图（一次一个 session 解决一个 ticket），map 清晰后 hand off 回主流程的 `/to-spec`。wayfinder 产的是 decisions 不是 deliverables——真正构建走主流程。
 
 ## 旁路和循环
 

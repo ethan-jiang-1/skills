@@ -35,7 +35,7 @@ unlabeled → needs-triage → needs-info → needs-triage (reporter 回复后)
 
 ## 设计意图
 
-`triage` 是 `ask-matt` 路线图中的**匝道**——处理不是你自己创建的、原始状态进入系统的工作项。和 `to-issues`（产生 agent-ready issue）不同，`triage` 处理的是**外部输入**：bug report、feature request、外部 PR。
+`triage` 是 `ask-matt` 路线图中的**匝道**——处理不是你自己创建的、原始状态进入系统的工作项。和 `to-tickets`（产生 agent-ready tickets）不同，`triage` 处理的是**外部输入**：bug report、feature request、外部 PR。
 
 关键设计：
 - **`.out-of-scope/` 知识库**：被拒绝的 enhancement 不是直接关掉就完了——写入 `.out-of-scope/`，让未来的 triager 能立刻发现"这个已经被 reject 过了"。这是制度性记忆。
@@ -53,4 +53,4 @@ unlabeled → needs-triage → needs-info → needs-triage (reporter 回复后)
 
 1. **状态机是一种强约束**。每个 issue 必须恰好有一个 category role 和一个 state role。冲突的状态要 flag。这让 triage 不是随意的"看看 issue"，而是一个有明确规则的流程。
 2. **`.out-of-scope/` 是这个体系里最被低估的设计**。它解决了开源维护中最痛苦的问题——重复拒绝同样的 feature request。一次写入，永久去重。
-3. **Agent brief 的耐久性原则和 `to-issues` 的 issue 模板是一致的**：不写文件路径、不写代码片段（除非来自 prototype 的决策编码）。整个体系共享同一个"信息不腐烂"的设计原则。
+3. **Agent brief 的耐久性原则和 `to-tickets` 的 ticket 模板是一致的**：不写文件路径、不写代码片段（除非来自 prototype 的决策编码）。整个体系共享同一个"信息不腐烂"的设计原则。

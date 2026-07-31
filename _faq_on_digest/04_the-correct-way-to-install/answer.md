@@ -1,5 +1,7 @@
 # A
 
+**一条新路径先说清楚：Claude Code 现在可以直接装整包插件（`claude plugins install mattpocock-skills`），订阅式、自动更新——但它是整包，不能挑。下面的分层方案走的是 npx 勾选/手动拷贝的可选安装，适合想只装一部分的人。**
+
 **起步装 `grill-me` + `grilling` + `ask-matt`，但工程师实际需要的不止这些。按使用频率分三层：**
 
 ## 第一层：每天必用（7 个）
@@ -26,9 +28,10 @@ cp -r skills/productivity/handoff ~/.claude/skills/handoff
 
 有 codebase 时用 `grill-with-docs`（比 `grill-me` 多了持久化的领域建模）。session 太长或换 agent 时用 `handoff`。
 
-## 第三层：按需随用随装（10 个）
+## 第三层：按需随用随装（11 个）
 
-- 大功能拆解 → `to-prd` + `to-issues` + `setup-matt-pocock-skills`
+- 大功能拆解 → `to-spec` + `to-tickets` + `setup-matt-pocock-skills`
+- 大型迷雾项目规划 → `wayfinder`（+ `research`、`prototype` 配合）
 - 管理外部 issue → `triage`
 - 快速验证想法 → `prototype`
 - 调研 → `research`
