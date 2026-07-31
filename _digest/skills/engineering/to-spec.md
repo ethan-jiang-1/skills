@@ -12,12 +12,18 @@
 
 ## 核心机制
 
-`to-spec` 把对话上下文中已经存在的信息编译成一份结构化的 spec：
+`to-spec` 把对话上下文中已经存在的信息编译成一份结构化的 spec。三步流程：
+
+1. **Explore the repo** — 理解代码库当前状态，用领域词汇表，尊重 ADR
+2. **Sketch test seams** — 先定好测试的缝：**优先用已有的 seam，尽量用最高的 seam**；需要新 seam 就提议在尽可能高的位置。整个 codebase 的 seam 越少越好——理想是一个。先和用户确认这些 seam 符合预期
+3. **Write and publish** — 用下面的模板写 spec，发到 tracker
+
+模板的七个 section：
 
 1. **Problem Statement** — 从用户视角描述问题
 2. **Solution** — 从用户视角描述方案
 3. **User Stories** — 一个**极长**的编号列表（"extremely extensive"）
-4. **Implementation Decisions** — 模块、接口、schema、API 契约（不写具体文件路径）
+4. **Implementation Decisions** — 模块、接口、schema、API 契约（不写具体文件路径）。**例外**：如果 prototype 产出了比 prose 更能精确编码决策的片段（state machine、reducer、schema、type shape），把它内联到相关决策里并注明来自 prototype——只保留决策富集的部分，不是完整 demo
 5. **Testing Decisions** — 测试策略、哪些模块需要测、codebase 中的先例
 6. **Out of Scope** — 明确不做什么
 7. **Further Notes** — 补充说明

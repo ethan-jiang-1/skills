@@ -39,6 +39,8 @@ Wayfinder 的核心隐喻是**地图**。用户带来一个模糊的想法，age
 - **Not yet specified（待明确）**— "迷雾"——还没清晰到能写成问题的未来决策
 - **Out of scope** — 明确排除在 destination 之外的工作
 
+**Refer by name**：人和 agent 读到的一切（叙述、Decisions-so-far）都用 **名字**（ticket 标题）引用，永远不用裸的 id/编号/slug。一墙 `#42 #43 #44` 没法读，名字一眼就能扫。这是 map 与人沟通的 UX 规则。
+
 ### Ticket 类型（每种带 `wayfinder:<type>` 标签）
 
 | 类型 | 交互 | 说明 |

@@ -11,7 +11,7 @@
 
 ## 核心机制
 
-整个 `SKILL.md` 只有 7 行：
+整个 `SKILL.md` 的 body 极短，只有 5 行：
 
 ```
 Implement the work described by the user in the spec or tickets.

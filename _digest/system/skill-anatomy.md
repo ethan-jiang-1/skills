@@ -95,6 +95,6 @@ policy:
 
 ## 关键洞察
 
-1. **一个 skill 的最小可行实现就是一个目录 + 一个 `SKILL.md`**。`grill-me`（3 行）、`grilling`（7 行）、`research`（10 行）都是例子。
+1. **一个 skill 的最小可行实现就是一个目录 + 一个 `SKILL.md`**。`grill-me`（1 行正文）、`grilling`（7 行）、`research`（10 行）都是例子。
 2. **Steps vs Reference 的二分决定了 skill 的"形状"**。纯 reference skill 是平的（所有规则同级），纯 steps skill 是线性的（按顺序执行）。混合 skill 有主路径和可查阅的旁支。
 3. **Disclosed reference 的数量是 skill 复杂度的诚实指标**。`setup-matt-pocock-skills` 有 5 个 reference 文件——它确实是整个体系里最复杂的 skill。

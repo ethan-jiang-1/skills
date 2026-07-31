@@ -53,7 +53,7 @@
 
 ## 依赖关系
 
-- **依赖**：`codebase-design`（词汇）、`grilling`（设计面试）、`domain-modeling`（领域建模）
+- **依赖**：`codebase-design`（词汇）、`grilling`（设计面试）、`domain-modeling`（领域建模）、自身的 `HTML-REPORT.md`（disclosed reference——HTML 报告脚手架、图表模式、样式规范）
 - **被依赖**：产出 deepening 候选项，可能进入主流程（→ `grill-with-docs`）
 - **独立可用**：需要这些 skill 一起安装
 

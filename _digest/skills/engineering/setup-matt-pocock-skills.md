@@ -37,7 +37,7 @@
 ## 依赖关系
 
 - **依赖**：自身的 seed template 文件（disclosed reference）
-- **被依赖**：`triage`、`to-tickets`、`to-spec`、`code-review`、`wayfinder`（硬依赖）
+- **被依赖**：`triage`、`to-tickets`、`to-spec`、`code-review`（硬依赖）；`wayfinder`（软依赖——未配置 tracker 时回退到本地 markdown）
 - **独立可用**：是。设计为独立运行。
 
 ## 关键洞察

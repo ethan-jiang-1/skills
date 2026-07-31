@@ -38,6 +38,6 @@ Run a /grilling session.
 
 ## 关键洞察
 
-1. **薄包装不是偷懒，是刻意设计**。三行 `SKILL.md` 解决了三个问题：给人一个零 context load 的入口、保护 `grilling` 可以被其他 skill 复用、让两个 skill 各自有最适合的 invocation 模式。
+1. **薄包装不是偷懒，是刻意设计**。一行正文的 `SKILL.md`（`Run a /grilling session.`）解决了三个问题：给人一个零 context load 的入口、保护 `grilling` 可以被其他 skill 复用、让两个 skill 各自有最适合的 invocation 模式。
 2. **这是整个体系里最干净的 "wrapper-over-primitive" 实例**。理解了这个模式，就理解了 `writing-great-skills` 里 "split by invocation" 的核心思想。
 3. **grill-me 不是唯一的 wrapper**。`grill-with-docs`（engineering/）也是 `grilling` 的 wrapper——同样的面试引擎，加上写 ADR 和 glossary 的状态化输出。`grilling` 是共享引擎，多个 wrapper 各自给它不同的入口和输出格式。

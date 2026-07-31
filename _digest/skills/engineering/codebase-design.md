@@ -17,11 +17,19 @@
 |---|---|---|
 | **Module** | 任何有接口和实现的东西（函数、类、包、跨层切片），故意 scale-agnostic | unit、component、service |
 | **Interface** | 调用者需要知道的一切：类型签名 + 不变量 + 排序约束 + 错误模式 + 性能特征 | API、signature（太窄） |
+| **Implementation** | 模块内部的东西——它的代码主体。与 Adapter 区分（Adapter 是接口的满足者，Implementation 是模块自身的内部） | — |
 | **Depth** | 接口后隐藏的行为量 / 接口复杂度。深模块 = 小接口 + 大实现 | — |
 | **Seam** | 可以不编辑那个地方就能改变行为的位置（Feathers） | boundary（DDD 重载） |
 | **Adapter** | 在 seam 处满足接口的具体东西。描述角色而非实质 | — |
 | **Leverage** | 调用者从 depth 中得到的好处：单位接口学习成本换更多能力 | — |
 | **Locality** | 维护者从 depth 中得到的好处：修改、bug、知识集中在模块内 | — |
+
+词汇之间的**关系**（SKILL.md 有专门的 Relationships 节）：
+- 一个 **Module** 恰好有一个 **Interface**（呈现给调用者和测试的表面）
+- **Depth** 是 **Module** 相对于其 **Interface** 的属性
+- **Seam** 是 **Module** 的 **Interface** 所在的位置
+- **Adapter** 坐在 **Seam** 处满足 **Interface**
+- **Depth** 给调用者带来 **Leverage**，给维护者带来 **Locality**
 
 核心原则：
 - **Depth is a property of the interface, not the implementation.**

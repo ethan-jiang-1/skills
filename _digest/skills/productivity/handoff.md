@@ -14,7 +14,7 @@
 交接文档写入操作系统的临时目录（不在当前 workspace），包含几个关键设计：
 
 1. **建议 skill 列表**：文档中有一个 "suggested skills" 部分，告诉接手 agent 应该 invoke 哪些 skill。这是一个很细的设计——不只是传信息，还传方法。
-2. **去重**：不重复写已经被其他 artifact 捕获的内容（spec、plan、ADR、ticket、commit、diff）。用路径或 URL 引用即可。避免信息腐烂。
+2. **去重**：不重复写已经被其他 artifact 捕获的内容（spec、plan、ADR、issue、commit、diff）。用路径或 URL 引用即可。避免信息腐烂。
 3. **脱敏**：自动剔除 API key、密码、PII 等敏感信息。
 4. **可聚焦**：如果用户传了参数（比如"下一个 session 主要做 UI"），文档会围绕这个关注点来组织。
 

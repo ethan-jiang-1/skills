@@ -16,7 +16,7 @@
 
 > "Pick model-invocation only when the agent must reach the skill on its own, or another skill must. If it only ever fires by hand, make it user-invoked and pay no context load."
 
-所以 23 个 skill 里 14 个是 user-invoked——**设计者本身就不信任自动触发**。只有必须被其他 skill 调用（如 `grilling` 被 `grill-me`、`triage`、`improve-codebase-architecture` 调用）或模型确实需要自主触达的（如 `diagnosing-bugs`）才设为 model-invoked。
+所以 22 个 skill 里 13 个是 user-invoked——**设计者本身就不信任自动触发**。只有必须被其他 skill 调用（如 `grilling` 被 `grill-me`、`triage`、`improve-codebase-architecture` 调用）或模型确实需要自主触达的（如 `diagnosing-bugs`）才设为 model-invoked。
 
 ## 你不信任自动触发是对的
 

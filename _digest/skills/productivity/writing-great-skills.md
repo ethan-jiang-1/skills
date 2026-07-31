@@ -48,7 +48,7 @@ skill 的内容按"需要被立即看到"的程度分层：
 
 这个 skill 的存在本身就是 "写 skill 需要方法论" 的宣言。它不是随意写的 prompt 集合——每个 skill 的设计决策（为什么拆？为什么放在这一层？为什么用这个词？）都有明确的词汇来描述和论证。
 
-`GLOSSARY.md`（17,569 字节）把所有黑体术语的定义集中在一处——这是 single source of truth 的实践。
+`GLOSSARY.md`（18,488 字节）把所有黑体术语的定义集中在一处——这是 single source of truth 的实践。
 
 ## 依赖关系
 

@@ -2,14 +2,14 @@
 
 ## 是什么
 
-一个 user-invoked skill（薄包装）只做一件事：把调用委托给一个 model-invoked skill（执行引擎）。包装本身没有逻辑。
+一个 user-invoked skill（薄包装）只做一件事：把调用委托给一个（或多个）model-invoked skill（执行引擎）。包装本身没有逻辑。`grill-me` 委托给一个引擎（`grilling`）；`grill-with-docs` 委托给两个（`grilling` + `domain-modeling`）——模式相同，只是引擎数不同。
 
 ## 典型实例
 
 `grill-me` → `grilling`：
 
 ```
-grill-me (user-invoked, 3行)
+grill-me (user-invoked, 1行正文)
   └── "Run a /grilling session."
 
 grilling (model-invoked, 7行)
@@ -45,5 +45,5 @@ grilling (model-invoked, 7行)
 ## 关键洞察
 
 1. **这个模式是 invocation 二分法的必然产物**。不是设计者"喜欢拆"，而是类型系统（user-invoked 不能调 user-invoked）强迫引擎必须是 model-invoked，那给人用的入口就只能是 wrapper。
-2. **薄包装的"薄"是美德**。如果 wrapper 里有逻辑，就产生了 duplication——引擎改了你还要改 wrapper。三行 `SKILL.md` 的 `grill-me` 是最理想的状态。
+2. **薄包装的"薄"是美德**。如果 wrapper 里有逻辑，就产生了 duplication——引擎改了你还要改 wrapper。一行正文的 `grill-me` 是最理想的状态。
 3. **判断要不要拆出 wrapper 的标准**：这个逻辑是否同时需要 (a) 被其他 skill 调用 和 (b) 给人一个零 cost 入口？两个都是 true 才拆。只有一个 true 就不需要——要么直接 model-invoked（不要 wrapper），要么直接 user-invoked（不要 engine）。

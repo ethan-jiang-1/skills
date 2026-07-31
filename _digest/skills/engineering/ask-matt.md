@@ -23,6 +23,7 @@
 
 **大型迷雾工作（greenfield / 大功能，一个 session 装不下）：**
 - → `/wayfinder` — 把工作画成 decision ticket 的地图，一次解决一个。这是体系里认知负荷最高的 flow。map 清晰后 hand off 回主流程的 `/to-spec`（→ `/to-tickets` → `/implement`）。和 `/grill-with-docs`（单 session 的 idea）对照：wayfinder 产的是 decisions 不是 deliverables。
+- （上游 ask-matt 把 wayfinder 归在匝道里——和 `/triage`、`/diagnosing-bugs` 并列，作为"产生工作、随后并入主流程"的起点。这里单独成节是因为它是这一批同步里最新、最独特的东西，但定位上它就是主流程的一个入口。）
 
 **匝道（外部输入 → 主流程）：**
 - 积压的 bug/request → `/triage` → agent-ready tickets → `/implement`
@@ -35,7 +36,19 @@
 - `/domain-modeling` — 领域语言
 - `/codebase-design` — 深模块设计词汇
 
-**Context 管理：**
+**独立工具（完全在主流程之外）：**
+- `/grill-me` — 无 codebase 的面试入口
+- `/prototype` — 需要实际跑起来才能回答的问题（也可作旁路）
+- `/research` — 后台调研
+- `/teach` — 状态化学习
+- `/writing-great-skills` — 写 skill 的元技能
+
+**前置条件（首次跑 engineering 流程之前）：**
+- `/setup-matt-pocock-skills` — 一次性配置 issue tracker、triage labels、domain docs。不跑它，`triage`、`to-spec`、`to-tickets`、`code-review`、`wayfinder` 都跑不起来。
+
+**跨 session（context 管理）：**
+- `/handoff`（fork）— 压缩当前上下文成文档，交给一个全新的 agent session
+- compact（续）— 在同一 session 内压缩继续
 - 主流程 1-3 步在一个 context window 内完成（smart zone: ~120k tokens）
 - 接近上限时 `/handoff`，不要 push degraded
 - `/implement` 每个 ticket 开独立 session

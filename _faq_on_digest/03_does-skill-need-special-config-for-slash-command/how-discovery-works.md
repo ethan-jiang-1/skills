@@ -8,7 +8,7 @@ Agent 启动时扫描特定的 skill 目录，找到所有含 `SKILL.md` 的子�
 - 改 settings.json
 - 注册到某个 registry
 - 运行安装脚本
-- 重启 agent（Claude Code 用 chokidar watch 目录，300ms 内热更新）
+- 重启 agent（Claude Code 会 watch skill 目录，新文件/修改会热更新）
 
 ## 不同 agent 扫不同目录
 
