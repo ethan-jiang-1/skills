@@ -23,6 +23,12 @@ unlabeled → needs-triage → needs-info → needs-triage (reporter 回复后)
 
 加上两个分类角色：`bug` / `enhancement`。
 
+几个补充机制：
+
+- **Needs-info 模板**：发给 reporter 的 triage notes 结构固定——"**What we've established so far**"（grilling 中已确认的东西，防止丢失）+ "**What we still need from you**"（具体可操作的问题，不许写"please provide more info"）。
+- **Resuming a previous session**：如果 issue/PR 上已有 triage notes，先读、检查 reporter 是否回答了遗留问题、呈现更新后的图景再继续——**不要重复问已解决的问题**。triage 是跨 session 有状态的。
+- **Quick state override**：维护者说"把 #42 移到 ready-for-agent"，直接照办（确认要做的改动后），**跳过 grilling**。
+
 每个 issue 的处理流程是五步：
 
 1. **Gather context** — 读 issue 全文、探索代码库、检查是否已经实现了（redundancy check）、检查 `.out-of-scope/` 是否已经 reject 过类似请求

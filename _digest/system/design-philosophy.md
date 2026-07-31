@@ -62,6 +62,19 @@ SKILL.md body (总是加载)
 5. **No-op** → 每句话都要通过"删掉它行为会变吗"的测试
 6. **Negation** → 不靠禁止靠正向描述（被禁止的行为会被拉进 context 变得更可用——粉红大象效应）
 
+## 出发点：四个要修的失败模式
+
+README 的 "Why These Skills Exist" 给出了这个体系被建造的四个动机——每个 skill 都对应解决其中之一：
+
+1. **Agent didn't do what I want**（对齐失败）→ `grill-me` / `grill-with-docs`：先面试对齐再动手
+2. **Agent is way too verbose**（话太多）→ 领域语言 / `domain-modeling`：让 agent 和领域专家说同一种语言
+3. **The code doesn't work**（代码坏了）→ `tdd` / `diagnosing-bugs`：先写会失败的测试、建 tight feedback loop
+4. **We built a ball of mud**（一坨泥球）→ `codebase-design`：深模块、设计优先
+
+## Bucket 成熟度模型
+
+仓库把 skill 放在六个 bucket（engineering / productivity / misc / personal / in-progress / deprecated），只有前两个 promoted。这本身是一个**成熟度设计**：skill 从 in-progress（草稿）毕业到 engineering/productivity（promoted），或退到 deprecated——不是所有 skill 都该被推广，promoted 是质量担保的边界。
+
 ## Dependency 表达：Prose over Paths
 
 来自 `invocation.md`：

@@ -45,7 +45,7 @@
 - `/writing-great-skills` — 写 skill 的元技能
 
 **前置条件（首次跑 engineering 流程之前）：**
-- `/setup-matt-pocock-skills` — 一次性配置 issue tracker、triage labels、domain docs。不跑它，`triage`、`to-spec`、`to-tickets`、`code-review`、`wayfinder` 都跑不起来。
+- `/setup-matt-pocock-skills` — 一次性配置 issue tracker、triage labels、domain docs。不跑它，`triage`、`to-spec`、`to-tickets`、`code-review` 跑不起来；`wayfinder` 是软依赖——未配置 tracker 时回退到本地 markdown。
 
 **跨 session（context 管理）：**
 - `/handoff`（fork）— 压缩当前上下文成文档，交给一个全新的 agent session

@@ -37,6 +37,16 @@
 - **The interface is the test surface.** 调用者和测试跨越同一个 seam。
 - **One adapter = hypothetical seam. Two adapters = real one.** 不要为不会变化的东西引入 seam。
 
+**Deep vs shallow 的判断**（设计接口时问三个问题）：
+- 能减少方法的数量吗？
+- 能简化参数吗？
+- 能在内部藏更多复杂度吗？
+
+**Designing for testability**（好接口让测试自然）：
+1. **接受依赖，不要创建依赖**——把 `paymentGateway` 传进来，而不是在函数内部 `new StripeGateway()`
+2. **返回结果，不要制造副作用**——`calculateDiscount(cart): Discount` 比 `applyDiscount(cart): void`（改 cart）好测
+3. **小表面积**——方法越少要测的越少，参数越简单测试设置越简单
+
 **怎么实际 deepen（DEEPENING.md 的操作核心）：** 按依赖类型分类，每类有对应的测试策略：
 1. **In-process**（merge、直接通过接口测试）——直接深化，无碍
 2. **Local-substitutable**（有 stand-in 可替换）——可深化

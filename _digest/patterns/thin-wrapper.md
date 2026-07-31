@@ -12,7 +12,7 @@
 grill-me (user-invoked, 1行正文)
   └── "Run a /grilling session."
 
-grilling (model-invoked, 7行)
+grilling (model-invoked, 极短)
   └── 实际的面试协议
 ```
 

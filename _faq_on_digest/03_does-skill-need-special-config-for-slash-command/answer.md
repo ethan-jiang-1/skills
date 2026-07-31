@@ -8,6 +8,6 @@
 
 这是 Agent Skills 开放标准（Linux Foundation 下属 Agentic AI Foundation）的设计意图——skill 是自描述的文件，agent 启动时扫描发现目录，自动注册为 slash command。
 
-这个 repo 的 `link-skills.sh` 只做一件事：建 symlink。连到 `~/.claude/skills/`（给 Claude Code）和 `~/.agents/skills/`（给其他遵循标准的 agent）。没有任何其他配置操作。
+这个 repo 的 `link-skills.sh` 只做一件事：建 symlink。连到 `~/.claude/skills/`（给 Claude Code）和 `~/.agents/skills/`（给 Codex 和其他遵循 Agent Skills 标准的 agent）。没有任何其他配置操作。注意它是**维护者的 dev 工具**（仓库注释明确说 "dev-only, for maintainers"），不是面向用户的官方安装器——普通用户装 skill 走 `claude plugins install` 或 `npx skills add` 更合适。
 
 **但是**：不同 agent 扫描的目录不同。放错目录就看不到。详见补充文件。

@@ -17,20 +17,20 @@ Agent 启动时扫描特定的 skill 目录，找到所有含 `SKILL.md` 的子�
 | Agent | 项目级目录 | 全局目录 |
 |---|---|---|
 | **Claude Code** | `.claude/skills/` | `~/.claude/skills/` |
-| **OpenAI Codex** | `.codex/skills/` | `~/.codex/skills/` |
+| **OpenAI Codex** | `.codex/skills/` | `~/.agents/skills/`（见下） |
 | **GitHub Copilot** | `.github/skills/` | — |
 | **Cursor** | `.cursor/skills/` | — |
-| **Warp** | 11 种目录都扫 | 同项目级 |
+| **Warp** | 多种目录都扫 | 同项目级 |
 | **Zed** | `.agents/skills/` | `~/.agents/skills/` |
 
-## `~/.agents/skills/` 是新兴的通用路径
+## `~/.agents/skills/` 是 Agent Skills 标准的通用路径
 
-这个 repo 的 `link-skills.sh` 同时链接到 `~/.claude/skills/` 和 `~/.agents/skills/`——注释里写得很清楚：
+这个 repo 的 `link-skills.sh` 同时链接到 `~/.claude/skills/` 和 `~/.agents/skills/`，脚本注释写明两个路径各自给谁用：
 
 > `~/.claude/skills` — Claude Code
-> `~/.agents/skills` — pi and other Agent-Skills-standard harnesses
+> `~/.agents/skills` — Codex and other Agent-Skills-standard harnesses
 
-`~/.agents/skills/` 是 Agent Skills 标准推的通用路径，Zed、Warp、OpenCode 已经在扫它。Claude Code 和 Codex 目前还没扫这个路径（所以 link-skills.sh 两个都链），但趋势是收敛到 `~/.agents/skills/`。
+这是**这个 repo 对标准路径的立场**（脚本注释如此）——它把 `~/.agents/skills/` 视为 Codex 和其他遵循 Agent Skills 标准的 agent 的通用全局路径。Codex 实际扫哪些目录以它自己的文档为准。不同 agent 的发现目录可能有差异，详见各 agent 文档。
 
 ## 所以你说的"特殊处理"
 

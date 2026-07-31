@@ -93,8 +93,31 @@ policy:
 
 这些文件不放在 `SKILL.md` 里是因为它们只在特定分支或特定时刻需要——progressive disclosure 的实践。
 
+## 仓库里的组织（bucket）
+
+skill 目录分布在 `skills/` 下的六个 bucket，各自有定位：
+
+| Bucket | 定位 | Promoted? |
+|---|---|---|
+| `engineering/` | 日常代码工作 | ✅ |
+| `productivity/` | 日常非代码工作流 | ✅ |
+| `misc/` | 保留但不推广 | ❌ |
+| `personal/` | 作者自己的设置 | ❌ |
+| `in-progress/` | 草稿，未 ready | ❌ |
+| `deprecated/` | 已废弃 | ❌ |
+
+只有两个 promoted bucket 进 `plugin.json`、有文档页、被 installer 展示。bucket 是**成熟度模型**——skill 从 in-progress 走向 engineering 的过程就是"毕业"。
+
+## 人类可读的 docs 页
+
+每个 promoted skill 还有一个**面向人的 docs 页**（`docs/<bucket>/<skill-name>.md`，发布在 `https://aihero.dev/skills-<name>`）。它不是 SKILL.md 的复制品——SKILL.md 是给 agent 执行的，docs 页是**给人记住这个 skill 存在、什么时候用它**的，用来缓解 cognitive load。约定（`.agents/writing-docs.md`）：固定骨架（Quickstart、Source 链接、What it does、When to reach for it、Where it fits）+ 可调整的中间段；**每个链接必须绝对路径**（因为发布到 aihero.dev）；add/rename/改行为时重新同步 docs 页。非 promoted bucket 没有 docs 页。
+
+## Co-location
+
+`writing-great-skills` 的原则：一个概念的 definition、rules、caveats 放在同一个 heading 下，而不是散落各处——读一个部分会把它的邻居一起带出来。
+
 ## 关键洞察
 
-1. **一个 skill 的最小可行实现就是一个目录 + 一个 `SKILL.md`**。`grill-me`（1 行正文）、`grilling`（7 行）、`research`（10 行）都是例子。
+1. **一个 skill 的最小可行实现就是一个目录 + 一个 `SKILL.md`**。`grill-me`（1 行正文）、`grilling`（极短）、`research`（极短）都是例子。
 2. **Steps vs Reference 的二分决定了 skill 的"形状"**。纯 reference skill 是平的（所有规则同级），纯 steps skill 是线性的（按顺序执行）。混合 skill 有主路径和可查阅的旁支。
 3. **Disclosed reference 的数量是 skill 复杂度的诚实指标**。`setup-matt-pocock-skills` 有 5 个 reference 文件——它确实是整个体系里最复杂的 skill。
