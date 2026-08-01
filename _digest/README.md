@@ -15,6 +15,8 @@ _digest/
 │   ├── productivity/
 │   └── engineering/
 ├── patterns/        ← 跨 skill 的反复出现的设计模式
+│   ├── README.md    ← 可视化阅读入口
+│   └── figures/     ← 可编辑的 SVG 概念图
 └── _change_log/     ← 上游同步记录：每次同步改了什么、影响哪些解读
 ```
 
@@ -22,7 +24,7 @@ _digest/
 
 - **想理解这个体系怎么运转** → 从 `system/installation.md` 开始，然后读 `system/invocation-model.md`
 - **想深入某个 skill** → 直接进 `skills/<bucket>/<name>.md`
-- **想理解设计手法** → 读 `patterns/`，尤其是 `thin-wrapper.md`
+- **想理解设计手法** → 从 [`patterns/README.md`](./patterns/README.md) 的视觉总览进入，再按问题选择模式页
 
 ## 姊妹目录
 
