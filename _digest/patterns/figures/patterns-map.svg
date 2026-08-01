@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="670" viewBox="0 0 1200 670" role="img" aria-labelledby="title desc">
+  <title id="title">六个模式如何共同组织一套 skill 系统</title>
+  <desc id="desc">基础模式 Thin Wrapper 和 Disclosed Reference 支撑 Skill Graph、Artifact Boundary、Decision Gate 与 Subagent Orchestration 四个系统模式。</desc>
+  <style>
+    .bg { fill: #fbfcfb; }
+    .card { fill: #fff; stroke: #d7e0df; stroke-width: 2; }
+    .label { font: 600 19px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #173238; }
+    .body { font: 15px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #4c6266; }
+    .small { font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #577075; }
+    .eyebrow { font: 700 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: 1.4px; fill: #577075; }
+    .foundation { fill: none; stroke: #93a6a8; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <defs>
+    <marker id="foundation-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#93a6a8"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="1200" height="670" rx="12"/>
+  <text x="60" y="57" class="eyebrow">PATTERNS AT A GLANCE</text>
+  <text x="60" y="90" class="label" style="font-size:28px">把 prompt 写成可组合、可交接、可控的工作系统</text>
+
+  <rect class="card" x="60" y="145" width="245" height="190" rx="8"/>
+  <rect x="60" y="145" width="9" height="190" rx="4" fill="#0a6e8a"/>
+  <text x="88" y="183" class="label">Skill Graph</text>
+  <text x="88" y="213" class="body">入口、流程、共享原语</text>
+  <text x="88" y="236" class="body">和 detour 组成工作图</text>
+  <text x="88" y="291" class="small">“下一站是什么？”</text>
+
+  <rect class="card" x="335" y="145" width="245" height="190" rx="8"/>
+  <rect x="335" y="145" width="9" height="190" rx="4" fill="#1976b9"/>
+  <text x="363" y="183" class="label">Artifact Boundary</text>
+  <text x="363" y="213" class="body">把工作记忆交给 spec、</text>
+  <text x="363" y="236" class="body">ticket、ADR 与 pointer</text>
+  <text x="363" y="291" class="small">“状态由谁拥有？”</text>
+
+  <rect class="card" x="620" y="145" width="245" height="190" rx="8"/>
+  <rect x="620" y="145" width="9" height="190" rx="4" fill="#c65a3d"/>
+  <text x="648" y="183" class="label">Decision Gate</text>
+  <text x="648" y="213" class="body">用可检查条件守住</text>
+  <text x="648" y="236" class="body">关键状态转移</text>
+  <text x="648" y="291" class="small">“现在能行动吗？”</text>
+
+  <rect class="card" x="895" y="145" width="245" height="190" rx="8"/>
+  <rect x="895" y="145" width="9" height="190" rx="4" fill="#4a8056"/>
+  <text x="923" y="183" class="label" style="font-size:17px">Subagent Orchestration</text>
+  <text x="923" y="213" class="body">把封闭 legwork 交给</text>
+  <text x="923" y="236" class="body">worker，再有结构地收敛</text>
+  <text x="923" y="291" class="small">“谁应并行做什么？”</text>
+
+  <rect class="card" x="160" y="555" width="360" height="72" rx="8"/>
+  <rect x="160" y="555" width="8" height="72" rx="4" fill="#9b6b28"/>
+  <text x="188" y="586" class="label">Thin Wrapper</text>
+  <text x="188" y="611" class="small">入口与共享 engine 的职责拆分</text>
+
+  <rect class="card" x="680" y="555" width="360" height="72" rx="8"/>
+  <rect x="680" y="555" width="8" height="72" rx="4" fill="#765aa6"/>
+  <text x="708" y="586" class="label">Disclosed Reference</text>
+  <text x="708" y="611" class="small">按分支按需加载，而非一直占用 context</text>
+
+  <rect x="410" y="395" width="380" height="58" rx="8" fill="#f3f5f4" stroke="#d7e0df" stroke-width="2"/>
+  <text x="600" y="421" text-anchor="middle" class="label" style="font-size:16px">共同支撑上方四个系统模式</text>
+  <text x="600" y="444" text-anchor="middle" class="small">基础模式负责拆分、入口与按需加载</text>
+  <path class="foundation" d="M600 395 V365 H182 M600 365 H1017"/>
+  <path class="foundation" marker-end="url(#foundation-arrow)" d="M182 365 V343"/>
+  <path class="foundation" marker-end="url(#foundation-arrow)" d="M457 365 V343"/>
+  <path class="foundation" marker-end="url(#foundation-arrow)" d="M742 365 V343"/>
+  <path class="foundation" marker-end="url(#foundation-arrow)" d="M1017 365 V343"/>
+  <path class="foundation" marker-end="url(#foundation-arrow)" d="M340 555 V505 H520 V461"/>
+  <path class="foundation" marker-end="url(#foundation-arrow)" d="M860 555 V505 H680 V461"/>
+</svg>

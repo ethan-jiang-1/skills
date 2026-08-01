@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="510" viewBox="0 0 1200 510" role="img" aria-labelledby="title desc">
+  <title id="title">一个行动 gate 的组成</title>
+  <desc id="desc">从观察到行动必须经过一个由状态、所有者、谓词、转移和失败出口组成的 gate，未满足条件时退出到补充证据或获得人的决定。</desc>
+  <style>
+    .bg{fill:#fbfcfb}.state{fill:#edf5fc;stroke:#1976b9;stroke-width:2}.gate{fill:#fff6df;stroke:#bb8311;stroke-width:2}.action{fill:#eef7f5;stroke:#4a8056;stroke-width:2}.exit{fill:#fff0eb;stroke:#c65a3d;stroke-width:2}.t{font:600 18px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#173238}.s{font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#4c6266}.e{font:700 12px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:1.2px;fill:#577075}.tag{font:600 13px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#173238}.line{fill:none;stroke:#557075;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.bad{fill:none;stroke:#c65a3d;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.badlabel{fill:#c65a3d}
+  </style>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 Z" fill="#557075"/></marker><marker id="badarrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 Z" fill="#c65a3d"/></marker></defs>
+  <rect class="bg" width="1200" height="510" rx="12"/>
+  <text x="55" y="48" class="e">DECISION GATE</text><text x="55" y="78" class="t" style="font-size:25px">行动不是默认下一步：先检查条件，再允许状态转移</text>
+  <rect class="state" x="55" y="170" width="205" height="145" rx="8"/><text x="82" y="211" class="t">Current state</text><text x="82" y="240" class="s">已观察到问题</text><text x="82" y="264" class="s">但尚未证实 / 授权</text><text x="82" y="293" class="tag">例：bug report 到达</text>
+  <path class="line" marker-end="url(#arrow)" d="M260 242 H330"/>
+  <rect class="gate" x="345" y="120" width="480" height="245" rx="8"/><text x="375" y="158" class="t">Gate</text><text x="375" y="183" class="s">五个问题必须有答案</text>
+  <rect x="375" y="210" width="125" height="58" rx="6" fill="#fff" stroke="#d7b76b"/><text x="437" y="235" text-anchor="middle" class="tag">State</text><text x="437" y="256" text-anchor="middle" class="s">现在在哪</text>
+  <rect x="520" y="210" width="125" height="58" rx="6" fill="#fff" stroke="#d7b76b"/><text x="582" y="235" text-anchor="middle" class="tag">Owner</text><text x="582" y="256" text-anchor="middle" class="s">谁决定</text>
+  <rect x="665" y="210" width="125" height="58" rx="6" fill="#fff" stroke="#d7b76b"/><text x="727" y="235" text-anchor="middle" class="tag">Predicate</text><text x="727" y="256" text-anchor="middle" class="s">何时通过</text>
+  <rect x="448" y="286" width="125" height="58" rx="6" fill="#fff" stroke="#d7b76b"/><text x="510" y="311" text-anchor="middle" class="tag">Transition</text><text x="510" y="332" text-anchor="middle" class="s">接着做什么</text>
+  <rect x="598" y="286" width="125" height="58" rx="6" fill="#fff" stroke="#d7b76b"/><text x="660" y="311" text-anchor="middle" class="tag">Exit</text><text x="660" y="332" text-anchor="middle" class="s">不通过怎么办</text>
+  <path class="line" marker-end="url(#arrow)" d="M825 242 H895"/>
+  <rect class="action" x="910" y="170" width="235" height="145" rx="8"/><text x="938" y="211" class="t">Allowed action</text><text x="938" y="240" class="s">开始 hypothesis、</text><text x="938" y="264" class="s">发布 ticket 或实施</text><text x="938" y="293" class="tag">例：tight red loop 已运行</text>
+  <path class="bad" marker-end="url(#badarrow)" d="M660 344 V415 H477"/>
+  <text x="684" y="395" class="s badlabel">predicate 不成立</text>
+  <rect class="exit" x="170" y="398" width="300" height="72" rx="8"/><text x="198" y="429" class="t" style="font-size:16px">Failure exit</text><text x="198" y="452" class="s">补证据、请求访问或询问用户</text>
+  <text x="600" y="490" text-anchor="middle" class="s">把“谨慎”转换成 command output、artifact、状态标签或用户确认可证实的 predicate。</text>
+</svg>

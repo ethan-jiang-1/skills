@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" role="img" aria-labelledby="title desc">
+  <title id="title">父 agent 与不同 worker 模式的关系</title>
+  <desc id="desc">父 agent 持有控制面：范围、前提、用户沟通和最终判断；不同子代理负责正交审查、研究、探索或差异化设计，最后以不同形式收敛。</desc>
+  <style>
+    .bg{fill:#fbfcfb}.parent{fill:#eef7f5;stroke:#0a6e8a;stroke-width:2}.worker{fill:#edf5fc;stroke:#1976b9;stroke-width:2}.result{fill:#fff6df;stroke:#bb8311;stroke-width:2}.t{font:600 18px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#173238}.s{font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#4c6266}.e{font:700 12px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:1.2px;fill:#577075}.tag{font:600 13px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#173238}.line{fill:none;stroke:#557075;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+  </style>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 Z" fill="#557075"/></marker></defs>
+  <rect class="bg" width="1200" height="600" rx="12"/>
+  <text x="55" y="48" class="e">SUBAGENT ORCHESTRATION</text><text x="55" y="78" class="t" style="font-size:25px">父 agent 控制，worker 做封闭 legwork，结果按任务类型收敛</text>
+  <rect class="parent" x="250" y="110" width="700" height="100" rx="8"/>
+  <text x="285" y="150" class="t">Parent agent — control plane</text><text x="285" y="177" class="s">pin input · 限定 scope · 选择 worker · 给用户解释 · 保留最终判断</text>
+  <text x="915" y="150" text-anchor="end" class="tag">不把决定外包</text><text x="915" y="177" text-anchor="end" class="s">只分派独立、可收敛的工作</text>
+  <path class="line" d="M600 210 V240 H177 M600 240 H1017"/>
+  <path class="line" marker-end="url(#arrow)" d="M177 240 V277"/><path class="line" marker-end="url(#arrow)" d="M457 240 V277"/><path class="line" marker-end="url(#arrow)" d="M737 240 V277"/><path class="line" marker-end="url(#arrow)" d="M1017 240 V277"/>
+  <rect class="worker" x="55" y="285" width="245" height="125" rx="8"/><text x="80" y="322" class="t">Fork-Join review</text><text x="80" y="348" class="s">正交判断：Standards / Spec</text><text x="80" y="372" class="s">相互不污染 context</text><text x="80" y="396" class="tag">code-review</text>
+  <rect class="worker" x="335" y="285" width="245" height="125" rx="8"/><text x="360" y="322" class="t">Background research</text><text x="360" y="348" class="s">第一方事实与逐条 citation</text><text x="360" y="372" class="s">主会话继续推进</text><text x="360" y="396" class="tag">research / wayfinder</text>
+  <rect class="worker" x="615" y="285" width="245" height="125" rx="8"/><text x="640" y="322" class="t">Scoped exploration</text><text x="640" y="348" class="s">先缩小热点，再调查摩擦</text><text x="640" y="372" class="s">尚不替人做设计决定</text><text x="640" y="396" class="tag">architecture review</text>
+  <rect class="worker" x="895" y="285" width="245" height="125" rx="8"/><text x="920" y="322" class="t">Divergent fan-out</text><text x="920" y="348" class="s">故意施加不同设计约束</text><text x="920" y="372" class="s">避免第一想法过早收敛</text><text x="920" y="396" class="tag">design it twice</text>
+  <path class="line" d="M177 410 V445 H1017 M457 410 V445 M737 410 V445 M1017 410 V445"/>
+  <path class="line" marker-end="url(#arrow)" d="M600 445 V467"/>
+  <rect class="result" x="225" y="475" width="750" height="74" rx="8"/><text x="255" y="506" class="t" style="font-size:16px">Structured convergence</text><text x="255" y="530" class="s">分栏报告 · 带 citation 的 Markdown · ticket / branch / pointer · 比较 + parent recommendation</text>
+  <text x="600" y="580" text-anchor="middle" class="s">subagent 是明确的 context boundary，不是“多开几个 agent”本身。</text>
+</svg>
