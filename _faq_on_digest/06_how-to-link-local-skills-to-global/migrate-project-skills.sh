@@ -101,7 +101,6 @@ while IFS= read -r name; do
       missing_global=1
       ;;
   esac
-  fi
 done <<< "$CURRENT_NAMES"
 
 if [[ "$missing_global" -ne 0 ]]; then
