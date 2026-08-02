@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760" role="img" aria-labelledby="title desc">
+  <title id="title">嵌入式微改进在现有流程中试运行和学习</title>
+  <desc id="desc">现有业务流程保持原有入口、责任和审核。团队只在一个局部嵌入轻量改进，观察效果后保留、调整或撤回；当改变涉及系统、权限、组织或治理时，将其升级为单独的流程项目。</desc>
+  <style>
+    .bg { fill: #fbfcfc; }
+    .blue { fill: #eff7fd; stroke: #2f78b7; stroke-width: 2; }
+    .green { fill: #edf8f1; stroke: #397b60; stroke-width: 2; }
+    .amber { fill: #fff6df; stroke: #a8781b; stroke-width: 2; }
+    .red { fill: #fff0ed; stroke: #bf624e; stroke-width: 2; }
+    .purple { fill: #f4f0fa; stroke: #78658e; stroke-width: 2; }
+    .frame { fill: #ffffff; stroke: #d9e4e3; stroke-width: 2; }
+    .heading { font: 600 26px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .eyebrow { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: 1px; fill: #587077; }
+    .box-title { font: 600 16px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .body { font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .small { font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .line { fill: none; stroke: #4f676d; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#4f676d"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="1400" height="760" rx="12"/>
+  <text x="45" y="43" class="eyebrow">06 MAKE REPEATED WORK RELIABLE / EMBEDDED IMPROVEMENT</text>
+  <text x="45" y="78" class="heading">在现有流程里做一项可试、可撤、可学习的微改进</text>
+  <text x="45" y="105" class="body">先保留现有责任、工具、审核与交接，只在一个局部加入改进。跨部门、系统、权限或治理变化必须单独升级。</text>
+
+  <rect class="frame" x="55" y="185" width="835" height="250" rx="8"/>
+  <text x="85" y="223" class="box-title" style="font-size:18px">既有业务流程：保持入口、责任和审核不变</text>
+  <rect class="purple" x="85" y="270" width="210" height="105" rx="7"/>
+  <text x="110" y="303" class="box-title">现有任务入口</text>
+  <text x="110" y="332" class="body">请求、材料或数据进入。</text>
+  <text x="110" y="355" class="small">沿用已有工具和角色。</text>
+  <path class="line" marker-end="url(#arrow)" d="M295 322 H355"/>
+  <rect class="blue" x="355" y="270" width="235" height="105" rx="7"/>
+  <text x="380" y="303" class="box-title">当前加工与交接</text>
+  <text x="380" y="332" class="body">调研、整理、判断、交付。</text>
+  <text x="380" y="355" class="small">当前存在一个真实痛点。</text>
+  <path class="line" marker-end="url(#arrow)" d="M590 322 H650"/>
+  <rect class="green" x="650" y="270" width="210" height="105" rx="7"/>
+  <text x="675" y="303" class="box-title">现有审核与结果</text>
+  <text x="675" y="332" class="body">确认、行动或交接。</text>
+  <text x="675" y="355" class="small">不暗中改权限。</text>
+
+  <rect class="amber" x="345" y="475" width="255" height="110" rx="7"/>
+  <text x="370" y="508" class="box-title">只嵌入一项微改进</text>
+  <text x="370" y="537" class="body">模板、字段、检查或回写规则。</text>
+  <text x="370" y="560" class="small">有 owner、范围、观察和撤回条件。</text>
+  <path class="line" marker-end="url(#arrow)" d="M472 475 V375"/>
+
+  <path class="line" marker-end="url(#arrow)" d="M860 322 H955"/>
+  <rect class="frame" x="955" y="235" width="385" height="175" rx="8"/>
+  <text x="980" y="270" class="box-title">试运行后的观察与决定</text>
+  <text x="980" y="301" class="body">审核回流、交接重复提问、完成检查通过率、</text>
+  <text x="980" y="323" class="body">耗时和参与者反馈是否发生预期变化？</text>
+  <rect class="green" x="980" y="345" width="160" height="40" rx="6"/>
+  <text x="1005" y="371" class="box-title">保留 / 调整</text>
+  <rect class="red" x="1155" y="345" width="160" height="40" rx="6"/>
+  <text x="1180" y="371" class="box-title">撤回</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M1147 410 V500 H1147 V535"/>
+  <text x="1170" y="490" class="small">若需要跨边界</text>
+  <rect class="red" x="960" y="535" width="375" height="95" rx="7"/>
+  <text x="985" y="568" class="box-title">需要跨边界时，升级为独立流程项目</text>
+  <text x="985" y="596" class="body">涉及跨部门审批、系统集成、数据权限、预算、</text>
+  <text x="985" y="618" class="body">组织治理或培训时，另行获得 sponsor 与授权。</text>
+
+  <rect x="55" y="685" width="1285" height="42" rx="7" fill="#ffffff" stroke="#d9e4e3" stroke-width="2"/>
+  <text x="80" y="712" class="small">微改进的边界很重要：先把眼前信息加工做稳；只有证据表明局部实践不足以解决问题时，才把它带入 BPM 或组织层面的正式变更。</text>
+</svg>

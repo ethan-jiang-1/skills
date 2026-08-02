@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="740" viewBox="0 0 1400 740" role="img" aria-labelledby="title desc">
+  <title id="title">证据台账的一条记录包含什么</title>
+  <desc id="desc">一条证据记录包含候选事实、来源、对象和范围、日期和口径、状态和事实 owner。分析或交付物中的主张只能引用能支撑它的记录，并同时保留限制。</desc>
+  <style>
+    .bg { fill: #fbfcfc; }
+    .ledger { fill: #ffffff; stroke: #397b60; stroke-width: 3; }
+    .cell-blue { fill: #eff7fd; stroke: #2f78b7; stroke-width: 1.5; }
+    .cell-green { fill: #edf8f1; stroke: #397b60; stroke-width: 1.5; }
+    .cell-amber { fill: #fff6df; stroke: #a8781b; stroke-width: 1.5; }
+    .cell-red { fill: #fff0ed; stroke: #bf624e; stroke-width: 1.5; }
+    .output { fill: #ffffff; stroke: #587077; stroke-width: 2; }
+    .heading { font: 600 26px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .eyebrow { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: 1px; fill: #587077; }
+    .box-title { font: 600 15px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .body { font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .small { font: 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .line { fill: none; stroke: #4f676d; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 Z" fill="#4f676d"/></marker></defs>
+  <rect class="bg" width="1400" height="740" rx="12"/>
+  <text x="45" y="43" class="eyebrow">02 ESTABLISH THE FACTS / EVIDENCE LEDGER</text>
+  <text x="45" y="78" class="heading">证据台账记录的是事实的边界，不只是链接</text>
+  <text x="45" y="105" class="body">同一条候选事实若缺少对象、日期、口径或状态，就不能可靠支撑后续的分析、推荐或审核。</text>
+
+  <rect class="ledger" x="90" y="170" width="920" height="360" rx="8"/>
+  <text x="120" y="205" class="box-title" style="font-size:18px">证据台账中的 E-01（示意）</text>
+
+  <rect class="cell-blue" x="120" y="235" width="255" height="120" rx="5"/>
+  <text x="140" y="264" class="box-title">候选事实与证据 ID</text>
+  <text x="140" y="291" class="body">可检查的摘录或数值，不写</text>
+  <text x="140" y="312" class="body">“效果很好”这类泛化结论。</text>
+  <text x="140" y="338" class="small">E-01 供后续主张回指</text>
+
+  <rect class="cell-green" x="405" y="235" width="255" height="120" rx="5"/>
+  <text x="425" y="264" class="box-title">来源与拥有者</text>
+  <text x="425" y="291" class="body">稳定位置、来源类型、原始</text>
+  <text x="425" y="312" class="body">记录或材料的拥有者。</text>
+  <text x="425" y="338" class="small">允许 reviewer 回到原材料</text>
+
+  <rect class="cell-amber" x="690" y="235" width="290" height="120" rx="5"/>
+  <text x="710" y="264" class="box-title">对象、日期与口径</text>
+  <text x="710" y="291" class="body">针对谁、哪个期间、哪种定义，</text>
+  <text x="710" y="312" class="body">以及哪些范围并不适用。</text>
+  <text x="710" y="338" class="small">防止把不同实体或期间混用</text>
+
+  <rect class="cell-red" x="120" y="385" width="255" height="105" rx="5"/>
+  <text x="140" y="414" class="box-title">状态与限制</text>
+  <text x="140" y="441" class="body">已确认 / 待核验 / 冲突 / 过期 / 不适用</text>
+  <text x="140" y="467" class="small">不确定性也需要被记录</text>
+
+  <rect class="cell-green" x="405" y="385" width="255" height="105" rx="5"/>
+  <text x="425" y="414" class="box-title">事实 owner</text>
+  <text x="425" y="441" class="body">有能力且被授权确认这类事实、</text>
+  <text x="425" y="462" class="body">数据或专业边界的人。</text>
+
+  <rect class="cell-blue" x="690" y="385" width="290" height="105" rx="5"/>
+  <text x="710" y="414" class="box-title">支撑或限制的主张</text>
+  <text x="710" y="441" class="body">它支持什么；哪些解释或建议</text>
+  <text x="710" y="462" class="body">仍不能从这条证据推出。</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M1010 350 H1075"/>
+  <rect class="output" x="1075" y="275" width="245" height="150" rx="7"/>
+  <text x="1100" y="307" class="box-title">分析与交付物</text>
+  <text x="1100" y="336" class="body">每个重要主张回指 E-01 等</text>
+  <text x="1100" y="358" class="body">可用条目，并同时说明限制。</text>
+  <text x="1100" y="390" class="small">不能回指的内容是假设或待核验项</text>
+
+  <rect x="90" y="608" width="1230" height="42" rx="7" fill="#ffffff" stroke="#d9e4e3" stroke-width="2"/>
+  <text x="115" y="635" class="small">来源有链接不等于可以使用。只有来源、范围、状态和 owner 共同清楚时，条目才可以作为当前问题的事实输入。</text>
+</svg>

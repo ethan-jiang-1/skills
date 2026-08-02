@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760" role="img" aria-labelledby="title desc">
+  <title id="title">并行信息加工在共同口径下汇合</title>
+  <desc id="desc">一个共同问题、范围、术语和证据字段约束多个独立工作包。工作包分别处理可验证子问题，汇合 owner 将输出合并为一个权威版本，并将冲突回流或升级。</desc>
+  <style>
+    .bg { fill: #fbfcfc; }
+    .blue { fill: #eff7fd; stroke: #2f78b7; stroke-width: 2; }
+    .green { fill: #edf8f1; stroke: #397b60; stroke-width: 2; }
+    .amber { fill: #fff6df; stroke: #a8781b; stroke-width: 2; }
+    .red { fill: #fff0ed; stroke: #bf624e; stroke-width: 2; }
+    .purple { fill: #f4f0fa; stroke: #78658e; stroke-width: 2; }
+    .frame { fill: #ffffff; stroke: #d9e4e3; stroke-width: 2; }
+    .heading { font: 600 26px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .eyebrow { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: 1px; fill: #587077; }
+    .box-title { font: 600 16px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .body { font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .small { font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .line { fill: none; stroke: #4f676d; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#4f676d"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="1400" height="760" rx="12"/>
+  <text x="45" y="43" class="eyebrow">05 COLLABORATE AND REVIEW / PARALLEL CONVERGENCE</text>
+  <text x="45" y="78" class="heading">并行的是可验证的子问题，汇合的是一个有责任的结果</text>
+  <text x="45" y="105" class="body">拆分前先共享对象标识、术语、范围、证据字段和完成检查；不同推荐不能被投票平均，而必须回到统一判断和 owner。</text>
+
+  <rect class="purple" x="435" y="145" width="530" height="90" rx="7"/>
+  <text x="460" y="178" class="box-title">共同问题与最小口径</text>
+  <text x="460" y="207" class="body">范围、对象标识、术语、证据字段、完成检查和权威 artifact</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M700 235 V280 H205 V325"/>
+  <path class="line" marker-end="url(#arrow)" d="M700 235 V325"/>
+  <path class="line" marker-end="url(#arrow)" d="M700 235 V280 H1195 V325"/>
+
+  <rect class="blue" x="55" y="325" width="300" height="155" rx="7"/>
+  <text x="80" y="358" class="box-title">工作包 A：独立来源或字段</text>
+  <text x="80" y="387" class="body">按共享字段提取候选事实、</text>
+  <text x="80" y="409" class="body">来源、日期、范围与限制。</text>
+  <text x="80" y="445" class="small">不自行关闭冲突或下最终结论。</text>
+
+  <rect class="green" x="545" y="325" width="310" height="155" rx="7"/>
+  <text x="570" y="358" class="box-title">工作包 B：独立对象或时间段</text>
+  <text x="570" y="387" class="body">使用同一种输出结构与完成检查。</text>
+  <text x="570" y="409" class="body">明确可确认、候选和缺口。</text>
+  <text x="570" y="445" class="small">可由人或已授权的 agent 执行。</text>
+
+  <rect class="amber" x="1045" y="325" width="300" height="155" rx="7"/>
+  <text x="1070" y="358" class="box-title">工作包 C：独立核对或补证</text>
+  <text x="1070" y="387" class="body">只处理已经定义的子问题，</text>
+  <text x="1070" y="409" class="body">标出重复、冲突和 blocker。</text>
+  <text x="1070" y="445" class="small">不改变共同术语和范围。</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M205 480 V510 H560 V545"/>
+  <path class="line" marker-end="url(#arrow)" d="M700 480 V545"/>
+  <path class="line" marker-end="url(#arrow)" d="M1195 480 V510 H840 V545"/>
+
+  <rect class="frame" x="450" y="545" width="500" height="100" rx="8"/>
+  <text x="475" y="579" class="box-title">汇合 owner：形成一个权威版本</text>
+  <text x="475" y="607" class="body">合并可确认内容；将冲突写入冲突清单；将越权问题回流或升级。</text>
+  <text x="475" y="631" class="small">最终判断与取舍仍由决定 owner 在统一 artifact 上确认。</text>
+
+  <rect x="55" y="690" width="1290" height="30" rx="7" fill="#ffffff" stroke="#d9e4e3" stroke-width="2"/>
+  <text x="80" y="711" class="small">并行带来速度的前提是输入和输出可汇合。共享术语、冲突处理和最终决定必须集中，而不是被多个孤立摘要替代。</text>
+</svg>

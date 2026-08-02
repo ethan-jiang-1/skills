@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760" role="img" aria-labelledby="title desc">
+  <title id="title">交付物简报的协作契约</title>
+  <desc id="desc">交付物简报位于使用者和决定、事实与证据、范围与边界、责任与审核之间。只有这些要素共同明确，结果才可被真实使用并通过审核。</desc>
+  <style>
+    .bg { fill: #fbfcfc; }
+    .brief { fill: #eff7fd; stroke: #2f78b7; stroke-width: 3; }
+    .fact { fill: #edf8f1; stroke: #397b60; stroke-width: 2; }
+    .decision { fill: #fff6df; stroke: #a8781b; stroke-width: 2; }
+    .boundary { fill: #fff0ed; stroke: #bf624e; stroke-width: 2; }
+    .review { fill: #f4f0fa; stroke: #78658e; stroke-width: 2; }
+    .output { fill: #ffffff; stroke: #587077; stroke-width: 2; }
+    .heading { font: 600 26px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .eyebrow { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: 1px; fill: #587077; }
+    .box-title { font: 600 17px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .body { font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .small { font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .line { fill: none; stroke: #4f676d; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 Z" fill="#4f676d"/></marker></defs>
+  <rect class="bg" width="1400" height="760" rx="12"/>
+  <text x="45" y="43" class="eyebrow">01 RECEIVE THE WORK / ARTIFACT BRIEF</text>
+  <text x="45" y="78" class="heading">brief 把“文件”变成可审核的结果契约</text>
+  <text x="45" y="105" class="body">它不替代事实台账、分析底稿或专业审核；它指出这些内容为什么需要、由谁确认、何时交给谁使用。</text>
+
+  <rect class="decision" x="85" y="150" width="290" height="135" rx="7"/>
+  <text x="110" y="182" class="box-title">使用者与决定</text>
+  <text x="110" y="210" class="body">谁在什么时刻需要据此</text>
+  <text x="110" y="232" class="body">理解、选择、批准或行动？</text>
+  <text x="110" y="262" class="small">例如：下周会议调整渠道投入</text>
+
+  <rect class="fact" x="1025" y="150" width="290" height="135" rx="7"/>
+  <text x="1050" y="182" class="box-title">事实与证据</text>
+  <text x="1050" y="210" class="body">哪些数据、来源、口径和日期</text>
+  <text x="1050" y="232" class="body">必须支持核心主张？</text>
+  <text x="1050" y="262" class="small">事实 owner 确认其适用范围</text>
+
+  <rect class="brief" x="485" y="230" width="430" height="240" rx="9"/>
+  <text x="515" y="268" class="box-title" style="font-size:20px">交付物简报（Artifact Brief）</text>
+  <text x="515" y="303" class="body">要回答的问题与核心候选主张</text>
+  <text x="515" y="331" class="body">交付形态、位置、范围和非目标</text>
+  <text x="515" y="359" class="body">事实 / 决定 / artifact owner 与 reviewer</text>
+  <text x="515" y="387" class="body">审核方式、通过标准和后续行动</text>
+  <text x="515" y="430" class="small">它是本次工作的协作契约，不是逐页文案。</text>
+
+  <rect class="boundary" x="85" y="470" width="290" height="135" rx="7"/>
+  <text x="110" y="502" class="box-title">范围与边界</text>
+  <text x="110" y="530" class="body">什么不做，哪些结论必须</text>
+  <text x="110" y="552" class="body">升级给有资格的人审核？</text>
+  <text x="110" y="582" class="small">例如：不把初调写成准入批准</text>
+
+  <rect class="review" x="1025" y="470" width="290" height="135" rx="7"/>
+  <text x="1050" y="502" class="box-title">责任与审核</text>
+  <text x="1050" y="530" class="body">谁维护 artifact，谁确认事实，</text>
+  <text x="1050" y="552" class="body">谁有权通过、退回或升级？</text>
+  <text x="1050" y="582" class="small">审核标准必须能观察，而非“觉得可以”</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M375 218 H450 V280 H485"/>
+  <path class="line" marker-end="url(#arrow)" d="M1025 218 H950 V280 H915"/>
+  <path class="line" marker-end="url(#arrow)" d="M375 538 H450 V420 H485"/>
+  <path class="line" marker-end="url(#arrow)" d="M1025 538 H950 V420 H915"/>
+
+  <path class="line" marker-end="url(#arrow)" d="M700 470 V540"/>
+  <rect class="output" x="485" y="540" width="430" height="100" rx="7"/>
+  <text x="515" y="572" class="box-title">可审核的结果</text>
+  <text x="515" y="600" class="body">报告、PPT、推荐 brief、会议决定或行动项，</text>
+  <text x="515" y="622" class="body">都能回到其使用目的、证据、边界与审核记录。</text>
+
+  <rect x="85" y="684" width="1230" height="41" rx="7" fill="#ffffff" stroke="#d9e4e3" stroke-width="2"/>
+  <text x="110" y="711" class="small">完成不等于导出文件：必须让已约定的使用者在指定时刻，基于可查证据作出本次允许的决定或行动。</text>
+</svg>

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="740" viewBox="0 0 1400 740" role="img" aria-labelledby="title desc">
+  <title id="title">从调研问题到可消费证据</title>
+  <desc id="desc">明确的调研问题决定对象、范围、优先来源和停止条件。经过研究笔记后，可用发现被登记进证据台账，再由后续判断消费。无法确认的内容进入冲突或升级路径。</desc>
+  <style>
+    .bg { fill: #fbfcfc; }
+    .blue { fill: #eff7fd; stroke: #2f78b7; stroke-width: 2; }
+    .green { fill: #edf8f1; stroke: #397b60; stroke-width: 2; }
+    .amber { fill: #fff6df; stroke: #a8781b; stroke-width: 2; }
+    .red { fill: #fff0ed; stroke: #bf624e; stroke-width: 2; }
+    .white { fill: #ffffff; stroke: #587077; stroke-width: 2; }
+    .heading { font: 600 26px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .eyebrow { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: 1px; fill: #587077; }
+    .box-title { font: 600 16px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .body { font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .small { font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .line { fill: none; stroke: #4f676d; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .return-line { fill: none; stroke: #bf624e; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 Z" fill="#4f676d"/></marker>
+    <marker id="return-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 Z" fill="#bf624e"/></marker>
+  </defs>
+  <rect class="bg" width="1400" height="740" rx="12"/>
+  <text x="45" y="43" class="eyebrow">02 ESTABLISH THE FACTS / QUESTION TO EVIDENCE</text>
+  <text x="45" y="78" class="heading">先定义能改变判断的问题，再查资料</text>
+  <text x="45" y="105" class="body">研究笔记是候选发现的容器；证据台账才是可被判断、审核和交付物引用的共享事实入口。</text>
+
+  <rect class="blue" x="55" y="210" width="240" height="155" rx="7"/>
+  <text x="80" y="243" class="box-title">调研问题卡</text>
+  <text x="80" y="272" class="body">问题、对象、期间、范围</text>
+  <text x="80" y="295" class="body">优先来源与明确排除项</text>
+  <text x="80" y="318" class="body">最小证据与停止条件</text>
+  <text x="80" y="347" class="small">事实 owner 与回写位置已写明</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M295 287 H355"/>
+  <rect class="amber" x="355" y="170" width="265" height="235" rx="7"/>
+  <text x="380" y="203" class="box-title">按优先级找来源</text>
+  <text x="380" y="235" class="body">1. 拥有事实的系统记录</text>
+  <text x="380" y="262" class="body">2. 官方材料、合同、证照</text>
+  <text x="380" y="289" class="body">3. 具名 owner 的确认</text>
+  <text x="380" y="326" class="small">二手摘要只帮助定位，不能替代关键证据。</text>
+  <text x="380" y="358" class="small">受限资料按组织权限访问。</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M620 287 H680"/>
+  <rect class="white" x="680" y="210" width="240" height="155" rx="7"/>
+  <text x="705" y="243" class="box-title">研究笔记</text>
+  <text x="705" y="272" class="body">发现与拥有该事实的来源</text>
+  <text x="705" y="295" class="body">摘录、日期和未确认项</text>
+  <text x="705" y="326" class="small">不是最终推荐或结论。</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M920 287 H980"/>
+  <rect class="green" x="980" y="210" width="240" height="155" rx="7"/>
+  <text x="1005" y="243" class="box-title">证据台账</text>
+  <text x="1005" y="272" class="body">证据 ID、来源、对象、日期</text>
+  <text x="1005" y="295" class="body">口径、状态、owner、适用范围</text>
+  <text x="1005" y="326" class="small">成为后续主张的可回查输入。</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M1220 287 H1280"/>
+  <rect class="blue" x="1280" y="232" width="70" height="110" rx="7"/>
+  <text x="1294" y="265" class="box-title" style="font-size:14px">判断</text>
+  <text x="1291" y="292" class="small">与交付</text>
+  <text x="1294" y="313" class="small">消费证据</text>
+
+  <path class="return-line" marker-end="url(#return-arrow)" d="M800 365 V470 H487 V405"/>
+  <rect class="red" x="630" y="455" width="350" height="105" rx="7"/>
+  <text x="655" y="487" class="box-title">未确认、冲突或无法访问</text>
+  <text x="655" y="514" class="body">不把空白写成结论；进入冲突清单，补最小证据，</text>
+  <text x="655" y="536" class="body">或升级给有权限的 owner。</text>
+
+  <rect x="55" y="642" width="1295" height="42" rx="7" fill="#ffffff" stroke="#d9e4e3" stroke-width="2"/>
+  <text x="80" y="669" class="small">停止条件由问题决定：证据已足够、明确无法获得，或需要升级。它不是“浏览器标签够多了”。</text>
+</svg>

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760" role="img" aria-labelledby="title desc">
+  <title id="title">可审核草稿的读者结构</title>
+  <desc id="desc">证据台账、分析底稿和判断框架输入可审核草稿。草稿按决定、结论强度、证据与限制、待确认事项和下一步的顺序帮助读者消费信息。</desc>
+  <style>
+    .bg { fill: #fbfcfc; }
+    .blue { fill: #eff7fd; stroke: #2f78b7; stroke-width: 2; }
+    .green { fill: #edf8f1; stroke: #397b60; stroke-width: 2; }
+    .amber { fill: #fff6df; stroke: #a8781b; stroke-width: 2; }
+    .red { fill: #fff0ed; stroke: #bf624e; stroke-width: 2; }
+    .purple { fill: #f4f0fa; stroke: #78658e; stroke-width: 2; }
+    .frame { fill: #ffffff; stroke: #d9e4e3; stroke-width: 2; }
+    .heading { font: 600 26px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .eyebrow { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: 1px; fill: #587077; }
+    .box-title { font: 600 16px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .body { font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .small { font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .line { fill: none; stroke: #4f676d; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#4f676d"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="1400" height="760" rx="12"/>
+  <text x="45" y="43" class="eyebrow">04 PRODUCE A REVIEWABLE OUTCOME / BRIEF STRUCTURE</text>
+  <text x="45" y="78" class="heading">让读者按正确顺序看懂一份可审核草稿</text>
+  <text x="45" y="105" class="body">最终结果不复制全部分析，而是保留决定、结论强度、证据、限制和行动之间的可回查关系。</text>
+
+  <rect class="blue" x="55" y="190" width="230" height="122" rx="7"/>
+  <text x="80" y="223" class="box-title">证据与分析输入</text>
+  <text x="80" y="251" class="body">证据台账、判断框架、</text>
+  <text x="80" y="273" class="body">分析底稿与比较表。</text>
+  <text x="80" y="297" class="small">只引用已确认范围内的内容。</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M285 251 H360"/>
+
+  <rect class="frame" x="360" y="145" width="560" height="430" rx="8"/>
+  <text x="390" y="182" class="box-title" style="font-size:18px">可审核草稿（Reviewable Draft）</text>
+  <rect class="purple" x="390" y="205" width="500" height="54" rx="6"/>
+  <text x="415" y="237" class="box-title">1. 本次要支持的决定或行动</text>
+  <rect class="green" x="390" y="275" width="500" height="66" rx="6"/>
+  <text x="415" y="304" class="box-title">2. 建议或当前结论</text>
+  <text x="650" y="304" class="small">明确强度、条件与适用范围</text>
+  <rect class="blue" x="390" y="357" width="500" height="66" rx="6"/>
+  <text x="415" y="386" class="box-title">3. 关键事实、证据 ID 与解释</text>
+  <text x="415" y="409" class="small">读者可回到台账和分析底稿核查</text>
+  <rect class="red" x="390" y="439" width="500" height="54" rx="6"/>
+  <text x="415" y="471" class="box-title">4. 限制、待决项与需要 owner 确认的取舍</text>
+  <rect class="amber" x="390" y="509" width="500" height="42" rx="6"/>
+  <text x="415" y="536" class="box-title">5. 下一步、责任人、复核点与版本</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M920 230 H995"/>
+  <path class="line" marker-end="url(#arrow)" d="M920 308 H995"/>
+  <path class="line" marker-end="url(#arrow)" d="M920 390 H995"/>
+  <path class="line" marker-end="url(#arrow)" d="M920 466 H995"/>
+  <path class="line" marker-end="url(#arrow)" d="M920 530 H995"/>
+
+  <rect class="frame" x="995" y="145" width="345" height="430" rx="8"/>
+  <text x="1020" y="182" class="box-title" style="font-size:18px">读者能快速回答</text>
+  <text x="1020" y="232" class="box-title">为什么现在要看？</text>
+  <text x="1020" y="257" class="body">我需要作什么判断或行动？</text>
+  <text x="1020" y="310" class="box-title">结论有多强？</text>
+  <text x="1020" y="335" class="body">它成立的条件是什么？</text>
+  <text x="1020" y="392" class="box-title">我能相信到哪里？</text>
+  <text x="1020" y="417" class="body">证据在哪里，哪些限制未解？</text>
+  <text x="1020" y="468" class="box-title">哪些取舍仍属于我？</text>
+  <text x="1020" y="493" class="body">哪些事项应确认、回流或升级？</text>
+  <text x="1020" y="536" class="box-title">接下来谁做什么？</text>
+
+  <rect x="55" y="645" width="1285" height="44" rx="7" fill="#ffffff" stroke="#d9e4e3" stroke-width="2"/>
+  <text x="80" y="673" class="small">蓝色案例可用它承接渠道投入决定；绿色案例可用它说明供应商推荐只到“继续、补证或升级”的边界。两者都不能把建议写成已经批准的决定。</text>
+</svg>

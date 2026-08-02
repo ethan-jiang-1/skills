@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="740" viewBox="0 0 1400 740" role="img" aria-labelledby="title desc">
+  <title id="title">判断框架位于 brief 与分析之间</title>
+  <desc id="desc">交付物简报、证据台账、范围边界和决定 owner 一起进入判断框架。框架明确问题、选项、维度、最低证据和禁止推论，再允许 AI 或人形成可审核的分析。</desc>
+  <style>
+    .bg { fill: #fbfcfc; }
+    .blue { fill: #eff7fd; stroke: #2f78b7; stroke-width: 2; }
+    .green { fill: #edf8f1; stroke: #397b60; stroke-width: 2; }
+    .amber { fill: #fff6df; stroke: #a8781b; stroke-width: 2; }
+    .red { fill: #fff0ed; stroke: #bf624e; stroke-width: 2; }
+    .frame { fill: #ffffff; stroke: #587077; stroke-width: 3; }
+    .heading { font: 600 26px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .eyebrow { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: 1px; fill: #587077; }
+    .box-title { font: 600 16px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .body { font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .small { font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .line { fill: none; stroke: #4f676d; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 Z" fill="#4f676d"/></marker></defs>
+  <rect class="bg" width="1400" height="740" rx="12"/>
+  <text x="45" y="43" class="eyebrow">03 DEVELOP THE JUDGMENT / JUDGMENT FRAME</text>
+  <text x="45" y="78" class="heading">在分析前先约束“怎样判断”</text>
+  <text x="45" y="105" class="body">框架让不同参与者和 AI 用同一组问题、维度、证据条件和边界处理材料，而不是各自写出一套“合理”叙事。</text>
+
+  <rect class="blue" x="70" y="175" width="280" height="125" rx="7"/>
+  <text x="95" y="207" class="box-title">交付物简报</text>
+  <text x="95" y="235" class="body">这次要支持的决定、使用时刻、</text>
+  <text x="95" y="257" class="body">范围、非目标与审核条件。</text>
+
+  <rect class="green" x="70" y="445" width="280" height="125" rx="7"/>
+  <text x="95" y="477" class="box-title">证据台账</text>
+  <text x="95" y="505" class="body">可用事实、冲突、限制与</text>
+  <text x="95" y="527" class="body">能否比较的最低条件。</text>
+
+  <rect class="frame" x="455" y="210" width="490" height="300" rx="9"/>
+  <text x="485" y="248" class="box-title" style="font-size:20px">判断框架（Judgment Frame）</text>
+  <text x="485" y="285" class="body">要回答的问题与可行选项</text>
+  <text x="485" y="313" class="body">比较维度、定义与最低证据</text>
+  <text x="485" y="341" class="body">不允许推出的结论与专业边界</text>
+  <text x="485" y="369" class="body">假设、限制和会推翻框架的发现</text>
+  <text x="485" y="411" class="small">决定 owner 确认规则；AI 在规则内加工。</text>
+  <text x="485" y="445" class="small">蓝色：不把相关性当因果；绿色：不把初调当准入批准。</text>
+
+  <rect class="amber" x="1050" y="175" width="280" height="125" rx="7"/>
+  <text x="1075" y="207" class="box-title">范围与取舍</text>
+  <text x="1075" y="235" class="body">风险承受度、不能量化的限制、</text>
+  <text x="1075" y="257" class="body">需要升级的专业判断。</text>
+
+  <rect class="red" x="1050" y="445" width="280" height="125" rx="7"/>
+  <text x="1075" y="477" class="box-title">可审核的分析</text>
+  <text x="1075" y="505" class="body">事实、解释、假设、选项和</text>
+  <text x="1075" y="527" class="body">建议分别留在可检查位置。</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M350 237 H410 V295 H455"/>
+  <path class="line" marker-end="url(#arrow)" d="M350 507 H410 V425 H455"/>
+  <path class="line" marker-end="url(#arrow)" d="M1050 237 H995 V295 H945"/>
+  <path class="line" marker-end="url(#arrow)" d="M945 425 H995 V507 H1050"/>
+
+  <rect x="70" y="630" width="1260" height="42" rx="7" fill="#ffffff" stroke="#d9e4e3" stroke-width="2"/>
+  <text x="95" y="657" class="small">框架不是为了增加步骤。它让团队在写结论前就能发现：当前证据不支持哪种比较，哪些取舍必须由决定 owner 明示。</text>
+</svg>

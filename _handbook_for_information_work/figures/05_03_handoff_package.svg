@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760" role="img" aria-labelledby="title desc">
+  <title id="title">业务交接包与临时 handoff 的不同角色</title>
+  <desc id="desc">长期的业务交接包索引权威 artifact、已确认结果、未决项和下一步。临时 handoff 将当前对话上下文压缩给下一 session，但不替代共享的业务 artifact。</desc>
+  <style>
+    .bg { fill: #fbfcfc; }
+    .blue { fill: #eff7fd; stroke: #2f78b7; stroke-width: 2; }
+    .green { fill: #edf8f1; stroke: #397b60; stroke-width: 2; }
+    .amber { fill: #fff6df; stroke: #a8781b; stroke-width: 2; }
+    .red { fill: #fff0ed; stroke: #bf624e; stroke-width: 2; }
+    .purple { fill: #f4f0fa; stroke: #78658e; stroke-width: 2; }
+    .frame { fill: #ffffff; stroke: #d9e4e3; stroke-width: 2; }
+    .heading { font: 600 26px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .eyebrow { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: 1px; fill: #587077; }
+    .box-title { font: 600 16px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .body { font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .small { font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .line { fill: none; stroke: #4f676d; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#4f676d"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="1400" height="760" rx="12"/>
+  <text x="45" y="43" class="eyebrow">05 COLLABORATE AND REVIEW / HANDOFF PACKAGE</text>
+  <text x="45" y="78" class="heading">业务交接保存事实；临时 handoff 保存会话上下文</text>
+  <text x="45" y="105" class="body">下一位需要的是能开始的状态和权威材料，不是完整聊天历史。两类交接各自负责不同的时间尺度。</text>
+
+  <text x="55" y="165" class="box-title" style="font-size:18px">组织长期可查：业务交接包</text>
+  <rect class="blue" x="55" y="190" width="245" height="155" rx="7"/>
+  <text x="80" y="223" class="box-title">权威 artifact</text>
+  <text x="80" y="252" class="body">brief、证据、判断、</text>
+  <text x="80" y="274" class="body">审核与行动的当前版本。</text>
+  <text x="80" y="308" class="small">长期事实只保留在这里。</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M300 267 H370"/>
+
+  <rect class="frame" x="370" y="165" width="470" height="205" rx="8"/>
+  <text x="400" y="203" class="box-title" style="font-size:18px">业务交接包（Operational Handoff Package）</text>
+  <text x="400" y="239" class="body">已确认结果、未决项与 blocker</text>
+  <text x="400" y="266" class="body">下一步结果、完成检查、owner 与依赖</text>
+  <text x="400" y="293" class="body">变化记录、升级路径和权威链接</text>
+  <text x="400" y="332" class="small">它只索引与解释状态，不复制会过期的内容。</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M840 267 H935"/>
+
+  <rect class="green" x="935" y="190" width="405" height="155" rx="7"/>
+  <text x="960" y="223" class="box-title">下一位人或 agent 可开始工作</text>
+  <text x="960" y="252" class="body">先打开交接包，再读取指定的权威 artifact。</text>
+  <text x="960" y="278" class="body">从一个清楚的结果、blocker 或审核门继续。</text>
+  <text x="960" y="308" class="small">不把聊天记录当作事实源。</text>
+
+  <text x="55" y="455" class="box-title" style="font-size:18px">跨 session 临时使用：/handoff</text>
+  <rect class="purple" x="355" y="480" width="285" height="105" rx="7"/>
+  <text x="380" y="513" class="box-title">当前 session</text>
+  <text x="380" y="542" class="body">已回写业务 artifact，知道</text>
+  <text x="380" y="564" class="body">当前风险和下一轮要完成什么。</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M640 533 H700"/>
+
+  <rect class="amber" x="700" y="480" width="285" height="105" rx="7"/>
+  <text x="725" y="513" class="box-title">/handoff 临时文档</text>
+  <text x="725" y="542" class="body">操作系统临时目录中的上下文摘要，</text>
+  <text x="725" y="564" class="body">引用业务交接包和权威路径。</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M985 533 H1045"/>
+
+  <rect class="purple" x="1045" y="480" width="295" height="105" rx="7"/>
+  <text x="1070" y="513" class="box-title">下一 session</text>
+  <text x="1070" y="542" class="body">读取摘要后回到交接包与</text>
+  <text x="1070" y="564" class="body">权威 artifact 继续工作。</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M842 480 V410 H605 V370"/>
+
+  <rect x="55" y="660" width="1285" height="42" rx="7" fill="#ffffff" stroke="#d9e4e3" stroke-width="2"/>
+  <text x="80" y="687" class="small">先写业务交接包，再调用 /handoff。这样即使临时文件失效，组织仍能从共享 artifact 恢复事实、决定、状态和下一步。</text>
+</svg>

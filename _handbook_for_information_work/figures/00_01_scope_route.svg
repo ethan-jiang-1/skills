@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="720" viewBox="0 0 1400 720" role="img" aria-labelledby="title desc">
+  <title id="title">信息工作定位的四条路径</title>
+  <desc id="desc">一项请求先经过输入输出、风险和专业边界判断，再进入信息工作、其他专业路径、软件工程或直接完成。所有箭头只表示下一步，不表示 AI 可以批准业务决定。</desc>
+  <style>
+    .bg { fill: #fbfcfc; }
+    .input { fill: #ffffff; stroke: #587077; stroke-width: 2; }
+    .question { fill: #fffdf7; stroke: #a8781b; stroke-width: 2; }
+    .blue { fill: #eff7fd; stroke: #2f78b7; stroke-width: 2; }
+    .green { fill: #edf8f1; stroke: #397b60; stroke-width: 2; }
+    .amber { fill: #fff6df; stroke: #a8781b; stroke-width: 2; }
+    .red { fill: #fff0ed; stroke: #bf624e; stroke-width: 2; }
+    .heading { font: 600 26px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .eyebrow { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: 1px; fill: #587077; }
+    .box-title { font: 600 17px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .body { font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .small { font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .line { fill: none; stroke: #4f676d; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#4f676d"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1400" height="720" rx="12"/>
+  <text x="45" y="43" class="eyebrow">00 START HERE / SCOPE ROUTE</text>
+  <text x="45" y="78" class="heading">先把请求放到正确的工作路径</text>
+  <text x="45" y="105" class="body">判断的是工作对象、风险和授权边界。AI 可以帮助整理信号；具名的人决定是否进入、升级或停止。</text>
+
+  <rect class="input" x="55" y="262" width="245" height="118" rx="7"/>
+  <text x="80" y="297" class="box-title">收到一项请求</text>
+  <text x="80" y="325" class="body">“做份报告 / PPT / 调研，</text>
+  <text x="80" y="348" class="body">告诉我该怎么做。”</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M300 321 H380"/>
+  <rect class="question" x="380" y="218" width="270" height="206" rx="7"/>
+  <text x="405" y="252" class="box-title">三项定位判断</text>
+  <text x="405" y="285" class="body">1. 输入和输出是否主要是信息？</text>
+  <text x="405" y="314" class="body">2. 是否需要事实、判断或协作纪律？</text>
+  <text x="405" y="343" class="body">3. 是否已有更专业的责任边界？</text>
+  <text x="405" y="385" class="small">风险低、一次性的小事不需要完整 artifact 流。</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M650 260 H710 V207 H790"/>
+  <path class="line" marker-end="url(#arrow)" d="M650 260 H700 V125 H1080 V207"/>
+  <path class="line" marker-end="url(#arrow)" d="M650 380 H710 V490 H790"/>
+  <path class="line" marker-end="url(#arrow)" d="M650 380 H700 V590 H1080 V490"/>
+
+  <rect class="blue" x="790" y="135" width="260" height="145" rx="7"/>
+  <text x="815" y="169" class="box-title">进入信息工作</text>
+  <text x="815" y="198" class="body">材料、数据与意见需要加工为</text>
+  <text x="815" y="221" class="body">可审核的交付物或决定输入。</text>
+  <text x="815" y="252" class="small">下一步：找最早不可靠的 artifact</text>
+
+  <rect class="amber" x="1080" y="135" width="260" height="145" rx="7"/>
+  <text x="1105" y="169" class="box-title">交给专业路径</text>
+  <text x="1105" y="198" class="body">法律、财务、医疗、安全或</text>
+  <text x="1105" y="221" class="body">受监管判断需要授权 owner。</text>
+  <text x="1105" y="252" class="small">本手册只帮助整理资料与交接。</text>
+
+  <rect class="green" x="790" y="418" width="260" height="145" rx="7"/>
+  <text x="815" y="452" class="box-title">进入工程手册</text>
+  <text x="815" y="481" class="body">目标是实现、测试、发布或</text>
+  <text x="815" y="504" class="body">维护软件产品与智能体。</text>
+  <text x="815" y="535" class="small">按 SDLC 的方法继续。</text>
+
+  <rect class="red" x="1080" y="418" width="260" height="145" rx="7"/>
+  <text x="1105" y="452" class="box-title">直接完成或另选方法</text>
+  <text x="1105" y="481" class="body">低风险小事直接确认；原创表达、</text>
+  <text x="1105" y="504" class="body">现场流程或 BPM 走各自路径。</text>
+  <text x="1105" y="535" class="small">不为使用方法而制造流程。</text>
+
+  <rect x="55" y="626" width="1285" height="45" rx="7" fill="#ffffff" stroke="#d9e4e3" stroke-width="2"/>
+  <text x="80" y="655" class="box-title" style="font-size:15px">边界规则</text>
+  <text x="190" y="655" class="body">“进入信息工作”只代表值得建立轻量、可回查的 artifact；它不授予 AI 事实确认、专业意见或批准权限。</text>
+</svg>

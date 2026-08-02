@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="740" viewBox="0 0 1400 740" role="img" aria-labelledby="title desc">
+  <title id="title">可追溯分析的主张链</title>
+  <desc id="desc">一个可审核的推荐从可回指的事实开始，经由明确的解释规则和可见的假设限制，形成有条件的候选结论，最后由决定 owner 选择是否采纳。限制会降低结论强度而不是被删除。</desc>
+  <style>
+    .bg { fill: #fbfcfc; }
+    .blue { fill: #eff7fd; stroke: #2f78b7; stroke-width: 2; }
+    .amber { fill: #fff6df; stroke: #a8781b; stroke-width: 2; }
+    .red { fill: #fff0ed; stroke: #bf624e; stroke-width: 2; }
+    .green { fill: #edf8f1; stroke: #397b60; stroke-width: 2; }
+    .purple { fill: #f4f0fa; stroke: #78658e; stroke-width: 2; }
+    .heading { font: 600 26px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .eyebrow { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: 1px; fill: #587077; }
+    .box-title { font: 600 16px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .body { font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .small { font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .line { fill: none; stroke: #4f676d; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .limit-line { fill: none; stroke: #bf624e; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 Z" fill="#4f676d"/></marker>
+    <marker id="limit-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 Z" fill="#bf624e"/></marker>
+  </defs>
+  <rect class="bg" width="1400" height="740" rx="12"/>
+  <text x="45" y="43" class="eyebrow">03 DEVELOP THE JUDGMENT / CLAIM CHAIN</text>
+  <text x="45" y="78" class="heading">把事实、解释、假设和建议拆开，才能各自审核</text>
+  <text x="45" y="105" class="body">一段话可以同时包含四层意思；分析底稿把它们拆为可回查、可反驳和可更新的连接链。</text>
+
+  <rect class="blue" x="55" y="245" width="230" height="155" rx="7"/>
+  <text x="80" y="278" class="box-title">1. 已确认事实</text>
+  <text x="80" y="306" class="body">证据 ID、范围和状态</text>
+  <text x="80" y="329" class="body">蓝色：同口径的渠道数据</text>
+  <text x="80" y="352" class="body">绿色：明确主体的材料</text>
+  <text x="80" y="381" class="small">只能写能回指的内容。</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M285 322 H360"/>
+  <rect class="amber" x="360" y="245" width="240" height="155" rx="7"/>
+  <text x="385" y="278" class="box-title">2. 解释规则</text>
+  <text x="385" y="306" class="body">为什么这些事实能比较？</text>
+  <text x="385" y="329" class="body">采用哪个已确认的维度？</text>
+  <text x="385" y="352" class="body">哪些范围仍不可比较？</text>
+  <text x="385" y="381" class="small">必须符合判断框架。</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M600 322 H675"/>
+  <rect class="green" x="675" y="245" width="255" height="155" rx="7"/>
+  <text x="700" y="278" class="box-title">3. 有条件的候选结论</text>
+  <text x="700" y="306" class="body">“若条件成立，建议增加投入”</text>
+  <text x="700" y="329" class="body">或“继续尽调并补证”。</text>
+  <text x="700" y="352" class="body">不写成自动批准或确定因果。</text>
+  <text x="700" y="381" class="small">结论强度随限制调整。</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M930 322 H1005"/>
+  <rect class="purple" x="1005" y="245" width="300" height="155" rx="7"/>
+  <text x="1030" y="278" class="box-title">4. 建议与决定 owner</text>
+  <text x="1030" y="306" class="body">给出可执行条件、复核点或升级路径。</text>
+  <text x="1030" y="329" class="body">由有权限的人采纳、修改或拒绝。</text>
+  <text x="1030" y="365" class="small">AI 不能替人承担取舍与后果。</text>
+
+  <rect class="red" x="500" y="490" width="430" height="105" rx="7"/>
+  <text x="525" y="522" class="box-title">假设与限制</text>
+  <text x="525" y="549" class="body">未完成增量验证、材料来自供应商、口径尚待确认等，</text>
+  <text x="525" y="571" class="body">必须保留在链中并降低结论强度。</text>
+  <path class="limit-line" marker-end="url(#limit-arrow)" d="M715 490 V440 H803 V400"/>
+
+  <rect x="55" y="650" width="1250" height="42" rx="7" fill="#ffffff" stroke="#d9e4e3" stroke-width="2"/>
+  <text x="80" y="677" class="small">reviewer 可以分别问：事实是真的吗？解释成立吗？限制是否足够？建议是否仍在 brief 允许的边界内？</text>
+</svg>

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760" role="img" aria-labelledby="title desc">
+  <title id="title">读者审核将发现导向通过、修改、回流或升级</title>
+  <desc id="desc">一份具体版本的交付物被从目的、事实、推理、范围与行动五个维度审核。每项发现都有具名处理人，并被处理为通过、修改、回流或升级。</desc>
+  <style>
+    .bg { fill: #fbfcfc; }
+    .blue { fill: #eff7fd; stroke: #2f78b7; stroke-width: 2; }
+    .green { fill: #edf8f1; stroke: #397b60; stroke-width: 2; }
+    .amber { fill: #fff6df; stroke: #a8781b; stroke-width: 2; }
+    .red { fill: #fff0ed; stroke: #bf624e; stroke-width: 2; }
+    .purple { fill: #f4f0fa; stroke: #78658e; stroke-width: 2; }
+    .frame { fill: #ffffff; stroke: #d9e4e3; stroke-width: 2; }
+    .heading { font: 600 26px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .eyebrow { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: 1px; fill: #587077; }
+    .box-title { font: 600 16px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .body { font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .small { font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .line { fill: none; stroke: #4f676d; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#4f676d"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="1400" height="760" rx="12"/>
+  <text x="45" y="43" class="eyebrow">04 PRODUCE A REVIEWABLE OUTCOME / READER REVIEW</text>
+  <text x="45" y="78" class="heading">提交前，按读者将要做的事审核结果</text>
+  <text x="45" y="105" class="body">审核不是一句“可以发了”。它把具体版本上的发现、处理 owner 和处理结果留在同一份可回查记录中。</text>
+
+  <rect class="purple" x="55" y="237" width="235" height="135" rx="7"/>
+  <text x="80" y="270" class="box-title">审核对象与版本</text>
+  <text x="80" y="299" class="body">本次读者、使用时刻、</text>
+  <text x="80" y="321" class="body">审核目的和 artifact 链接。</text>
+  <text x="80" y="349" class="small">先避免对错版本提出评论。</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M290 305 H355"/>
+
+  <rect class="frame" x="355" y="150" width="610" height="340" rx="8"/>
+  <text x="385" y="186" class="box-title" style="font-size:18px">读者审核记录（Reader Review Record）</text>
+  <rect class="amber" x="385" y="213" width="250" height="60" rx="6"/>
+  <text x="410" y="247" class="box-title">目的</text>
+  <text x="475" y="247" class="small">要判断或行动什么？</text>
+  <rect class="blue" x="665" y="213" width="270" height="60" rx="6"/>
+  <text x="690" y="247" class="box-title">事实</text>
+  <text x="755" y="247" class="small">证据、日期、范围？</text>
+  <rect class="green" x="385" y="300" width="250" height="60" rx="6"/>
+  <text x="410" y="334" class="box-title">推理</text>
+  <text x="475" y="334" class="small">结论强度与限制？</text>
+  <rect class="red" x="665" y="300" width="270" height="60" rx="6"/>
+  <text x="690" y="334" class="box-title">范围</text>
+  <text x="755" y="334" class="small">权限和专业边界？</text>
+  <rect class="purple" x="385" y="387" width="550" height="60" rx="6"/>
+  <text x="410" y="421" class="box-title">行动与版本</text>
+  <text x="530" y="421" class="small">owner、blocker、复核与唯一当前版本？</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M965 320 H1025"/>
+  <rect class="frame" x="1025" y="150" width="315" height="340" rx="8"/>
+  <text x="1050" y="186" class="box-title" style="font-size:18px">每个发现的处理</text>
+  <text x="1050" y="225" class="small">记录影响位置和处理 owner</text>
+  <rect class="green" x="1050" y="248" width="265" height="42" rx="6"/>
+  <text x="1075" y="275" class="box-title">通过：可进入下一步</text>
+  <rect class="amber" x="1050" y="310" width="265" height="42" rx="6"/>
+  <text x="1075" y="337" class="box-title">修改：修正文稿或材料</text>
+  <rect class="blue" x="1050" y="372" width="265" height="42" rx="6"/>
+  <text x="1075" y="399" class="box-title">回流：补事实或重新判断</text>
+  <rect class="red" x="1050" y="434" width="265" height="42" rx="6"/>
+  <text x="1075" y="461" class="box-title">升级：交给有权 reviewer</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M1182 490 V535 H675 V565"/>
+  <rect class="frame" x="455" y="565" width="440" height="60" rx="7"/>
+  <text x="480" y="592" class="box-title">回写权威 artifact 并更新审核状态</text>
+  <text x="480" y="615" class="small">brief、证据台账、判断底稿、行动记录或升级记录</text>
+
+  <rect x="55" y="675" width="1285" height="42" rx="7" fill="#ffffff" stroke="#d9e4e3" stroke-width="2"/>
+  <text x="80" y="702" class="small">遇到目标、可接受限制或批准权限的取舍时，不让 AI 代选；由具名 owner 决定是否通过、回流或升级。</text>
+</svg>

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760" role="img" aria-labelledby="title desc">
+  <title id="title">方案比较把取舍显式交给决定 owner</title>
+  <desc id="desc">三个可行状态在同一判断框架下被比较：推进、维持或补证、暂停或升级。每个选项说明证据、收益、风险和未决项，最后由决定 owner 选择可接受的取舍。</desc>
+  <style>
+    .bg { fill: #fbfcfc; }
+    .frame { fill: #fffdf7; stroke: #a8781b; stroke-width: 2; }
+    .row-blue { fill: #eff7fd; stroke: #2f78b7; stroke-width: 1.5; }
+    .row-amber { fill: #fff6df; stroke: #a8781b; stroke-width: 1.5; }
+    .row-red { fill: #fff0ed; stroke: #bf624e; stroke-width: 1.5; }
+    .decision { fill: #edf8f1; stroke: #397b60; stroke-width: 2; }
+    .heading { font: 600 26px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .eyebrow { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: 1px; fill: #587077; }
+    .box-title { font: 600 16px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .body { font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .small { font: 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .line { fill: none; stroke: #4f676d; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 Z" fill="#4f676d"/></marker></defs>
+  <rect class="bg" width="1400" height="760" rx="12"/>
+  <text x="45" y="43" class="eyebrow">03 DEVELOP THE JUDGMENT / OPTION COMPARISON</text>
+  <text x="45" y="78" class="heading">比较可行选项，而不是制造一个假精确的总分</text>
+  <text x="45" y="105" class="body">对渠道投资和供应商推荐，最重要的不是 AI 给出“第一名”，而是让证据、限制、条件和取舍 owner 同时可见。</text>
+
+  <rect class="frame" x="70" y="165" width="920" height="430" rx="8"/>
+  <text x="100" y="201" class="box-title" style="font-size:18px">方案比较表（同一判断框架）</text>
+  <text x="105" y="239" class="small">选项</text>
+  <text x="305" y="239" class="small">证据与主要收益</text>
+  <text x="570" y="239" class="small">风险、限制与未决项</text>
+  <text x="825" y="239" class="small">何种条件下可选</text>
+
+  <rect class="row-blue" x="100" y="258" width="860" height="82" rx="5"/>
+  <text x="120" y="287" class="box-title">推进</text>
+  <text x="120" y="311" class="body">增加投入 / 继续尽调</text>
+  <text x="305" y="287" class="body">已有关键证据支持；可能获得速度或收益</text>
+  <text x="570" y="287" class="body">仍有范围限制；不能把相关性或初调当批准</text>
+  <text x="825" y="311" class="small">满足最低证据并设置复核点</text>
+
+  <rect class="row-amber" x="100" y="363" width="860" height="82" rx="5"/>
+  <text x="120" y="392" class="box-title">维持 / 补证</text>
+  <text x="120" y="416" class="body">暂不改变 / 要求材料</text>
+  <text x="305" y="392" class="body">保留现有选择，减少过早决定风险</text>
+  <text x="570" y="392" class="body">延后可能错过时机；需要指定最小补证</text>
+  <text x="825" y="416" class="small">关键口径、主体或成本仍未确认</text>
+
+  <rect class="row-red" x="100" y="468" width="860" height="82" rx="5"/>
+  <text x="120" y="497" class="box-title">暂停 / 升级</text>
+  <text x="120" y="521" class="body">停止推进或交给专业 owner</text>
+  <text x="305" y="497" class="body">避免在证据不足或边界不明时承诺</text>
+  <text x="570" y="497" class="body">需要明确 blocker、剩余风险和交接方式</text>
+  <text x="825" y="521" class="small">出现高风险冲突或专业审核要求</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M990 380 H1065"/>
+  <rect class="decision" x="1065" y="275" width="260" height="210" rx="7"/>
+  <text x="1090" y="310" class="box-title">决定 owner 的取舍</text>
+  <text x="1090" y="340" class="body">选择的是可接受的条件、风险和</text>
+  <text x="1090" y="362" class="body">后续复核，不是 AI 的唯一答案。</text>
+  <text x="1090" y="397" class="small">蓝色：经营负责人</text>
+  <text x="1090" y="419" class="small">绿色：采购 / 合规负责人</text>
+  <text x="1090" y="452" class="small">结果回写：决定、条件、行动与 owner</text>
+
+  <rect x="70" y="655" width="1255" height="42" rx="7" fill="#ffffff" stroke="#d9e4e3" stroke-width="2"/>
+  <text x="95" y="682" class="small">“不可比较”“需要补证”和“暂停升级”都是合法选项。把它们放进表中，才能避免风险在表格之外悄悄累积。</text>
+</svg>

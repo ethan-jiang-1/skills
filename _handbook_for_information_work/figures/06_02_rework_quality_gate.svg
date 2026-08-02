@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="740" viewBox="0 0 1400 740" role="img" aria-labelledby="title desc">
+  <title id="title">返工信号转化为可试运行的质量门</title>
+  <desc id="desc">一个反复出现的返工信号被写成可检验的缺口假设和最小区分证据，然后在最早可观察的节点增加质量门，并通过试运行观察是否减少返工以及是否引入额外成本。</desc>
+  <style>
+    .bg { fill: #fbfcfc; }
+    .blue { fill: #eff7fd; stroke: #2f78b7; stroke-width: 2; }
+    .green { fill: #edf8f1; stroke: #397b60; stroke-width: 2; }
+    .amber { fill: #fff6df; stroke: #a8781b; stroke-width: 2; }
+    .red { fill: #fff0ed; stroke: #bf624e; stroke-width: 2; }
+    .purple { fill: #f4f0fa; stroke: #78658e; stroke-width: 2; }
+    .frame { fill: #ffffff; stroke: #d9e4e3; stroke-width: 2; }
+    .heading { font: 600 26px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .eyebrow { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: 1px; fill: #587077; }
+    .box-title { font: 600 16px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .body { font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .small { font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .line { fill: none; stroke: #4f676d; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#4f676d"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="1400" height="740" rx="12"/>
+  <text x="45" y="43" class="eyebrow">06 MAKE REPEATED WORK RELIABLE / REWORK QUALITY GATE</text>
+  <text x="45" y="78" class="heading">把反复返工变成一个可检验、可撤回的质量门</text>
+  <text x="45" y="105" class="body">不把问题归结为“更仔细”。先找重复信号，提出能被证据推翻的假设，再在最早可观察的位置加入最小检查。</text>
+
+  <rect class="red" x="55" y="245" width="225" height="145" rx="7"/>
+  <text x="80" y="278" class="box-title">重复返工信号</text>
+  <text x="80" y="307" class="body">会议前发现口径不一致；</text>
+  <text x="80" y="329" class="body">审核时发现主体无法匹配。</text>
+  <text x="80" y="363" class="small">记录发生时刻和影响。</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M280 317 H345"/>
+
+  <rect class="purple" x="345" y="245" width="245" height="145" rx="7"/>
+  <text x="370" y="278" class="box-title">可检验假设</text>
+  <text x="370" y="307" class="body">缺少哪个输入、字段、</text>
+  <text x="370" y="329" class="body">owner 确认或回写？</text>
+  <text x="370" y="363" class="small">不是“大家不够认真”。</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M590 317 H655"/>
+
+  <rect class="blue" x="655" y="245" width="245" height="145" rx="7"/>
+  <text x="680" y="278" class="box-title">最小区分证据</text>
+  <text x="680" y="307" class="body">看到什么能证明或推翻</text>
+  <text x="680" y="329" class="body">这个缺口假设？</text>
+  <text x="680" y="363" class="small">决定检查应放在哪里。</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M900 317 H965"/>
+
+  <rect class="amber" x="965" y="220" width="375" height="195" rx="7"/>
+  <text x="990" y="253" class="box-title">最小质量门：在最早节点检查</text>
+  <text x="990" y="284" class="body">明确 owner、触发时刻、通过条件和回写位置。</text>
+  <text x="990" y="313" class="body">例：图表入库前确认窗口字段；材料登记时填写主体状态。</text>
+  <text x="990" y="355" class="small">不是新增多层审批，也不是永久规则。</text>
+  <text x="990" y="379" class="small">先限定范围试运行。</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M1152 415 V475 H720 V505"/>
+  <rect class="frame" x="500" y="505" width="440" height="80" rx="7"/>
+  <text x="525" y="536" class="box-title">试运行并观察效果与副作用</text>
+  <text x="525" y="562" class="body">返工是否更早暴露或减少？是否增加无意义等待、重复劳动或新的漏项？</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M720 585 V625 H535 V650"/>
+  <path class="line" marker-end="url(#arrow)" d="M720 585 V625 H905 V650"/>
+  <rect class="green" x="380" y="650" width="310" height="50" rx="7"/>
+  <text x="405" y="681" class="box-title">有效：保留或轻量调整</text>
+  <rect class="red" x="750" y="650" width="310" height="50" rx="7"/>
+  <text x="775" y="681" class="box-title">无效或代价过高：调整或删除</text>
+</svg>

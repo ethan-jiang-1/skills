@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="740" viewBox="0 0 1400 740" role="img" aria-labelledby="title desc">
+  <title id="title">会议叙事板让每一页服务一个会议动作</title>
+  <desc id="desc">会议材料按为什么现在、可行选项、证据和限制、需要的决定和行动组织。两种会议使用同一结构，但有不同的会议输出。</desc>
+  <style>
+    .bg { fill: #fbfcfc; }
+    .blue { fill: #eff7fd; stroke: #2f78b7; stroke-width: 2; }
+    .green { fill: #edf8f1; stroke: #397b60; stroke-width: 2; }
+    .amber { fill: #fff6df; stroke: #a8781b; stroke-width: 2; }
+    .red { fill: #fff0ed; stroke: #bf624e; stroke-width: 2; }
+    .purple { fill: #f4f0fa; stroke: #78658e; stroke-width: 2; }
+    .frame { fill: #ffffff; stroke: #d9e4e3; stroke-width: 2; }
+    .heading { font: 600 26px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .eyebrow { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: 1px; fill: #587077; }
+    .box-title { font: 600 16px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .body { font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .small { font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .line { fill: none; stroke: #4f676d; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#4f676d"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="1400" height="740" rx="12"/>
+  <text x="45" y="43" class="eyebrow">04 PRODUCE A REVIEWABLE OUTCOME / DECISION STORYBOARD</text>
+  <text x="45" y="78" class="heading">让每一页材料帮助会议向一个结果推进</text>
+  <text x="45" y="105" class="body">先设计读者要完成的认知动作，再选择图表、文字和版式。重要限制必须与会影响的结论放在一起。</text>
+
+  <rect class="purple" x="55" y="190" width="265" height="185" rx="7"/>
+  <text x="80" y="224" class="box-title">1. 为什么现在讨论</text>
+  <text x="80" y="253" class="body">当前变化、风险或窗口是什么？</text>
+  <text x="80" y="283" class="small">蓝色：需要决定下季度投入</text>
+  <text x="80" y="306" class="small">绿色：需要处理候选对象状态</text>
+  <text x="80" y="342" class="small">这页不替代事实与选项。</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M320 282 H365"/>
+
+  <rect class="amber" x="365" y="190" width="265" height="185" rx="7"/>
+  <text x="390" y="224" class="box-title">2. 有哪些可行选项</text>
+  <text x="390" y="253" class="body">推进、维持 / 补证、暂停 / 升级。</text>
+  <text x="390" y="283" class="small">比较的是行动条件与取舍，</text>
+  <text x="390" y="306" class="small">不是 AI 生成的唯一答案。</text>
+  <text x="390" y="342" class="small">不把风险藏在选项之外。</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M630 282 H675"/>
+
+  <rect class="blue" x="675" y="190" width="265" height="185" rx="7"/>
+  <text x="700" y="224" class="box-title">3. 证据如何支持或限制</text>
+  <text x="700" y="253" class="body">同口径事实、比较和限制。</text>
+  <text x="700" y="283" class="small">关键主张回指证据 ID；</text>
+  <text x="700" y="306" class="small">不能推出的结论同步可见。</text>
+  <text x="700" y="342" class="small">不把限制藏在附录。</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M940 282 H985"/>
+
+  <rect class="green" x="985" y="190" width="355" height="185" rx="7"/>
+  <text x="1010" y="224" class="box-title">4. 今天需要确认什么</text>
+  <text x="1010" y="253" class="body">决定、补证、审核升级或复核动作。</text>
+  <text x="1010" y="283" class="small">谁确认什么，结果回写哪里，</text>
+  <text x="1010" y="306" class="small">会后由谁带着什么行动继续。</text>
+  <text x="1010" y="342" class="small">最后一页不是“谢谢”。</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M1162 375 V445"/>
+  <rect class="frame" x="350" y="445" width="840" height="135" rx="8"/>
+  <text x="380" y="482" class="box-title" style="font-size:18px">会议输出必须回写为权威记录</text>
+  <rect class="blue" x="380" y="505" width="360" height="45" rx="6"/>
+  <text x="405" y="534" class="box-title">蓝色：投入额度、条件、四周复核与 owner</text>
+  <rect class="green" x="790" y="505" width="370" height="45" rx="6"/>
+  <text x="815" y="534" class="box-title">绿色：对象状态、blocker、升级或下一步 owner</text>
+
+  <rect x="55" y="645" width="1285" height="42" rx="7" fill="#ffffff" stroke="#d9e4e3" stroke-width="2"/>
+  <text x="80" y="672" class="small">一套会议材料的完成条件不是“已经做成 PPT”，而是会议结束时，相关决定、限制、行动和复核点都能落回 brief、行动记录或审核记录。</text>
+</svg>

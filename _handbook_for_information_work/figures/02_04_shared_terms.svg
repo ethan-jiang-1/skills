@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="740" viewBox="0 0 1400 740" role="img" aria-labelledby="title desc">
+  <title id="title">共同术语连接整个信息加工链</title>
+  <desc id="desc">任务术语表为问题、证据、判断和审核提供同一组定义和反例。术语发生变化时，受影响的 artifact 要回看，而不是只悄悄改一个词。</desc>
+  <style>
+    .bg { fill: #fbfcfc; }
+    .glossary { fill: #fff6df; stroke: #a8781b; stroke-width: 3; }
+    .blue { fill: #eff7fd; stroke: #2f78b7; stroke-width: 2; }
+    .green { fill: #edf8f1; stroke: #397b60; stroke-width: 2; }
+    .purple { fill: #f4f0fa; stroke: #78658e; stroke-width: 2; }
+    .red { fill: #fff0ed; stroke: #bf624e; stroke-width: 2; }
+    .heading { font: 600 26px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .eyebrow { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: 1px; fill: #587077; }
+    .box-title { font: 600 16px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .body { font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .small { font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .line { fill: none; stroke: #4f676d; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .return-line { fill: none; stroke: #bf624e; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 Z" fill="#4f676d"/></marker>
+    <marker id="return-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 Z" fill="#bf624e"/></marker>
+  </defs>
+  <rect class="bg" width="1400" height="740" rx="12"/>
+  <text x="45" y="43" class="eyebrow">02 ESTABLISH THE FACTS / SHARED TERMS</text>
+  <text x="45" y="78" class="heading">共同术语让不同 artifact 指向同一边界</text>
+  <text x="45" y="105" class="body">只收录会改变范围、证据、判断或审核的词，并配上反例、来源、维护 owner 和当前状态。</text>
+
+  <rect class="blue" x="90" y="175" width="280" height="120" rx="7"/>
+  <text x="115" y="207" class="box-title">调研问题与范围</text>
+  <text x="115" y="235" class="body">“渠道”“供应商”“期间”等词</text>
+  <text x="115" y="257" class="body">先决定要找什么对象和材料。</text>
+
+  <rect class="green" x="1030" y="175" width="280" height="120" rx="7"/>
+  <text x="1055" y="207" class="box-title">证据台账</text>
+  <text x="1055" y="235" class="body">对象、口径、适用范围和状态</text>
+  <text x="1055" y="257" class="body">按同一定义登记。</text>
+
+  <rect class="glossary" x="480" y="250" width="440" height="190" rx="9"/>
+  <text x="510" y="287" class="box-title" style="font-size:20px">任务术语表（Working Glossary）</text>
+  <text x="510" y="322" class="body">定义：当前任务中这个词指什么</text>
+  <text x="510" y="347" class="body">反例：它明确不包括什么</text>
+  <text x="510" y="372" class="body">来源、owner 与状态：拟议 / 已确认 / 需审核</text>
+  <text x="510" y="407" class="small">例如“可比较结果”或“本次供应商”的边界</text>
+
+  <rect class="blue" x="90" y="485" width="280" height="120" rx="7"/>
+  <text x="115" y="517" class="box-title">分析与建议</text>
+  <text x="115" y="545" class="body">比较维度、候选结论和限制</text>
+  <text x="115" y="567" class="body">使用同一术语，而非自行改写。</text>
+
+  <rect class="purple" x="1030" y="485" width="280" height="120" rx="7"/>
+  <text x="1055" y="517" class="box-title">审核与交接</text>
+  <text x="1055" y="545" class="body">reviewer 按同一边界检查，</text>
+  <text x="1055" y="567" class="body">下一位不会从聊天记录猜词义。</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M370 235 H430 V300 H480"/>
+  <path class="line" marker-end="url(#arrow)" d="M1030 235 H970 V300 H920"/>
+  <path class="line" marker-end="url(#arrow)" d="M370 545 H430 V390 H480"/>
+  <path class="line" marker-end="url(#arrow)" d="M1030 545 H970 V390 H920"/>
+
+  <rect class="red" x="480" y="510" width="440" height="82" rx="7"/>
+  <text x="505" y="540" class="box-title">术语发生变化时</text>
+  <text x="505" y="566" class="body">标出受影响的台账条目、分析和交付物，沿红色回流更新；不只在一处悄悄改词。</text>
+  <path class="return-line" marker-end="url(#return-arrow)" d="M700 510 V455 H700 V440"/>
+
+  <rect x="90" y="658" width="1220" height="42" rx="7" fill="#ffffff" stroke="#d9e4e3" stroke-width="2"/>
+  <text x="115" y="685" class="small">术语表不是公司百科。只为当前任务中会改变证据、判断或审核结果的词建立可用的共同边界。</text>
+</svg>

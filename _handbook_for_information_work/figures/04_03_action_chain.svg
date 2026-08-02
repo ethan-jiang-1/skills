@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="740" viewBox="0 0 1400 740" role="img" aria-labelledby="title desc">
+  <title id="title">行动记录将决定连接到可复核的结果</title>
+  <desc id="desc">已确认的决定或待补证项被记录为有来源、owner、依赖、完成检查和复核信号的行动。新事实或未通过的检查会回流到判断和证据。</desc>
+  <style>
+    .bg { fill: #fbfcfc; }
+    .blue { fill: #eff7fd; stroke: #2f78b7; stroke-width: 2; }
+    .green { fill: #edf8f1; stroke: #397b60; stroke-width: 2; }
+    .amber { fill: #fff6df; stroke: #a8781b; stroke-width: 2; }
+    .red { fill: #fff0ed; stroke: #bf624e; stroke-width: 2; }
+    .purple { fill: #f4f0fa; stroke: #78658e; stroke-width: 2; }
+    .frame { fill: #ffffff; stroke: #d9e4e3; stroke-width: 2; }
+    .heading { font: 600 26px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .eyebrow { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: 1px; fill: #587077; }
+    .box-title { font: 600 16px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .body { font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .small { font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .line { fill: none; stroke: #4f676d; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#4f676d"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="1400" height="740" rx="12"/>
+  <text x="45" y="43" class="eyebrow">04 PRODUCE A REVIEWABLE OUTCOME / ACTION RECORD</text>
+  <text x="45" y="78" class="heading">把结果变成可拥有、可检查、可回流的行动</text>
+  <text x="45" y="105" class="body">行动不是一句“跟进一下”。它保留来自哪个决定、谁负责、受什么依赖、怎样完成和何时应重新检查判断。</text>
+
+  <rect class="purple" x="55" y="230" width="235" height="150" rx="7"/>
+  <text x="80" y="263" class="box-title">决定或待补证项</text>
+  <text x="80" y="292" class="body">来自 brief、会议结论、</text>
+  <text x="80" y="314" class="body">审核发现或证据冲突。</text>
+  <text x="80" y="347" class="small">每项都保留来源链接。</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M290 305 H350"/>
+
+  <rect class="amber" x="350" y="190" width="280" height="230" rx="7"/>
+  <text x="375" y="223" class="box-title">行动记录（Action Record）</text>
+  <text x="375" y="254" class="body">要达成的结果</text>
+  <text x="375" y="280" class="body">具名 owner 与截止点</text>
+  <text x="375" y="306" class="body">依赖与 blocker</text>
+  <text x="375" y="332" class="body">完成检查与复核信号</text>
+  <text x="375" y="370" class="small">例：四周复核 / 主体材料核对</text>
+  <text x="375" y="393" class="small">不是泛泛的待办事项。</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M630 305 H690"/>
+
+  <rect class="blue" x="690" y="230" width="240" height="150" rx="7"/>
+  <text x="715" y="263" class="box-title">执行与依赖处理</text>
+  <text x="715" y="292" class="body">owner 推进、请求材料、</text>
+  <text x="715" y="314" class="body">安排审核或完成试行。</text>
+  <text x="715" y="347" class="small">blocker 不是沉默地逾期。</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M930 305 H990"/>
+
+  <rect class="green" x="990" y="230" width="350" height="150" rx="7"/>
+  <text x="1015" y="263" class="box-title">完成检查与复核</text>
+  <text x="1015" y="292" class="body">结果、范围、证据和 owner 是否满足？</text>
+  <text x="1015" y="318" class="body">复核信号是否支持当前决定？</text>
+  <text x="1015" y="347" class="small">通过后更新状态和相关 artifact。</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M1165 380 V470 H760 V500"/>
+  <rect class="red" x="580" y="500" width="360" height="92" rx="7"/>
+  <text x="605" y="533" class="box-title">新事实、未通过或出现 blocker</text>
+  <text x="605" y="560" class="body">不要只关闭行动；回到证据、冲突清单、</text>
+  <text x="605" y="582" class="body">判断框架或方案比较表，更新原来的依据。</text>
+
+  <rect x="55" y="645" width="1285" height="42" rx="7" fill="#ffffff" stroke="#d9e4e3" stroke-width="2"/>
+  <text x="80" y="672" class="small">行动记录的作用是维护“为什么做、谁来做、做成怎样、何时重新判断”的链条。它可以留在团队已有的任务系统、表格或会议纪要中。</text>
+</svg>

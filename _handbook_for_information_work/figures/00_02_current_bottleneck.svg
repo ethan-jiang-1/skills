@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="720" viewBox="0 0 1400 720" role="img" aria-labelledby="title desc">
+  <title id="title">从最早不可靠的产物进入</title>
+  <desc id="desc">任务在任务加工单、事实台账、分析底稿、交付物、审核和交接之间流动。读者从最早不可靠的产物开始，必要时沿红色回流线修正上游，而不是每次都从头重做。</desc>
+  <style>
+    .bg { fill: #fbfcfc; }
+    .box { fill: #ffffff; stroke: #587077; stroke-width: 2; }
+    .focus { fill: #eff7fd; stroke: #2f78b7; stroke-width: 3; }
+    .downstream { fill: #f5faf8; stroke: #397b60; stroke-width: 2; }
+    .return { fill: #fff0ed; stroke: #bf624e; stroke-width: 2; }
+    .heading { font: 600 26px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .eyebrow { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: 1px; fill: #587077; }
+    .box-title { font: 600 16px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .body { font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .small { font: 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #587077; }
+    .line { fill: none; stroke: #4f676d; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .return-line { fill: none; stroke: #bf624e; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 Z" fill="#4f676d"/></marker>
+    <marker id="return-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 Z" fill="#bf624e"/></marker>
+  </defs>
+
+  <rect class="bg" width="1400" height="720" rx="12"/>
+  <text x="45" y="43" class="eyebrow">00 START HERE / EARLIEST UNRELIABLE ARTIFACT</text>
+  <text x="45" y="78" class="heading">从最早不可靠处开始，不是从头重走</text>
+  <text x="45" y="105" class="body">场景地图描述的是可进入的质量门，不是一条每次都必须从第一格跑到最后一格的流水线。</text>
+
+  <text x="60" y="194" class="small">上游产物</text>
+  <rect class="box" x="55" y="220" width="210" height="125" rx="7"/>
+  <text x="78" y="252" class="box-title">任务加工单</text>
+  <text x="78" y="279" class="body">目标、使用者、未知项、</text>
+  <text x="78" y="300" class="body">初始 owner 与下一步</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M265 282 H315"/>
+  <rect class="box" x="315" y="220" width="210" height="125" rx="7"/>
+  <text x="338" y="252" class="box-title">事实台账</text>
+  <text x="338" y="279" class="body">来源、口径、日期、</text>
+  <text x="338" y="300" class="body">冲突与待核验项</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M525 282 H575"/>
+  <rect class="focus" x="575" y="210" width="220" height="145" rx="7"/>
+  <text x="598" y="242" class="box-title">当前最早不可靠处</text>
+  <text x="598" y="270" class="body">例如：关键事实未确认，</text>
+  <text x="598" y="291" class="body">因此不能继续形成判断。</text>
+  <text x="598" y="326" class="small">从这里进入对应章节。</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M795 282 H845"/>
+  <rect class="downstream" x="845" y="220" width="210" height="125" rx="7"/>
+  <text x="868" y="252" class="box-title">分析与交付物</text>
+  <text x="868" y="279" class="body">判断、brief、报告、</text>
+  <text x="868" y="300" class="body">PPT 与行动项</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M1055 282 H1105"/>
+  <rect class="downstream" x="1105" y="220" width="240" height="125" rx="7"/>
+  <text x="1128" y="252" class="box-title">审核、交接与复用</text>
+  <text x="1128" y="279" class="body">审核记录、下一位入口、</text>
+  <text x="1128" y="300" class="body">针对返工的质量门</text>
+
+  <rect class="return" x="815" y="440" width="340" height="100" rx="7"/>
+  <text x="840" y="472" class="box-title">下游发现问题时</text>
+  <text x="840" y="499" class="body">不要只修最后一页。指出最早受影响的 artifact，</text>
+  <text x="840" y="521" class="body">把问题、owner 和下一次确认回写到那里。</text>
+  <path class="return-line" marker-end="url(#return-arrow)" d="M950 345 V405 H685 V355"/>
+
+  <rect x="55" y="616" width="1290" height="45" rx="7" fill="#ffffff" stroke="#d9e4e3" stroke-width="2"/>
+  <text x="80" y="645" class="box-title" style="font-size:15px">入口规则</text>
+  <text x="190" y="645" class="body">已稳定的上游 artifact 可以直接消费；只有当新的事实、决定或审核意见推翻它时，才沿回流线回去修正。</text>
+</svg>

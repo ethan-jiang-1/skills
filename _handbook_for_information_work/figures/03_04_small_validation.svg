@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="740" viewBox="0 0 1400 740" role="img" aria-labelledby="title desc">
+  <title id="title">用小验证减少一个高影响未知项</title>
+  <desc id="desc">一个会改变推荐的未知项被写成相反假设，经过范围安全的最小验证和预先定义的观察信号，结果要么更新当前选项，要么保留限制并回流或升级。验证不被扩写为全面证明。</desc>
+  <style>
+    .bg { fill: #fbfcfc; }
+    .blue { fill: #eff7fd; stroke: #2f78b7; stroke-width: 2; }
+    .amber { fill: #fff6df; stroke: #a8781b; stroke-width: 2; }
+    .green { fill: #edf8f1; stroke: #397b60; stroke-width: 2; }
+    .red { fill: #fff0ed; stroke: #bf624e; stroke-width: 2; }
+    .purple { fill: #f4f0fa; stroke: #78658e; stroke-width: 2; }
+    .heading { font: 600 26px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .eyebrow { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: 1px; fill: #587077; }
+    .box-title { font: 600 16px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .body { font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .small { font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .line { fill: none; stroke: #4f676d; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 Z" fill="#4f676d"/></marker></defs>
+  <rect class="bg" width="1400" height="740" rx="12"/>
+  <text x="45" y="43" class="eyebrow">03 DEVELOP THE JUDGMENT / SMALL VALIDATION</text>
+  <text x="45" y="78" class="heading">只验证一个会改变当前决定的问题</text>
+  <text x="45" y="105" class="body">小验证的边界、观察信号和停止条件在开始前写好。它带回可观察反馈，而不是成为一项没有尽头的新研究项目。</text>
+
+  <rect class="blue" x="55" y="245" width="245" height="155" rx="7"/>
+  <text x="80" y="278" class="box-title">高影响未知项</text>
+  <text x="80" y="306" class="body">若答案不同，哪一项选项</text>
+  <text x="80" y="328" class="body">或推荐会被推翻？</text>
+  <text x="80" y="359" class="small">蓝色：改变窗口后建议是否还成立</text>
+  <text x="80" y="380" class="small">绿色：主体能否匹配</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M300 322 H375"/>
+  <rect class="amber" x="375" y="245" width="245" height="155" rx="7"/>
+  <text x="400" y="278" class="box-title">相反假设与信号</text>
+  <text x="400" y="306" class="body">若成立 / 不成立，会看到什么？</text>
+  <text x="400" y="328" class="body">什么阈值足以改变选择？</text>
+  <text x="400" y="359" class="small">提前写下，避免事后挑结果。</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M620 322 H695"/>
+  <rect class="green" x="695" y="245" width="275" height="155" rx="7"/>
+  <text x="720" y="278" class="box-title">最小、范围安全的验证</text>
+  <text x="720" y="306" class="body">只用允许的材料，回答一个问题。</text>
+  <text x="720" y="328" class="body">记录 owner、reviewer 和停止条件。</text>
+  <text x="720" y="359" class="small">不是长期全面研究或正式批准。</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M970 300 H1030 V220 H1095"/>
+  <path class="line" marker-end="url(#arrow)" d="M970 350 H1030 V500 H1095"/>
+  <rect class="blue" x="1095" y="165" width="245" height="110" rx="7"/>
+  <text x="1120" y="197" class="box-title">信号足以区分</text>
+  <text x="1120" y="224" class="body">更新判断框架、比较表</text>
+  <text x="1120" y="246" class="body">和条件化建议。</text>
+  <rect class="purple" x="1095" y="445" width="245" height="110" rx="7"/>
+  <text x="1120" y="477" class="box-title">仍不能区分或超出范围</text>
+  <text x="1120" y="504" class="body">保留限制，回到事实、</text>
+  <text x="1120" y="526" class="body">判断或专业升级路径。</text>
+
+  <rect class="red" x="450" y="510" width="380" height="85" rx="7"/>
+  <text x="475" y="541" class="box-title">不可推出的结论</text>
+  <text x="475" y="567" class="body">小验证只回答卡上的问题，不证明长期因果、全局安全或最终批准。</text>
+
+  <rect x="55" y="650" width="1285" height="42" rx="7" fill="#ffffff" stroke="#d9e4e3" stroke-width="2"/>
+  <text x="80" y="677" class="small">验证结束后最重要的动作是回写：它改变了哪一条证据、哪一项判断或哪个选项，以及哪些限制仍然成立。</text>
+</svg>

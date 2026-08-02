@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760" role="img" aria-labelledby="title desc">
+  <title id="title">用最小补证处理冲突和缺口</title>
+  <desc id="desc">两条不一致的证据先进入冲突清单，检查对象、日期、口径和来源权威性。然后选择能区分差异的最小补证；结果要么更新台账，要么保留限制并升级给有权限的 owner。</desc>
+  <style>
+    .bg { fill: #fbfcfc; }
+    .blue { fill: #eff7fd; stroke: #2f78b7; stroke-width: 2; }
+    .green { fill: #edf8f1; stroke: #397b60; stroke-width: 2; }
+    .amber { fill: #fff6df; stroke: #a8781b; stroke-width: 2; }
+    .red { fill: #fff0ed; stroke: #bf624e; stroke-width: 3; }
+    .purple { fill: #f4f0fa; stroke: #78658e; stroke-width: 2; }
+    .heading { font: 600 26px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .eyebrow { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: 1px; fill: #587077; }
+    .box-title { font: 600 16px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .body { font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .small { font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .line { fill: none; stroke: #4f676d; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 Z" fill="#4f676d"/></marker></defs>
+  <rect class="bg" width="1400" height="760" rx="12"/>
+  <text x="45" y="43" class="eyebrow">02 ESTABLISH THE FACTS / CONFLICT AND ESCALATION</text>
+  <text x="45" y="78" class="heading">冲突需要被定位、补证或升级，不应被平滑掉</text>
+  <text x="45" y="105" class="body">两条说法不一致不一定是谁错，可能是对象、期间、口径或权限不同。先留下差异，再选择最小的区分动作。</text>
+
+  <rect class="blue" x="80" y="180" width="250" height="120" rx="7"/>
+  <text x="105" y="212" class="box-title">证据 E-01</text>
+  <text x="105" y="240" class="body">案例 A：平台转化增长</text>
+  <text x="105" y="262" class="body">案例 B：证照仍在有效期</text>
+
+  <rect class="green" x="80" y="420" width="250" height="120" rx="7"/>
+  <text x="105" y="452" class="box-title">证据 E-02</text>
+  <text x="105" y="480" class="body">案例 A：财务成本上升</text>
+  <text x="105" y="502" class="body">案例 B：登记指向另一主体</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M330 240 H395 V322 H465"/>
+  <path class="line" marker-end="url(#arrow)" d="M330 480 H395 V365 H465"/>
+  <rect class="red" x="465" y="255" width="295" height="175" rx="8"/>
+  <text x="490" y="290" class="box-title">冲突与补证清单</text>
+  <text x="490" y="319" class="body">命题、证据 ID、影响与状态</text>
+  <text x="490" y="342" class="body">对象 / 日期 / 口径 / 权威性差异</text>
+  <text x="490" y="365" class="body">候选解释与负责 owner</text>
+  <text x="490" y="398" class="small">不删除任何一边的证据。</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M760 342 H820"/>
+  <rect class="amber" x="820" y="255" width="265" height="175" rx="7"/>
+  <text x="845" y="290" class="box-title">最小区分动作</text>
+  <text x="845" y="319" class="body">确认字段定义、要求带主体名的</text>
+  <text x="845" y="342" class="body">最新材料，或核对一个时间窗口。</text>
+  <text x="845" y="375" class="small">动作要能改变当前判断，而非泛泛“再查”。</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M1085 300 H1130 V220 H1190"/>
+  <path class="line" marker-end="url(#arrow)" d="M1085 385 H1130 V505 H1190"/>
+  <rect class="green" x="1190" y="165" width="150" height="110" rx="7"/>
+  <text x="1210" y="197" class="box-title">证据已区分</text>
+  <text x="1210" y="223" class="small">更新台账状态、</text>
+  <text x="1210" y="244" class="small">限制和主张。</text>
+  <rect class="purple" x="1190" y="450" width="150" height="110" rx="7"/>
+  <text x="1210" y="482" class="box-title">仍无法确认</text>
+  <text x="1210" y="508" class="small">保留限制，升级给</text>
+  <text x="1210" y="529" class="small">有权限的 owner。</text>
+
+  <rect x="80" y="650" width="1260" height="42" rx="7" fill="#ffffff" stroke="#d9e4e3" stroke-width="2"/>
+  <text x="105" y="677" class="small">“综合一下”不是冲突处理。高质量的结果让 reviewer 能看见冲突、证据、采取的最小动作和剩余风险。</text>
+</svg>
