@@ -205,15 +205,17 @@ AI 或 Agent 可以是执行者、研究协作者、验证协作者或只读检�
 
 参与者组合可以灵活变化。不能变化的是：关键事实有 owner，决定有承受后果的人，权限有可审计边界，完成结果能被下一位独立复核。
 
-## 遇到什么问题，选择什么 skill
+## Skill 接入点：让协作从共同 artifact 开始，而不是从分工表开始
 
-| 当前卡点 | 先做什么 | 适合的 skill | 在这里留下的 artifact | 不要把它当成什么 |
-| --- | --- | --- | --- | --- |
-| 多个角色对目标、非目标、状态词或责任说法不同 | 把分歧变成可决定问题；稳定后回写 glossary、决定或 spec | [grill-with-docs](../skills/engineering/grill-with-docs/SKILL.md) | 有 owner 的术语、决定和未决问题，而不是会议印象 | 让 AI 在没有 owner 的情况下替组织裁决 |
-| 已有足够澄清的输入，需要形成每个角色可共同引用的行为与边界 | 综合已确认事实、行为、非目标、接口与验证线索为 spec | [to-spec](../skills/engineering/to-spec/SKILL.md) | 可被任务包、验证、评审和协作约定引用的 spec | 把聊天、原始反馈或互相冲突的草稿直接正式化 |
-| 协作约定已经稳定，但不知道怎样让多人领取实际工作 | 按垂直行为和真实 blocker 拆包，指定 owner、交接和 frontier | [to-tickets](../skills/engineering/to-tickets/SKILL.md) | 具备 blocker、验收和交接的独立工作包 | 按前端、后端、测试或人员职位横向分工 |
-| 执行中发现共同规则、权限或接口尚未决定 | 暂停竞争写入，回到对应 artifact owner 解决决定 | 回到 1.2 - 2.3 或 4.4 | 更新后的 glossary、spec、模块形状或失败回流记录 | 让两个 agent 的不同答案代替决定 |
-| 只需要一个工作包换人 / 换上下文 | 先完成回写，再压缩当前状态并脱敏 | 回到 3.2 的 handoff | 临时交接文档，指向长期事实源 | 用 handoff 代替整个变更的协作约定 |
+协作命令的入口是“哪些人或 agent 将消费同一份事实、承诺和完成记录”，不是“现在有多少执行者”。先稳住共同输入，再拆分；只有短暂换手才使用 handoff。
+
+| 你现在看到的信号 | 调用前给 AI 什么 | **直接调用的 Skill / Slash Command** | 为什么此刻用它 | 结果回写与下一步 | 不把它当成什么 |
+| --- | --- | --- | --- | --- | --- |
+| 多个角色对目标、非目标、状态词或责任说法不同 | 冲突的说法、真实例子、当前 glossary / spec、受影响 artifact 和 decision owner | <mark>**[`/grill-with-docs`](../skills/engineering/grill-with-docs/SKILL.md)**</mark> | 分工前缺的是共同决定；它把“大家应该已对齐”拆成可由 owner 接受、拒绝或补证的问题 | 有 owner 的术语、决定和未决问题；稳定后综合为 spec | 让 AI 在没有 owner 的情况下替组织裁决 |
+| 已有足够澄清的输入，需要形成每个角色可共同引用的行为与边界 | 已确认事实、行为、非目标、模块 / interface、验证线索、glossary 和 ADR | <mark>**[`/to-spec`](../skills/engineering/to-spec/SKILL.md)**</mark> | 当前共识已可综合；spec 让任务包、验证、评审和协作约定引用同一份承诺 | 可被协作 artifact 共同引用的 spec；再进入 `/to-tickets` | 把聊天、原始反馈或互相冲突的草稿直接正式化 |
+| 协作约定已经稳定，但不知道怎样让多人领取实际工作 | spec、行为、真实 blocker、写入范围、owner、交接与每包验收条件 | <mark>**[`/to-tickets`](../skills/engineering/to-tickets/SKILL.md)**</mark> | 它把协作约定落实为有 blocker 的垂直工作包，让并行只发生在真正独立的 frontier | 具备 blocker、验收和交接的 tickets；每位执行者从同一权威输入领取 | 按前端、后端、测试或人员职位横向分工 |
+| 执行中发现共同规则、权限或 interface 尚未决定 | 冲突的任务包、最小反例、共享 artifact、相关 owner 和当前模块 / spec | 缺共同决定时输入 <mark>**[`/grill-with-docs`](../skills/engineering/grill-with-docs/SKILL.md)**</mark>；缺模块形状时输入 <mark>**[`/codebase-design`](../skills/engineering/codebase-design/SKILL.md)**</mark> | 两个 agent 的不同输出不是决策机制；先让正确的 owner 修复共享输入 | 更新后的 glossary、spec、模块形状或 blocker；之后重新拆包 / 领取 | 让两个 agent 的不同答案代替决定 |
+| 只需要一个工作包换人、换 agent 或换上下文，且长期事实已经回写 | 权威 artifact 引用、当前状态、未解风险、下一步和脱敏要求 | <mark>**[`/handoff <下一轮要继续的工作>`](../skills/productivity/handoff/SKILL.md)**</mark> | handoff 跨的是上下文窗口，不是协作协议；它让新参与者从同一事实源继续 | OS 临时目录中的交接文档，指向长期 artifact；新 session 重新读取这些来源 | 用 handoff 代替整个变更的协作约定 |
 
 ## 质量门：什么时候可以让多个参与者可靠地开始
 
@@ -467,15 +469,17 @@ AI 或 Agent 可以是执行者、研究协作者、验证协作者或只读检�
 
 AI 可以把大量差异和记录带到人面前，却不能把“没有发现矛盾”升级成“组织已经接受兼容性”。尤其在权限、身份、风险和外部动作上，沉默不是批准。
 
-## 遇到什么问题，选择什么 skill
+## Skill 接入点：先区分文本冲突、语义冲突和组合失败
 
-| 当前卡点 | 先做什么 | 适合的 skill | 在这里留下的 artifact | 不要把它当成什么 |
-| --- | --- | --- | --- | --- |
-| 需要换人、换 Agent 或换上下文，但长期事实已经回写 | 压缩当前任务状态、风险和下一步，只引用权威 artifact，并脱敏 | [handoff](../skills/productivity/handoff/SKILL.md) | 操作系统临时目录中的短交接文档 | 永久 spec、决定库、PR 描述或敏感内容副本 |
-| 已在 Git merge / rebase 中出现明确文本冲突，且共同意图已经稳定 | 读取两侧变更的主要来源和原始目的，尽量保留兼容意图，解决后跑项目检查 | [resolving-merge-conflicts](../skills/engineering/resolving-merge-conflicts/SKILL.md) | 基于来源解决的 merge / rebase 和验证结果 | 让 AI 在不理解需求时猜一种新行为，或替代语义 owner |
-| 两条工作线对同一行为、术语、权限或非目标理解不同 | 停止相关合并，先把已确认输入和冲突反例整理为可执行 spec / 决定 | 回到 [to-spec](../skills/engineering/to-spec/SKILL.md)、1.2 - 2.2 | 更新后的 spec、glossary、模块形状或决定 | 用文本冲突解决工具替代产品、领域或安全判断 |
-| 组合后出现真实 red，尚不清楚是实现、定义、设计还是验证问题 | 保全最小组合反例，区分观察事实和原因假设，再选择回流面 | [diagnosing-bugs](../skills/engineering/diagnosing-bugs/SKILL.md) | 失败回流记录、最小重放和新的验证证据 | 删除组合测试、把 red 归咎于“集成环境”而不调查 |
-| 已经合入，需要判断是否满足规格和工程标准 | 以固定 diff、承诺-证据和残余风险进行独立评审 | 回到 4.3 的 code-review | 合入评审包和继续 / 退回结论 | 因为“大家都看过”而省略正式评审 |
+汇合时最常见的误判是把所有不一致都交给 Git。只有共同意图已经稳定的文本冲突才应进入 merge / rebase 解决；语义冲突要回到 owner，组合 red 要先建立诊断回路。
+
+| 你现在看到的信号 | 调用前给 AI 什么 | **直接调用的 Skill / Slash Command** | 为什么此刻用它 | 结果回写与下一步 | 不把它当成什么 |
+| --- | --- | --- | --- | --- | --- |
+| 需要换人、换 agent 或换上下文，但长期事实已经回写 | 权威 artifact 引用、当前任务状态、风险、下一步和脱敏要求 | <mark>**[`/handoff <下一轮要继续的工作>`](../skills/productivity/handoff/SKILL.md)**</mark> | 它将当前对话压缩为临时入口，使新 session 不必依赖某个人的记忆 | OS 临时目录中的短交接文档；新参与者重新读取 spec、完成记录和集成收据 | 永久 spec、决定库、PR 描述或敏感内容副本 |
+| 已在 Git merge / rebase 中出现明确文本冲突，且共同意图已经稳定 | 冲突文件、两侧提交、对应 ticket / spec、原始目的和项目检查入口 | <mark>**[`/resolving-merge-conflicts`](../skills/engineering/resolving-merge-conflicts/SKILL.md)**</mark> | 它先找双方的主要来源和意图，再尽量保留兼容行为并运行项目检查 | 基于来源解决的 merge / rebase、验证结果与更新后的集成收据 | 让 AI 在不理解需求时猜一种新行为，或替代语义 owner |
+| 两条工作线对同一行为、术语、权限或非目标理解不同 | 冲突反例、当前 spec / glossary、完成记录、相关 owner 与受影响工作包 | 先输入 <mark>**[`/grill-with-docs`](../skills/engineering/grill-with-docs/SKILL.md)**</mark>；共识稳定后再输入 <mark>**[`/to-spec`](../skills/engineering/to-spec/SKILL.md)**</mark> | 这是语义冲突，Git 无法解决；先恢复共同承诺，再让所有工作线引用同一版本 | 更新后的 spec、glossary、模块形状或决定；重新运行联合验证 | 用文本冲突解决工具替代产品、领域或安全判断 |
+| 组合后出现真实 red，尚不清楚是实现、定义、设计还是验证问题 | 最小组合反例、fixed point、组合 trace、相关 diff、当前 spec 和影响范围 | <mark>**[`/diagnosing-bugs`](../skills/engineering/diagnosing-bugs/SKILL.md)**</mark> | 当前需要先区分观察事实与原因假设，并建立紧的组合反馈回路 | 失败回流记录、最小重放和新的验证证据；按结果回到正确 artifact | 删除组合测试、把 red 归咎于“集成环境”而不调查 |
+| 已经合入，需要判断是否满足规格和工程标准 | 固定比较基线、非空 diff、来源 spec、承诺-证据表、标准与残余风险 | <mark>**[`/code-review <fixed-point>`](../skills/engineering/code-review/SKILL.md)**</mark> | “大家都看过”不能代替独立的 standards 与 spec 评审；固定范围让结论可复核 | 合入评审包和继续 / 退回结论；再由交付 owner 决定暴露范围 | 因为“大家都看过”而省略正式评审 |
 
 ## 质量门：什么时候一项汇合真的可交接
 

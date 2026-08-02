@@ -42,7 +42,7 @@
 
 ## 从当前问题进入 / Start With Your Current Work
 
-可以按定义、设计、构建、验证、交付与演进的顺序完整阅读，也可以从手头最真实的卡点进入。每章会指出应留下什么 artifact、何时选择哪条 skill、如何回到上游或交给下游。
+可以按定义、设计、构建、验证、交付与演进的顺序完整阅读，也可以从手头最真实的卡点进入。每章会指出应留下什么 artifact、何时输入哪条命令、为什么此刻适合它、如何回到上游或交给下游。
 
 | 你现在遇到的问题 | 从这里开始 | 读完带走什么 |
 | --- | --- | --- |
@@ -55,6 +55,37 @@
 
 全书由两条贯穿案例把方法落到具体结果：蓝色案例是项目访问申请与审批的传统 Web 应用；绿色案例是合作方背景调研 Agent，重点处理复杂资料收集、身份不确定性和人工批准。它们不是限定读者行业的模板，而是让同一套方法在传统程序和 agentic workflow 中都可见。
 
+## 从问题想到命令 / Commands From Symptoms
+
+不需要背完 skill 目录。先按自己看见的症状选一个入口；命令的结果必须写回现有的 `CONTEXT.md`、spec、ticket、测试、评审包或交接 artifact，不能只留在聊天里。
+
+> [!IMPORTANT]
+> **<mark>高亮粗体的 `/...` 命令牌</mark> 是本仓库可直接调用的 Skill / slash command。** 先读同一行的触发症状和“调用前给 AI 什么”，再输入命令；命令名称本身不是一条脱离 artifact 的建议。
+
+| 你现在能说清的症状 | **直接调用的 Skill / Slash Command** | 为什么是它 | 产出接到哪里 |
+| --- | --- | --- | --- |
+| 第一次在这个代码库使用工程 flow，尚未配置 issue tracker、triage 标签或领域文档位置 | <mark>**[`/setup-matt-pocock-skills`](../skills/engineering/setup-matt-pocock-skills/SKILL.md)**</mark> | 这是一次性仓库配置；后续 `/to-spec`、`/to-tickets`、`/triage`、`/wayfinder` 与 `/code-review` 才知道该读写哪里 | 仓库的 agent 配置与 `docs/agents/`；配置完成后从 `/ask-matt` 或已知症状的直接命令进入 |
+| 还说不清问题属于定义、设计、bug、计划还是评审 | <mark>**[`/ask-matt`](../skills/engineering/ask-matt/SKILL.md)**</mark> | 它是 router，帮助给当前问题命名并选 flow | 它指出的下一条 skill；不是每个任务的必经入口 |
+| 有代码库，但目标、边界或关键取舍尚未共同确认 | <mark>**[`/grill-with-docs`](../skills/engineering/grill-with-docs/SKILL.md)**</mark> | 用一次一个决定的面试把分歧变成 glossary、ADR 或可继续的问题 | `CONTEXT.md`、ADR、变更工作卡，然后是 spec |
+| 没有可维护的代码库，只需要把一个计划或设计想清 | <mark>**[`/grill-me`](../skills/productivity/grill-me/SKILL.md)**</mark> | 同样的面试协议，但不假设 repo 或长期文档 | 已确认决定，之后视需要进入研究、原型或工程工作区 |
+| 关键答案应该来自官方文档、源代码、规格或一手系统资料 | <mark>**[`/research`](../skills/engineering/research/SKILL.md)**</mark> | 后台 agent 只查拥有答案的来源，并留下带引用的笔记 | 事实底稿、变更工作卡或 spec |
+| 状态、交互、业务逻辑或 UI 靠讨论无法决定 | <mark>**[`/prototype`](../skills/engineering/prototype/SKILL.md)**</mark> | 用一个可观察的最小程序回答一个具体问题 | 原型结论回写到定义、行为或模块设计 |
+| 这是一项巨大、目标可见但路线还看不清的工程 | <mark>**[`/wayfinder`](../skills/engineering/wayfinder/SKILL.md)**</mark> | 先清掉阻塞路线的决定，形成可推进的 decision map | 稳定后进入 `/to-spec`，而不是直接编码 |
+| 收到的是外部 bug 报告或功能请求，信息不完整 | <mark>**[`/triage <issue-or-PR>`](../skills/engineering/triage/SKILL.md)**</mark> | 先验证、分类和补齐事实，形成 agent-ready issue | 确认后的 issue，随后由 `/implement` 接手 |
+| 已出现真实 bug、回归、偶发错误或性能退化 | <mark>**[`/diagnosing-bugs`](../skills/engineering/diagnosing-bugs/SKILL.md)**</mark> | 先建立会 red 的紧反馈回路，再验证假设 | 最小复现、失败回流记录和回归证据 |
+| 当前对话已有稳定结论，需要多人、多 session 或 tracker 消费 | <mark>**[`/to-spec`](../skills/engineering/to-spec/SKILL.md)**</mark> | 不重开访谈，把已经达成的共识整理为可实现规格 | spec；多 session 工作再进入 `/to-tickets` |
+| spec 已稳定，需要可独立领取、带 blocker 的工作 | <mark>**[`/to-tickets`](../skills/engineering/to-tickets/SKILL.md)**</mark> | 把计划拆成可验证的垂直切片，而非按技术层分工 | tickets；每张由 `/implement` 在新上下文中处理 |
+| 手里已有 agent-ready ticket，准备实现一个完整工作包 | <mark>**[`/implement`](../skills/engineering/implement/SKILL.md)**</mark> | 它以 `/tdd` 驱动小步实现，并在收尾调用 `/code-review` | 可审查 diff、验证记录和提交 |
+| 只需为一个具体行为建立 red -> green 回路 | <mark>**[`/tdd`](../skills/engineering/tdd/SKILL.md)**</mark> | 它先建立独立反馈，不让实现先于证据 | 行为测试、最小实现和回归保护 |
+| 需要对固定 diff 做 standards 与 spec 两轴合入审查 | <mark>**[`/code-review <fixed-point>`](../skills/engineering/code-review/SKILL.md)**</mark> | 两条独立评审轴避免“测试绿了”或“看起来不错”成为结论 | 合入评审包与具名合入决定 |
+| 词义、状态或责任边界互相冲突 | <mark>**[`/domain-modeling`](../skills/engineering/domain-modeling/SKILL.md)**</mark> | 主动收紧共同语言，避免实现或测试各自理解业务 | `CONTEXT.md`、必要时 ADR 或更新的 spec |
+| 模块接口、seam、重复规则或测试切口有问题 | <mark>**[`/codebase-design`](../skills/engineering/codebase-design/SKILL.md)**</mark> | 用深模块词汇重新收拢复杂度，并找到真实测试表面 | 模块形状、接口、不变量与后续行为验证 |
+| 代码库重复出现维护摩擦，尚不确定最值得改哪里 | <mark>**[`/improve-codebase-architecture`](../skills/engineering/improve-codebase-architecture/SKILL.md)**</mark> | 扫描真实热点并提出有证据的改进候选 | 改进提案；必要时 `/wayfinder` 或 `/to-spec` |
+| 要换 agent、换 session 或临时中断，但长期事实已回写 | <mark>**[`/handoff <next-session-purpose>`](../skills/productivity/handoff/SKILL.md)**</mark> | 压缩当前对话，不复制权威 artifact | 临时交接文档；下一 session 重新引用权威来源 |
+| Git merge / rebase 已出现文本冲突，双方意图已清楚 | <mark>**[`/resolving-merge-conflicts`](../skills/engineering/resolving-merge-conflicts/SKILL.md)**</mark> | 从两侧来源和意图解决冲突，并运行项目检查 | 已验证的合并 / rebase；语义冲突则回到定义或 spec |
+
+命令形式假设已安装本仓库的 skill 插件。首次在一个新代码库使用依赖 tracker 的工程 flow 时，先运行一次 `/setup-matt-pocock-skills`；它不是每项工作都要重复的步骤。`/ask-matt` 的价值是处理“我还不知道该问什么”的时刻；一旦症状可命名，就直接输入上表对应命令。每个章节会把这个总表缩小为当前工作面真正需要的命令卡，并说明调用前应带上什么 artifact。
+
 ## 章节承诺 / Chapter Promise
 
 本手册不以抽象理论为中心。每个实战章节（practice chapter）从一个具体工程环节或问题开始，并让读者带走一项可落地的做法。章节至少会说明：
@@ -64,6 +95,8 @@
 - 可以怎样执行，以及何时选择哪条 skill；
 - 多人或多个智能体参与时，责任、审核和交接如何安排；
 - 怎样判断这次练习已经完成。
+
+每个单元会在首次推荐可直接调用的 skill 前写出一张命令卡：何时触发、调用前的 artifact、精确 slash command、为何此刻使用、产出回写位置和下一道质量门。工程专用 skill 不会被用成与当前问题无关的快捷键。
 
 “为什么这些方法有效”以及更深的系统理论，会放在章节尾部或进阶阅读中，而不会阻塞读者先解决眼前工作。
 
