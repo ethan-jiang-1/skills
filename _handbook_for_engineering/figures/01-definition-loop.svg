@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="780" viewBox="0 0 1400 780" role="img" aria-labelledby="title desc">
+  <title id="title">从模糊请求到共同问题的两条案例线</title>
+  <desc id="desc">传统 Web 应用和调研智能体都从模糊请求出发，经过一轮一问的澄清和事实查证，形成变更工作卡。只有目标、范围、责任、事实源和下一次确认都明确时，才能进入下一阶段；否则把缺失项写回工作卡并继续澄清。</desc>
+  <style>
+    .bg { fill: #fbfcfc; }
+    .lane-blue { fill: #eff7fd; stroke: #2f78b7; stroke-width: 2; }
+    .lane-green { fill: #edf8f1; stroke: #397b60; stroke-width: 2; }
+    .blue-box { fill: #ffffff; stroke: #2f78b7; stroke-width: 2; }
+    .green-box { fill: #ffffff; stroke: #397b60; stroke-width: 2; }
+    .neutral-box { fill: #fffdf7; stroke: #a8781b; stroke-width: 2; }
+    .gate-box { fill: #fff6df; stroke: #a8781b; stroke-width: 2; }
+    .unknown-box { fill: #fff0ed; stroke: #bf624e; stroke-width: 2; }
+    .heading { font: 600 26px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .eyebrow { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: 1px; fill: #587077; }
+    .lane-title { font: 700 17px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .box-title { font: 600 16px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .body { font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .small { font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .label { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #587077; }
+    .line { fill: none; stroke: #4f676d; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .return-line { fill: none; stroke: #bf624e; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#4f676d"/>
+    </marker>
+    <marker id="return-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#bf624e"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1400" height="780" rx="12"/>
+  <text x="45" y="43" class="eyebrow">01 DEFINE / TWO CASE LINES</text>
+  <text x="45" y="78" class="heading">先形成共同问题，再讨论怎样实现</text>
+  <text x="45" y="105" class="body">两类软件产物不同，但都必须先把目标、边界、事实、责任和未知项变成团队共同可见的变更工作卡。</text>
+
+  <rect class="lane-blue" x="40" y="135" width="1320" height="245" rx="9"/>
+  <rect x="40" y="135" width="9" height="245" rx="4" fill="#2f78b7"/>
+  <text x="70" y="169" class="lane-title">案例 A（蓝色）: 项目访问申请与审批 / Traditional Web application</text>
+
+  <rect class="blue-box" x="70" y="205" width="225" height="105" rx="7"/>
+  <text x="91" y="235" class="box-title">原始请求</text>
+  <text x="91" y="262" class="body">“把群里的访问申请</text>
+  <text x="91" y="284" class="body">做成网页，审批快一点。”</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M295 257 H338"/>
+  <rect class="neutral-box" x="350" y="205" width="250" height="105" rx="7"/>
+  <text x="372" y="235" class="box-title">一轮一问 + 查事实</text>
+  <text x="372" y="262" class="body">查：既有权限政策、审核角色、</text>
+  <text x="372" y="284" class="body">日志要求和当前服务的边界</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M600 257 H648"/>
+  <rect class="blue-box" x="660" y="190" width="330" height="135" rx="7"/>
+  <text x="682" y="221" class="box-title">共同问题 + 变更工作卡</text>
+  <text x="682" y="247" class="body">问题：申请与审批不可追踪</text>
+  <text x="682" y="270" class="body">目标：让既有政策可被可靠地执行</text>
+  <text x="682" y="293" class="body">边界：本次不重新设计权限政策</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M990 257 H1028"/>
+  <rect class="gate-box" x="1040" y="190" width="260" height="135" rx="7"/>
+  <text x="1062" y="221" class="box-title">定义质量门</text>
+  <text x="1062" y="247" class="body">目标、非目标、责任是否清楚？</text>
+  <text x="1062" y="270" class="body">事实源与下一次确认是否可见？</text>
+  <text x="1062" y="301" class="small">通过：进入下一阶段的 spec / 设计</text>
+
+  <rect class="unknown-box" x="660" y="337" width="330" height="28" rx="5"/>
+  <text x="675" y="357" class="small">否：把缺失的决定或事实写回工作卡，安排下一轮确认</text>
+  <path class="return-line" marker-end="url(#return-arrow)" d="M1170 325 V351 H990"/>
+
+  <rect class="lane-green" x="40" y="410" width="1320" height="245" rx="9"/>
+  <rect x="40" y="410" width="9" height="245" rx="4" fill="#397b60"/>
+  <text x="70" y="444" class="lane-title">案例 B（绿色）: 合作方背景调研智能体 / Agentic workflow</text>
+
+  <rect class="green-box" x="70" y="480" width="225" height="105" rx="7"/>
+  <text x="91" y="510" class="box-title">原始请求</text>
+  <text x="91" y="537" class="body">“让 Agent 自动查完，</text>
+  <text x="91" y="559" class="body">告诉我能不能合作。”</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M295 532 H338"/>
+  <rect class="neutral-box" x="350" y="480" width="250" height="105" rx="7"/>
+  <text x="372" y="510" class="box-title">一轮一问 + 查事实</text>
+  <text x="372" y="537" class="body">查：人工流程、资料来源、</text>
+  <text x="372" y="559" class="body">身份匹配和人工审核边界</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M600 532 H648"/>
+  <rect class="green-box" x="660" y="465" width="330" height="135" rx="7"/>
+  <text x="682" y="496" class="box-title">共同问题 + 变更工作卡</text>
+  <text x="682" y="522" class="body">问题：审核前缺少可核验的证据</text>
+  <text x="682" y="545" class="body">目标：给出可追溯的调研建议</text>
+  <text x="682" y="568" class="body">边界：Agent 不自动批准合作</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M990 532 H1028"/>
+  <rect class="gate-box" x="1040" y="465" width="260" height="135" rx="7"/>
+  <text x="1062" y="496" class="box-title">定义质量门</text>
+  <text x="1062" y="522" class="body">目标、非目标、责任是否清楚？</text>
+  <text x="1062" y="545" class="body">事实源与下一次确认是否可见？</text>
+  <text x="1062" y="576" class="small">通过：进入下一阶段的 spec / 设计</text>
+
+  <rect class="unknown-box" x="660" y="612" width="330" height="28" rx="5"/>
+  <text x="675" y="632" class="small">否：把缺失的决定或事实写回工作卡，安排下一轮确认</text>
+  <path class="return-line" marker-end="url(#return-arrow)" d="M1170 600 V626 H990"/>
+
+  <rect x="45" y="695" width="1310" height="46" rx="7" fill="#ffffff" stroke="#d9e4e3" stroke-width="2"/>
+  <text x="70" y="724" class="box-title" style="font-size:15px">共同规则</text>
+  <text x="180" y="724" class="body">不能回答的内容要作为“未知项”保留；它不是可以被一句笼统方案悄悄抹平的空白。</text>
+</svg>
