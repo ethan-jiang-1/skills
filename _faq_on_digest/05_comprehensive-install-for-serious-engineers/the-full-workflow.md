@@ -1,60 +1,48 @@
-# 补充：完整工作流全景
+# 完整工程工作流全景
 
-装完这 20 个 skill 之后，你拥有的是这样一条流水线：
+> [FAQ 首页](../README.md) · [主回答](./answer.md) · [Skill Graph](../../_digest/patterns/skill-graph.md)
 
-```
-                    /setup-matt-pocock-skills（只跑一次）
-                              │
-              ┌───────────────┼───────────────┐
-              ▼               ▼               ▼
-         外部 bug/PR      新 idea          东西坏了
-              │               │               │
-              ▼               ▼               ▼
-          /triage        /grill-with-docs  /diagnosing-bugs
-         （分类验证）     （面试+建领域模型） （tight loop→修）
-              │               │               │
-              │       ┌───────┴───────┐       │
-              │       ▼               ▼       │
-              │   /to-spec         /handoff   │
-              │   （对话→spec）      /prototype │
-              │       │           （可选旁路）  │
-              │       ▼               │       │
-              │   /to-tickets         │       │
-              │   （拆垂直切片tickets）│       │
-              │       │               │       │
-              └───────┴───────────────┘       │
-                          │                   │
-                          ▼                   │
-                      /implement              │
-                 （TDD→code-review→commit）    │
-                          │                   │
-                          ▼                   ▼
-                    代码合入，循环结束
+下面这张文字地图表达的是“常见去向”，不是硬编码的流水线。每个箭头都应由当前任务、已确定的 artifact 和人的判断决定。
 
-   大型迷雾工作（一个 session 装不下）
-              │
-              ▼
-         /wayfinder（画决策地图，一次解决一个 ticket）
-              │
-              ▼
-         map 清晰 → hand off 回 /to-spec → 汇入主流程
+```text
+                         /setup-matt-pocock-skills
+                                （每个 repo 一次）
+                                         |
+                                         v
+  新想法 ──> /grill-with-docs ──> /to-spec ──> /to-tickets ──> /implement
+                |                                  |               |
+                |                                  |               +--> /tdd
+                |                                  |               +--> /code-review
+                |                                  |               +--> commit
+                |
+                +--> /handoff -> /prototype -> /handoff
+                      （只有问题需要可运行答案时）
+
+  外部 issue / PR ──> /triage ──> agent-ready brief ──> 合适的构建路径
+
+  难 bug ───────────> /diagnosing-bugs ─────────────> fix + regression test
+
+  迷雾中的大工作 ───> /wayfinder ──> 决策地图 ──> 路径清晰后 hand off
+
+  架构改进机会 ─────> /improve-codebase-architecture ──> 新想法入口
 ```
 
-## 三条路径
+## 主流程：从理解到实现
 
-1. **主路径（idea → ship）**：`grill-with-docs` → `to-spec` → `to-tickets` → `implement`。大部分新功能走这条路。
-2. **匝道 A（外部输入）**：`triage` → agent-ready ticket → `implement`。处理别人报的 bug 或 feature request。
-3. **匝道 B（紧急修复）**：`diagnosing-bugs` → tight loop → fix。修好之后如果根因是架构问题，hand off 给 `improve-codebase-architecture`。
+有代码库的新想法从 `/grill-with-docs` 开始：它不仅澄清目标，也通过 `/domain-modeling` 把稳定术语和关键决定写进 `CONTEXT.md` 与 ADR。需要可运行证据的问题可以暂时 hand off 到 `/prototype`；已经解决的事实再回到主线程，而不是携带整个实验过程。
 
-## 大型工作导航（wayfinder）
+当对话已经形成可执行的理解时，`/to-spec` 只综合已有信息，不重新面试。`/to-tickets` 再把工作拆成有阻塞关系的垂直切片。`/implement` 负责构建、反馈循环、审查和提交。
 
-绿场项目或大到装不下一个 session 的功能：先 `/wayfinder` 把工作画成一张 decision ticket 地图（一次一个 session 解决一个 ticket），map 清晰后 hand off 回主流程的 `/to-spec`。wayfinder 产的是 decisions 不是 deliverables——真正构建走主流程。
+## 两条入口匝道
 
-## 旁路和循环
+`/triage` 面对的是从外部到来的 issue 或 PR。它先验证、分类和补齐请求，而不是把未经证实的陈述直接交给实现流程。
 
-- **prototype 旁路**：主流程中碰到需要跑起来才能回答的问题，`/handoff` 出去 → `/prototype` → `/handoff` 回来。
-- **架构改进循环**：`improve-codebase-architecture` 扫描 → 产生 idea → 进入主流程的 `grill-with-docs`。形成"改进→面试→构建"的正反馈。
+`/diagnosing-bugs` 面对的是“东西已经坏了”。它以复现、最小化、假设和证据为主线；如果结论指向更深的设计问题，再把改进带回主流程，而不是把诊断过程伪装成 feature 规划。
 
-## 词汇层总在底下
+## 需要更大视野时
 
-`domain-modeling` 和 `codebase-design` 被多个 skill 内部调用——你不是直接输入它们，而是其他 skill（`grill-with-docs`、`improve-codebase-architecture`）在运行中驱动它们。它们维护的是所有 skill 共享的领域知识和设计词汇。
+`/wayfinder` 处理的是路线尚不清楚、一个 session 装不下的工作。它生成并逐个解决**决策 ticket**，不是直接把大项目拆成待写的代码。地图把路径弄清后，实际构建再转给 spec、tickets 或实现流程。
+
+`/improve-codebase-architecture` 是持续维护入口。它识别值得加深的模块边界，经过人的选择和澄清后，将真实的改进机会送回主流程。
+
+贯穿所有路径的是共享语言与 artifact 边界：前者降低沟通歧义，后者让下一次 session 可以从结论继续，而不是从回忆开始。

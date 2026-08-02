@@ -1,5 +1,7 @@
 # triage
 
+> [技能索引](../README.md) · [源码 SKILL.md](../../../skills/engineering/triage/SKILL.md)
+
 ## 一句话
 
 把外部来的 issue 和 PR 推进一个**状态机**——分类、验证、必要时面试——最终产出一个 agent 能直接拿起来干的 brief。

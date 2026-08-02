@@ -1,5 +1,7 @@
 # improve-codebase-architecture
 
+> [技能索引](../README.md) · [源码 SKILL.md](../../../skills/engineering/improve-codebase-architecture/SKILL.md)
+
 ## 一句话
 
 扫描代码库，找到 **deepening opportunities**（把浅模块变深模块的重构机会），生成可视化 HTML 报告，然后对用户选中的候选项进行设计面试。

@@ -1,5 +1,7 @@
 # grill-with-docs
 
+> [技能索引](../README.md) · [源码 SKILL.md](../../../skills/engineering/grill-with-docs/SKILL.md)
+
 ## 一句话
 
 和 `grill-me` 使用同一个面试引擎（`grilling`），但多了**状态化输出**——面试过程中持续更新 `CONTEXT.md`（领域 glossary）和 ADR（架构决策记录）。

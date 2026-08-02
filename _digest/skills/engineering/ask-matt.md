@@ -1,5 +1,7 @@
 # ask-matt
 
+> [技能索引](../README.md) · [源码 SKILL.md](../../../skills/engineering/ask-matt/SKILL.md)
+
 ## 一句话
 
 整个 skill 体系的**路由表**——你不知道该用哪个 skill 的时候，输入 `/ask-matt`，它会根据你的情况告诉你该走哪条路。
@@ -23,7 +25,7 @@
 
 **大型迷雾工作（greenfield / 大功能，一个 session 装不下）：**
 - → `/wayfinder` — 把工作画成 decision ticket 的地图，一次解决一个。这是体系里认知负荷最高的 flow。map 清晰后 hand off 回主流程的 `/to-spec`（→ `/to-tickets` → `/implement`）。和 `/grill-with-docs`（单 session 的 idea）对照：wayfinder 产的是 decisions 不是 deliverables。
-- （上游 ask-matt 把 wayfinder 归在匝道里——和 `/triage`、`/diagnosing-bugs` 并列，作为"产生工作、随后并入主流程"的起点。这里单独成节是因为它是这一批同步里最新、最独特的东西，但定位上它就是主流程的一个入口。）
+- 它与 `/triage`、`/diagnosing-bugs` 一样属于 on-ramp：先把不同形态的未知转成主流程可消费的工作，再在合适位置汇入。
 
 **匝道（外部输入 → 主流程）：**
 - 积压的 bug/request → `/triage` → agent-ready tickets → `/implement`
@@ -61,7 +63,7 @@
 `ask-matt` 解决的是 **cognitive load 问题**。当 user-invoked skill 多到记不住时，你需要一个 router——你只需要记住 `/ask-matt` 一个名字，它能告诉你去哪。
 
 这是 `writing-great-skills` 中描述的 router pattern 的典范实现：
-- user-invoked（零 context load）
+- user-invoked（description 不常驻模型索引）
 - 列出所有其他 user-invoked skill
 - 不是简单的列表——而是编排成**流（flow）**，描述了 skill 之间的关系和先后顺序
 

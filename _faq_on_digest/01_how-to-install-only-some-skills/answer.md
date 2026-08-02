@@ -1,15 +1,32 @@
-# A
+# 可以只装一部分 skill 吗？
 
-**三种方式：Claude Code 插件（整包）、installer 勾选、手动拷目录。**
+> [FAQ 首页](../README.md) · [问题原文](./question.md) · [安装与分发](../../_digest/system/installation.md)
 
-因为"安装"就是往正确位置放一个含 `SKILL.md` 的目录。Claude Code 不关心目录是 symlink、是拷的、还是插件装的。
+## 直接回答
 
-- **Claude Code 插件（整包）**：`claude plugins install mattpocock-skills`——装全部 22 个 promoted skill，订阅式、自动更新。**不能只装部分**——它是整包。
-- **installer 勾选**：`npx skills@latest add mattpocock/skills`，弹出选择器勾选你要的（Codex 和其他 agent 用这条；**Claude Code 用户想只装部分也可以用这条**）。
-- **手动**：`cp -r skills/engineering/tdd ~/.claude/skills/tdd`，或者建 symlink。
+可以。想选择单个 skill、保留可编辑副本，或在非 Claude Code harness 中使用时，走 `npx skills@latest add mattpocock/skills`；安装器让你选择 skill 和目标 agent。Claude Code plugin 则是托管的整包订阅，发布当前全部 promoted skill，不能从中挑选一部分。
 
-**想只装部分** → 用 npx 勾选或手动拷（插件路径做不到部分安装）。大部分 skill 是独立的，拷走就能用。少数有依赖关系（详见 `dependencies.md`）。非 promoted bucket 里的 skill 也能用，手动拷过去就行（详见 `non-promoted.md`）。
+不要在同一个 Claude Code harness 里同时安装 plugin 和同名的 `npx skills` 副本，否则同一个 skill 会出现两次。
 
-**⚠️ 别插件和 npx 两条都装**——会得到每个 skill 两遍。二选一：要么订阅整包（插件），要么编辑式（npx/manual）。
+| 你的目标 | 选择 | 你得到什么 |
+| --- | --- | --- |
+| 用 Claude Code，并想持续跟随完整上游集合 | `claude plugins install mattpocock-skills` | 由 plugin 托管的完整 promoted 集合 |
+| 只要部分 skill，或想修改它们 | `npx skills@latest add mattpocock/skills` | 项目里的普通、可编辑文件 |
+| 维护这个仓库的 checkout | [`scripts/link-skills.sh`](../../scripts/link-skills.sh) | 仅供维护者的本地 symlink 层 |
 
-建议按需安装：先装 `ask-matt`（路由表），再按你想走的流程逐步加。
+## 选择时不要只看名字
+
+先选你要进入的**工作流入口**，再把它会调用的可复用 skill 一起装上。比如 `/implement` 会使用 `/tdd` 和 `/code-review`；`/grill-with-docs` 会使用 `/grilling` 与 `/domain-modeling`。只装入口而遗漏这些协议，流程会在中途失去所需能力。
+
+工程流程还分为“安装”和“项目初始化”两层。使用 `triage`、`to-spec` 或 `to-tickets` 前，项目需要先运行一次 `/setup-matt-pocock-skills`，让它知道 issue tracker、标签与文档位置。详细关系见 [选择性安装时，哪些关系必须一起考虑？](./dependencies.md)。
+
+## 非 promoted skill 怎么办
+
+`engineering/` 与 `productivity/` 是这个仓库承诺发布和维护的 promoted 集合。其他 bucket 中的目录即使在文件系统层面可被某个 harness 使用，也不等于它属于 plugin 的支持承诺。先看 [不在 promoted 集合的 skill 能装吗？](./non-promoted.md)，再决定是否把它作为本地实验。
+
+## 继续阅读
+
+- [选择性安装时，哪些关系必须一起考虑？](./dependencies.md)
+- [应该复制还是 symlink？](./symlink-vs-copy.md)
+- [正确安装方式：先选分发方式](../04_the-correct-way-to-install/answer.md)
+- [根目录安装说明](../../README.md)

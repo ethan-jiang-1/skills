@@ -1,5 +1,7 @@
 # prototype
 
+> [技能索引](../README.md) · [源码 SKILL.md](../../../skills/engineering/prototype/SKILL.md)
+
 ## 一句话
 
 构建**一次性代码**来回答一个设计问题——要么是"这个状态机/logic 感觉对不对"（终端交互），要么是"UI 应该长什么样"（多变体切换）。
@@ -31,7 +33,7 @@
 - 无持久化（除非问题本身涉及数据库）
 - 不写测试、不做错误处理（只做到能跑）
 - 每次操作后输出完整状态
-- **Capture it when done**——把验证后的决策 fold 进真正的代码（进 main），但原型本体（含落选变体、switcher、TUI shell）**提交到 throwaway branch 作为 primary source**，在实现 ticket 上留一个指向该 branch 的 context 指针。main 只保留验证过的决策。旧版是"用完即删"，现在是"决策进 main，原型归档"。
+- **Capture it when done**——把验证后的决策 fold 进真正的代码（进 main），但原型本体（含落选变体、switcher、TUI shell）**提交到 throwaway branch 作为 primary source**，在实现 ticket 上留一个指向该 branch 的 context 指针。main 只保留验证过的决策。
 
 ## 设计意图
 
@@ -40,7 +42,7 @@
 关键设计选择：
 - **"throwaway from day one"**——不是"先写一个 V1 再慢慢改"。这个心理设定很重要：不能把 prototype 代码当产品代码维护。
 - **纯逻辑模块可提升**——TUI shell 归档，但被 TUI 驱动的纯逻辑模块可以原封不动进入生产。这是 "clean core, throwaway shell" 模式。
-- **归档为 primary source 是新的默认**——原型不再被扔进垃圾桶，而是作为决策的证据存档（throwaway branch + context pointer）。落选变体为什么落选、switcher 怎么权衡的——这些是未来考古者能读到的设计理由。
+- **归档为 primary source**——原型作为决策证据存入 throwaway branch，并由 context pointer 连接回实现工作。落选变体为什么落选、switcher 怎样支持比较，都保留在证据中。
 - **先判断问题类型**——"getting this wrong wastes the whole prototype"。为逻辑问题建 UI prototype 或反过来，都会完全浪费。
 
 ## 依赖关系
@@ -53,5 +55,5 @@
 
 1. **"throwaway from day one" 是一种心理安全机制**。明确标注"这是一次性的"消除了"但我们已经花了时间写这个，不能扔"的沉没成本谬误。
 2. **LOGIC.md 的 "pure core, throwaway shell" 是巧妙的分层**：不是整个 prototype 都扔掉——纯逻辑部分（最需要验证的部分）可以存活。TUI 只是验证的载体。
-3. **"capture it when done" 把 prototype 从一次性玩具变成了决策审计线索**。旧版"答案是最值得保留的东西"——新版"答案进 main，原型连同落选变体归档"。这让未来的读者能重建当时为什么这么决定。
+3. **"capture it when done" 把 prototype 变成决策审计线索**。验证后的答案进入 main，原型连同落选变体归档，让未来的读者能重建当时为什么这样决定。
 4. **UI.md 要求变体"结构上不同"——不是样式不同**。三个颜色不同的按钮网格不算 prototype。结构差异意味着不同的信息架构、不同的交互流、不同的组件树。

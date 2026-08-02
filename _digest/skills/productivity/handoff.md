@@ -1,5 +1,7 @@
 # handoff
 
+> [技能索引](../README.md) · [源码 SKILL.md](../../../skills/productivity/handoff/SKILL.md)
+
 ## 一句话
 
 把当前对话压缩成一份交接文档，让另一个 agent 可以无缝接手继续工作。

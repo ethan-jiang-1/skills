@@ -21,16 +21,16 @@
 
 每个 skill 的设计起点都是这个选择。而这个体系给出的答案是：**默认 user-invoked，只有模型真的需要自主触达时才 model-invoked。**
 
-这导致了 thin-wrapper 模式的产生——同一个逻辑需要一个 user-invoked 入口（零 context load）和一个 model-invoked 引擎（可被其他 skill 复用）。
+这为 thin-wrapper 模式创造了适用场景——共享逻辑保留在可被其他 skill 触发的 model-invoked 引擎中，user-invoked wrapper 则提供一个不新增模型可见 description 的人类入口。
 
 ## 信息层级：Progressive Disclosure
 
-不是所有内容都应该在 `SKILL.md` 里。内容越往下推，越不占 context——但越难被触达。这个张力是每个 skill 内容组织的核心：
+不是所有内容都应该在 `SKILL.md` 里。内容越往下推，主路径越清楚，也越少加载无关 context；代价是材料更难被及时触达。这个张力是每个 skill 内容组织的核心：
 
 ```
-SKILL.md body (总是加载)
-  └── 指向 disclosed reference (按需加载)
-       └── 指向外部 reference (按需加载，不属于任何 skill)
+SKILL.md body (skill 被调用时加载)
+  └── disclosed reference (同 skill，按需加载)
+       └── external reference (skill 系统外，按需加载)
 ```
 
 推多少、推什么——这是写 skill 时最难的判断。
@@ -71,9 +71,15 @@ README 的 "Why These Skills Exist" 给出了这个体系被建造的四个动�
 3. **The code doesn't work**（代码坏了）→ `tdd` / `diagnosing-bugs`：先写会失败的测试、建 tight feedback loop
 4. **We built a ball of mud**（一坨泥球）→ `improve-codebase-architecture`：扫描并深化浅模块（`codebase-design` 提供"深模块"这套词汇）
 
-## Bucket 成熟度模型
+## Bucket：领域、推广与生命周期
 
-仓库把 skill 放在六个 bucket（engineering / productivity / misc / personal / in-progress / deprecated），只有前两个 promoted。这本身是一个**成熟度设计**：skill 从 in-progress（草稿）毕业到 engineering/productivity（promoted），或退到 deprecated——不是所有 skill 都该被推广，promoted 是质量担保的边界。
+仓库的六个 bucket 不是一条单轴成熟度阶梯，而是同时表达三件事：
+
+- **工作领域**：`engineering` 与 `productivity`
+- **推广范围**：promoted、`misc`、`personal`
+- **生命周期**：`in-progress` 与 `deprecated`
+
+`engineering` 和 `productivity` 都是 promoted，不存在谁比谁更成熟。一个 skill 从 `in-progress` 进入其中之一，才同时发生“生命周期毕业”和“归入工作领域”。promoted 是发布与质量承诺的边界，不代表其他目录中的 skill 在技术上不可运行。
 
 ## Dependency 表达：Prose over Paths
 
@@ -81,7 +87,7 @@ README 的 "Why These Skills Exist" 给出了这个体系被建造的四个动�
 
 > "Dependencies are expressed as `/skill`-style prose invocation, not deep `../other-skill/FILE.md` cross-references."
 
-这意味着 skill 之间的依赖是**符号引用**（名字），不是**物理引用**（文件路径）。好处是：skill 可以被重命名、移动、或替换，只要 `/skill-name` 不变，其他 skill 不知道也不关心。
+这意味着 skill 之间的依赖是**符号引用**（调用名），不是**物理引用**（文件路径）。实现可以移动目录或重组辅助文件，只要 `/skill-name` 这个调用契约不变，调用方就不需要知道物理布局。
 
 ## 关键洞察
 

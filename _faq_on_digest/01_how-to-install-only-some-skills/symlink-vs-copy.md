@@ -1,13 +1,15 @@
-# 补充：symlink vs cp
+# 应该复制还是 symlink？
 
-日常使用没区别。Claude Code 不区分 symlink 和真实目录。
+> [FAQ 首页](../README.md) · [主回答](./answer.md) · [安装与分发](../../_digest/system/installation.md)
 
-| | symlink | cp |
-|---|---|---|
-| **更新** | `git pull` 自动更新 | 需手动重新复制 |
-| **独立性** | 原 repo 删了就断了 | 原 repo 删了也不影响 |
-| **可修改** | 改的是原 repo 的文件 | 可以独立修改，不影响原 repo |
-| **installer 用的** | 是 | — |
+对一般使用者而言，先不要从 `cp` 或 symlink 开始，而是先选分发方式：Claude Code plugin 提供托管副本，`npx skills` 提供项目里的可编辑文件。这两条都是支持的用户路径。
 
-**用 symlink**：你维护着 skill repo，会持续更新。
-**用 cp**：你不打算维护 repo，或想定制 skill 内容。
+| 方式 | 文件归谁维护 | 更新特性 | 适合谁 |
+| --- | --- | --- |
+| Claude Code plugin | 上游 plugin | 跟随发布版本 | 想订阅整套 promoted 集合的人 |
+| `npx skills` 安装的文件 | 当前项目/团队 | 由团队决定何时更新 | 想挑选或修改 skill 的人 |
+| checkout 的 symlink | 本地 checkout | checkout 变化立刻可见 | 仓库维护者与本地开发者 |
+
+symlink 的优势不是“更高级的安装”，而是让同一个 checkout 成为唯一编辑点。它的代价也相同：checkout 被移动、删除或切换到不兼容版本时，所有链接都受影响。
+
+本仓库的 [`scripts/link-skills.sh`](../../scripts/link-skills.sh) 已明确标为 dev-only 工具。它把非 deprecated skill 链接到维护者本机的 harness 目录，不能替代 plugin 或 `npx skills` 的公开安装与更新流程。旧项目迁移到这层的做法见 [06](../06_how-to-link-local-skills-to-global/answer.md)。

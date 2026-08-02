@@ -1,68 +1,43 @@
-# A
+# 怎样把整套工程工作流用起来？
 
-**全装。但不是一口气装完——按工作流顺序装，装一组用一组。**
+> [FAQ 首页](../README.md) · [问题原文](./question.md) · [系统总览](../../_digest/system/README.md)
 
-全装的 context 开销很小（model-invoked 只有 9 个，~900 tokens），不用担心。真正重要的是**理解它们怎么串成一条完整的开发流水线**，而不仅仅是有一堆散装的 slash command。
+## 直接回答
 
-## 安装顺序（按工作流）
-
-### Step 1：基础设施（1 个，必须先装）
+如果你在 Claude Code 中想订阅完整体系，安装 plugin：
 
 ```bash
-cp -r skills/engineering/setup-matt-pocock-skills ~/.claude/skills/setup-matt-pocock-skills
+claude plugins install mattpocock-skills
 ```
 
-然后**立刻跑一次**：`/setup-matt-pocock-skills`。它会配置 issue tracker、triage labels、domain docs 布局。后续的 `to-spec`、`to-tickets`、`wayfinder`、`triage`、`code-review` 都依赖它产出的配置文件。不跑这一步，后面几个 skill 跑不起来。
+如果你需要在项目中拥有并修改这些文件，使用 `npx skills@latest add mattpocock/skills`，并选择整套要使用的 promoted skill 和目标 harness。无论走哪条路径，第一次在一个 repo 中使用工程工作流前，都运行一次 `/setup-matt-pocock-skills`。
 
-### Step 2：主流程 —— idea → ship（9 个）
+完整安装不是“每个任务都跑一遍全部能力”。它给你的是一个有主流程、入口匝道、旁路和共享词汇层的系统；当前任务只走其中相关的路径。
 
-```bash
-cp -r skills/productivity/grilling ~/.claude/skills/grilling
-cp -r skills/engineering/grill-with-docs ~/.claude/skills/grill-with-docs
-cp -r skills/engineering/domain-modeling ~/.claude/skills/domain-modeling
-cp -r skills/engineering/to-spec ~/.claude/skills/to-spec
-cp -r skills/engineering/to-tickets ~/.claude/skills/to-tickets
-cp -r skills/engineering/wayfinder ~/.claude/skills/wayfinder
-cp -r skills/engineering/implement ~/.claude/skills/implement
-cp -r skills/engineering/tdd ~/.claude/skills/tdd
-cp -r skills/engineering/code-review ~/.claude/skills/code-review
-```
+## 用流程理解集合
 
-这是 `ask-matt` 定义的主流程：面试想法(`grill-with-docs`)→ 产出 spec(`to-spec`)→ 拆 tickets(`to-tickets`)→ 逐个构建(`implement` 驱动 `tdd` + `code-review`)。`domain-modeling` 在面试过程中维护 CONTEXT.md 和 ADR。`wayfinder` 是主流程旁的大型工作导航框架——一个 session 装不下的绿场项目先进 `wayfinder` 画地图，map 清晰后 hand off 回 `to-spec`。
+| 情境 | 人类入口 | 之后通常发生什么 |
+| --- | --- | --- |
+| 有一个新想法，并且已有代码库 | `/grill-with-docs` | 访谈与领域建模，必要时进入 spec 和 tickets。 |
+| 没有代码库，或只是想讨论计划 | `/grill-me` | 用共享的 `/grilling` 协议澄清想法。 |
+| 讨论已足够清楚，准备交付多 session 工作 | `/to-spec` → `/to-tickets` | 把已达成的理解变成 spec 与有阻塞关系的垂直切片。 |
+| 已有 spec 或 ticket，要开始构建 | `/implement` | 在合适的 seam 使用 `/tdd`，结束前运行 `/code-review` 并提交。 |
+| 外部 issue 或 PR 进入系统 | `/triage` | 验证、分类、补齐 agent-ready brief，再进入相应构建路径。 |
+| 遇到难以解释的 bug | `/diagnosing-bugs` | 先复现、缩小、验证假设，再修复并加回归测试。 |
+| 工作大到一个 session 无法看清 | `/wayfinder` | 建立决策地图，逐个解决前沿问题，路径清晰后再 hand off。 |
+| 想持续降低代码库复杂度 | `/improve-codebase-architecture` | 发现深模块机会，把值得做的改进重新送入主流程。 |
 
-### Step 3：匝道 —— 处理外部输入（2 个）
+不知道入口时，`/ask-matt` 是人为路由器。它把“记住所有命令”变成“记住一个入口”，但由人决定进入哪条需要显式确认的流程。
 
-```bash
-cp -r skills/engineering/triage ~/.claude/skills/triage
-cp -r skills/engineering/diagnosing-bugs ~/.claude/skills/diagnosing-bugs
-```
+## 三个容易遗漏的层
 
-不是所有工作都从 idea 开始。bug report 和外部 PR 从 `triage` 进入，难 bug 从 `diagnosing-bugs` 进入。两个匝道最终都汇入主流程的 `implement`。
+1. **项目约定层。** `/setup-matt-pocock-skills` 写下 tracker、triage 标签和领域文档的位置，让多个工程 skill 读同一套约定。
+2. **可复用协议层。** `/grilling`、`/domain-modeling`、`/tdd`、`/code-review` 等不是每次都手动输入的入口，却是多个流程共享的纪律。
+3. **artifact 层。** spec、ticket、ADR、`CONTEXT.md` 和 handoff 文件让理解越过 session 边界，而不是依赖模型记住整段聊天。
 
-### Step 4：代码健康 + 词汇层（3 个）
+## 继续阅读
 
-```bash
-cp -r skills/engineering/improve-codebase-architecture ~/.claude/skills/improve-codebase-architecture
-cp -r skills/engineering/codebase-design ~/.claude/skills/codebase-design
-cp -r skills/engineering/prototype ~/.claude/skills/prototype
-```
-
-有空闲时跑 `improve-codebase-architecture` 扫描 deepening 机会，产出的 idea 重新进入主流程的 `grill-with-docs`。`codebase-design` 提供深模块设计词汇。`prototype` 在主流程中作为可选旁路——碰到需要跑起来才能回答的问题时用。
-
-### Step 5：独立工具 + 路由（5 个）
-
-```bash
-cp -r skills/productivity/grill-me ~/.claude/skills/grill-me
-cp -r skills/productivity/handoff ~/.claude/skills/handoff
-cp -r skills/engineering/research ~/.claude/skills/research
-cp -r skills/engineering/resolving-merge-conflicts ~/.claude/skills/resolving-merge-conflicts
-cp -r skills/engineering/ask-matt ~/.claude/skills/ask-matt
-```
-
-`grill-me` 和 `handoff` 是跨 session 工具。`research` 后台调研。`resolving-merge-conflicts` 处理合并。`ask-matt` 是总路由——任何时候不知道该走哪个 skill，输入 `/ask-matt`。
-
-## 总计：20 个 skill
-
-工程/产品 skill 全装了。没装的只有：`teach`（学新东西）、`writing-great-skills`（写 skill 的元技能）——这两个和日常软件开发不直接相关，需要时装。
-
-> **另一个选项**：Claude Code 用户可以直接 `claude plugins install mattpocock-skills` 装整包（22 个全装、自动更新）。本方案的价值在于按工作流顺序理解这 20 个怎么串起来——即使最后用插件，这个理解也成立。
+- [完整工作流全景](./the-full-workflow.md)
+- [完整集合和选择性安装不是能力等级](./vs-minimal.md)
+- [系统总览](../../_digest/system/README.md)
+- [Skill Graph](../../_digest/patterns/skill-graph.md)

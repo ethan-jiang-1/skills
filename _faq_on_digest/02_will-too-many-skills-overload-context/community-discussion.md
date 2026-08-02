@@ -1,37 +1,22 @@
-# 补充：社区讨论和已知问题
+# 当 context 真的成为约束时，怎样处理？
 
-## GitHub Issues
+> [FAQ 首页](../README.md) · [主回答](./answer.md) · [Artifact Boundary](../../_digest/patterns/artifact-boundaries.md)
 
-- **[anthropics/claude-code#42650](https://github.com/anthropics/claude-code/issues/42650)** — Feature request: deferred skill discovery。目前 50-100+ skill entry 被注入到**每条消息**中。建议只注入 skill name，description 按需查询。
-- **[anthropics/claude-code#28660](https://github.com/anthropics/claude-code/issues/28660)** — Skill injection 是 O(n) per tool call，100+ skill 时 ~25K tokens per tool response，"unusable"。
+不要用没有测量依据的“每个 skill 几百 token”或某个统一窗口阈值做决策。真正的约束可能来自代码库、工具输出、对话历史、model-invoked descriptions，或它们的组合；不同 harness 的实现也不相同。
 
-这说明 skill 数量膨胀确实是一个已知问题——只是在这个 repo 的规模（9 个 model-invoked）下还不严重。
+## 先识别是哪一层膨胀了
 
-## 社区工具
+| 现象 | 优先动作 |
+| --- | --- |
+| 任务本身包含太多未决问题 | 缩小当前决策，或用 `/wayfinder` 把大问题拆成决策地图。 |
+| 对话已经积累了大量已确定事实 | 用 `/handoff` 把结论写成外部 artifact，在新 session 中继续。 |
+| 只在少数项目使用部分流程 | 使用 `npx skills` 的选择性安装，而不是让每个项目都带相同集合。 |
+| 模型反复给出不合适的流程建议 | 直接调用人类入口，并检查 model-invoked description 是否覆盖了真正的触发条件。 |
 
-有人已经做了工具来解决这个问题：
+## 不要为了省 context 损坏调用边界
 
-- **[Claude Context Governor](https://github.com/TribalHouse/claude-context-governor)** — 把 skill 分 active/inactive 目录，按需切换。声称 81% context 节省。
-- **[MCP Mode](https://www.npmjs.com/package/mcp-mode)** — skill schema 只在需要时加载。实测节省 66,000+ tokens。
+把一个需要被多个流程复用的协议强行改成 user-invoked，可能省掉 description 的持续成本，却让 wrapper 和其他 skill 无法到达它。反过来，把每个人类决策入口都改成 model-invoked，会让模型代替人做本应显式确认的选择。
 
-## Matt Pocock 本人的立场
+先保留正确的访问控制，再用 artifact、session 边界和选择性文件安装处理实际的容量问题。`/handoff` 的价值正是在这里：把已确定的上下文从对话窗口变成可引用、可审查的文件，而不是让每个新 session 重新猜测。
 
-来自 `agent-rules-books` 的 USAGE.md：
-
-> "Prefer scoped, on-demand, or retrieval-based loading over global loading."
-
-他定义了 "smart zone"（~120K tokens）——虽然 Claude 宣传 100 万 token 窗口，但真正的"聪明工作区"大约只有 12 万。超过这个阈值，模型注意力分散，推理质量下降。
-
-他的建议：
-1. 用 **mini/nano 版本** 控制每个 skill 的 token 占用
-2. 用 **`/handoff`** 在上下文膨胀时分流到新 session
-3. skill 保持**小而可组合**——需要时组合，不是全量激活
-
-## 所以选择性安装确实是答案
-
-社区的共识：**不要全装**。按需选择、按项目 scope、用 invocation 模式控制 context 开销。这套 skill 的 user-invoked 为主的设计本身就是这个哲学的实践。
-
-Sources:
-- [Claude Code docs on large codebases](https://code.claude.com/docs/zh-CN/large-codebases)
-- [Matt Pocock: handoff mechanism](https://www.aihero.dev/skills-handoff)
-- [告别 AI 制造的"代码泥球"：Matt Pocock 工程师级 Agent Skills 架构全解析](https://cloud.tencent.com.cn/developer/article/2666153)
+平台侧的诊断应以当前 harness 的官方文档、实际 context 指标或可复现的会话观察为准。FAQ 不把外部 issue、宣传数字或旧版本行为当作这套系统的稳定事实。

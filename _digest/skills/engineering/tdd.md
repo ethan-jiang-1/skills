@@ -1,5 +1,7 @@
 # tdd
 
+> [技能索引](../README.md) · [源码 SKILL.md](../../../skills/engineering/tdd/SKILL.md)
+
 ## 一句话
 
 Red → Green 循环，但有精确的约束——测试必须写在预先确认的 seam 上，每次一个垂直切片，重构属于 review 阶段而不是循环内。

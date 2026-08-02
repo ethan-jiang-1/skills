@@ -1,5 +1,7 @@
 # writing-great-skills
 
+> [技能索引](../README.md) · [源码 SKILL.md](../../../skills/productivity/writing-great-skills/SKILL.md)
+
 ## 一句话
 
 写 skill 的**元技能**——定义了一套词汇表和原则，让 skill 变得可预测（predictable）。
@@ -20,7 +22,7 @@ skill 的内容按"需要被立即看到"的程度分层：
 
 1. **In-skill step**：有序的操作步骤，在 `SKILL.md` 里。每个步骤有 completion criterion。
 2. **In-skill reference**：定义、规则、事实，也在 `SKILL.md` 里。按需查阅。
-3. **External reference**：推到 `SKILL.md` 外面，通过 context pointer 触达时才加载。
+3. **Pointer 后的 reference**：通过 context pointer 才加载；可以是仍属于该 skill 的 disclosed reference，也可以是 skill 系统外的 external reference。
 
 往下一层（progressive disclosure）就省 context，但可能藏得太深。这个张力是整个信息架构的核心。
 
@@ -54,7 +56,7 @@ skill 的内容按"需要被立即看到"的程度分层：
 
 这个 skill 的存在本身就是 "写 skill 需要方法论" 的宣言。它不是随意写的 prompt 集合——每个 skill 的设计决策（为什么拆？为什么放在这一层？为什么用这个词？）都有明确的词汇来描述和论证。
 
-`GLOSSARY.md`（18,488 字节）把所有黑体术语的定义集中在一处——这是 single source of truth 的实践。
+`GLOSSARY.md` 把黑体术语的完整定义集中在一处——这是 single source of truth 的实践。
 
 ## 依赖关系
 

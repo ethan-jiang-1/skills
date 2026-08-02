@@ -52,8 +52,8 @@
   <rect class="onramp" x="55" y="280" width="155" height="72" rx="8"/>
   <text x="132" y="311" text-anchor="middle" class="t">Triage</text>
   <text x="132" y="334" text-anchor="middle" class="s">incoming request</text>
-  <path class="line" marker-end="url(#arrow)" d="M210 316 H250 V515 H950 V246"/>
-  <text x="550" y="506" text-anchor="middle" class="s">agent-ready issue</text>
+  <path class="line" marker-end="url(#arrow)" d="M55 316 H30 V520 H950 V246"/>
+  <text x="600" y="510" text-anchor="middle" class="s">agent-ready issue → Implement</text>
 
   <rect class="onramp" x="55" y="380" width="155" height="72" rx="8"/>
   <text x="132" y="411" text-anchor="middle" class="t">Wayfinder</text>
@@ -69,8 +69,9 @@
   <text x="600" y="306" text-anchor="middle" class="t" style="font-size:15px">Resolved input</text>
   <text x="600" y="327" text-anchor="middle" class="s">facts / decisions</text>
   <path class="line" marker-end="url(#arrow)" d="M600 280 V246"/>
+  <text x="612" y="267" class="s">to spec</text>
 
-  <path class="line" marker-end="url(#arrow)" d="M210 416 H240 V490 H500 V309 H527"/>
+  <path class="line" marker-end="url(#arrow)" d="M210 416 H240 V485 H500 V309 H527"/>
   <path class="line" d="M415 436 H500"/>
 
   <rect class="probe" x="705" y="400" width="140" height="72" rx="8"/>

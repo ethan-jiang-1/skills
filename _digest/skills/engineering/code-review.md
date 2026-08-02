@@ -1,5 +1,7 @@
 # code-review
 
+> [技能索引](../README.md) · [源码 SKILL.md](../../../skills/engineering/code-review/SKILL.md)
+
 ## 一句话
 
 **双轴审查**——Standards（代码符合规范吗？）+ Spec（代码实现了需求吗？）——两个轴作为**并行 sub-agent** 运行，结果并排报告，不合并、不重新排序。

@@ -1,19 +1,49 @@
-# FAQ on Digest
+# Skills FAQ
 
-基于 `_digest/` 解读产生的常见问题。
+这里回答的是“现在该怎么做”的具体问题。要理解这套系统为什么这样设计，读 [系统导读](../_digest/README.md)；要确认某个 skill 今天究竟会做什么，回到对应的 [`SKILL.md`](../skills/README.md)。三者分工不同：FAQ 给决策，`_digest` 给模型，源码给当前行为。
 
-## 目录约定
+## 从问题进入
 
-每个问题一个**子目录**，以 `NN_` 序号前缀命名（按提问时间排序）。子目录内：
+| 你的问题 | 先读 | 再深入 |
+| --- | --- | --- |
+| 我只想装几个 skill，可以吗？ | [01：选择性安装与依赖](./01_how-to-install-only-some-skills/answer.md) | [安装与分发](../_digest/system/installation.md) |
+| 装很多 skill 会占满 context，或让模型选错吗？ | [02：context 与调用模式](./02_will-too-many-skills-overload-context/answer.md) | [调用模型](../_digest/system/invocation-model.md) |
+| 为什么有的 skill 能直接输入命令，有的看不见？ | [03：发现与命令界面](./03_does-skill-need-special-config-for-slash-command/answer.md) | [SKILL.md 结构解剖](../_digest/system/skill-anatomy.md) |
+| 到底该选 plugin 还是 `npx skills`？ | [04：正确安装方式](./04_the-correct-way-to-install/answer.md) | [安装与分发](../_digest/system/installation.md) |
+| 我想把整套工程流程跑起来。 | [05：完整工程工作流](./05_comprehensive-install-for-serious-engineers/answer.md) | [系统总览](../_digest/system/README.md) |
+| 我维护本地 checkout，怎样迁移旧项目？ | [06：迁移到全局链接层](./06_how-to-link-local-skills-to-global/answer.md) | [`scripts/link-skills.sh`](../scripts/link-skills.sh) |
 
-```
-NN_topic-name/
-├── question.md      ← 必须：问题本身
-├── answer.md        ← 必须：简短直接的回答
-├── foo.md           ← 可选：补充说明某个维度
-└── ...              ← 任意多个补充文件
-```
+## 两条阅读路径
 
-- `question.md` 和 `answer.md` 是必须的
-- 补充 `.md` 的数量不限
-- 今后有新问题，按 `NN_` 递增序号新增子目录
+**只想马上开始。** 先读 [04](./04_the-correct-way-to-install/answer.md)：它会先帮你选分发方式。使用工程流程时，再运行一次 `/setup-matt-pocock-skills`。不知道下一步该走什么流程时，用 `/ask-matt`。
+
+**想理解完整系统。** 先读 [系统总览](../_digest/system/README.md)，再读 [调用模型](../_digest/system/invocation-model.md) 和 [Skill Graph](../_digest/patterns/skill-graph.md)。需要落到具体安装或迁移动作时，回到本目录的相应问题。
+
+## 问题的边界
+
+### 安装与所有权
+
+1. [可以只装一部分 skill 吗？如何处理依赖？](./01_how-to-install-only-some-skills/question.md)
+2. [到底应该怎样安装这套 skill？](./04_the-correct-way-to-install/question.md)
+3. [怎样把整套工程工作流用起来？](./05_comprehensive-install-for-serious-engineers/question.md)
+
+### Context 与调用
+
+4. [装很多 skill 会不会挤占 context 或误触发？](./02_will-too-many-skills-overload-context/question.md)
+5. [skill 是否需要额外配置才能出现在命令界面？](./03_does-skill-need-special-config-for-slash-command/question.md)
+
+### 维护者本地流程
+
+6. [怎样把旧项目的本地 skill 迁移到全局链接层？](./06_how-to-link-local-skills-to-global/question.md)
+
+06 是本仓库维护者的本地开发流程，不是一般使用者的安装指南。一般使用者应从 [04](./04_the-correct-way-to-install/answer.md) 开始。
+
+## 以后怎样追加问题
+
+保留编号目录作为问题历史；新增问题从 `07_...` 开始递增。使用 [FAQ 模板](./_TEMPLATE.md)，并遵守这几个规则：
+
+1. `question.md` 写出读者真正会问的问题，而不是 `Q`。
+2. `answer.md` 先给一句可执行的结论，再解释适用条件、例外和下一步。
+3. 只有一个问题确实有独立维度时才添加补充页；补充页要有解释性标题和回到主回答的链接。
+4. 当前行为链接到 `_digest` 和 `skills/**/SKILL.md`。不要把会变化的 skill 数量、token 估算或第三方传闻写成永恒事实。
+5. 改动安装、调用或工作流结论时，先核对根目录 `README.md`、相关 `SKILL.md` 和本目录中相邻问题，避免 FAQ 自相矛盾。

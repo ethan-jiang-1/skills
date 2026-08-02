@@ -4,6 +4,8 @@
 
 ![六个模式如何共同组织一套 skill 系统](./figures/patterns-map.svg)
 
+六个模式分成两层：**Thin Wrapper** 与 **Disclosed Reference** 是单个 skill 内部的拆分和加载原则；另外四个模式把这些局部构件组织成跨 skill、跨 session、甚至跨 agent 的系统。先理解基础层，再读系统层，会比把六篇当作平行清单更容易形成结构。
+
 ## 先从哪读
 
 | 你想回答的问题 | 从这里开始 | 接着读 |
@@ -18,7 +20,7 @@
 
 ### 基础的拆分与加载
 
-- [Thin Wrapper](./thin-wrapper.md) — 给人一个零 context-load 的入口，同时把可复用逻辑留给 model-invoked engine。
+- [Thin Wrapper](./thin-wrapper.md) — 给人一个不新增模型可见 description 的入口，同时把可复用逻辑留给 model-invoked engine。
 - [Disclosed Reference](./disclosed-reference.md) — 用带触发条件的 context pointer，把只在特定分支需要的内容按需加载。
 
 ### 把工作组织成系统
@@ -41,3 +43,5 @@
 图里的箭头表示信息或工作状态的流动，不表示所有 skill 每次都必须走这条路线。实线通常是主流程或明确的交接；虚线表示共享的 vocabulary、规则或按需加载的 reference。每张图都故意省略了页面正文中的例外、来源和操作细节，后者以对应模式页为准。
 
 所有图均为仓库内的 SVG 源文件，位于 [`figures/`](./figures/)。需要调整术语或布局时直接编辑 SVG，不需要重新生成位图。
+
+要把这些模式放回完整工作流，读 [系统总览](../system/README.md)；要从具体任务反查 skill，读 [技能索引](../skills/README.md)。

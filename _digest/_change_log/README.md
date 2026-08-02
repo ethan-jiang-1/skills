@@ -2,6 +2,12 @@
 
 这个目录记录每次从上游 [mattpocock/skills](https://github.com/mattpocock/skills) 同步到本地的变更摘要。
 
+## 与当前解读的边界
+
+`_change_log/` 负责回答“从什么变成什么、为什么需要同步解读”；`_digest/system/`、`_digest/patterns/` 和 `_digest/skills/` 只描述当前行为与当前结构。
+
+版本对比、旧行为、上游同步批次和“新增/升级/毕业”等时间性解释应写在这里。同步完成后，当前解读页要改写成不依赖历史背景也能成立的说明，避免新读者先理解已经失效的状态。
+
 ## 为什么需要这个
 
 上游项目以 PR 流的形式持续演进——新的 skill 加入、现有 skill 重写、bucket 组织调整。这些变更会影响 `_digest/` 中的解读文章和 `_faq_on_digest/` 中的 FAQ 条目。没有一份同步记录，就无法知道哪些解读已经过时、哪些 FAQ 答案不再准确。

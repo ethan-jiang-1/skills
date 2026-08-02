@@ -1,12 +1,19 @@
-# 补充：非 promoted skill
+# 不在 promoted 集合的 skill 能装吗？
 
-**能用。installer 不显示只是因为它们不在 `plugin.json` 的白名单里。**
+> [FAQ 首页](../README.md) · [主回答](./answer.md) · [安装与分发](../../_digest/system/installation.md)
 
-| Bucket | 定位 | 怎么用 |
-|---|---|---|
-| `misc/` | 保留但不推广 | 手动拷过去 |
-| `personal/` | 作者自己的设置 | 一般不适合你 |
-| `in-progress/` | 草稿，未完成 | 手动拷，但可能不稳定 |
-| `deprecated/` | 已废弃 | 避开 |
+可以把“能被某个 harness 发现”和“仓库承诺支持”分开看。
 
-只有 `engineering/` 和 `productivity/` 是 promoted——进 `plugin.json`、有文档页、被 installer 展示。这是质量担保的边界，不是功能边界。
+| Bucket | 含义 | 是否属于公开发布承诺 |
+| --- | --- | --- |
+| `engineering/`、`productivity/` | 日常工程与工作流能力 | 是，属于 promoted 集合 |
+| `misc/` | 保留但不推广的工具 | 否 |
+| `personal/` | 作者自己的环境或工作流 | 否 |
+| `in-progress/` | 尚未完成的草稿 | 否 |
+| `deprecated/` | 不再使用的历史能力 | 否，应避免安装 |
+
+Claude Code plugin 的 [`skills` manifest](../../.claude-plugin/plugin.json) 明确只分发 promoted 目录。这个边界保证发布、README 与公开 docs 指向同一组能力；它不是文件格式能否运行的判定。
+
+若要试验非 promoted skill，把它当作本地实验：先读其 `SKILL.md`，确认目标 harness 的发现方式，再自行承担兼容性和后续维护。不要依据 plugin manifest 推断第三方文件安装器是否会在某个版本的界面中展示它；那是安装器自己的行为。
+
+维护者用的 [`scripts/link-skills.sh`](../../scripts/link-skills.sh) 会链接所有非 deprecated skill，正好说明“本地开发可见集合”和“公开 plugin 发布集合”是两条不同边界。

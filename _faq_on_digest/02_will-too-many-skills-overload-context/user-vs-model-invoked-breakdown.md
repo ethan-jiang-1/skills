@@ -1,19 +1,30 @@
-# 补充：这套 skill 的 context 开销精算
+# 这套 skill 的调用身份如何划分？
 
-## 按 invocation 模式分类
+> [FAQ 首页](../README.md) · [主回答](./answer.md) · [调用模型](../../_digest/system/invocation-model.md)
 
-### User-invoked（零 context load，13 个）
+调用身份是访问控制，不是重要性排名。两类 skill 都可以由人直接使用；差别在于模型和其他 skill 能不能到达它。
 
-`ask-matt`、`grill-with-docs`、`grill-me`、`handoff`、`teach`、`writing-great-skills`、`triage`、`improve-codebase-architecture`、`setup-matt-pocock-skills`、`to-spec`、`to-tickets`、`wayfinder`、`implement`
+| 身份 | 谁能触发 | description 的主要受众 | 持续模型可见成本 |
+| --- | --- | --- | --- |
+| user-invoked | 人 | 浏览命令或 picker 的人 | 不进入模型的常驻可达索引 |
+| model-invoked | 人或模型 | 判断是否该调用的模型 | description 参与 skill 发现 |
 
-这些 skill 的 description 在模型视角里**不存在**。只有你输入 `/skill-name` 时才会加载 body。装多少都不占 context。
+在源码中，Claude Code 的 `SKILL.md` frontmatter 用 `disable-model-invocation: true` 标出 user-invoked；Codex 的 `agents/openai.yaml` 用 `policy.allow_implicit_invocation: false` 表达同一限制。两个文件必须保持一致。
 
-### Model-invoked（占 context，9 个）
+## 当前 promoted 集合的分组
 
-`grilling`、`diagnosing-bugs`、`prototype`、`research`、`tdd`、`domain-modeling`、`codebase-design`、`code-review`、`resolving-merge-conflicts`
+**user-invoked 人类入口：**
 
-每个 description 大约 100 tokens。9 个全装 ≈ **900 tokens**。对于 200K 的 context window 来说不到 0.5%。
+`ask-matt`、`grill-with-docs`、`triage`、`improve-codebase-architecture`、`setup-matt-pocock-skills`、`to-spec`、`to-tickets`、`implement`、`wayfinder`、`grill-me`、`handoff`、`teach`、`writing-great-skills`。
 
-## 结论
+**model-invoked 可复用协议：**
 
-这套 skill 被刻意设计为 **user-invoked 占大多数**。这本身就回答了你的担心——设计者知道 model-invoked skill 的 description 有 context cost，所以只有真正需要被模型自主触达或被其他 skill 调用的才设为 model-invoked。能 user-invoked 的都 user-invoked 了。
+`prototype`、`diagnosing-bugs`、`research`、`tdd`、`domain-modeling`、`codebase-design`、`code-review`、`resolving-merge-conflicts`、`grilling`。
+
+这份清单是一个便于阅读的快照；要确认当前状态，应以各目录的 [`SKILL.md`](../../skills/engineering/ask-matt/SKILL.md) 与 `agents/openai.yaml` 为准。
+
+## 读懂“零 context load”
+
+“user-invoked 是零 context load”只是缩写：它指该 skill 的 description 不承担持续的模型发现成本。人一旦显式调用它，正文仍要加载并执行。反过来，model-invoked 只让模型多一个可发现的候选，不免除人对结果与建议的判断责任。
+
+可达性规则是：人可以进入两类 skill；user-invoked 入口可以调用 model-invoked 协议；任何 skill 都不能代替人触发另一个 user-invoked 入口。完整解释见 [调用模型](../../_digest/system/invocation-model.md)。

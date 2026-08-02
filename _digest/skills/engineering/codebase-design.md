@@ -1,5 +1,7 @@
 # codebase-design
 
+> [技能索引](../README.md) · [源码 SKILL.md](../../../skills/engineering/codebase-design/SKILL.md)
+
 ## 一句话
 
 定义了一套精确的**深模块设计词汇**（module、interface、depth、seam、adapter、leverage、locality），让 agent 在架构设计时有统一的操作性语言。

@@ -1,5 +1,7 @@
 # resolving-merge-conflicts
 
+> [技能索引](../README.md) · [源码 SKILL.md](../../../skills/engineering/resolving-merge-conflicts/SKILL.md)
+
 ## 一句话
 
 解决进行中的 git merge/rebase 冲突——理解每个冲突方为什么做了修改，保留双方意图，不发明新行为。

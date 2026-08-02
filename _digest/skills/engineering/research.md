@@ -1,5 +1,7 @@
 # research
 
+> [技能索引](../README.md) · [源码 SKILL.md](../../../skills/engineering/research/SKILL.md)
+
 ## 一句话
 
 启动一个**后台 agent**去调研一个问题，主会话继续工作。产物是一份有引用的 Markdown 文件。

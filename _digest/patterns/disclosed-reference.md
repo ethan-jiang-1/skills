@@ -15,7 +15,7 @@ Skill 的核心内容在 `SKILL.md` 里，但辅助内容推到同目录的其�
 
 | Skill | Reference 文件 | 什么时候加载 |
 |---|---|---|
-| `writing-great-skills` | `GLOSSARY.md` (18KB) | 遇到黑体术语时查阅 |
+| `writing-great-skills` | `GLOSSARY.md` | 遇到黑体术语时查阅 |
 | `codebase-design` | `DEEPENING.md`, `DESIGN-IT-TWICE.md` | 需要 deepening 方法论或设计探索时 |
 | `prototype` | `LOGIC.md`, `UI.md` | 判断问题类型后加载对应分支 |
 | `tdd` | `tests.md`, `mocking.md` | 需要测试示例或 mock 指南时 |
@@ -49,6 +49,6 @@ Identify which question is being answered:
 
 ## 关键洞察
 
-1. **Disclosed reference 和 external reference 的边界是 skill 目录**。文件在 skill 目录内 = disclosed（属于这个 skill）。文件在 skill 目录外 = external（不属于任何 skill）。
+1. **Disclosed reference 和 external reference 的边界是 skill 系统**。当前 skill 目录内的 sibling file 是 disclosed（仍属于这个 skill）；skill 系统外、没有 description 且不可调用的普通文件才是 external。其他 skill 拥有的文件不应被当作共享 external reference，跨 skill 复用应通过调用名表达。
 2. **这个模式让 skill 目录成为自包含的发布单元**。你拷走整个目录，所有 reference 文件都跟在一起——不需要跨目录找依赖。
 3. **context pointer 的质量直接决定了 disclosed reference 是否能被触达**。pointer 太弱 → 模型永远不去读 → disclosed reference 形同虚设。pointer 太强 → 每次都被读 → 失去了 progressive disclosure 的意义。

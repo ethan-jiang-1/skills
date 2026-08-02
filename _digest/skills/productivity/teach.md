@@ -1,5 +1,7 @@
 # teach
 
+> [技能索引](../README.md) · [源码 SKILL.md](../../../skills/productivity/teach/SKILL.md)
+
 ## 一句话
 
 把当前目录变成一个**状态化教学工作空间**，通过多 session 的课程、参考文档和学习记录来教授一个主题。
@@ -31,7 +33,7 @@
 教学哲学基于三个认知科学概念：
 - **Fluency vs Storage Strength**：流畅感（当下能回忆）≠ 持久记忆。用 retrieval practice、spacing、interleaving 来建立真正的 storage strength。
 - **Zone of Proximal Development**：每次课程在"刚好够挑战"的区间。读 `learning-records` 来判断用户当前水平。
-- **Knowledge → Skills → Wisdom**：知识来自高质量资源 → 技能通过交互式练习获得 → **智慧来自真实世界的社区实践**（第三支柱，digest 前版漏了）。当用户的问题需要智慧时，默认姿态是尝试回答，但最终**委托给社区**——论坛、subreddit、线下课、兴趣小组。去找高信誉的社区让用户加入；用户明确不想加入就尊重。
+- **Knowledge → Skills → Wisdom**：知识来自高质量资源 → 技能通过交互式练习获得 → **智慧来自真实世界的社区实践**。当用户的问题需要智慧时，默认姿态是尝试回答，但最终**委托给社区**——论坛、subreddit、线下课、兴趣小组。去找高信誉的社区让用户加入；用户明确不想加入就尊重。
 - **Reference Documents**：写课程时同时写参考文档——课程的压缩精华，跨课程复用的原始知识单元。**课程很少被回头复习，参考文档会被**。glossary 是"essential"的，每节课都要遵守。
 
 ## 设计意图

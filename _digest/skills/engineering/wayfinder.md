@@ -1,5 +1,7 @@
 # wayfinder
 
+> [技能索引](../README.md) · [源码 SKILL.md](../../../skills/engineering/wayfinder/SKILL.md)
+
 ## 一句话
 
 **导航框架**——用于大到一个 agent session 装不下的工作。把工作画成 tracker 上的一张**共享地图**（`wayfinder:map` 标签的 issue），然后一次解决一个 **decision ticket**，直到通往 **destination（目的地）** 的路线清晰。
@@ -73,6 +75,6 @@ Wayfinder 解决的是"一个 session 装不下"的问题。它刻意**不交付
 ## 关键洞察
 
 1. **wayfinder 是最接近"产品经理"角色的 skill**。它不写代码，它把一团迷雾变成一个可执行的决策序列。这在 agent skill 体系里是独一无二的定位。
-2. **"destination" 比 "goal" 更精确**。目的地是固定的导航终点——它让 out-of-scope、frontier 这些概念都有了锚点。这是 upstream 从 in-progress 到毕业最核心的术语演进。
+2. **"destination" 比泛化的 "goal" 更适合地图隐喻**。目的地是固定的导航终点，让 out-of-scope、frontier 和 fog 都有同一个范围锚点。
 3. **HITL/AFK 是 agent 治理的关键机制**。不是所有事情都该让 agent 自主做——grilling 明确要求真人在环。这套分类学是理解 agent 自主边界的钥匙。
 4. **一次一个 ticket 的节奏是有意为之**——每个 session 只解决一个决策，保证每步都是真人对一个清晰问题的判断，而不是 agent 一路狂奔。

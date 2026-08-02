@@ -1,16 +1,21 @@
-# 补充：和 04 方案的区别
+# 完整集合和选择性安装不是能力等级
 
-| | 04（日常最小集） | 05（全量工程方案） |
-|---|---|---|
-| **skill 数** | 7 个 | 20 个 |
-| **适用场景** | 日常编码、修 bug、面谈想法 | 完整软件开发流程 |
-| **主流程** | 无（只有 `implement` 执行端） | 完整：grill → spec → tickets → implement |
-| **issue 管理** | 无 | `triage` + `to-tickets` + `to-spec` |
-| **代码健康** | 无 | `improve-codebase-architecture` + `codebase-design` |
-| **context 开销** | ~400 tokens（4 个 model-invoked） | ~900 tokens（9 个 model-invoked） |
+> [FAQ 首页](../README.md) · [主回答](./answer.md) · [正确安装方式](../04_the-correct-way-to-install/answer.md)
 
-## 怎么选
+“完整”和“最小”回答的是不同问题。完整集合强调由上游维护的一致工作流；选择性安装强调当前项目拥有一个更小、可编辑的能力集合。两者都可以覆盖严肃工程，只是所有权与使用范围不同。
 
-- 你是**独立开发者**，一个人写代码，没有 issue tracker，不需要 spec→tickets 流程 → **04 就够了**。核心循环：grill → implement → diagnose → repeat。
-- 你是**团队工程师**，有 issue tracker，功能需要 spec、需要拆 tickets、需要 review → **用 05**。完整的 idea→ship 流水线。
-- 你**不确定** → 从 04 开始，碰到需要 `to-spec` 或 `triage` 的场景时 `ask-matt` 会告诉你，当场加上就是。04 和 05 之间没有鸿沟——04 是 05 的子集。
+| 维度 | 完整 promoted 集合 | 选择性文件集合 |
+| --- | --- | --- |
+| 常见分发方式 | Claude Code plugin | `npx skills` |
+| 文件所有权 | plugin 托管 | 项目或团队拥有 |
+| 更新节奏 | 跟随上游发布 | 团队决定何时 `npx skills update` |
+| 适合 | 想使用共同流程、减少维护分叉 | 只用少数路径，或需要改写协议 |
+| 不意味着 | 每个任务都调用所有 skill | 只能做简单工作 |
+
+决定是否要完整集合时，问三个问题：
+
+1. 团队是否希望统一使用从 idea 到 ship 的同一套入口、artifact 和 review 约定？
+2. 是否愿意把更新节奏交给 plugin，还是必须审阅并维护本地副本？
+3. 实际任务是否长期只覆盖几个稳定的独立路径？
+
+无论答案是什么，工程流程中的 `/setup-matt-pocock-skills` 仍是按 repo 进行的初始化，不能因为“装得很全”而跳过；而 `/ask-matt` 仍可在不确定时帮助选择下一条人类入口。

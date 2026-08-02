@@ -1,5 +1,7 @@
 # domain-modeling
 
+> [技能索引](../README.md) · [源码 SKILL.md](../../../skills/engineering/domain-modeling/SKILL.md)
+
 ## 一句话
 
 **主动构建和维护**项目的领域模型（glossary + ADR）——不是被动读取，而是挑战术语、发明边界场景、在决策形成的瞬间写下来。

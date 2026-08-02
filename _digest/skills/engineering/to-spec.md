@@ -1,5 +1,7 @@
 # to-spec
 
+> [技能索引](../README.md) · [源码 SKILL.md](../../../skills/engineering/to-spec/SKILL.md)
+
 ## 一句话
 
 把当前对话**直接合成**为一份 spec（规格说明书，可能以前叫 PRD），发布到 issue tracker。不做面试——只是把已经讨论过的内容结构化。

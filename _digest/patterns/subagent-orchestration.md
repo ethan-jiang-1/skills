@@ -97,13 +97,6 @@ Matt 的 skill 确实会显式使用 subagent，但不是把它当成泛用的�
 
 这个边界很重要：**agent-ready 是消息格式和队列状态；subagent orchestration 是当前流程真的发起一个独立 worker。** 前者强调时间上的耐久性，因而避免路径和行号、写清行为与验收标准；后者强调本次调用的输入封闭、调度和收敛规则。
 
-## 历史与草稿：可学习，但不应当作现行规范
-
-- [`skills/deprecated/design-an-interface/SKILL.md`](../../skills/deprecated/design-an-interface/SKILL.md) 第 24--75 行是早期的 3+ `Task` worker、差异化约束、比较与 synthesis。它与当前 Design It Twice 是同一家族，但位于 `deprecated/`；学习当前版本应以 `codebase-design/DESIGN-IT-TWICE.md` 为准。
-- [`skills/deprecated/qa/SKILL.md`](../../skills/deprecated/qa/SKILL.md) 第 22--30 行会在和用户交谈时启动 background Explore agent，但只为学习领域语言、预期行为和用户可见边界，明确不找修复。这是“侦察结果服务于 durable issue”的旧例。
-- [`skills/in-progress/batch-grill-me/SKILL.md`](../../skills/in-progress/batch-grill-me/SKILL.md) 第 13 行有一个好的调度原则：环境事实交给 subagent，其他不依赖它的 frontier 问题继续问，用户决定不委派。它还没有 prompt、artifact 和回收 contract，因此应视为草稿原则，不能直接复制为生产模式。
-- [`skills/in-progress/claude-handoff/SKILL.md`](../../skills/in-progress/claude-handoff/SKILL.md) 第 8--18 行确实通过 `claude --bg` 启动一个 fresh background agent，并要求命名、引用已有 artifact、脱敏。它是 Claude CLI 特定的跨会话交接，不等于当前会话里的 subagent worker。
-
 ## 从这些 skill 学到的写法
 
 1. **先按依赖关系决定要不要并行。** 正交判断可以 fork-join；外部事实可后台化；需要人作答的分支保持 HITL；有顺序依赖的步骤不要为了“更多 agent”硬拆。

@@ -1,5 +1,7 @@
 # to-tickets
 
+> [技能索引](../README.md) · [源码 SKILL.md](../../../skills/engineering/to-tickets/SKILL.md)
+
 ## 一句话
 
 把 spec（或任何计划、或当前对话）拆成**垂直切片**的 tracer-bullet ticket，每个 ticket 显式声明它的 **blocking edges**（阻塞边），发布到已配置的 tracker——本地 markdown 文件或真实 tracker。

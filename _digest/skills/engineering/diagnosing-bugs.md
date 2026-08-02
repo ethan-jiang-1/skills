@@ -1,5 +1,7 @@
 # diagnosing-bugs
 
+> [技能索引](../README.md) · [源码 SKILL.md](../../../skills/engineering/diagnosing-bugs/SKILL.md)
+
 ## 一句话
 
 一个针对**难 bug** 的六阶段诊断流程——核心思想是：**先建一个 tight feedback loop，再谈别的。**

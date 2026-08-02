@@ -1,5 +1,7 @@
 # implement
 
+> [技能索引](../README.md) · [源码 SKILL.md](../../../skills/engineering/implement/SKILL.md)
+
 ## 一句话
 
 主流程的**执行终点**——拿到一个 spec + ticket，用 TDD 构建，用 code-review 验证，然后 commit。
