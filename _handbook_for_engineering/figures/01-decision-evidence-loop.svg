@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760" role="img" aria-labelledby="title desc">
+  <title id="title">把未知项转成会改变决定的证据</title>
+  <desc id="desc">先写出答案不同会导致的决策分岔。再根据问题选择查一手资料、做最小原型或交给具名责任人。结论回写到工作卡和规格；证据不足时清楚地回到问题，而不是假装已经决定。</desc>
+  <style>
+    .bg { fill: #fbfcfc; }
+    .panel { fill: #ffffff; stroke: #70858a; stroke-width: 2; }
+    .blue { fill: #edf6fd; stroke: #2f78b7; stroke-width: 1.8; }
+    .green { fill: #edf8f1; stroke: #397b60; stroke-width: 1.8; }
+    .yellow { fill: #fff6df; stroke: #a8781b; stroke-width: 1.8; }
+    .purple { fill: #f4f0fa; stroke: #765b98; stroke-width: 1.8; }
+    .coral { fill: #fff0ed; stroke: #bf624e; stroke-width: 1.8; }
+    .heading { font: 600 26px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .eyebrow { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: 1px; fill: #587077; }
+    .box-title { font: 600 16px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .body { font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .small { font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .label { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: 1px; fill: #587077; }
+    .line { fill: none; stroke: #4f676d; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .return { fill: none; stroke: #bf624e; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#4f676d"/>
+    </marker>
+    <marker id="return-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#bf624e"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1400" height="760" rx="12"/>
+  <text x="45" y="43" class="eyebrow">01 DEFINE / DECISION-CHANGING EVIDENCE</text>
+  <text x="45" y="78" class="heading">先证明答案会改变决定，再投入调研或原型</text>
+  <text x="45" y="105" class="body">好的证据动作很小、接近真实来源，并且在开始前就有停止条件。它帮助团队作决定，不替具名的人承担决定。</text>
+
+  <rect class="panel" x="45" y="155" width="280" height="390" rx="8"/>
+  <text x="70" y="191" class="box-title">1. 决策分岔 / Decision fork</text>
+  <text x="70" y="216" class="small">先问：两个答案会让我们做什么不同的事？</text>
+
+  <rect class="blue" x="70" y="245" width="230" height="118" rx="6"/>
+  <text x="88" y="272" class="box-title" style="font-size:14px">案例 A（蓝色）</text>
+  <text x="88" y="296" class="small">批准是否等于权限已生效？</text>
+  <text x="88" y="319" class="small">是：同一成功状态</text>
+  <text x="88" y="341" class="small">否：必须有等待、失败与重试状态</text>
+
+  <rect class="green" x="70" y="390" width="230" height="118" rx="6"/>
+  <text x="88" y="417" class="box-title" style="font-size:14px">案例 B（绿色）</text>
+  <text x="88" y="441" class="small">相似线索能否自动确认法人？</text>
+  <text x="88" y="464" class="small">能：需要授权规则和审计边界</text>
+  <text x="88" y="486" class="small">不能：身份未确认必须阻断建议</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M325 350 H363"/>
+
+  <rect class="panel" x="375" y="155" width="435" height="390" rx="8"/>
+  <text x="400" y="191" class="box-title">2. 最小证据动作 / Smallest evidence action</text>
+  <text x="400" y="216" class="small">选择最贴近问题的动作，而不是最大的项目。</text>
+
+  <rect class="blue" x="400" y="245" width="385" height="72" rx="6"/>
+  <text x="420" y="273" class="box-title" style="font-size:15px">Research：查一手事实</text>
+  <text x="420" y="297" class="small">契约、代码、受控记录、官方文档或运行证据</text>
+
+  <rect class="yellow" x="400" y="340" width="385" height="72" rx="6"/>
+  <text x="420" y="368" class="box-title" style="font-size:15px">Prototype：亲手走过状态或交互</text>
+  <text x="420" y="392" class="small">纯逻辑 + 可手动驱动的临时界面，不是生产实现</text>
+
+  <rect class="purple" x="400" y="435" width="385" height="72" rx="6"/>
+  <text x="420" y="463" class="box-title" style="font-size:15px">Named owner：作风险与范围取舍</text>
+  <text x="420" y="487" class="small">证据解释后果，不能替人拥有批准权</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M810 350 H848"/>
+
+  <rect class="panel" x="860" y="155" width="495" height="390" rx="8"/>
+  <text x="885" y="191" class="box-title">3. 可复核结论 / Reviewable verdict</text>
+  <text x="885" y="216" class="small">把观察、决定和限制一起留下，才能由下一步消费。</text>
+
+  <rect class="panel" x="885" y="245" width="445" height="116" rx="6"/>
+  <text x="905" y="273" class="box-title" style="font-size:15px">结论记录 / Verdict record</text>
+  <text x="905" y="298" class="small">观察到了什么；它支持什么决定；什么仍然未知</text>
+  <text x="905" y="321" class="small">来源、案例、适用范围、停止条件和 owner 都可定位</text>
+  <text x="905" y="344" class="small">不把实验结果外推成没有证据的承诺</text>
+
+  <rect class="green" x="885" y="390" width="445" height="117" rx="6"/>
+  <text x="905" y="418" class="box-title" style="font-size:15px">回写下游 artifact / Write back</text>
+  <text x="905" y="443" class="small">事实底稿：可核查的当前事实</text>
+  <text x="905" y="466" class="small">变更工作卡：具名决定与剩余风险</text>
+  <text x="905" y="489" class="small">glossary / spec：稳定术语、行为边界和验收证据</text>
+
+  <path class="return" marker-end="url(#return-arrow)" d="M1120 545 V615 H185 V545"/>
+  <rect class="coral" x="45" y="645" width="1310" height="62" rx="7"/>
+  <text x="70" y="673" class="box-title" style="font-size:15px">证据不足时的正确出口</text>
+  <text x="275" y="673" class="body">缩小或重写问题，补一项真正接近来源的证据，或把风险取舍升级给具名 owner。</text>
+  <text x="275" y="695" class="small">不要把“原型跑通一次”或“AI 找到很多资料”写成已经确认的决定。</text>
+</svg>
