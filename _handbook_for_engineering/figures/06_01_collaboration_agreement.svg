@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="890" viewBox="0 0 1400 890" role="img" aria-labelledby="title desc">
+  <title id="title">在并行前固定协作约定</title>
+  <desc id="desc">一项变更先通过协作约定固定权威产物、具名责任、可写范围和人工关口。产物和决定的负责人、受控执行者与集成负责人各自履行责任。完成记录汇入集成点，冲突回到相应负责人并更新权威产物后才继续。</desc>
+  <style>
+    .bg { fill: #fbfcfc; }
+    .panel { fill: #ffffff; stroke: #70858a; stroke-width: 2; }
+    .blue { fill: #edf6fd; stroke: #2f78b7; stroke-width: 1.8; }
+    .green { fill: #edf8f1; stroke: #397b60; stroke-width: 1.8; }
+    .yellow { fill: #fff6df; stroke: #a8781b; stroke-width: 1.8; }
+    .purple { fill: #f4f0fa; stroke: #765b98; stroke-width: 1.8; }
+    .coral { fill: #fff0ed; stroke: #bf624e; stroke-width: 1.8; }
+    .heading { font: 600 26px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .eyebrow { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #587077; }
+    .box-title { font: 600 16px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .body { font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .small { font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .line { fill: none; stroke: #355b63; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .return { fill: none; stroke: #765b98; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#355b63"/>
+    </marker>
+    <marker id="return-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#765b98"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1400" height="890"/>
+  <text x="45" y="55" class="eyebrow">COLLABORATE / AGREEMENT BEFORE PARALLEL WORK</text>
+  <text x="45" y="91" class="heading">让人、AI 与 Agent 各自能动，却不越过共同责任</text>
+  <text x="45" y="119" class="body">先固定权威 artifact、具名 owner、可写范围和人工 gate；再安排独立执行，最后由 integration owner 汇合并回写下一次可靠入口。</text>
+
+  <rect class="panel" x="45" y="160" width="1310" height="160" rx="8"/>
+  <text x="70" y="195" class="box-title">1. 协作约定 / Collaboration agreement</text>
+  <text x="70" y="220" class="small">围绕当前 change 写清同一套事实、责任、权限和停止条件；它不是一份泛泛的人员名单。</text>
+
+  <rect class="purple" x="70" y="242" width="385" height="55" rx="6"/>
+  <text x="88" y="267" class="box-title" style="font-size:15px">权威 artifact 与接受 owner</text>
+  <text x="88" y="288" class="small">spec、glossary、设计、work package、证据与运行结论</text>
+
+  <rect class="coral" x="508" y="242" width="385" height="55" rx="6"/>
+  <text x="526" y="267" class="box-title" style="font-size:15px">决定 owner 与人工 gate</text>
+  <text x="526" y="288" class="small">产品、权限、风险、发布与不可逆动作由具名人确认</text>
+
+  <rect class="yellow" x="946" y="242" width="385" height="55" rx="6"/>
+  <text x="964" y="267" class="box-title" style="font-size:15px">可写范围、权限与升级路线</text>
+  <text x="964" y="288" class="small">谁能读、写、执行什么；何时停止并回到哪个 owner</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M227 320 V380"/>
+  <path class="line" marker-end="url(#arrow)" d="M700 320 V380"/>
+  <path class="line" marker-end="url(#arrow)" d="M1172 320 V380"/>
+
+  <rect class="panel" x="45" y="380" width="365" height="270" rx="8"/>
+  <text x="65" y="416" class="box-title">2. 具名的人拥有事实与判断</text>
+  <text x="65" y="441" class="small">Artifact owner、decision owner、运行 / 审核 owner</text>
+
+  <rect class="purple" x="65" y="468" width="325" height="74" rx="6"/>
+  <text x="82" y="495" class="box-title" style="font-size:15px">接受可依赖的下一版</text>
+  <text x="82" y="518" class="small">发布或拒绝共享 artifact，确认独立预期与术语。</text>
+
+  <rect class="coral" x="65" y="562" width="325" height="68" rx="6"/>
+  <text x="82" y="589" class="box-title" style="font-size:15px">把守真正改变责任的 gate</text>
+  <text x="82" y="612" class="small">批准权限、用户承诺、风险接受与外部影响。</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M410 515 H518"/>
+
+  <rect class="panel" x="518" y="380" width="365" height="270" rx="8"/>
+  <text x="538" y="416" class="box-title">3. 受控执行，而不是共享猜测</text>
+  <text x="538" y="441" class="small">Human executor、AI executor、research agent 或只读 reviewer</text>
+
+  <rect class="blue" x="538" y="468" width="325" height="74" rx="6"/>
+  <text x="555" y="495" class="box-title" style="font-size:15px">从任务上下文包开始</text>
+  <text x="555" y="518" class="small">复述行为、seam、写入范围、验证、权限与停止条件。</text>
+
+  <rect class="green" x="538" y="562" width="325" height="68" rx="6"/>
+  <text x="555" y="589" class="box-title" style="font-size:15px">在限定范围完成一小轮</text>
+  <text x="555" y="612" class="small">留下变更、证据、风险和完成记录；不静默扩大决定。</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M883 515 H990"/>
+
+  <rect class="panel" x="990" y="380" width="365" height="270" rx="8"/>
+  <text x="1010" y="416" class="box-title">4. 汇合、接受并发布下一次入口</text>
+  <text x="1010" y="441" class="small">Integration owner 不替代各个决定 owner</text>
+
+  <rect class="yellow" x="1010" y="468" width="325" height="74" rx="6"/>
+  <text x="1027" y="495" class="box-title" style="font-size:15px">检查共同来源与完成记录</text>
+  <text x="1027" y="518" class="small">实际 diff、验证、未解风险是否仍与共同输入一致。</text>
+
+  <rect class="green" x="1010" y="562" width="325" height="68" rx="6"/>
+  <text x="1027" y="589" class="box-title" style="font-size:15px">汇入固定集成点并回写</text>
+  <text x="1027" y="612" class="small">更新权威 artifact、blocker、完成状态和下一位入口。</text>
+
+  <path class="return" marker-end="url(#return-arrow)" d="M1172 650 V691 H227 V650"/>
+  <text x="515" y="679" class="small" style="font-weight:600; fill:#765b98">共享决定、证据或规则冲突：停止相关并行，回到对应 owner</text>
+
+  <rect class="coral" x="45" y="725" width="1310" height="115" rx="8"/>
+  <text x="70" y="757" class="box-title">不能用更快的聊天、更多的 agent 或技术合并取代的事情</text>
+  <text x="70" y="786" class="body">聊天、agent memory、AI 摘要和局部 green 都只能帮助定位；它们不发布权威事实，也不拥有产品、权限、风险和批准。</text>
+  <text x="70" y="816" class="small">只有相互独立的 work package 才可并行。每项完成记录都要能回到同一套 artifact；需要换人时，handoff 只压缩状态并指向这些来源。</text>
+</svg>
