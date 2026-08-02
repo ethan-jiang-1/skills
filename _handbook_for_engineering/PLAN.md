@@ -64,8 +64,8 @@
 #### `05-ship-run-evolve.md`：交付、运行与演进 / Ship, Run and Evolve
 
 - [x] 5.1 在交付前给出可接受的风险结论。
-- [ ] **进行中：5.2 从运行信号开启下一轮变更。**
-- [ ] 5.3 把反复摩擦变成可持续的改进。
+- [x] 5.2 从运行信号开启下一轮变更。
+- [ ] **进行中：5.3 把反复摩擦变成可持续的改进。**
 
 #### `06-collaboration.md`：组织内协作 / Organizational Collaboration
 
@@ -160,7 +160,7 @@
 | 单元 | 主题 | 读者带走的结果 | 可关联的 skill |
 | --- | --- | --- | --- |
 | 5.1 | 在交付前给出可接受的风险结论 | 发布准备、已知风险、观察与回退安排 | `code-review`、`grill-with-docs`、`diagnosing-bugs`、`to-spec` |
-| 5.2 | 从运行信号开启下一轮变更 | 可诊断的问题记录或下一轮变更工作卡 | `diagnosing-bugs`、`triage` |
+| 5.2 | 从运行信号开启下一轮变更 | 可诊断的问题记录或下一轮变更工作卡 | `triage`、`diagnosing-bugs`、`grill-with-docs`、`domain-modeling`、`to-spec` |
 | 5.3 | 把反复摩擦变成可持续的改进 | 架构、流程或组织记忆的改进提案及保护性验证 | `improve-codebase-architecture`、`codebase-design` |
 
 ### `06-collaboration.md`：组织内协作 / Organizational Collaboration（2 个实战单元）

@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="830" viewBox="0 0 1400 830" role="img" aria-labelledby="title desc">
+  <title id="title">运行信号如何进入下一轮工程工作</title>
+  <desc id="desc">运行信号先带回版本、配置、暴露范围、基线和原始样本，形成运行信号记录。记录把信号分别路由到失败回流、变更定义、观测改进或继续观察。每条路线更新自己的权威材料，之后才重新进入验证、评审和交付循环。</desc>
+  <style>
+    .bg { fill: #fbfcfc; }
+    .panel { fill: #ffffff; stroke: #70858a; stroke-width: 2; }
+    .blue { fill: #edf6fd; stroke: #2f78b7; stroke-width: 1.8; }
+    .green { fill: #edf8f1; stroke: #397b60; stroke-width: 1.8; }
+    .yellow { fill: #fff6df; stroke: #a8781b; stroke-width: 1.8; }
+    .purple { fill: #f4f0fa; stroke: #765b98; stroke-width: 1.8; }
+    .coral { fill: #fff0ed; stroke: #bf624e; stroke-width: 1.8; }
+    .heading { font: 600 26px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .eyebrow { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #587077; }
+    .box-title { font: 600 16px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .body { font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .small { font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .line { fill: none; stroke: #355b63; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .accent-line { fill: none; stroke: #765b98; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#355b63"/>
+    </marker>
+    <marker id="accent-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#765b98"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1400" height="830"/>
+  <text x="45" y="55" class="eyebrow">RUN / SIGNAL TO CHANGE</text>
+  <text x="45" y="91" class="heading">运行信号先成为可决定的记录，再决定它是不是下一轮变更</text>
+  <text x="45" y="119" class="body">一条曲线、trace 或投诉不自动等于 bug 或需求。先核对版本、范围、样本、影响与阈值，再选择正确路线。</text>
+
+  <rect class="coral" x="45" y="160" width="300" height="130" rx="8"/>
+  <text x="67" y="193" class="box-title">1. 运行信号 / Runtime signal</text>
+  <text x="67" y="220" class="small">指标、trace、审计事件、用户反馈、</text>
+  <text x="67" y="242" class="small">外部依赖变化或 Agent 行为记录。</text>
+  <text x="67" y="268" class="small">越过停止阈值时，先执行已批准的收缩。</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M345 225 H410"/>
+
+  <rect class="purple" x="410" y="160" width="945" height="130" rx="8"/>
+  <text x="433" y="193" class="box-title">2. 运行信号记录 / Operational signal record</text>
+  <text x="433" y="220" class="small">固定版本、配置、部署目标、暴露范围、时间窗口、基线、原始样本和相关交付决定。</text>
+  <text x="433" y="245" class="small">分开写：观察事实、已确认影响、原因假设、混杂因素、止损和仍不应推出的结论。</text>
+  <text x="433" y="270" class="small" style="font-weight:600">只有经过这一步，团队才决定该回流、定义、补观测，还是继续观察。</text>
+
+  <path class="accent-line" d="M882 290 V350 H195"/>
+  <path class="accent-line" marker-end="url(#accent-arrow)" d="M195 350 V420"/>
+  <path class="accent-line" marker-end="url(#accent-arrow)" d="M525 350 V420"/>
+  <path class="accent-line" marker-end="url(#accent-arrow)" d="M855 350 V420"/>
+  <path class="accent-line" marker-end="url(#accent-arrow)" d="M1195 350 V420"/>
+  <text x="442" y="335" class="small" style="font-weight:600; fill:#765b98">按最早需要处理的事实路由，不按最容易想到的解决方案路由</text>
+
+  <rect class="coral" x="45" y="420" width="300" height="180" rx="8"/>
+  <text x="67" y="453" class="box-title">违约 / 高风险行为</text>
+  <text x="67" y="480" class="small">已发生或尝试越过承诺、权限、</text>
+  <text x="67" y="502" class="small">人工 gate、数据安全或停止阈值。</text>
+  <text x="67" y="535" class="small" style="font-weight:600">收缩 / 止损，进入 4.4</text>
+  <text x="67" y="560" class="small">留下：最小症状、回流记录、复交付条件。</text>
+  <text x="67" y="583" class="small">先保护影响，再判断根因和修复位置。</text>
+
+  <rect class="blue" x="375" y="420" width="300" height="180" rx="8"/>
+  <text x="397" y="453" class="box-title">持续摩擦 / 新机会</text>
+  <text x="397" y="480" class="small">行为仍符合当前 spec，但用户结果</text>
+  <text x="397" y="502" class="small">或业务机会有稳定样本支持。</text>
+  <text x="397" y="535" class="small" style="font-weight:600">回到 1.1</text>
+  <text x="397" y="560" class="small">留下：再进入工作卡、非目标与 owner。</text>
+  <text x="397" y="583" class="small">先定义共同问题，再决定方案。</text>
+
+  <rect class="yellow" x="705" y="420" width="300" height="180" rx="8"/>
+  <text x="727" y="453" class="box-title">观测不足 / Signal gap</text>
+  <text x="727" y="480" class="small">指标、trace、基线或样本不能区分</text>
+  <text x="727" y="502" class="small">真实影响、噪声和不同运行条件。</text>
+  <text x="727" y="535" class="small" style="font-weight:600">回到 4.1</text>
+  <text x="727" y="560" class="small">留下：紧回路、reason code、适用范围。</text>
+  <text x="727" y="583" class="small">先证明看对了，再让指标驱动决定。</text>
+
+  <rect class="green" x="1035" y="420" width="320" height="180" rx="8"/>
+  <text x="1057" y="453" class="box-title">符合预期 / Keep watching</text>
+  <text x="1057" y="480" class="small">当前范围内未越阈值、无已证实影响，</text>
+  <text x="1057" y="502" class="small">并且与已知基线和行为相符。</text>
+  <text x="1057" y="535" class="small" style="font-weight:600">不新开工作，继续观察</text>
+  <text x="1057" y="560" class="small">留下：owner、复查点、保留期限与重开阈值。</text>
+  <text x="1057" y="583" class="small">暂不行动不等于无声地忽略。</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M195 600 V680"/>
+  <path class="line" marker-end="url(#arrow)" d="M525 600 V680"/>
+  <path class="line" marker-end="url(#arrow)" d="M855 600 V680"/>
+  <path class="line" marker-end="url(#arrow)" d="M1195 600 V680"/>
+
+  <rect class="panel" x="45" y="680" width="1310" height="95" rx="8"/>
+  <text x="70" y="714" class="box-title">3. 更新对应 artifact，才重新进入生命周期</text>
+  <text x="70" y="742" class="small">失败回流重新经过验证、评审与交付；新问题重新经过定义和 spec；观测改进先证明信号可信；继续观察保留明确条件。</text>
+  <text x="70" y="765" class="small" style="font-weight:600">运行不是一条平行的临时流程，而是让真实证据重新进入共同问题、工程证据和交付决定的入口。</text>
+</svg>
