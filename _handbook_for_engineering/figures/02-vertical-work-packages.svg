@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="800" viewBox="0 0 1400 800" role="img" aria-labelledby="title desc">
+  <title id="title">把设计拆成可交付的垂直工作包</title>
+  <desc id="desc">已确认的行为和模块形状被拆成蓝色访问申请与绿色调研案件两条垂直工作线。每张工作包有完整行为和验收证据。没有 blocker 的 A-1 与 B-1 组成当前可并行推进的 frontier，后续包只依赖真正完成的行为。</desc>
+  <style>
+    .bg { fill: #fbfcfc; }
+    .panel { fill: #ffffff; stroke: #70858a; stroke-width: 2; }
+    .blue { fill: #edf6fd; stroke: #2f78b7; stroke-width: 1.8; }
+    .green { fill: #edf8f1; stroke: #397b60; stroke-width: 1.8; }
+    .yellow { fill: #fff6df; stroke: #a8781b; stroke-width: 1.8; }
+    .purple { fill: #f4f0fa; stroke: #765b98; stroke-width: 1.8; }
+    .coral { fill: #fff0ed; stroke: #bf624e; stroke-width: 1.8; }
+    .heading { font: 600 26px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .eyebrow { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: 1px; fill: #587077; }
+    .box-title { font: 600 16px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .body { font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .small { font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .label { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: 1px; fill: #587077; }
+    .line { fill: none; stroke: #4f676d; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .return { fill: none; stroke: #bf624e; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#4f676d"/>
+    </marker>
+    <marker id="return-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#bf624e"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1400" height="800" rx="12"/>
+  <text x="45" y="43" class="eyebrow">02 DESIGN AND PLAN / VERTICAL WORK PACKAGES</text>
+  <text x="45" y="78" class="heading">按可验证行为拆工作，只有真正 blocker 才决定谁先做</text>
+  <text x="45" y="105" class="body">每张工作包走完一个端到端行为，并留下验收和交接。当前 frontier 由所有 blocker 已解除的包组成，而不是由技术层或习惯顺序决定。</text>
+
+  <rect class="panel" x="45" y="155" width="265" height="440" rx="8"/>
+  <text x="70" y="191" class="box-title">已确认输入 / Stable inputs</text>
+  <text x="70" y="216" class="small">工作包从行为与模块责任出发，不从技术层出发。</text>
+
+  <rect class="panel" x="70" y="245" width="215" height="70" rx="6"/>
+  <text x="88" y="273" class="box-title" style="font-size:15px">行为地图</text>
+  <text x="88" y="297" class="small">角色、结果、边界与验证线索</text>
+
+  <rect class="panel" x="70" y="340" width="215" height="70" rx="6"/>
+  <text x="88" y="368" class="box-title" style="font-size:15px">模块形状卡</text>
+  <text x="88" y="392" class="small">接口、不变量、真实 seam 与依赖</text>
+
+  <rect class="purple" x="70" y="435" width="215" height="112" rx="6"/>
+  <text x="88" y="463" class="box-title" style="font-size:15px">每张工作包都要有</text>
+  <text x="88" y="487" class="small">完整行为、验收、owner</text>
+  <text x="88" y="510" class="small">真实 blocker 与交接记录</text>
+  <text x="88" y="533" class="small">一个新上下文可完成</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M310 375 H348"/>
+
+  <rect class="panel" x="360" y="155" width="625" height="440" rx="8"/>
+  <text x="385" y="191" class="box-title">垂直工作线 / Vertical work lines</text>
+  <text x="385" y="216" class="small">两条线都按可观察行为向前；相邻箭头表示真实 blocker，不是“某一层先做完”。</text>
+
+  <text x="390" y="254" class="label">蓝色：项目访问申请</text>
+  <rect class="blue" x="385" y="272" width="170" height="96" rx="6"/>
+  <text x="403" y="300" class="box-title" style="font-size:15px">A-1 无 blocker</text>
+  <text x="403" y="324" class="small">提交并查看申请</text>
+  <text x="403" y="347" class="small">状态与提交审计可见</text>
+  <path class="line" marker-end="url(#arrow)" d="M555 320 H593"/>
+  <rect class="blue" x="605" y="272" width="170" height="96" rx="6"/>
+  <text x="623" y="300" class="box-title" style="font-size:15px">A-2 被 A-1 阻塞</text>
+  <text x="623" y="324" class="small">审批决定与开始处理</text>
+  <text x="623" y="347" class="small">不能提前显示 active</text>
+  <path class="line" marker-end="url(#arrow)" d="M775 320 H813"/>
+  <rect class="blue" x="825" y="272" width="135" height="96" rx="6"/>
+  <text x="843" y="300" class="box-title" style="font-size:15px">A-3</text>
+  <text x="843" y="324" class="small">处理完成、失败</text>
+  <text x="843" y="347" class="small">与后续动作</text>
+
+  <text x="390" y="424" class="label">绿色：合作方调研案件</text>
+  <rect class="green" x="385" y="442" width="170" height="96" rx="6"/>
+  <text x="403" y="470" class="box-title" style="font-size:15px">B-1 无 blocker</text>
+  <text x="403" y="494" class="small">案件与可回溯证据项</text>
+  <text x="403" y="517" class="small">无来源摘要被阻止</text>
+  <path class="line" marker-end="url(#arrow)" d="M555 490 H593"/>
+  <rect class="green" x="605" y="442" width="170" height="96" rx="6"/>
+  <text x="623" y="470" class="box-title" style="font-size:15px">B-2 被 B-1 阻塞</text>
+  <text x="623" y="494" class="small">身份审核与建议阻断</text>
+  <text x="623" y="517" class="small">审核人可接手</text>
+  <path class="line" marker-end="url(#arrow)" d="M775 490 H813"/>
+  <rect class="green" x="825" y="442" width="135" height="96" rx="6"/>
+  <text x="843" y="470" class="box-title" style="font-size:15px">B-3</text>
+  <text x="843" y="494" class="small">可审核建议</text>
+  <text x="843" y="517" class="small">人工最终决定</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M985 375 H1023"/>
+
+  <rect class="panel" x="1035" y="155" width="320" height="440" rx="8"/>
+  <text x="1060" y="191" class="box-title">当前 frontier 与交接</text>
+  <text x="1060" y="216" class="small">可以开始的包是 blocker 全部解除的包。</text>
+
+  <rect class="yellow" x="1060" y="245" width="270" height="96" rx="6"/>
+  <text x="1080" y="273" class="box-title" style="font-size:15px">现在可并行 / Frontier</text>
+  <text x="1080" y="297" class="small">A-1 提交访问申请</text>
+  <text x="1080" y="320" class="small">B-1 建立证据项</text>
+
+  <rect class="panel" x="1060" y="370" width="270" height="135" rx="6"/>
+  <text x="1080" y="398" class="box-title" style="font-size:15px">完成时留下 / Handoff</text>
+  <text x="1080" y="422" class="small">兑现的行为与验证证据</text>
+  <text x="1080" y="445" class="small">更新的 artifact、限制与风险</text>
+  <text x="1080" y="468" class="small">下一项 blocker 是否解除</text>
+  <text x="1080" y="491" class="small">新上下文从哪里开始</text>
+
+  <rect class="coral" x="45" y="640" width="1310" height="112" rx="7"/>
+  <text x="70" y="670" class="box-title" style="font-size:15px">宽幅重构例外 / Wide refactor</text>
+  <text x="370" y="670" class="body">不强行切成假垂直包：Expand（新旧并存） -> Migrate（按爆炸半径分批）</text>
+  <text x="370" y="695" class="small">-> Contract（全部迁移后删除旧形式）；若批次不能独立保持绿色，使用受控集成分支。</text>
+  <text x="70" y="727" class="small" style="font-weight:600">没有 blocker 的工作才能进入 frontier；“习惯顺序”“同一个人更快”或“某层还没做完”不是 blocker。</text>
+</svg>
