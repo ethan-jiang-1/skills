@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="730" viewBox="0 0 1400 730" role="img" aria-labelledby="title desc">
+  <title id="title">把原始说法分成事实、假设、意见和未知项</title>
+  <desc id="desc">来自传统 Web 应用和调研智能体的原始材料先被分类。事实进入带有来源的事实底稿，假设进入验证计划，意见等待具名决策，未知项进入问题清单。假设不能直接升级为事实，意见不能直接升级为决定。</desc>
+  <style>
+    .bg { fill: #fbfcfc; }
+    .source { fill: #f3f5f5; stroke: #70858a; stroke-width: 2; }
+    .group { fill: #ffffff; stroke: #70858a; stroke-width: 2; }
+    .case-blue { fill: #edf6fd; stroke: #2f78b7; stroke-width: 1.8; }
+    .case-green { fill: #edf8f1; stroke: #397b60; stroke-width: 1.8; }
+    .fact { fill: #ebf5fd; stroke: #2f78b7; stroke-width: 1.8; }
+    .assumption { fill: #fff6df; stroke: #a8781b; stroke-width: 1.8; }
+    .opinion { fill: #f4f0fa; stroke: #765b98; stroke-width: 1.8; }
+    .unknown { fill: #fff0ed; stroke: #bf624e; stroke-width: 1.8; }
+    .heading { font: 600 26px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .eyebrow { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: 1px; fill: #587077; }
+    .box-title { font: 600 16px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .body { font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .small { font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .label { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: 1px; fill: #587077; }
+    .line { fill: none; stroke: #4f676d; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#4f676d"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1400" height="730" rx="12"/>
+  <text x="45" y="43" class="eyebrow">01 DEFINE / EVIDENCE DISCIPLINE</text>
+  <text x="45" y="78" class="heading">先给每一句话一个状态，才知道下一步该做什么</text>
+  <text x="45" y="105" class="body">原始材料不是自动可信的输入。它必须带着来源、责任或一个待回答的问题，才能成为下游可以消费的 artifact。</text>
+
+  <rect class="source" x="45" y="160" width="235" height="400" rx="8"/>
+  <text x="70" y="196" class="box-title">原始材料 / Claims</text>
+  <text x="70" y="220" class="small">先记录来源的话，不替它下结论。</text>
+
+  <rect class="case-blue" x="70" y="245" width="185" height="105" rx="6"/>
+  <text x="88" y="271" class="box-title" style="font-size:14px">案例 A（蓝色）</text>
+  <text x="88" y="295" class="small">“项目负责人都能批准。”</text>
+  <text x="88" y="317" class="small">“群聊里找不到处理记录。”</text>
+  <text x="88" y="339" class="small">来自政策、服务或访谈？</text>
+
+  <rect class="case-green" x="70" y="375" width="185" height="105" rx="6"/>
+  <text x="88" y="401" class="box-title" style="font-size:14px">案例 B（绿色）</text>
+  <text x="88" y="425" class="small">“这两个同名公司是一家。”</text>
+  <text x="88" y="447" class="small">“系统应自动给建议。”</text>
+  <text x="88" y="469" class="small">来自资料、意见或决定？</text>
+
+  <text x="70" y="518" class="label">一句话还不能直接进入 spec</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M280 360 H328"/>
+  <rect class="group" x="340" y="145" width="400" height="435" rx="8"/>
+  <text x="365" y="181" class="box-title">分类状态 / What is this?</text>
+
+  <rect class="fact" x="365" y="205" width="350" height="64" rx="6"/>
+  <text x="385" y="232" class="box-title" style="font-size:15px">事实 / Verified fact</text>
+  <text x="385" y="254" class="small">能回到来源、时间和适用范围核查</text>
+
+  <rect class="assumption" x="365" y="295" width="350" height="64" rx="6"/>
+  <text x="385" y="322" class="box-title" style="font-size:15px">假设 / Assumption</text>
+  <text x="385" y="344" class="small">暂时按它前进，但证据会改变设计</text>
+
+  <rect class="opinion" x="365" y="385" width="350" height="64" rx="6"/>
+  <text x="385" y="412" class="box-title" style="font-size:15px">意见 / Opinion</text>
+  <text x="385" y="434" class="small">谁主张什么、理由是什么，尚未形成决定</text>
+
+  <rect class="unknown" x="365" y="475" width="350" height="64" rx="6"/>
+  <text x="385" y="502" class="box-title" style="font-size:15px">未知项 / Unknown</text>
+  <text x="385" y="524" class="small">一个能被回答、且会改变下一步的问题</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M715 237 H793"/>
+  <path class="line" marker-end="url(#arrow)" d="M715 327 H793"/>
+  <path class="line" marker-end="url(#arrow)" d="M715 417 H793"/>
+  <path class="line" marker-end="url(#arrow)" d="M715 507 H793"/>
+
+  <text x="825" y="181" class="box-title">相应 artifact / What to leave behind</text>
+  <rect class="fact" x="805" y="205" width="500" height="64" rx="6"/>
+  <text x="827" y="232" class="box-title" style="font-size:15px">事实底稿 / Evidence ledger</text>
+  <text x="827" y="254" class="small">说法、来源、原始摘录、检查日期、适用范围、冲突状态</text>
+
+  <rect class="assumption" x="805" y="295" width="500" height="64" rx="6"/>
+  <text x="827" y="322" class="box-title" style="font-size:15px">验证计划 / Research or prototype question</text>
+  <text x="827" y="344" class="small">要回答什么、优先来源或实验、停止条件、谁带回结论</text>
+
+  <rect class="opinion" x="805" y="385" width="500" height="64" rx="6"/>
+  <text x="827" y="412" class="box-title" style="font-size:15px">具名决定 / Named decision</text>
+  <text x="827" y="434" class="small">decision owner、选择、理由、范围和做出时间</text>
+
+  <rect class="unknown" x="805" y="475" width="500" height="64" rx="6"/>
+  <text x="827" y="502" class="box-title" style="font-size:15px">待确认问题清单 / Question log</text>
+  <text x="827" y="524" class="small">问题、为什么重要、下一步动作、owner、预计确认时间</text>
+
+  <rect x="45" y="620" width="1260" height="56" rx="7" fill="#ffffff" stroke="#d9e4e3" stroke-width="2"/>
+  <text x="70" y="648" class="box-title" style="font-size:15px">升级规则</text>
+  <text x="180" y="648" class="body">假设只能经调研、原型或运行证据升级为事实；意见只能经具名 owner 确认成为决定。</text>
+  <text x="180" y="669" class="small">两者都不能因为写得流畅、听起来合理，或被 AI 重述过一次，就直接进入 spec。</text>
+</svg>
