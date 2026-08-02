@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="800" viewBox="0 0 1400 800" role="img" aria-labelledby="title desc">
+  <title id="title">先建立反馈，再进行最小实现</title>
+  <desc id="desc">从当前可开始的工作包中选择一个最小行为，在确认的切口建立独立预期并先观察失败。随后只写最小实现让行为通过，运行快速反馈并决定继续、回到设计或回到定义。蓝色和绿色案例使用相同循环。</desc>
+  <style>
+    .bg { fill: #fbfcfc; }
+    .panel { fill: #ffffff; stroke: #70858a; stroke-width: 2; }
+    .blue { fill: #edf6fd; stroke: #2f78b7; stroke-width: 1.8; }
+    .green { fill: #edf8f1; stroke: #397b60; stroke-width: 1.8; }
+    .yellow { fill: #fff6df; stroke: #a8781b; stroke-width: 1.8; }
+    .purple { fill: #f4f0fa; stroke: #765b98; stroke-width: 1.8; }
+    .coral { fill: #fff0ed; stroke: #bf624e; stroke-width: 1.8; }
+    .heading { font: 600 26px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .eyebrow { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: 1px; fill: #587077; }
+    .box-title { font: 600 16px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .body { font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .small { font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .label { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: 1px; fill: #587077; }
+    .line { fill: none; stroke: #4f676d; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .return { fill: none; stroke: #bf624e; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#4f676d"/>
+    </marker>
+    <marker id="return-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#bf624e"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1400" height="800" rx="12"/>
+  <text x="45" y="43" class="eyebrow">03 BUILD / FEEDBACK FIRST</text>
+  <text x="45" y="78" class="heading">每一小步先得到能反驳它的反馈，再写最小实现</text>
+  <text x="45" y="105" class="body">人和 AI 都从当前 frontier 选一条行为，在已确认 seam 上先看到真实失败。green 后的结果决定继续、回到设计还是回到定义。</text>
+
+  <rect class="panel" x="45" y="155" width="260" height="420" rx="8"/>
+  <text x="70" y="191" class="box-title">当前可开始 / Frontier</text>
+  <text x="70" y="216" class="small">选一个最小、最有信息量的行为，不选整张 ticket。</text>
+
+  <rect class="blue" x="70" y="245" width="210" height="118" rx="6"/>
+  <text x="88" y="273" class="box-title" style="font-size:14px">案例 A（蓝色）</text>
+  <text x="88" y="297" class="small">提交申请后显示 submitted</text>
+  <text x="88" y="320" class="small">审批人可见，且不授予权限</text>
+  <text x="88" y="343" class="small">来自 A-1 的第一条行为</text>
+
+  <rect class="green" x="70" y="390" width="210" height="118" rx="6"/>
+  <text x="88" y="418" class="box-title" style="font-size:14px">案例 B（绿色）</text>
+  <text x="88" y="442" class="small">有来源证据可进入案件</text>
+  <text x="88" y="465" class="small">无来源摘要被拒绝</text>
+  <text x="88" y="488" class="small">来自 B-1 的第一条行为</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M305 365 H343"/>
+
+  <rect class="panel" x="355" y="155" width="720" height="420" rx="8"/>
+  <text x="380" y="191" class="box-title">一次反馈循环 / One feedback loop</text>
+  <text x="380" y="216" class="small">每轮只兑现一个行为。预期来自 spec、行为地图或可信事实，不能从待写实现推导。</text>
+
+  <rect class="purple" x="380" y="255" width="155" height="140" rx="6"/>
+  <text x="398" y="283" class="box-title" style="font-size:15px">1. 确认 seam</text>
+  <text x="398" y="307" class="small">真实调用者和测试</text>
+  <text x="398" y="330" class="small">经过同一接口</text>
+  <text x="398" y="353" class="small">写独立预期</text>
+  <path class="line" marker-end="url(#arrow)" d="M535 325 H563"/>
+
+  <rect class="coral" x="575" y="255" width="135" height="140" rx="6"/>
+  <text x="593" y="283" class="box-title" style="font-size:15px">2. Red</text>
+  <text x="593" y="307" class="small">行为尚未兑现</text>
+  <text x="593" y="330" class="small">或实现错误时</text>
+  <text x="593" y="353" class="small">必须真实失败</text>
+  <path class="line" marker-end="url(#arrow)" d="M710 325 H738"/>
+
+  <rect class="yellow" x="750" y="255" width="135" height="140" rx="6"/>
+  <text x="768" y="283" class="box-title" style="font-size:15px">3. Green</text>
+  <text x="768" y="307" class="small">只做当前行为</text>
+  <text x="768" y="330" class="small">需要的最小实现</text>
+  <text x="768" y="353" class="small">不提前扩张</text>
+  <path class="line" marker-end="url(#arrow)" d="M885 325 H913"/>
+
+  <rect class="green" x="925" y="255" width="125" height="140" rx="6"/>
+  <text x="943" y="283" class="box-title" style="font-size:15px">4. 反馈</text>
+  <text x="943" y="307" class="small">局部测试</text>
+  <text x="943" y="330" class="small">类型检查</text>
+  <text x="943" y="353" class="small">记录新事实</text>
+
+  <rect class="panel" x="380" y="430" width="670" height="105" rx="6"/>
+  <text x="400" y="458" class="box-title" style="font-size:15px">Green 后不自动继续 / Decide the next move</text>
+  <text x="400" y="482" class="small">行为、接口和不变量清楚 -> 下一条行为；接口泄漏 -> 回到设计。</text>
+  <text x="400" y="505" class="small">预期不稳定 -> 回到定义；blocker 解除 -> 写交接。</text>
+  <text x="400" y="528" class="small">重构属于后续评审和设计工作，不在一次 green 中混入无关改动。</text>
+
+  <path class="return" marker-end="url(#return-arrow)" d="M715 575 V630 H175 V575"/>
+
+  <rect class="panel" x="1090" y="155" width="265" height="420" rx="8"/>
+  <text x="1115" y="191" class="box-title">工作包级检查 / Package gate</text>
+  <text x="1115" y="216" class="small">局部 green 不等于整个包已经可信。</text>
+
+  <rect class="panel" x="1115" y="245" width="215" height="75" rx="6"/>
+  <text x="1133" y="273" class="box-title" style="font-size:15px">定期快速反馈</text>
+  <text x="1133" y="297" class="small">相关测试与类型检查</text>
+
+  <rect class="blue" x="1115" y="345" width="215" height="75" rx="6"/>
+  <text x="1133" y="373" class="box-title" style="font-size:15px">完成工作包时</text>
+  <text x="1133" y="397" class="small">更广测试、验收与交接</text>
+
+  <rect class="green" x="1115" y="445" width="215" height="75" rx="6"/>
+  <text x="1133" y="473" class="box-title" style="font-size:15px">之后</text>
+  <text x="1133" y="497" class="small">验证、代码评审与提交</text>
+
+  <rect class="coral" x="45" y="675" width="1310" height="62" rx="7"/>
+  <text x="70" y="703" class="box-title" style="font-size:15px">反馈不足时的正确出口</text>
+  <text x="320" y="703" class="body">测试先通过、预期不独立、必须穿透内部才能验证，或 Agent 只能展示漂亮文本时，停止扩张并回到 seam、模块或 spec。</text>
+  <text x="320" y="725" class="small">不要让“已经生成很多代码”成为继续的理由。</text>
+</svg>
