@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="890" viewBox="0 0 1400 890" role="img" aria-labelledby="title desc">
+  <title id="title">并行结果需要重新证明可以共同交付</title>
+  <desc id="desc">完成的工作包带着实际引用、行为、验证和限制进入集成收据。集成负责人以共同来源逐项比较：兼容的输入进入联合验证，文本冲突依据来源解决，语义、证据和责任冲突回到相应负责人。通过后发布汇合与交接包，下一位从当前事实继续。</desc>
+  <style>
+    .bg { fill: #fbfcfc; }
+    .panel { fill: #ffffff; stroke: #70858a; stroke-width: 2; }
+    .blue { fill: #edf6fd; stroke: #2f78b7; stroke-width: 1.8; }
+    .green { fill: #edf8f1; stroke: #397b60; stroke-width: 1.8; }
+    .yellow { fill: #fff6df; stroke: #a8781b; stroke-width: 1.8; }
+    .purple { fill: #f4f0fa; stroke: #765b98; stroke-width: 1.8; }
+    .coral { fill: #fff0ed; stroke: #bf624e; stroke-width: 1.8; }
+    .heading { font: 600 26px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .eyebrow { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #587077; }
+    .box-title { font: 600 16px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .body { font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .small { font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .line { fill: none; stroke: #355b63; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .return { fill: none; stroke: #765b98; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#355b63"/>
+    </marker>
+    <marker id="return-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#765b98"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1400" height="890"/>
+  <text x="45" y="55" class="eyebrow">COLLABORATE / CONVERGENCE AND HANDOFF</text>
+  <text x="45" y="91" class="heading">并行结果需要重新证明：它们能够共同交付</text>
+  <text x="45" y="119" class="body">Git 能合并文本，AI 能整理摘要；共同来源、联合验证、责任冲突和下一位入口仍须由工程过程明确处理。</text>
+
+  <rect class="panel" x="45" y="160" width="285" height="420" rx="8"/>
+  <text x="65" y="196" class="box-title">完成工作线进入汇合</text>
+  <text x="65" y="221" class="small">每条输入都带实际引用，而不是一句 done。</text>
+
+  <rect class="blue" x="65" y="248" width="245" height="80" rx="6"/>
+  <text x="82" y="275" class="box-title" style="font-size:15px">工作包 P-1</text>
+  <text x="82" y="298" class="small">行为、实际 diff、验证、限制</text>
+  <text x="82" y="318" class="small">读取与更新过的 artifact</text>
+
+  <rect class="green" x="65" y="360" width="245" height="80" rx="6"/>
+  <text x="82" y="387" class="box-title" style="font-size:15px">工作包 P-2</text>
+  <text x="82" y="410" class="small">行为、实际 diff、验证、限制</text>
+  <text x="82" y="430" class="small">人工确认与未解 blocker</text>
+
+  <rect class="yellow" x="65" y="472" width="245" height="80" rx="6"/>
+  <text x="82" y="499" class="box-title" style="font-size:15px">工作包 P-3</text>
+  <text x="82" y="522" class="small">行为、实际 diff、验证、限制</text>
+  <text x="82" y="542" class="small">不把 AI 摘要当作完成证据</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M330 370 H380"/>
+
+  <rect class="panel" x="380" y="160" width="335" height="420" rx="8"/>
+  <text x="400" y="196" class="box-title">1. 固定集成收据</text>
+  <text x="400" y="221" class="small">Integration receipt</text>
+
+  <rect class="purple" x="400" y="248" width="295" height="86" rx="6"/>
+  <text x="417" y="276" class="box-title" style="font-size:15px">固定共同来源与集成点</text>
+  <text x="417" y="299" class="small">spec、glossary、决定、接口、fixed point</text>
+  <text x="417" y="320" class="small">允许输入、integration owner、联合验证要求</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M547 334 V365"/>
+
+  <rect class="blue" x="400" y="365" width="295" height="86" rx="6"/>
+  <text x="417" y="393" class="box-title" style="font-size:15px">逐项比较实际工作结果</text>
+  <text x="417" y="416" class="small">行为、术语、状态、接口、权限、oracle</text>
+  <text x="417" y="437" class="small">以及每条证据真正覆盖和未覆盖的范围</text>
+
+  <rect class="yellow" x="400" y="482" width="295" height="70" rx="6"/>
+  <text x="417" y="510" class="box-title" style="font-size:15px">先分类，再决定如何继续</text>
+  <text x="417" y="533" class="small">文本、语义、证据、责任 / 权限或来源过期。</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M715 408 H765"/>
+
+  <rect class="panel" x="765" y="160" width="590" height="420" rx="8"/>
+  <text x="785" y="196" class="box-title">2. 按最早阻止可靠行动的事实路由</text>
+  <text x="785" y="221" class="small">技术可合并不等于语义、权限和证据已经兼容。</text>
+
+  <rect class="green" x="790" y="248" width="245" height="74" rx="6"/>
+  <text x="807" y="275" class="box-title" style="font-size:15px">输入兼容</text>
+  <text x="807" y="298" class="small">共同来源、行为与证据仍一致。</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M1035 285 H1080"/>
+
+  <rect class="green" x="1080" y="248" width="230" height="74" rx="6"/>
+  <text x="1097" y="275" class="box-title" style="font-size:15px">进入联合验证</text>
+  <text x="1097" y="298" class="small">组合后仍要经过同一公共 seam。</text>
+
+  <rect class="yellow" x="790" y="350" width="245" height="74" rx="6"/>
+  <text x="807" y="377" class="box-title" style="font-size:15px">文本 / 机械冲突</text>
+  <text x="807" y="400" class="small">意图稳定，只是代码不能自动组合。</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M1035 387 H1080"/>
+
+  <rect class="yellow" x="1080" y="350" width="230" height="74" rx="6"/>
+  <text x="1097" y="377" class="box-title" style="font-size:15px">先读来源再解决</text>
+  <text x="1097" y="400" class="small">保留兼容意图，随后联合验证。</text>
+
+  <rect class="coral" x="790" y="452" width="520" height="85" rx="6"/>
+  <text x="807" y="480" class="box-title" style="font-size:15px">语义、证据或责任冲突</text>
+  <text x="807" y="503" class="small">同一状态 / 规则 / 权限含义不同，或组合后的独立 oracle 变 red。</text>
+  <text x="807" y="524" class="small">停止相关合并，交给 artifact 或 decision owner；更新来源后重新提交工作线。</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M1205 580 V650"/>
+
+  <path class="return" marker-end="url(#return-arrow)" d="M1050 537 V616 H185 V580"/>
+  <text x="480" y="604" class="small" style="font-weight:600; fill:#765b98">不是 merge 决策：回到 owner，更新权威 artifact 后再进入收据</text>
+
+  <rect class="panel" x="45" y="650" width="1310" height="175" rx="8"/>
+  <text x="70" y="686" class="box-title">3. 联合验证、发布当前状态并准备下一位入口</text>
+  <text x="70" y="711" class="small">只有兼容或已按共同来源解决的输入才能到这里；“已汇合”仍不自动等于“已发布”。</text>
+
+  <rect class="blue" x="70" y="730" width="360" height="78" rx="6"/>
+  <text x="87" y="758" class="box-title" style="font-size:15px">联合验证 / Common seam</text>
+  <text x="87" y="783" class="small">组合行为、禁止行为、权限、配置与运行限制。</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M430 770 H495"/>
+
+  <rect class="green" x="495" y="730" width="360" height="78" rx="6"/>
+  <text x="512" y="758" class="box-title" style="font-size:15px">回写并发布集成结果</text>
+  <text x="512" y="783" class="small">更新评审、blocker、交付 / 运行入口和残余风险。</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M855 770 H920"/>
+
+  <rect class="yellow" x="920" y="730" width="390" height="78" rx="6"/>
+  <text x="937" y="758" class="box-title" style="font-size:15px">汇合与交接包 / Next owner</text>
+  <text x="937" y="783" class="small">引用当前 artifact、冲突处理、证据、风险与下一步。</text>
+  <text x="937" y="802" class="small">临时 handoff 只指向它们。</text>
+</svg>
