@@ -82,3 +82,5 @@ agent 可以收集、归纳、提出备选结构、制作草稿、检查一致�
 不要先建设一个庞大的“办公 agent 平台”。选一个可重复的交付物，连续跑三次：每次保留 brief、证据、大纲、审查记录和最终文件。第三次再观察哪些步骤和质量门稳定重复，才值得把它们写成专用 skill。
 
 一个管理层汇报是合适的试点：先用 `/grill-me` 明确管理层要做的决定，用 `/research` 固定关键数据，用 storyboard 验证叙事，再由有业务授权的人在审查门确认最终交付。稳定之后，才考虑把这条流封装为 `grill-an-artifact`、`to-artifact-brief`、`review-artifact` 和办公 router 等新 skill。
+
+需要把这条流落实到一轮具体工作时，见 [完整示例：季度经营复盘](./concrete-example-quarterly-operating-review.md)。它展示从原始输入到批准 PPTX/PDF 的 artifact、内容、目录布局和反馈回流。

@@ -57,4 +57,4 @@
 
 `/implement`、`/tdd`、`/code-review`、`/resolving-merge-conflicts` 的现有正文直接绑定代码、测试、Git 或 PR。它们提供的反馈循环和双轴审查思想可以迁移，但办公场景应做出新的 `produce-artifact`、`review-artifact` 或 `intake-triage`，并把完成条件换成业务可验证的标准。
 
-完整映射见 [哪些 skill 可直接用，哪些应改造？](./skill-mapping.md)；面向 PPT/PDF/报告的实际流程见 [办公信息加工的 artifact 流](./office-information-flow.md)。
+完整映射见 [哪些 skill 可直接用，哪些应改造？](./skill-mapping.md)；面向 PPT/PDF/报告的实际流程见 [办公信息加工的 artifact 流](./office-information-flow.md)。想看一轮季度经营复盘究竟会产出哪些文件、各自写什么、怎样放进目录，读 [完整示例：季度经营复盘](./concrete-example-quarterly-operating-review.md)。
