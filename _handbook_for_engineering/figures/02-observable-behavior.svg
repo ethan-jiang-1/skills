@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760" role="img" aria-labelledby="title desc">
+  <title id="title">从规格承诺到可观察行为</title>
+  <desc id="desc">规格中的承诺通过行为例子和团队确认的切口，成为构建、测试、评审和运行可以共同观察的结果。切口不成立或行为有歧义时，流程回到行为定义和设计，而不是使用内部 mock 隐藏问题。</desc>
+  <style>
+    .bg { fill: #fbfcfc; }
+    .panel { fill: #ffffff; stroke: #70858a; stroke-width: 2; }
+    .blue { fill: #edf6fd; stroke: #2f78b7; stroke-width: 1.8; }
+    .green { fill: #edf8f1; stroke: #397b60; stroke-width: 1.8; }
+    .yellow { fill: #fff6df; stroke: #a8781b; stroke-width: 1.8; }
+    .purple { fill: #f4f0fa; stroke: #765b98; stroke-width: 1.8; }
+    .coral { fill: #fff0ed; stroke: #bf624e; stroke-width: 1.8; }
+    .heading { font: 600 26px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .eyebrow { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: 1px; fill: #587077; }
+    .box-title { font: 600 16px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .body { font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .small { font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .line { fill: none; stroke: #4f676d; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .return { fill: none; stroke: #bf624e; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#4f676d"/>
+    </marker>
+    <marker id="return-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#bf624e"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1400" height="760" rx="12"/>
+  <text x="45" y="43" class="eyebrow">02 DESIGN AND PLAN / OBSERVABLE BEHAVIOR</text>
+  <text x="45" y="78" class="heading">先把规格承诺变成可观察行为，再决定怎样设计和测试</text>
+  <text x="45" y="105" class="body">真正稳定的测试切口连接调用者和验证者。它观察外部结果，不用私有方法、数据库旁路或内部 mock 代替用户承诺。</text>
+
+  <rect class="panel" x="45" y="155" width="290" height="395" rx="8"/>
+  <text x="70" y="191" class="box-title">1. 规格承诺 / Spec promises</text>
+  <text x="70" y="216" class="small">先选影响信任、权限、风险或人工责任的承诺。</text>
+
+  <rect class="blue" x="70" y="245" width="240" height="108" rx="6"/>
+  <text x="88" y="273" class="box-title" style="font-size:14px">案例 A（蓝色）</text>
+  <text x="88" y="297" class="small">批准不等于权限已生效</text>
+  <text x="88" y="320" class="small">申请、决定、处理结果都必须可追踪</text>
+  <text x="88" y="342" class="small">失败不能伪装为成功</text>
+
+  <rect class="green" x="70" y="385" width="240" height="118" rx="6"/>
+  <text x="88" y="413" class="box-title" style="font-size:14px">案例 B（绿色）</text>
+  <text x="88" y="437" class="small">证据项可回溯、身份未确认即阻断</text>
+  <text x="88" y="460" class="small">人工审核人才能解除阻断</text>
+  <text x="88" y="483" class="small">建议不等于合作批准</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M335 350 H373"/>
+
+  <rect class="panel" x="385" y="155" width="470" height="395" rx="8"/>
+  <text x="410" y="191" class="box-title">2. 行为例子 / Behavior examples</text>
+  <text x="410" y="216" class="small">每条优先承诺先接受正常、边界和失败 / 人工接手的挑战。</text>
+
+  <rect class="panel" x="410" y="245" width="420" height="72" rx="6"/>
+  <text x="430" y="273" class="box-title" style="font-size:15px">正常路径 / Happy path</text>
+  <text x="430" y="297" class="small">角色满足条件时，是否得到已承诺的外部结果？</text>
+
+  <rect class="yellow" x="410" y="340" width="420" height="72" rx="6"/>
+  <text x="430" y="368" class="box-title" style="font-size:15px">规则与权限边界 / Rule boundary</text>
+  <text x="430" y="392" class="small">不符合状态或权限时，系统是否明确阻止？</text>
+
+  <rect class="purple" x="410" y="435" width="420" height="72" rx="6"/>
+  <text x="430" y="463" class="box-title" style="font-size:15px">失败与人工接手 / Failure and handoff</text>
+  <text x="430" y="487" class="small">外部失败、证据冲突或自动化边界会留下什么状态？</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M855 350 H893"/>
+
+  <rect class="panel" x="905" y="155" width="450" height="395" rx="8"/>
+  <text x="930" y="191" class="box-title">3. 团队确认的切口 / Confirmed seam</text>
+  <text x="930" y="216" class="small">调用者和测试经过同一公共入口，观察同一外部结果。</text>
+
+  <rect class="blue" x="930" y="245" width="400" height="72" rx="6"/>
+  <text x="950" y="273" class="box-title" style="font-size:15px">工作流或应用接口 / Workflow or application interface</text>
+  <text x="950" y="297" class="small">状态、权限、审计、外部处理和角色可见结果</text>
+
+  <rect class="green" x="930" y="340" width="400" height="72" rx="6"/>
+  <text x="950" y="368" class="box-title" style="font-size:15px">构建、测试、评审、运行 / Shared observation</text>
+  <text x="950" y="392" class="small">同一承诺可被实现、验证、评审和后续运行信号反驳</text>
+
+  <rect class="panel" x="930" y="435" width="400" height="72" rx="6"/>
+  <text x="950" y="463" class="box-title" style="font-size:15px">不使用的旁路 / Do not use as proof</text>
+  <text x="950" y="487" class="small">私有方法、数据库旁路、内部 mock 或模型 token 原文</text>
+
+  <path class="return" marker-end="url(#return-arrow)" d="M620 550 V615 H190 V550"/>
+  <rect class="coral" x="45" y="645" width="1310" height="62" rx="7"/>
+  <text x="70" y="673" class="box-title" style="font-size:15px">切口不成立时的正确出口</text>
+  <text x="295" y="673" class="body">回到行为定义或模块设计：不要用更多内部 mock、脆弱断言或数据库查询假装已经验证了承诺。</text>
+  <text x="295" y="695" class="small">当调用者和测试不能走同一入口，通常说明行为分散、接口过浅，或规格仍没有说清真正结果。</text>
+</svg>
