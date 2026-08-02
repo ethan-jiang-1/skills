@@ -12,12 +12,15 @@
 | 到底该选 plugin 还是 `npx skills`？ | [04：正确安装方式](./04_the-correct-way-to-install/answer.md) | [安装与分发](../_digest/system/installation.md) |
 | 我想把整套工程流程跑起来。 | [05：完整工程工作流](./05_comprehensive-install-for-serious-engineers/answer.md) | [系统总览](../_digest/system/README.md) |
 | 我维护本地 checkout，怎样迁移旧项目？ | [06：迁移到全局链接层](./06_how-to-link-local-skills-to-global/answer.md) | [`scripts/link-skills.sh`](../scripts/link-skills.sh) |
+| 我的工作对象是 PPT、PDF、报告或方案，能借鉴工程 flow 吗？ | [07：迁移到办公信息加工](./07_can-engineering-skills-transfer-to-office-information-workflows/answer.md) | [Artifact Boundary](../_digest/patterns/artifact-boundaries.md) |
 
 ## 两条阅读路径
 
 **只想马上开始。** 先读 [04](./04_the-correct-way-to-install/answer.md)：它会先帮你选分发方式。使用工程流程时，再运行一次 `/setup-matt-pocock-skills`。不知道下一步该走什么流程时，用 `/ask-matt`。
 
 **想理解完整系统。** 先读 [系统总览](../_digest/system/README.md)，再读 [调用模型](../_digest/system/invocation-model.md) 和 [Skill Graph](../_digest/patterns/skill-graph.md)。需要落到具体安装或迁移动作时，回到本目录的相应问题。
+
+**工作对象不是代码。** 从 [07](./07_can-engineering-skills-transfer-to-office-information-workflows/answer.md) 开始。它区分可直接使用的 skill、应迁移的方法，以及必须为报告、PPT、PDF 等交付物重新设计的质量门。
 
 ## 问题的边界
 
@@ -32,6 +35,10 @@
 4. [装很多 skill 会不会挤占 context 或误触发？](./02_will-too-many-skills-overload-context/question.md)
 5. [skill 是否需要额外配置才能出现在命令界面？](./03_does-skill-need-special-config-for-slash-command/question.md)
 
+### 跨领域迁移
+
+7. [工程 skill 的思路能迁移到办公信息加工吗？](./07_can-engineering-skills-transfer-to-office-information-workflows/question.md)
+
 ### 维护者本地流程
 
 6. [怎样把旧项目的本地 skill 迁移到全局链接层？](./06_how-to-link-local-skills-to-global/question.md)
@@ -40,7 +47,7 @@
 
 ## 以后怎样追加问题
 
-保留编号目录作为问题历史；新增问题从 `07_...` 开始递增。使用 [FAQ 模板](./_TEMPLATE.md)，并遵守这几个规则：
+保留编号目录作为问题历史；新增问题从下一个空闲编号 `08_...` 开始递增。使用 [FAQ 模板](./_TEMPLATE.md)，并遵守这几个规则：
 
 1. `question.md` 写出读者真正会问的问题，而不是 `Q`。
 2. `answer.md` 先给一句可执行的结论，再解释适用条件、例外和下一步。
