@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="840" viewBox="0 0 1400 840" role="img" aria-labelledby="title desc">
+  <title id="title">交付风险结论的三条独立检查线</title>
+  <desc id="desc">固定交付对象和暴露范围后，交付风险结论汇集承诺证据、评审、未关闭失败回流和运行事实。行为价值、运行可见性、恢复能力与权限三条检查线分别进入具名人的交付决定，随后按观察条件扩大、收缩或回到失败回流。</desc>
+  <style>
+    .bg { fill: #fbfcfc; }
+    .panel { fill: #ffffff; stroke: #70858a; stroke-width: 2; }
+    .blue { fill: #edf6fd; stroke: #2f78b7; stroke-width: 1.8; }
+    .green { fill: #edf8f1; stroke: #397b60; stroke-width: 1.8; }
+    .yellow { fill: #fff6df; stroke: #a8781b; stroke-width: 1.8; }
+    .purple { fill: #f4f0fa; stroke: #765b98; stroke-width: 1.8; }
+    .coral { fill: #fff0ed; stroke: #bf624e; stroke-width: 1.8; }
+    .heading { font: 600 26px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .eyebrow { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #587077; }
+    .box-title { font: 600 16px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .body { font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .small { font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .line { fill: none; stroke: #355b63; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .accent-line { fill: none; stroke: #765b98; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#355b63"/>
+    </marker>
+    <marker id="accent-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#765b98"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1400" height="840"/>
+  <text x="45" y="55" class="eyebrow">SHIP / RELEASE RISK DECISION</text>
+  <text x="45" y="91" class="heading">交付决定不是“测试绿了”，而是三条不能互相抵消的检查线</text>
+  <text x="45" y="119" class="body">固定版本与暴露范围后，分别确认行为价值、运行可见性和恢复能力；最后才由具名人决定交付、限制、等待或不交付。</text>
+
+  <rect class="coral" x="45" y="160" width="290" height="125" rx="8"/>
+  <text x="67" y="193" class="box-title">1. 固定交付对象</text>
+  <text x="67" y="220" class="small">版本 / fixed point、部署目标、窗口。</text>
+  <text x="67" y="245" class="small">暴露给谁、哪些数据与外部动作。</text>
+  <text x="67" y="270" class="small">明确不暴露内容与可暂停 owner。</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M335 222 H410"/>
+
+  <rect class="purple" x="410" y="160" width="560" height="125" rx="8"/>
+  <text x="433" y="193" class="box-title">2. 交付风险结论输入 / Release inputs</text>
+  <text x="433" y="220" class="small">承诺-证据对照表、双轴评审、未关闭失败回流和残余风险。</text>
+  <text x="433" y="245" class="small">环境、迁移、权限、依赖、容量、值班、合规和支持事实。</text>
+  <text x="433" y="270" class="small" style="font-weight:600">材料必须适用于当前 fixed point 和暴露范围；否则先重新评估。</text>
+
+  <path class="accent-line" d="M690 285 V350 H240"/>
+  <path class="accent-line" marker-end="url(#accent-arrow)" d="M240 350 V420"/>
+  <path class="accent-line" marker-end="url(#accent-arrow)" d="M700 350 V420"/>
+  <path class="accent-line" marker-end="url(#accent-arrow)" d="M1160 350 V420"/>
+  <text x="555" y="335" class="small" style="font-weight:600; fill:#765b98">三条检查线各自成立，不能被其中任一条的绿色抵消</text>
+
+  <rect class="blue" x="45" y="420" width="390" height="170" rx="8"/>
+  <text x="67" y="453" class="box-title">行为与价值 / Behaviour</text>
+  <text x="67" y="480" class="small">承诺、禁止行为、人工 gate 与暴露范围，</text>
+  <text x="67" y="502" class="small">是否仍由当前证据、spec 与必要审批支持？</text>
+  <text x="67" y="535" class="small" style="font-weight:600">阻塞：关键行为只在 mock 中成立，或范围已漂移。</text>
+  <text x="67" y="560" class="small">留下：证据引用、范围与用户影响说明。</text>
+
+  <rect class="yellow" x="505" y="420" width="390" height="170" rx="8"/>
+  <text x="527" y="453" class="box-title">运行可见性 / Observation</text>
+  <text x="527" y="480" class="small">状态、队列、权限、Agent trace 与正常基线，</text>
+  <text x="527" y="502" class="small">谁在窗口内看，什么信号让我们停止或收缩？</text>
+  <text x="527" y="535" class="small" style="font-weight:600">阻塞：只有通用错误率，或异常无人能行动。</text>
+  <text x="527" y="560" class="small">留下：阈值、窗口、查询入口、通知与 owner。</text>
+
+  <rect class="green" x="965" y="420" width="390" height="170" rx="8"/>
+  <text x="987" y="453" class="box-title">恢复能力与权限 / Recovery</text>
+  <text x="987" y="480" class="small">能否停止暴露、回退、前向修复、补偿或人工补救？</text>
+  <text x="987" y="502" class="small">谁有权限实际执行，哪些数据和副作用不可逆？</text>
+  <text x="987" y="535" class="small" style="font-weight:600">阻塞：flag 只关 UI、迁移不兼容或无人有停止权。</text>
+  <text x="987" y="560" class="small">留下：演练过的动作、数据策略、恢复条件与 owner。</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M240 590 V665"/>
+  <path class="line" marker-end="url(#arrow)" d="M700 590 V665"/>
+  <path class="line" marker-end="url(#arrow)" d="M1160 590 V665"/>
+
+  <rect class="panel" x="45" y="665" width="1310" height="95" rx="8"/>
+  <text x="70" y="699" class="box-title">3. 具名人的交付风险结论 / Release risk decision</text>
+  <text x="70" y="727" class="small">现在交付、限制暴露、等待补证据或不交付；记录已接受风险、批准人、观察期、扩量 / 停止条件和重新打开条件。</text>
+  <text x="70" y="750" class="small" style="font-weight:600">AI 可以准备与观察，不能替代暴露批准、风险接受或不可逆操作的责任。</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M700 760 V785"/>
+  <rect class="coral" x="45" y="785" width="1310" height="40" rx="7"/>
+  <text x="70" y="811" class="small" style="font-weight:600">交付后按预设窗口观察：正常才扩大；越过阈值就收缩、回退或前向修复，并带最小症状回到 4.4。</text>
+</svg>
