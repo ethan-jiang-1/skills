@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="840" viewBox="0 0 1400 840" role="img" aria-labelledby="title desc">
+  <title id="title">受控协作的任务闭环</title>
+  <desc id="desc">一个任务上下文包把权威输入、范围、验证和人工确认点交给人、AI 或智能体执行。具名 owner 审核结果，更新权威事实源和完成记录，再为下一位参与者提供新的任务入口。聊天、智能体记忆和一次局部测试通过不能替代权威事实源。</desc>
+  <style>
+    .bg { fill: #fbfcfc; }
+    .panel { fill: #ffffff; stroke: #70858a; stroke-width: 2; }
+    .blue { fill: #edf6fd; stroke: #2f78b7; stroke-width: 1.8; }
+    .green { fill: #edf8f1; stroke: #397b60; stroke-width: 1.8; }
+    .yellow { fill: #fff6df; stroke: #a8781b; stroke-width: 1.8; }
+    .purple { fill: #f4f0fa; stroke: #765b98; stroke-width: 1.8; }
+    .coral { fill: #fff0ed; stroke: #bf624e; stroke-width: 1.8; }
+    .heading { font: 600 26px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .eyebrow { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: 1px; fill: #587077; }
+    .box-title { font: 600 16px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .body { font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .small { font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .line { fill: none; stroke: #355b63; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .return { fill: none; stroke: #765b98; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#355b63"/>
+    </marker>
+    <marker id="return-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#765b98"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1400" height="840"/>
+  <text x="45" y="55" class="eyebrow">BUILD / COLLABORATION LOOP</text>
+  <text x="45" y="91" class="heading">让每位参与者从同一事实开始，并把结果写回去</text>
+  <text x="45" y="119" class="body">人、AI 与智能体可以替换组合；权威输入、可写范围、人工 gate 与完成记录不能缺失。</text>
+
+  <rect class="panel" x="45" y="155" width="275" height="475" rx="8"/>
+  <text x="65" y="191" class="box-title">1. 任务上下文包</text>
+  <text x="65" y="216" class="small">Task context packet</text>
+
+  <rect class="purple" x="65" y="245" width="235" height="92" rx="6"/>
+  <text x="82" y="273" class="box-title" style="font-size:15px">权威输入 / Read first</text>
+  <text x="82" y="297" class="small">spec、行为、模块、工作包</text>
+  <text x="82" y="320" class="small">链接、版本与 artifact owner</text>
+
+  <rect class="yellow" x="65" y="362" width="235" height="92" rx="6"/>
+  <text x="82" y="390" class="box-title" style="font-size:15px">本轮边界 / Scope</text>
+  <text x="82" y="414" class="small">允许修改的模块 / 分支</text>
+  <text x="82" y="437" class="small">不修改的规则与共享接口</text>
+
+  <rect class="coral" x="65" y="479" width="235" height="116" rx="6"/>
+  <text x="82" y="507" class="box-title" style="font-size:15px">验收与 gate</text>
+  <text x="82" y="531" class="small">确认 seam 与验证证据</text>
+  <text x="82" y="554" class="small">权限、敏感数据、不可逆操作</text>
+  <text x="82" y="577" class="small">必须由具名的人确认</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M320 392 H365"/>
+
+  <rect class="panel" x="370" y="155" width="275" height="475" rx="8"/>
+  <text x="390" y="191" class="box-title">2. 受控执行</text>
+  <text x="390" y="216" class="small">Human, AI or agent</text>
+
+  <rect class="blue" x="390" y="245" width="235" height="92" rx="6"/>
+  <text x="407" y="273" class="box-title" style="font-size:15px">先复述边界</text>
+  <text x="407" y="297" class="small">行为、seam、范围、gate</text>
+  <text x="407" y="320" class="small">误解先回到 owner</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M507 337 V362"/>
+
+  <rect class="green" x="390" y="387" width="235" height="92" rx="6"/>
+  <text x="407" y="415" class="box-title" style="font-size:15px">一小轮反馈</text>
+  <text x="407" y="439" class="small">经过确认 seam 的 red - green</text>
+  <text x="407" y="462" class="small">不扩大到相邻工作包</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M507 479 V504"/>
+
+  <rect class="yellow" x="390" y="529" width="235" height="66" rx="6"/>
+  <text x="407" y="557" class="box-title" style="font-size:15px">留下完成记录</text>
+  <text x="407" y="581" class="small">变更、证据、风险、下一位入口</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M645 392 H690"/>
+
+  <rect class="panel" x="695" y="155" width="285" height="475" rx="8"/>
+  <text x="715" y="191" class="box-title">3. 具名 owner 审核</text>
+  <text x="715" y="216" class="small">Accept, return or escalate</text>
+
+  <rect class="blue" x="715" y="245" width="245" height="92" rx="6"/>
+  <text x="732" y="273" class="box-title" style="font-size:15px">检查可追溯性</text>
+  <text x="732" y="297" class="small">范围是否对应当前行为</text>
+  <text x="732" y="320" class="small">证据是否经过确认 seam</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M837 337 V362"/>
+
+  <rect class="purple" x="715" y="387" width="245" height="92" rx="6"/>
+  <text x="732" y="415" class="box-title" style="font-size:15px">确认责任边界</text>
+  <text x="732" y="439" class="small">权限、事实、共享规则</text>
+  <text x="732" y="462" class="small">是否仍需人工决定</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M837 479 V504"/>
+
+  <rect class="coral" x="715" y="529" width="245" height="66" rx="6"/>
+  <text x="732" y="557" class="box-title" style="font-size:15px">接受、退回或升级</text>
+  <text x="732" y="581" class="small">回到实现、设计或定义</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M980 392 H1025"/>
+
+  <rect class="panel" x="1030" y="155" width="325" height="475" rx="8"/>
+  <text x="1050" y="191" class="box-title">4. 回写与交接</text>
+  <text x="1050" y="216" class="small">Publish the next reliable starting point</text>
+
+  <rect class="green" x="1050" y="245" width="285" height="92" rx="6"/>
+  <text x="1067" y="273" class="box-title" style="font-size:15px">更新权威 artifact</text>
+  <text x="1067" y="297" class="small">事实、决定、blocker、frontier</text>
+  <text x="1067" y="320" class="small">只由对应 owner 接受并发布</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M1192 337 V362"/>
+
+  <rect class="blue" x="1050" y="387" width="285" height="92" rx="6"/>
+  <text x="1067" y="415" class="box-title" style="font-size:15px">保存可复核变更</text>
+  <text x="1067" y="439" class="small">提交 / PR、验证结果、人工确认</text>
+  <text x="1067" y="462" class="small">记录未解风险与限制</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M1192 479 V504"/>
+
+  <rect class="yellow" x="1050" y="529" width="285" height="66" rx="6"/>
+  <text x="1067" y="557" class="box-title" style="font-size:15px">必要时临时 handoff</text>
+  <text x="1067" y="581" class="small">只指向事实源，脱敏，不复制</text>
+
+  <path class="return" marker-end="url(#return-arrow)" d="M1192 630 V676 H182 V630"/>
+  <text x="550" y="664" class="small" style="font-weight:600; fill:#765b98">下一位从更新后的事实和完成记录开始，而不是从旧聊天开始</text>
+
+  <rect class="coral" x="45" y="720" width="1310" height="82" rx="7"/>
+  <text x="70" y="750" class="box-title" style="font-size:15px">不能替代权威事实源的东西</text>
+  <text x="370" y="750" class="body">聊天记录、agent memory、一次局部测试通过、未审核的 AI 摘要或临时 handoff 都只能提供线索。</text>
+  <text x="370" y="776" class="small">新事实、决定、共享接口与完成证据必须由对应 artifact owner 接受并回写到团队可依赖的位置。</text>
+</svg>
