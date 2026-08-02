@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="800" viewBox="0 0 1400 800" role="img" aria-labelledby="title desc">
+  <title id="title">用深模块集中行为复杂度</title>
+  <desc id="desc">蓝色访问申请和绿色调研案件的调用者与测试都经过各自深模块的小接口。复杂状态和协议被模块隐藏。跨网络或第三方依赖才通过真实适配器变化；接口过大或测试必须穿透内部时回到模块设计。</desc>
+  <style>
+    .bg { fill: #fbfcfc; }
+    .panel { fill: #ffffff; stroke: #70858a; stroke-width: 2; }
+    .blue { fill: #edf6fd; stroke: #2f78b7; stroke-width: 1.8; }
+    .green { fill: #edf8f1; stroke: #397b60; stroke-width: 1.8; }
+    .yellow { fill: #fff6df; stroke: #a8781b; stroke-width: 1.8; }
+    .purple { fill: #f4f0fa; stroke: #765b98; stroke-width: 1.8; }
+    .coral { fill: #fff0ed; stroke: #bf624e; stroke-width: 1.8; }
+    .heading { font: 600 26px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .eyebrow { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: 1px; fill: #587077; }
+    .box-title { font: 600 16px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .body { font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .small { font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .label { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: 1px; fill: #587077; }
+    .line { fill: none; stroke: #4f676d; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .return { fill: none; stroke: #bf624e; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#4f676d"/>
+    </marker>
+    <marker id="return-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#bf624e"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1400" height="800" rx="12"/>
+  <text x="45" y="43" class="eyebrow">02 DESIGN AND PLAN / DEEP MODULE SHAPE</text>
+  <text x="45" y="78" class="heading">让调用者和测试只学习小接口，把复杂度集中在深模块里</text>
+  <text x="45" y="105" class="body">模块负责共同变化的行为。真实的远程或第三方变化才经过 adapter；内部状态、协议与重试不应散落到页面、脚本和测试中。</text>
+
+  <rect class="panel" x="45" y="155" width="290" height="455" rx="8"/>
+  <text x="70" y="191" class="box-title">调用者与测试 / Callers and tests</text>
+  <text x="70" y="216" class="small">同一公共接口服务真实调用与行为验证。</text>
+
+  <rect class="blue" x="70" y="245" width="240" height="112" rx="6"/>
+  <text x="88" y="273" class="box-title" style="font-size:14px">案例 A（蓝色）</text>
+  <text x="88" y="297" class="small">申请人、审批人、重试任务</text>
+  <text x="88" y="320" class="small">和行为测试只表达：</text>
+  <text x="88" y="342" class="small">提交、决定、查看处理状态</text>
+
+  <rect class="green" x="70" y="390" width="240" height="112" rx="6"/>
+  <text x="88" y="418" class="box-title" style="font-size:14px">案例 B（绿色）</text>
+  <text x="88" y="442" class="small">调研发起人、Agent、审核人</text>
+  <text x="88" y="465" class="small">和行为测试只表达：</text>
+  <text x="88" y="487" class="small">创建、受控动作、查看与审核</text>
+
+  <text x="70" y="555" class="label">不直接操纵 repository、prompt 或状态存储</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M335 380 H373"/>
+
+  <rect class="panel" x="385" y="155" width="560" height="455" rx="8"/>
+  <text x="410" y="191" class="box-title">深模块 / Deep module</text>
+  <text x="410" y="216" class="small">小接口给调用者杠杆；内部把相关规则、状态和失败集中起来。</text>
+
+  <rect class="purple" x="410" y="245" width="510" height="75" rx="6"/>
+  <text x="430" y="273" class="box-title" style="font-size:15px">外部接口 / External interface = 测试表面</text>
+  <text x="430" y="297" class="small">业务意图、可观察结果、权限、顺序、错误方式与不变量</text>
+
+  <rect class="blue" x="410" y="350" width="240" height="190" rx="6"/>
+  <text x="430" y="378" class="box-title" style="font-size:15px">访问申请工作流</text>
+  <text x="430" y="404" class="small">申请状态与审批规则</text>
+  <text x="430" y="428" class="small">审计关联与处理结果</text>
+  <text x="430" y="452" class="small">权限服务协议与重试</text>
+  <text x="430" y="476" class="small">都由模块内部协调</text>
+
+  <rect class="green" x="680" y="350" width="240" height="190" rx="6"/>
+  <text x="700" y="378" class="box-title" style="font-size:15px">合作方调研案件</text>
+  <text x="700" y="404" class="small">证据项与身份状态</text>
+  <text x="700" y="428" class="small">建议阻断与人工审核</text>
+  <text x="700" y="452" class="small">模型、检索和资料协议</text>
+  <text x="700" y="476" class="small">都由模块内部协调</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M665 610 V648"/>
+
+  <rect class="panel" x="385" y="660" width="560" height="80" rx="7"/>
+  <text x="410" y="690" class="box-title" style="font-size:15px">真实依赖才穿过 seam / Real dependency variation</text>
+  <text x="410" y="715" class="small">远程自有服务：production HTTP / queue adapter + in-memory test adapter；真正外部服务：注入 mock adapter。</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M945 380 H983"/>
+
+  <rect class="panel" x="995" y="155" width="360" height="455" rx="8"/>
+  <text x="1020" y="191" class="box-title">对外结果 / Observable results</text>
+  <text x="1020" y="216" class="small">接口隐藏内部差异，但不能隐藏用户承诺。</text>
+
+  <rect class="blue" x="1020" y="245" width="310" height="100" rx="6"/>
+  <text x="1040" y="273" class="box-title" style="font-size:15px">案例 A</text>
+  <text x="1040" y="297" class="small">角色看到合法状态与审计关系</text>
+  <text x="1040" y="320" class="small">批准、处理成功和失败清楚区分</text>
+
+  <rect class="green" x="1020" y="370" width="310" height="100" rx="6"/>
+  <text x="1040" y="398" class="box-title" style="font-size:15px">案例 B</text>
+  <text x="1040" y="422" class="small">证据可回溯，未审核身份阻断建议</text>
+  <text x="1040" y="445" class="small">人工审核与合作批准不被 Agent 越过</text>
+
+  <rect class="yellow" x="1020" y="495" width="310" height="74" rx="6"/>
+  <text x="1040" y="523" class="box-title" style="font-size:15px">重构后仍成立</text>
+  <text x="1040" y="547" class="small">行为测试不因内部实现或 adapter 更换无故失效</text>
+
+  <path class="return" marker-end="url(#return-arrow)" d="M895 610 V635 H185 V610"/>
+  <rect class="coral" x="45" y="755" width="1310" height="30" rx="6"/>
+  <text x="70" y="776" class="small" style="font-weight:600">接口过大、规则散在调用者或测试需要穿透内部时，回到模块形状：重新聚类行为，收缩接口，不要增加一层假 facade。</text>
+</svg>
