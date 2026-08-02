@@ -1,4 +1,4 @@
-# AI 辅助工程手册 / Handbook for Engineering
+# AI 辅助工程手册（Handbook for Engineering）
 
 这是一份面向软件产品生命周期（Software Development Life Cycle, SDLC）参与者的独立手册，讨论人和 AI 如何共同交付及演进软件产品。
 
@@ -60,7 +60,7 @@
 不需要背完 skill 目录。先按自己看见的症状选一个入口；命令的结果必须写回现有的 `CONTEXT.md`、spec、ticket、测试、评审包或交接 artifact，不能只留在聊天里。
 
 > [!IMPORTANT]
-> **<mark>高亮粗体的 `/...` 命令牌</mark> 是本仓库可直接调用的 Skill / slash command。** 先读同一行的触发症状和“调用前给 AI 什么”，再输入命令；命令名称本身不是一条脱离 artifact 的建议。
+> **只有粗体、可点击的 `/...` 才是本仓库可直接调用的 Skill / slash command。** 命令牌的高亮底色仅用于快速扫描，不承载额外步骤或命令语义；第 02 章为避免它与设计概念混淆，刻意只保留粗体链接。先读同一行的触发症状和“调用前给 AI 什么”，再输入命令；命令名称本身不是一条脱离 artifact 的建议。
 
 | 你现在能说清的症状 | **直接调用的 Skill / Slash Command** | 为什么是它 | 产出接到哪里 |
 | --- | --- | --- | --- |

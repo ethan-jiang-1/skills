@@ -1,4 +1,4 @@
-# 工程手册 / Handbook for Engineering
+# 工程手册（Handbook for Engineering）
 
 面向 AI 辅助软件工程的、独立的读者手册。
 

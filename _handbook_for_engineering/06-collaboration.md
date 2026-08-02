@@ -1,4 +1,4 @@
-# 06 组织内协作 / Organizational Collaboration
+# 06 组织内协作（Organizational Collaboration）
 
 前面各章已经反复说明：产品、设计、研发、QA、运行人员、AI 与智能体（agent）都可能参与同一项变更（change）。协作因此不是最后才补的一层“沟通工作”，而是每个阶段能否可靠推进的条件。
 
@@ -126,7 +126,7 @@ AI 或 Agent 可以是执行者、研究协作者、验证协作者或只读检�
 下面模板可以附在变更工作卡、spec 或一个专门的 change artifact 中。它应短到参与者愿意读取，具体到另一位人或 agent 不用通过聊天猜测责任。
 
 ~~~md
-# <变更名称> - 协作约定 / Collaboration Agreement
+# <变更名称>：协作约定（Collaboration Agreement）
 
 **要兑现的行为与明确非目标：**
 **变更 owner：**
@@ -374,7 +374,7 @@ AI 或 Agent 可以是执行者、研究协作者、验证协作者或只读检�
 通过联合验证后，integration owner 不应只在群里宣布“已合”。他需要把当前入口发布成一份小而可靠的索引：它指向已接受的事实源和证据，让下一位能继续，而不复制一份很快过期的长总结。
 
 ~~~md
-# <变更名称> - 汇合与交接包 / Convergence and Handoff Package
+# <变更名称>：汇合与交接包（Convergence and Handoff Package）
 
 **固定集成点：** 分支、PR、版本、环境或 artifact 引用。
 **integration owner：**
