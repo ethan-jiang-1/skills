@@ -1,6 +1,6 @@
 # Skills FAQ
 
-这里回答的是“现在该怎么做”的具体问题。要理解这套系统为什么这样设计，读 [系统导读](../_digest/README.md)；要确认某个 skill 今天究竟会做什么，回到对应的 [`SKILL.md`](../skills/README.md)。三者分工不同：FAQ 给决策，`_digest` 给模型，源码给当前行为。
+这里回答的是“现在该怎么做”的具体问题。要理解这套系统为什么这样设计，读 [系统导读](../_digest/README.md)；要确认某个 skill 今天究竟会做什么，回到对应的 [`SKILL.md`](../skills/engineering/README.md) 或 [`SKILL.md`](../skills/productivity/README.md)。三者分工不同：FAQ 给决策，`_digest` 给模型，源码给当前行为。
 
 ## 从问题进入
 
