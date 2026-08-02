@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="830" viewBox="0 0 1400 830" role="img" aria-labelledby="title desc">
+  <title id="title">从反复摩擦到可验证的持续改进</title>
+  <desc id="desc">来自评审与返工、失败回流、运行与交接的独立记录汇入摩擦证据账本。账本经过重复性、共同机制、可控保护点和取舍检查后，形成有范围的改进提案；证据不足时回到账本继续收集。提案作为正常变更，通过真实工作和保护性验证证明下一次成本降低。</desc>
+  <style>
+    .bg { fill: #fbfcfc; }
+    .panel { fill: #ffffff; stroke: #70858a; stroke-width: 2; }
+    .blue { fill: #edf6fd; stroke: #2f78b7; stroke-width: 1.8; }
+    .green { fill: #edf8f1; stroke: #397b60; stroke-width: 1.8; }
+    .yellow { fill: #fff6df; stroke: #a8781b; stroke-width: 1.8; }
+    .purple { fill: #f4f0fa; stroke: #765b98; stroke-width: 1.8; }
+    .coral { fill: #fff0ed; stroke: #bf624e; stroke-width: 1.8; }
+    .heading { font: 600 26px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .eyebrow { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #587077; }
+    .box-title { font: 600 16px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .body { font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .small { font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .line { fill: none; stroke: #355b63; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .accent-line { fill: none; stroke: #765b98; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#355b63"/>
+    </marker>
+    <marker id="accent-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#765b98"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1400" height="830"/>
+  <text x="45" y="55" class="eyebrow">EVOLVE / FRICTION TO IMPROVEMENT</text>
+  <text x="45" y="91" class="heading">从反复摩擦到可验证的持续改进</text>
+  <text x="45" y="119" class="body">先证明什么在重复、成本在哪里、共同机制是什么；再选择最小保护点，不让一次事件或一份“技术债清单”直接变成大改造。</text>
+
+  <rect class="blue" x="45" y="165" width="260" height="84" rx="7"/>
+  <text x="65" y="195" class="box-title" style="font-size:15px">评审与返工</text>
+  <text x="65" y="219" class="small">重复 review finding、散射修改、</text>
+  <text x="65" y="239" class="small">同一类工作包的等待与重做。</text>
+
+  <rect class="coral" x="45" y="270" width="260" height="84" rx="7"/>
+  <text x="65" y="300" class="box-title" style="font-size:15px">失败回流</text>
+  <text x="65" y="324" class="small">相似最小反例、临时补救、</text>
+  <text x="65" y="344" class="small">反复缺失的 seam、规则或证据。</text>
+
+  <rect class="yellow" x="45" y="375" width="260" height="84" rx="7"/>
+  <text x="65" y="405" class="box-title" style="font-size:15px">运行与交接</text>
+  <text x="65" y="429" class="small">重复告警、人工补救、追问来源、</text>
+  <text x="65" y="449" class="small">交付与 handoff 中的同类缺口。</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M305 207 H370"/>
+  <path class="line" marker-end="url(#arrow)" d="M305 312 H370"/>
+  <path class="line" marker-end="url(#arrow)" d="M305 417 H370"/>
+
+  <rect class="purple" x="370" y="165" width="310" height="290" rx="8"/>
+  <text x="392" y="198" class="box-title">1. 摩擦证据账本</text>
+  <text x="392" y="225" class="small">关联独立记录，而不是复制情绪化结论。</text>
+  <text x="392" y="258" class="small">记录：实际成本、临时绕过、</text>
+  <text x="392" y="281" class="small">共同条件、不同条件与未证实解释。</text>
+  <text x="392" y="314" class="small">追问：哪一种下一次工作仍会</text>
+  <text x="392" y="337" class="small">付出同样成本？复杂度现在推给谁？</text>
+  <text x="392" y="374" class="small" style="font-weight:600">不足：继续收集、补观测或澄清定义。</text>
+  <text x="392" y="402" class="small">不要把一次偏好包装成系统性债务。</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M680 310 H750"/>
+
+  <rect class="yellow" x="750" y="165" width="270" height="290" rx="8"/>
+  <text x="772" y="198" class="box-title">2. 模式检查</text>
+  <text x="772" y="228" class="small">是否反复发生或后果高严重？</text>
+  <text x="772" y="254" class="small">是否有共同机制，而非表面相似？</text>
+  <text x="772" y="280" class="small">能否找到一个可控保护点？</text>
+  <text x="772" y="306" class="small">取舍、迁移和机会成本值得吗？</text>
+  <text x="772" y="346" class="small" style="font-weight:600">成立：形成小而有杠杆的提案。</text>
+  <text x="772" y="372" class="small">不成立：保留账本，不启动大改造。</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M1020 310 H1090"/>
+
+  <rect class="green" x="1090" y="165" width="265" height="290" rx="8"/>
+  <text x="1112" y="198" class="box-title">3. 摩擦改进提案</text>
+  <text x="1112" y="228" class="small">选一个主要杠杆：</text>
+  <text x="1112" y="252" class="small">架构 / seam，定义 / policy，</text>
+  <text x="1112" y="276" class="small">流程 artifact，或观测 / verification。</text>
+  <text x="1112" y="310" class="small">写清：范围、非目标、owner、</text>
+  <text x="1112" y="334" class="small">最小第一步、迁移与停止条件。</text>
+  <text x="1112" y="372" class="small" style="font-weight:600">目标：让下一次工作更早、更少、更清楚。</text>
+  <text x="1112" y="402" class="small">不是“把系统整体重写得更优雅”。</text>
+
+  <path class="accent-line" marker-end="url(#accent-arrow)" d="M885 455 V505 H525 V455"/>
+  <text x="585" y="492" class="small" style="font-weight:600; fill:#765b98">证据不足：回到账本继续记录，不把猜想升级为改造</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M1222 455 V590"/>
+
+  <rect class="panel" x="45" y="590" width="1310" height="170" rx="8"/>
+  <text x="70" y="625" class="box-title">4. 把提案当作普通 change，用真实下一次工作验证保护效果</text>
+  <text x="70" y="654" class="small">先让一个已有反例或下一张 work package 经过新模块、artifact、quality gate 或观测点；调用者应少知道内部细节，参与者不应再手工补同一缺口。</text>
+  <text x="70" y="682" class="small">随后通过行为验证、评审、交付和运行信号检查迁移副作用与实际改善；没有改善、成本过高或出现新风险时，停止扩大并重新路由。</text>
+  <text x="70" y="722" class="small" style="font-weight:600">完成标准：下一次相似工作更容易、更早发现错误或责任更清楚，而不是只交付一段看起来更抽象的代码。</text>
+</svg>
