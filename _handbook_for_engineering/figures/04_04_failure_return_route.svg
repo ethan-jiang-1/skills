@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="830" viewBox="0 0 1400 830" role="img" aria-labelledby="title desc">
+  <title id="title">失败回流到正确工作面</title>
+  <desc id="desc">失败信号先被保全并重放，再填写失败回流记录。记录根据权威预期、验证可信度和模块局部性，把问题分别送到定义、验证、实现或设计工作面；四条路线都必须重新验证原始症状并更新权威材料。</desc>
+  <style>
+    .bg { fill: #fbfcfc; }
+    .panel { fill: #ffffff; stroke: #70858a; stroke-width: 2; }
+    .blue { fill: #edf6fd; stroke: #2f78b7; stroke-width: 1.8; }
+    .green { fill: #edf8f1; stroke: #397b60; stroke-width: 1.8; }
+    .yellow { fill: #fff6df; stroke: #a8781b; stroke-width: 1.8; }
+    .purple { fill: #f4f0fa; stroke: #765b98; stroke-width: 1.8; }
+    .coral { fill: #fff0ed; stroke: #bf624e; stroke-width: 1.8; }
+    .heading { font: 600 26px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .eyebrow { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #587077; }
+    .box-title { font: 600 16px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .body { font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .small { font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .line { fill: none; stroke: #355b63; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .accent-line { fill: none; stroke: #765b98; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#355b63"/>
+    </marker>
+    <marker id="accent-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#765b98"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1400" height="830"/>
+  <text x="45" y="55" class="eyebrow">VERIFY / FAILURE ROUTING</text>
+  <text x="45" y="91" class="heading">失败不是一律修代码，而是回到最早失效的工作面</text>
+  <text x="45" y="119" class="body">线上影响先止损；随后保全证据、重放症状，并按权威预期、验证可信度和模块局部性选择首要路线。</text>
+
+  <rect class="coral" x="45" y="160" width="285" height="130" rx="8"/>
+  <text x="67" y="193" class="box-title">1. 失败信号 / Failure signal</text>
+  <text x="67" y="220" class="small">测试 red、评审发现、用户报告或运行 trace。</text>
+  <text x="67" y="245" class="small">线上影响：先止损，但不要丢失原始输入。</text>
+  <text x="67" y="270" class="small">先记录观察事实，不把第一猜测当结论。</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M330 225 H390"/>
+
+  <rect class="blue" x="390" y="160" width="285" height="130" rx="8"/>
+  <text x="412" y="193" class="box-title">2. 让症状可重放</text>
+  <text x="412" y="220" class="small">经过真实 seam，缩到最小反例。</text>
+  <text x="412" y="245" class="small">固定输入、版本、环境与独立 oracle。</text>
+  <text x="412" y="270" class="small">没有可信 red，就先标记资料不足。</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M675 225 H735"/>
+
+  <rect class="purple" x="735" y="160" width="620" height="130" rx="8"/>
+  <text x="758" y="193" class="box-title">3. 失败回流记录 / Failure routing record</text>
+  <text x="758" y="220" class="small">权威预期是否清楚？当前回路是否观察真实行为？修复能否留在正确 seam 后？</text>
+  <text x="758" y="245" class="small">记录影响、止损、最小重放、被排除项、目标 artifact、owner 与重新验证条件。</text>
+  <text x="758" y="270" class="small" style="font-weight:600">选择最早失效的一条主路线；后续风险继续保留在记录中。</text>
+
+  <path class="accent-line" d="M1045 290 V350 H195"/>
+  <path class="accent-line" marker-end="url(#accent-arrow)" d="M195 350 V420"/>
+  <path class="accent-line" marker-end="url(#accent-arrow)" d="M525 350 V420"/>
+  <path class="accent-line" marker-end="url(#accent-arrow)" d="M855 350 V420"/>
+  <path class="accent-line" marker-end="url(#accent-arrow)" d="M1195 350 V420"/>
+  <text x="475" y="335" class="small" style="font-weight:600; fill:#765b98">按最早失效处选择首要回流面；止损可与任一路线并行</text>
+
+  <rect class="purple" x="45" y="420" width="300" height="180" rx="8"/>
+  <text x="67" y="453" class="box-title">定义 / Spec</text>
+  <text x="67" y="480" class="small">预期无权威来源，或术语、状态、</text>
+  <text x="67" y="502" class="small">责任、非目标存在合理冲突。</text>
+  <text x="67" y="535" class="small" style="font-weight:600">回到 1.2 - 1.4</text>
+  <text x="67" y="560" class="small">产物：glossary、决定、可执行 spec。</text>
+  <text x="67" y="583" class="small">先让人确认含义，再让系统执行。</text>
+
+  <rect class="yellow" x="375" y="420" width="300" height="180" rx="8"/>
+  <text x="397" y="453" class="box-title">验证 / Evidence</text>
+  <text x="397" y="480" class="small">回路不代表真实行为，或 oracle、</text>
+  <text x="397" y="502" class="small">fixture、环境和复现率不可信。</text>
+  <text x="397" y="535" class="small" style="font-weight:600">回到 4.1</text>
+  <text x="397" y="560" class="small">产物：red-capable loop、最小输入。</text>
+  <text x="397" y="583" class="small">先证明看对了，再谈为什么错。</text>
+
+  <rect class="blue" x="705" y="420" width="300" height="180" rx="8"/>
+  <text x="727" y="453" class="box-title">实现 / Implementation</text>
+  <text x="727" y="480" class="small">预期清楚，真实 red 已成立，</text>
+  <text x="727" y="502" class="small">修复能留在现有 seam 后。</text>
+  <text x="727" y="535" class="small" style="font-weight:600">回到 3.1</text>
+  <text x="727" y="560" class="small">产物：可证伪假设、最小 diff、回归。</text>
+  <text x="727" y="583" class="small">修一个已知偏离，不顺手扩大范围。</text>
+
+  <rect class="green" x="1035" y="420" width="320" height="180" rx="8"/>
+  <text x="1057" y="453" class="box-title">设计 / Seam</text>
+  <text x="1057" y="480" class="small">规则散落、测试旁路，或修复要求</text>
+  <text x="1057" y="502" class="small">每个调用者都知道内部协调。</text>
+  <text x="1057" y="535" class="small" style="font-weight:600">回到 2.2</text>
+  <text x="1057" y="560" class="small">产物：模块、接口、不变量、真实 seam。</text>
+  <text x="1057" y="583" class="small">把共同变化的规则收回负责的模块。</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M195 600 V680"/>
+  <path class="line" marker-end="url(#arrow)" d="M525 600 V680"/>
+  <path class="line" marker-end="url(#arrow)" d="M855 600 V680"/>
+  <path class="line" marker-end="url(#arrow)" d="M1195 600 V680"/>
+
+  <rect class="panel" x="45" y="680" width="1310" height="95" rx="8"/>
+  <text x="70" y="714" class="box-title">4. 重新汇合：更新权威 artifact，再验证原始症状</text>
+  <text x="70" y="742" class="small">重跑最小回路与相关承诺-证据，清理临时止损 / 探针，带着残余风险重新进入评审与交付决定。</text>
+  <text x="70" y="765" class="small" style="font-weight:600">关闭标准不是“某处变绿”，而是原始症状、来源材料和负责人的结论重新一致。</text>
+</svg>
