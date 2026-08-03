@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" role="img" aria-labelledby="title desc">
+  <title id="title">教程之后按问题进入六篇手册</title>
+  <desc id="desc">读者已经走完从需求到运行信号的一次小循环。手册不是另一条必修路径，而是在定义、设计、构建、验证、交付运行或协作出现具体难题时按需打开的六个入口。</desc>
+  <style>
+    .bg { fill: #fbfcfa; }
+    .title { font: 600 27px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .label { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: 1px; fill: #587077; }
+    .body { font: 15px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .strong { font: 600 18px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+  </style>
+  <rect class="bg" width="1200" height="500" rx="16"/>
+  <text x="52" y="47" class="label">AFTER THE TUTORIAL / MANUAL AT THE NEXT REAL OBSTACLE</text>
+  <text x="52" y="87" class="title">走完这一圈后，手册只在下一道具体坎出现</text>
+  <text x="52" y="115" class="body">不必再排队上六门课。你已经有共同问题、一个行为、一份证据和下一题。</text>
+
+  <rect x="182" y="143" width="836" height="61" rx="30" fill="#fff6df" stroke="#a8781b" stroke-width="2"/>
+  <text x="218" y="181" class="strong">你已经会：说清楚 → 兑现一条行为 → 用证据判断 → 从信号开始下一轮</text>
+
+  <rect x="65" y="239" width="330" height="87" rx="13" fill="#eff7fd" stroke="#2f78b7" stroke-width="2"/>
+  <text x="91" y="271" class="label">MANUAL / DEFINE</text>
+  <text x="91" y="300" class="strong">定义</text>
+  <text x="155" y="300" class="body">事实、证据或 spec 还摇摆</text>
+
+  <rect x="435" y="239" width="330" height="87" rx="13" fill="#edf8f1" stroke="#397b60" stroke-width="2"/>
+  <text x="461" y="271" class="label">MANUAL / DESIGN AND PLAN</text>
+  <text x="461" y="300" class="strong">设计与计划</text>
+  <text x="570" y="300" class="body">行为需要模块和工作包</text>
+
+  <rect x="805" y="239" width="330" height="87" rx="13" fill="#fff6df" stroke="#a8781b" stroke-width="2"/>
+  <text x="831" y="271" class="label">MANUAL / BUILD</text>
+  <text x="831" y="300" class="strong">构建</text>
+  <text x="888" y="300" class="body">工作包需要受控完成</text>
+
+  <rect x="65" y="347" width="330" height="87" rx="13" fill="#fff0ed" stroke="#bf624e" stroke-width="2"/>
+  <text x="91" y="379" class="label">MANUAL / VERIFY</text>
+  <text x="91" y="408" class="strong">验证</text>
+  <text x="148" y="408" class="body">green、评审或 red 还不能下结论</text>
+
+  <rect x="435" y="347" width="330" height="87" rx="13" fill="#edf3fb" stroke="#4d769d" stroke-width="2"/>
+  <text x="461" y="379" class="label">MANUAL / SHIP, RUN AND EVOLVE</text>
+  <text x="461" y="408" class="strong">交付、运行与演进</text>
+  <text x="625" y="408" class="body">要面对真实环境</text>
+
+  <rect x="805" y="347" width="330" height="87" rx="13" fill="#f3f5f4" stroke="#70858a" stroke-width="2"/>
+  <text x="831" y="379" class="label">MANUAL / COLLABORATION</text>
+  <text x="831" y="408" class="strong">组织内协作</text>
+  <text x="940" y="408" class="body">多人、多 Agent 要汇合</text>
+
+  <path d="M160 461 H1040" stroke="#d9e4e3" stroke-width="2" stroke-dasharray="7 8"/>
+  <text x="331" y="486" class="body">不是六门必修课；现在卡在哪一格，就先打开那一页。</text>
+</svg>

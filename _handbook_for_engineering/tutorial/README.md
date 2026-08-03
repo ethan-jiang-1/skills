@@ -36,6 +36,10 @@
 | 多人、多 agent 或多 session 要接手同一项工作 | [09 先让大家读同一份事实](./09-make-work-shareable.md) | [10 把结果重新放到一起](./10-bring-work-together.md) |
 | 变更要面向真实用户、系统或运行环境 | [11 给交付画一个小边界](./11-ship-with-a-small-boundary.md) | [12 让信号开启下一轮](./12-let-signals-start-next-loop.md) |
 
+## 走完以后
+
+`12` 结束时，你已经有一套可以反复使用的小循环。下一次困难变得更大时，不需要再顺读另一门课；先看 [走完教程以后：让下一道坎带你进手册](./after-tutorial.md)。这页用六种常见的“下一道坎”说明六篇手册各自会补什么，再让你按当前问题进入。
+
 ## 什么时候查手册
 
 教程负责让你先走起来；[手册（manual）](../manual/README.md) 负责处理已经显露的复杂度。找不到可信观察位置、需要设计模块或拆分 ticket 时查 [设计与计划](../manual/design-and-plan.md)；构建范围变大时查 [构建](../manual/build.md)；需要完整验证、评审或失败回流时查 [验证](../manual/verify.md)；需要完整交付运行方法时查 [交付、运行与演进](../manual/ship-run-evolve.md)；需要正式协作约定和汇合时查 [组织内协作](../manual/collaboration.md)。
