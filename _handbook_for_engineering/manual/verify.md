@@ -1,4 +1,7 @@
-# 04 验证（Verify）
+# 验证（Verify）
+
+> [!NOTE]
+> 这是一篇按问题查阅的手册页，不是教程的下一堂课。先在 [教程 06](../tutorial/06-make-one-feedback-loop.md) 和 [教程 08](../tutorial/08-check-one-promise.md) 获得一条最小证据；当你需要完整验证、合入评审或失败回流时，再从这里查。
 
 构建阶段已经让团队沿着确认的 seam 兑现小行为，并留下了局部测试、类型检查和完成记录。验证阶段要回答更严格的问题：这些反馈真的能在错误出现时把问题显形吗？它们观察到的是最初承诺，还是只证明某段实现刚好按自己的方式运行？
 
@@ -184,8 +187,8 @@ AI 特别适合缩小输入、组织 trace 和重复运行回路；它不能单�
 
 | 你现在看到的信号 | 调用前给 AI 什么 | **直接调用的 Skill / Slash Command** | 为什么此刻用它 | 结果回写与下一步 | 不把它当成什么 |
 | --- | --- | --- | --- | --- | --- |
-| 已确认一条行为和 seam，需要保留一条可回归的 red -> green 验证 | 来源 spec / 行为地图、公共 seam、独立预期和应当失败的最小反例 | <mark>**[`/tdd`](../skills/engineering/tdd/SKILL.md)**</mark> | 当前已能说明“错了会是什么样”；它把承诺变成可维护的行为证据，而不是先看实现再写断言 | 行为测试、red -> green 记录和最小实现；将证据挂回行为 ID | 批量测试、私有方法测试或由实现推导预期 |
-| 有难复现的 bug、偶发错误或性能退化 | 原始症状、影响范围、版本 / fixed point、日志或 trace、尝试过的路径和允许的观测边界 | <mark>**[`/diagnosing-bugs`](../skills/engineering/diagnosing-bugs/SKILL.md)**</mark> | 这类问题的首要缺口是紧而可靠的 red 路径；它要求先重放，再提出可证伪假设 | 最小重放、harness / trace、假设与回归证据；随后进入 4.4 分类回流 | 先读代码猜根因，或“多打点日志再说” |
+| 已确认一条行为和 seam，需要保留一条可回归的 red -> green 验证 | 来源 spec / 行为地图、公共 seam、独立预期和应当失败的最小反例 | <mark>**[`/tdd`](../../skills/engineering/tdd/SKILL.md)**</mark> | 当前已能说明“错了会是什么样”；它把承诺变成可维护的行为证据，而不是先看实现再写断言 | 行为测试、red -> green 记录和最小实现；将证据挂回行为 ID | 批量测试、私有方法测试或由实现推导预期 |
+| 有难复现的 bug、偶发错误或性能退化 | 原始症状、影响范围、版本 / fixed point、日志或 trace、尝试过的路径和允许的观测边界 | <mark>**[`/diagnosing-bugs`](../../skills/engineering/diagnosing-bugs/SKILL.md)**</mark> | 这类问题的首要缺口是紧而可靠的 red 路径；它要求先重放，再提出可证伪假设 | 最小重放、harness / trace、假设与回归证据；随后进入 4.4 分类回流 | 先读代码猜根因，或“多打点日志再说” |
 | 回路发现行为不清、没有可信预期或没有公共观察入口 | 失败的测试尝试、相关行为、来源 spec、调用者和模块形状 | 不输入验证命令；缺含义时回到 `/grill-with-docs`，缺 seam 时回到 `/codebase-design` | mock、旁路或 AI 摘要不能创造独立 oracle；应修复最早失效的 artifact | 更新后的 glossary / spec / 行为地图或模块卡；再重新建立回路 | 让 mock、数据库旁路或 AI 摘要假装提供证据 |
 | Green 很多，却说不清是否兑现原始承诺 | 当前行为测试、运行结果、来源 spec、非目标和承诺 ID | 不输入新命令，进入 4.2 的承诺-证据对照 | 当前缺的是证据解释与覆盖边界，不是更多 green；先把每条证据映射回承诺 | 承诺-证据对应表；固定后再用 `/code-review <fixed-point>` 评审 | 用测试数量或 CI 徽章作为验收结论 |
 
@@ -387,10 +390,10 @@ AI 很适合从大量材料中找可能的连接和遗漏，但“这项证据�
 
 | 你现在看到的信号 | 调用前给 AI 什么 | **直接调用的 Skill / Slash Command** | 为什么此刻用它 | 结果回写与下一步 | 不把它当成什么 |
 | --- | --- | --- | --- | --- | --- |
-| 当前 spec 有稳定承诺，但还没有可反驳的行为证据 | 承诺 ID、角色 / 情境 / 结果、公共 seam、独立预期和最小反例 | <mark>**[`/tdd`](../skills/engineering/tdd/SKILL.md)**</mark> | 当前缺的是对某条承诺直接有效的行为证据；red -> green 能保留可回归的 oracle | 承诺-证据对照表中的证据行、测试和实际运行记录 | 用实现细节测试、快照或覆盖率代替验收 |
-| 对照时发现 spec 版本、术语、行为或非目标不稳定 | 冲突的 spec 版本、具体反例、事实 / 决定来源和 decision owner | 先用 <mark>**[`/grill-with-docs`](../skills/engineering/grill-with-docs/SKILL.md)**</mark> 澄清；共识稳定后再用 <mark>**[`/to-spec`](../skills/engineering/to-spec/SKILL.md)**</mark> | `/to-spec` 只会综合，不会解决冲突；先恢复共同理解，才能给验证一个不被当前实现篡改的基线 | 有 owner 的当前 spec 和验证线索；重新运行受影响的对照行 | 把代码当前行为反向洗成需求 |
-| 一条已重放的证据直接反驳了承诺 | 最小症状、已运行的 red、受影响承诺、fixed point、trace 和用户影响 | <mark>**[`/diagnosing-bugs`](../skills/engineering/diagnosing-bugs/SKILL.md)**</mark> | 现在已知道“什么错了”，但未知原因；诊断循环防止团队直接挑第一个合理解释修补 | 可重复的 red、假设、探针和失败回流记录；随后进入 4.4 | 继续堆更多无关验证，或把 red 标成“偶发” |
-| 证据与 spec 逐项清楚，需要判断变更是否适合合入 | 承诺-证据对照表、非空 diff、fixed point、项目标准和残余风险 | <mark>**[`/code-review <fixed-point>`](../skills/engineering/code-review/SKILL.md)**</mark> | 当前应独立检查“符合 spec”与“符合工程标准”；这两条轴不能由测试绿色替代 | 并列的 standards / spec 报告和合入结论；交给 4.3 owner | 让同一位实现者用“测试绿了”给自己批准 |
+| 当前 spec 有稳定承诺，但还没有可反驳的行为证据 | 承诺 ID、角色 / 情境 / 结果、公共 seam、独立预期和最小反例 | <mark>**[`/tdd`](../../skills/engineering/tdd/SKILL.md)**</mark> | 当前缺的是对某条承诺直接有效的行为证据；red -> green 能保留可回归的 oracle | 承诺-证据对照表中的证据行、测试和实际运行记录 | 用实现细节测试、快照或覆盖率代替验收 |
+| 对照时发现 spec 版本、术语、行为或非目标不稳定 | 冲突的 spec 版本、具体反例、事实 / 决定来源和 decision owner | 先用 <mark>**[`/grill-with-docs`](../../skills/engineering/grill-with-docs/SKILL.md)**</mark> 澄清；共识稳定后再用 <mark>**[`/to-spec`](../../skills/engineering/to-spec/SKILL.md)**</mark> | `/to-spec` 只会综合，不会解决冲突；先恢复共同理解，才能给验证一个不被当前实现篡改的基线 | 有 owner 的当前 spec 和验证线索；重新运行受影响的对照行 | 把代码当前行为反向洗成需求 |
+| 一条已重放的证据直接反驳了承诺 | 最小症状、已运行的 red、受影响承诺、fixed point、trace 和用户影响 | <mark>**[`/diagnosing-bugs`](../../skills/engineering/diagnosing-bugs/SKILL.md)**</mark> | 现在已知道“什么错了”，但未知原因；诊断循环防止团队直接挑第一个合理解释修补 | 可重复的 red、假设、探针和失败回流记录；随后进入 4.4 | 继续堆更多无关验证，或把 red 标成“偶发” |
+| 证据与 spec 逐项清楚，需要判断变更是否适合合入 | 承诺-证据对照表、非空 diff、fixed point、项目标准和残余风险 | <mark>**[`/code-review <fixed-point>`](../../skills/engineering/code-review/SKILL.md)**</mark> | 当前应独立检查“符合 spec”与“符合工程标准”；这两条轴不能由测试绿色替代 | 并列的 standards / spec 报告和合入结论；交给 4.3 owner | 让同一位实现者用“测试绿了”给自己批准 |
 
 ## 质量门：什么时候可以说“这项变更在当前范围内兑现了承诺”
 
@@ -598,10 +601,10 @@ AI 评审的价值在于反复比对和扩大覆盖面，不在于替代独立�
 
 | 你现在看到的信号 | 调用前给 AI 什么 | **直接调用的 Skill / Slash Command** | 为什么此刻用它 | 结果回写与下一步 | 不把它当成什么 |
 | --- | --- | --- | --- | --- | --- |
-| 已有固定基线、来源 spec 和非空 diff，需要同时检查工程标准与规格符合度 | `<fixed-point>`、`git diff <fixed-point>...HEAD`、来源 spec、项目标准、承诺-证据表和残余风险 | <mark>**[`/code-review <fixed-point>`](../skills/engineering/code-review/SKILL.md)**</mark> | 它并行运行 standards 与 spec 两条评审轴，防止风格、测试数量或 AI 自评掩盖其中一项结论 | 并列的 standards / spec 报告、待修复项和具名合入结论；再进入 5.1 的交付风险判断 | 一句“LGTM”、AI 自评，或把两轴平均成一个分数 |
-| 找不到来源 spec，或 spec 已被实现过程中的口头变更替代 | 当前对话、变更工作卡、行为 / 证据、冲突记录和 decision owner | 共识已稳定时输入 <mark>**[`/to-spec`](../skills/engineering/to-spec/SKILL.md)**</mark>；仍有冲突时先输入 <mark>**[`/grill-with-docs`](../skills/engineering/grill-with-docs/SKILL.md)**</mark> | 评审不能从 diff 反推“原本需求”；先让规格恢复为可消费基线 | 有 owner 的 spec、非目标和验收线索；再从相同 fixed point 重跑 `/code-review` | 让 reviewer 从当前代码猜“原本需求” |
-| Review 发现一条行为证据不存在、不会 red 或不经过正确 seam | 评审发现、相关承诺、测试尝试、最小反例和模块形状 | <mark>**[`/tdd`](../skills/engineering/tdd/SKILL.md)**</mark>；若没有公共 seam，先用 <mark>**[`/codebase-design`](../skills/engineering/codebase-design/SKILL.md)**</mark> | code review 只能指出证据缺口，不能替它生成独立反馈；必须先修复验证表面 | red-capable 行为证据和修订 diff；随后从相同基线复审 | 用 code review 取代行为验证 |
-| 标准轴暴露模块接口、重复状态规则或测试切口问题 | 具体 diff、调用者负担、重复规则、最小反例和现有测试表面 | <mark>**[`/codebase-design`](../skills/engineering/codebase-design/SKILL.md)**</mark> | 这不是“把格式调好”的问题，而是需要把共同变化的规则收回模块与真实 seam | 更新的模块形状和行为验证计划；范围稳定后再实现、验证和复审 | 大范围“顺便重构”而不保留行为证据 |
+| 已有固定基线、来源 spec 和非空 diff，需要同时检查工程标准与规格符合度 | `<fixed-point>`、`git diff <fixed-point>...HEAD`、来源 spec、项目标准、承诺-证据表和残余风险 | <mark>**[`/code-review <fixed-point>`](../../skills/engineering/code-review/SKILL.md)**</mark> | 它并行运行 standards 与 spec 两条评审轴，防止风格、测试数量或 AI 自评掩盖其中一项结论 | 并列的 standards / spec 报告、待修复项和具名合入结论；再进入 5.1 的交付风险判断 | 一句“LGTM”、AI 自评，或把两轴平均成一个分数 |
+| 找不到来源 spec，或 spec 已被实现过程中的口头变更替代 | 当前对话、变更工作卡、行为 / 证据、冲突记录和 decision owner | 共识已稳定时输入 <mark>**[`/to-spec`](../../skills/engineering/to-spec/SKILL.md)**</mark>；仍有冲突时先输入 <mark>**[`/grill-with-docs`](../../skills/engineering/grill-with-docs/SKILL.md)**</mark> | 评审不能从 diff 反推“原本需求”；先让规格恢复为可消费基线 | 有 owner 的 spec、非目标和验收线索；再从相同 fixed point 重跑 `/code-review` | 让 reviewer 从当前代码猜“原本需求” |
+| Review 发现一条行为证据不存在、不会 red 或不经过正确 seam | 评审发现、相关承诺、测试尝试、最小反例和模块形状 | <mark>**[`/tdd`](../../skills/engineering/tdd/SKILL.md)**</mark>；若没有公共 seam，先用 <mark>**[`/codebase-design`](../../skills/engineering/codebase-design/SKILL.md)**</mark> | code review 只能指出证据缺口，不能替它生成独立反馈；必须先修复验证表面 | red-capable 行为证据和修订 diff；随后从相同基线复审 | 用 code review 取代行为验证 |
+| 标准轴暴露模块接口、重复状态规则或测试切口问题 | 具体 diff、调用者负担、重复规则、最小反例和现有测试表面 | <mark>**[`/codebase-design`](../../skills/engineering/codebase-design/SKILL.md)**</mark> | 这不是“把格式调好”的问题，而是需要把共同变化的规则收回模块与真实 seam | 更新的模块形状和行为验证计划；范围稳定后再实现、验证和复审 | 大范围“顺便重构”而不保留行为证据 |
 
 ## 质量门：什么时候一项评审结论足以支持合入决定
 
@@ -801,11 +804,11 @@ AI 适合并行搜集和压缩证据，也适合提出多个可反驳的假设�
 
 | 你现在看到的信号 | 调用前给 AI 什么 | **直接调用的 Skill / Slash Command** | 为什么此刻用它 | 结果回写与下一步 | 不把它当成什么 |
 | --- | --- | --- | --- | --- | --- |
-| 已确认真实症状，需要紧而可重复的 red 路径、最小反例和可证伪假设 | 原始症状、影响范围、版本 / fixed point、trace、已尝试路径和可用环境 | <mark>**[`/diagnosing-bugs`](../skills/engineering/diagnosing-bugs/SKILL.md)**</mark> | 现在缺的是能证明症状仍存在的回路；先 red 后假设能避免从第一个猜测开始修 | 最小复现、假设列表、探针和回归证据；根据结论回流到定义、设计、实现或验证 | 读代码后最先想到的单一原因，或“看起来修好了” |
-| 工单、线上报告或外部 PR 的事实不足，需要决定资料状态并给下一位可靠入口 | issue / PR 引用、已有描述、复现信息、截图 / trace、reporter 语境和缺失项 | <mark>**[`/triage <issue-or-PR>`](../skills/engineering/triage/SKILL.md)**</mark> | 原始外部报告需要先分类、验证和补齐，才值得由诊断或实施 agent 消费 | 带类别与状态的 issue、需要的信息或 agent-ready brief；可信症状再交 `/diagnosing-bugs` | 根因分析、修复批准，或把不完整报告直接交给 agent |
-| 状态词、角色、证据、责任或非目标有冲突解释 | 冲突用法、最小反例、相关 glossary / spec、受影响 owner | <mark>**[`/domain-modeling`](../skills/engineering/domain-modeling/SKILL.md)**</mark> | 当前失败的可能是业务含义而非代码；先固定共同语言，避免代码偷偷替组织定义词义 | 更新的 glossary、必要决定与可消费 spec 输入；再决定是否重建验证或实现 | 一份实现细节清单，或由当前代码决定业务含义 |
-| 回归测试没有正确 seam，或一个规则只能通过多处复制、旁路与协调维持 | 最小反例、当前调用者、重复规则、模块接口与测试尝试 | <mark>**[`/codebase-design`](../skills/engineering/codebase-design/SKILL.md)**</mark> | 当前缺的是能拥有共同规则的模块与真实测试表面，而不是更多 mock | 更深模块、真实 seam 和局部规则；再回到 `/tdd` 锁住原始症状 | 只为测试新增 mock 层，或无证据的大规模重构 |
-| 路线已经把行为和预期固定，需要确保修复会长期反驳回归 | 已重放的 red、确认 seam、独立预期和要保留的最小反例 | <mark>**[`/tdd`](../skills/engineering/tdd/SKILL.md)**</mark> | 诊断给出的是解释，TDD 才把修复关进会再次变红的行为证据里 | 一个保护原始症状的 red -> green 回路；随后重新验证和评审 | 用一次人工 demo 取代回归证据 |
+| 已确认真实症状，需要紧而可重复的 red 路径、最小反例和可证伪假设 | 原始症状、影响范围、版本 / fixed point、trace、已尝试路径和可用环境 | <mark>**[`/diagnosing-bugs`](../../skills/engineering/diagnosing-bugs/SKILL.md)**</mark> | 现在缺的是能证明症状仍存在的回路；先 red 后假设能避免从第一个猜测开始修 | 最小复现、假设列表、探针和回归证据；根据结论回流到定义、设计、实现或验证 | 读代码后最先想到的单一原因，或“看起来修好了” |
+| 工单、线上报告或外部 PR 的事实不足，需要决定资料状态并给下一位可靠入口 | issue / PR 引用、已有描述、复现信息、截图 / trace、reporter 语境和缺失项 | <mark>**[`/triage <issue-or-PR>`](../../skills/engineering/triage/SKILL.md)**</mark> | 原始外部报告需要先分类、验证和补齐，才值得由诊断或实施 agent 消费 | 带类别与状态的 issue、需要的信息或 agent-ready brief；可信症状再交 `/diagnosing-bugs` | 根因分析、修复批准，或把不完整报告直接交给 agent |
+| 状态词、角色、证据、责任或非目标有冲突解释 | 冲突用法、最小反例、相关 glossary / spec、受影响 owner | <mark>**[`/domain-modeling`](../../skills/engineering/domain-modeling/SKILL.md)**</mark> | 当前失败的可能是业务含义而非代码；先固定共同语言，避免代码偷偷替组织定义词义 | 更新的 glossary、必要决定与可消费 spec 输入；再决定是否重建验证或实现 | 一份实现细节清单，或由当前代码决定业务含义 |
+| 回归测试没有正确 seam，或一个规则只能通过多处复制、旁路与协调维持 | 最小反例、当前调用者、重复规则、模块接口与测试尝试 | <mark>**[`/codebase-design`](../../skills/engineering/codebase-design/SKILL.md)**</mark> | 当前缺的是能拥有共同规则的模块与真实测试表面，而不是更多 mock | 更深模块、真实 seam 和局部规则；再回到 `/tdd` 锁住原始症状 | 只为测试新增 mock 层，或无证据的大规模重构 |
+| 路线已经把行为和预期固定，需要确保修复会长期反驳回归 | 已重放的 red、确认 seam、独立预期和要保留的最小反例 | <mark>**[`/tdd`](../../skills/engineering/tdd/SKILL.md)**</mark> | 诊断给出的是解释，TDD 才把修复关进会再次变红的行为证据里 | 一个保护原始症状的 red -> green 回路；随后重新验证和评审 | 用一次人工 demo 取代回归证据 |
 
 ## 质量门：什么时候可以关闭一次失败回流
 

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="450" viewBox="0 0 1200 450" role="img" aria-labelledby="title desc">
+  <title id="title">给一个容易混淆的词固定共同含义</title>
+  <desc id="desc">同一个“批准”可指业务决定或权限已经生效。通过正常例子和反例，把两个状态分别命名，形成一张小共同语言卡。</desc>
+  <style>
+    .bg { fill: #fbfcfa; }
+    .title { font: 600 27px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .label { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: 1px; fill: #587077; }
+    .body { font: 15px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .strong { font: 600 18px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .line { fill: none; stroke: #4f676d; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 Z" fill="#4f676d"/></marker></defs>
+  <rect class="bg" width="1200" height="450" rx="16"/>
+  <text x="52" y="47" class="label">TUTORIAL 02 / SHARED WORDS</text>
+  <text x="52" y="87" class="title">同一个词，不要让人和 AI 各自猜一种意思</text>
+  <text x="52" y="115" class="body">只挑两三个一旦误解就会让后续实现走偏的词，不必先写完整术语表。</text>
+
+  <rect x="74" y="159" width="245" height="148" rx="16" fill="#fff0ed" stroke="#bf624e" stroke-width="2" stroke-dasharray="7 6"/>
+  <text x="105" y="197" class="label">一个含糊词</text>
+  <text x="105" y="242" class="strong" style="font-size:30px">“批准”</text>
+  <text x="105" y="274" class="body">它究竟指哪一步？</text>
+  <path class="line" marker-end="url(#arrow)" d="M341 232 H405"/>
+
+  <path d="M456 204 H564" class="line" marker-end="url(#arrow)"/>
+  <path d="M456 260 H564" class="line" marker-end="url(#arrow)"/>
+  <circle cx="440" cy="232" r="24" fill="#fff6df" stroke="#a8781b" stroke-width="2"/>
+  <text x="432" y="239" font-family="sans-serif" font-size="22" font-weight="700" fill="#a8781b">?</text>
+  <rect x="580" y="158" width="245" height="96" rx="13" fill="#eff7fd" stroke="#2f78b7" stroke-width="2"/>
+  <text x="607" y="190" class="label">固定第一个状态</text>
+  <text x="607" y="220" class="strong">业务决定已作出</text>
+  <rect x="580" y="273" width="245" height="96" rx="13" fill="#edf8f1" stroke="#397b60" stroke-width="2"/>
+  <text x="607" y="305" class="label">固定第二个状态</text>
+  <text x="607" y="335" class="strong">权限变更已生效</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M848 212 H895"/>
+  <path class="line" marker-end="url(#arrow)" d="M848 321 H895"/>
+  <rect x="915" y="145" width="222" height="244" rx="14" fill="#fff" stroke="#70858a" stroke-width="2"/>
+  <text x="943" y="180" class="label">共同语言卡</text>
+  <path d="M943 201 H1108" stroke="#d9e4e3" stroke-width="2"/>
+  <text x="943" y="233" class="strong">批准</text>
+  <text x="943" y="258" class="body">负责人允许处理</text>
+  <text x="943" y="295" class="strong">已生效</text>
+  <text x="943" y="320" class="body">权限服务完成变更</text>
+  <text x="943" y="355" class="body" fill="#587077">一个正常例子 + 一个反例</text>
+</svg>

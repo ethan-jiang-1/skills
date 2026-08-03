@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="450" viewBox="0 0 1200 450" role="img" aria-labelledby="title desc">
+  <title id="title">用小边界交付一项变化</title>
+  <desc id="desc">一项已经有行为与验证证据的变化，先在明确的小范围内暴露；同时约定观察信号和暂停或回退的权力。</desc>
+  <style>
+    .bg { fill: #fbfcfa; }
+    .title { font: 600 27px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .label { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: 1px; fill: #587077; }
+    .body { font: 15px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .strong { font: 600 18px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .line { fill: none; stroke: #4f676d; stroke-width: 2.5; stroke-linecap: round; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 Z" fill="#4f676d"/></marker>
+  </defs>
+  <rect class="bg" width="1200" height="450" rx="16"/>
+  <text x="52" y="47" class="label">TUTORIAL 11 / SMALL RELEASE BOUNDARY</text>
+  <text x="52" y="87" class="title">交付时先画小边界：谁先看见，何时停下</text>
+  <text x="52" y="115" class="body">测试通过只是证据的一部分。真正的交付决定还要写清暴露范围、观察和停止权。</text>
+
+  <rect x="70" y="164" width="244" height="177" rx="16" fill="#eff7fd" stroke="#2f78b7" stroke-width="2"/>
+  <text x="98" y="197" class="label">已有的证据</text>
+  <text x="98" y="231" class="strong">行为卡 + 验证</text>
+  <text x="98" y="262" class="body">提交后能看见 submitted</text>
+  <text x="98" y="289" class="body">已知：失败出口还要观察</text>
+  <path d="M98 311 L106 319 L123 300" fill="none" stroke="#397b60" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="134" y="319" class="body">可以支持一个小决定</text>
+  <path class="line" marker-end="url(#arrow)" d="M338 252 H414"/>
+
+  <rect x="438" y="145" width="323" height="218" rx="23" fill="#edf8f1" stroke="#397b60" stroke-width="3"/>
+  <text x="471" y="180" class="label">本次交付边界</text>
+  <text x="471" y="214" class="strong">只向内部审批组开放</text>
+  <rect x="471" y="238" width="258" height="39" rx="9" fill="#fff" stroke="#397b60" stroke-width="1.5"/>
+  <text x="493" y="263" class="body">可以看见：申请状态与审批记录</text>
+  <rect x="471" y="289" width="258" height="39" rx="9" fill="#fbfcfa" stroke="#aabcc0" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <text x="493" y="314" class="body">还不暴露：自动权限生效</text>
+  <text x="493" y="347" class="body">边界小，观察才有意义。</text>
+  <path class="line" marker-end="url(#arrow)" d="M787 253 H857"/>
+
+  <rect x="881" y="158" width="248" height="190" rx="16" fill="#fff6df" stroke="#a8781b" stroke-width="2"/>
+  <text x="910" y="191" class="label">交付后先看</text>
+  <text x="910" y="223" class="strong">运行信号</text>
+  <path d="M910 248 H1098" stroke="#e2c77e" stroke-width="2"/>
+  <path d="M917 285 H935 L947 264 L961 300 L977 278 H999" fill="none" stroke="#2f78b7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="910" y="324" class="body">出现阈值时，owner 可暂停或回退。</text>
+  <rect x="936" y="367" width="135" height="37" rx="18" fill="#fff0ed" stroke="#bf624e" stroke-width="2"/>
+  <path d="M958 376 V395" stroke="#bf624e" stroke-width="3.5" stroke-linecap="round"/>
+  <text x="976" y="392" class="body">停止权已明确</text>
+</svg>

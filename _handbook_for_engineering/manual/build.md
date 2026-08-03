@@ -1,4 +1,7 @@
-# 03 构建（Build）
+# 构建（Build）
+
+> [!NOTE]
+> 这是一篇按问题查阅的手册页，不是教程的下一堂课。先在 [教程 06](../tutorial/06-make-one-feedback-loop.md) 和 [教程 07](../tutorial/07-build-one-small-slice.md) 完成一条小切片；当它已经成为完整工作包、需要受控执行或正式交接时，再从这里查。
 
 构建不是把计划一次性翻译成大量代码。它是沿着已确认的工作包、模块接口和行为切口，一次兑现一个可观察承诺，并让每一小步都先得到反馈。这样人和 AI 才能在发现事实、边界或设计问题时及时停下，而不是在错误方向上高效扩张。
 
@@ -178,10 +181,10 @@ AI 可以让每一轮短得多，但速度只在反馈独立、范围小和回�
 
 | 你现在看到的信号 | 调用前给 AI 什么 | **直接调用的 Skill / Slash Command** | 为什么此刻用它 | 结果回写与下一步 | 不把它当成什么 |
 | --- | --- | --- | --- | --- | --- |
-| 已领取一个有确认 seam 的工作包，准备兑现第一条行为 | ticket 中的行为和验收条件、行为地图、公共 seam、独立预期和应当失败的反例 | <mark>**[`/tdd`](../skills/engineering/tdd/SKILL.md)**</mark> | 现在已有足够边界建立 red -> green；先有独立反馈，才能防止实现把规格倒推成自己的结果 | 反馈循环卡、行为测试、最小 green 实现；再选择当前工作包的下一条行为 | 批量补测试、私有方法测试或重构清单 |
-| 已有 spec、ticket 与行为地图，需要在当前分支完成一个工作包 | agent-ready ticket、来源 spec、模块 / seam、验收条件、现有测试和本轮写入范围 | <mark>**[`/implement`](../skills/engineering/implement/SKILL.md)**</mark> | 该命令把有边界的工作包落实为小步实现，内部持续使用 `/tdd`，并在收尾进行 `/code-review` 与提交 | 可审查 diff、验证记录、评审入口和提交；再由 reviewer 或下一张 frontier ticket 消费 | “AI 已经改完”但没有反馈、审查或提交边界 |
-| 一条 red 无法写出，或 green 也不能代表承诺 | 当前测试尝试、最小反例、行为地图、调用者和模块形状 | <mark>**[`/codebase-design`](../skills/engineering/codebase-design/SKILL.md)**</mark> | 当前失败不是测试技巧不足，而是 seam 或模块职责未能承接已承诺的行为 | 更新后的模块形状和测试表面；再回到 `/tdd` 建立可信回路 | 用数据库旁路或更多 mock 强行让测试通过 |
-| 局部循环暴露规格、术语或责任冲突 | 反例、当前实现 / 测试、来源 spec、事实底稿和 decision owner | <mark>**[`/grill-with-docs`](../skills/engineering/grill-with-docs/SKILL.md)**</mark> | 实现者不能在代码中替组织选择业务含义；此时需要把冲突还原为可确认的共同决定 | 更新的 glossary、决定或工作卡；稳定后使用 `/to-spec` 同步规格并重建反馈 | 让当前代码的行为自动成为组织规则 |
+| 已领取一个有确认 seam 的工作包，准备兑现第一条行为 | ticket 中的行为和验收条件、行为地图、公共 seam、独立预期和应当失败的反例 | <mark>**[`/tdd`](../../skills/engineering/tdd/SKILL.md)**</mark> | 现在已有足够边界建立 red -> green；先有独立反馈，才能防止实现把规格倒推成自己的结果 | 反馈循环卡、行为测试、最小 green 实现；再选择当前工作包的下一条行为 | 批量补测试、私有方法测试或重构清单 |
+| 已有 spec、ticket 与行为地图，需要在当前分支完成一个工作包 | agent-ready ticket、来源 spec、模块 / seam、验收条件、现有测试和本轮写入范围 | <mark>**[`/implement`](../../skills/engineering/implement/SKILL.md)**</mark> | 该命令把有边界的工作包落实为小步实现，内部持续使用 `/tdd`，并在收尾进行 `/code-review` 与提交 | 可审查 diff、验证记录、评审入口和提交；再由 reviewer 或下一张 frontier ticket 消费 | “AI 已经改完”但没有反馈、审查或提交边界 |
+| 一条 red 无法写出，或 green 也不能代表承诺 | 当前测试尝试、最小反例、行为地图、调用者和模块形状 | <mark>**[`/codebase-design`](../../skills/engineering/codebase-design/SKILL.md)**</mark> | 当前失败不是测试技巧不足，而是 seam 或模块职责未能承接已承诺的行为 | 更新后的模块形状和测试表面；再回到 `/tdd` 建立可信回路 | 用数据库旁路或更多 mock 强行让测试通过 |
+| 局部循环暴露规格、术语或责任冲突 | 反例、当前实现 / 测试、来源 spec、事实底稿和 decision owner | <mark>**[`/grill-with-docs`](../../skills/engineering/grill-with-docs/SKILL.md)**</mark> | 实现者不能在代码中替组织选择业务含义；此时需要把冲突还原为可确认的共同决定 | 更新的 glossary、决定或工作卡；稳定后使用 `/to-spec` 同步规格并重建反馈 | 让当前代码的行为自动成为组织规则 |
 
 ## 质量门：什么时候一条实现循环真的完成
 
@@ -358,7 +361,7 @@ AI 可以执行明确的机械操作、提出候选和运行验证；它不应�
 **下一位入口：** 可以开始的工作包，或应回到的定义 / 设计 artifact。
 ```
 
-当必须跨一个新的上下文窗口或换一位 agent 时，可使用 [`handoff`](../skills/productivity/handoff/SKILL.md) 压缩当前对话。它写入操作系统临时目录，只引用权威 artifact 和当前状态，并移除敏感信息；它不是复制 spec、issue、ADR、commit 或 diff 的长期项目文档。长期事实仍应回写到上述 owner 管理的 artifact 中。
+当必须跨一个新的上下文窗口或换一位 agent 时，可使用 [`handoff`](../../skills/productivity/handoff/SKILL.md) 压缩当前对话。它写入操作系统临时目录，只引用权威 artifact 和当前状态，并移除敏感信息；它不是复制 spec、issue、ADR、commit 或 diff 的长期项目文档。长期事实仍应回写到上述 owner 管理的 artifact 中。
 
 ## 两条案例：同样的协作协议，不同的责任边界
 
@@ -414,9 +417,9 @@ AI 可以执行明确的机械操作、提出候选和运行验证；它不应�
 
 | 你现在看到的信号 | 调用前给 AI 什么 | **直接调用的 Skill / Slash Command** | 为什么此刻用它 | 结果回写与下一步 | 不把它当成什么 |
 | --- | --- | --- | --- | --- | --- |
-| 已有可领取工作包，需要在当前分支完成且保留反馈证据 | 任务上下文包、ticket、来源 spec、行为 / seam、写入范围、验收与 reviewer | <mark>**[`/implement`](../skills/engineering/implement/SKILL.md)**</mark> | 当前输入已经具备执行边界；它让 agent 在明确范围内实现、验证、评审并提交，而不是重新定义任务 | 有验证记录的小变更、审查入口和提交；将完成记录回写 ticket | 一条无边界的“让 agent 把 ticket 做完”命令 |
-| 即将换上下文、换 agent 或交给另一位同事，且长期事实已回写 | 权威 artifact 的路径、当前状态、未解风险、下一步和脱敏要求 | <mark>**[`/handoff <下一轮要继续的工作>`](../skills/productivity/handoff/SKILL.md)**</mark> | 它压缩的是当前对话，不复制项目事实；新 session 因此可从相同的 spec、ticket 和记录继续 | OS 临时目录中的交接文档；新 session 重新读取所引用的权威 artifact | 项目长期的 spec、决定库、PR 描述或敏感资料副本 |
-| 两个执行者需要改同一份共享规则、接口或状态词 | 两份任务包、冲突的写入范围、共享 artifact、相关 owner 和最小冲突例子 | <mark>**[`/grill-with-docs`](../skills/engineering/grill-with-docs/SKILL.md)**</mark> | 当前需要的是明确 artifact / integration owner 与共同规则，不是让两个实现结果相互竞争 | 更新的 glossary、模块卡、决定或 ticket blocker；再安排谁可以并行 | 用两个相互竞争的 diff “投票”决定规则 |
+| 已有可领取工作包，需要在当前分支完成且保留反馈证据 | 任务上下文包、ticket、来源 spec、行为 / seam、写入范围、验收与 reviewer | <mark>**[`/implement`](../../skills/engineering/implement/SKILL.md)**</mark> | 当前输入已经具备执行边界；它让 agent 在明确范围内实现、验证、评审并提交，而不是重新定义任务 | 有验证记录的小变更、审查入口和提交；将完成记录回写 ticket | 一条无边界的“让 agent 把 ticket 做完”命令 |
+| 即将换上下文、换 agent 或交给另一位同事，且长期事实已回写 | 权威 artifact 的路径、当前状态、未解风险、下一步和脱敏要求 | <mark>**[`/handoff <下一轮要继续的工作>`](../../skills/productivity/handoff/SKILL.md)**</mark> | 它压缩的是当前对话，不复制项目事实；新 session 因此可从相同的 spec、ticket 和记录继续 | OS 临时目录中的交接文档；新 session 重新读取所引用的权威 artifact | 项目长期的 spec、决定库、PR 描述或敏感资料副本 |
+| 两个执行者需要改同一份共享规则、接口或状态词 | 两份任务包、冲突的写入范围、共享 artifact、相关 owner 和最小冲突例子 | <mark>**[`/grill-with-docs`](../../skills/engineering/grill-with-docs/SKILL.md)**</mark> | 当前需要的是明确 artifact / integration owner 与共同规则，不是让两个实现结果相互竞争 | 更新的 glossary、模块卡、决定或 ticket blocker；再安排谁可以并行 | 用两个相互竞争的 diff “投票”决定规则 |
 | 执行中发现预期和现有事实冲突 | 原始反例、影响范围、来源事实、当前 spec 和 owner | 不输入执行命令；停止扩大改动并回到定义或 4.4 的失败回流 | 这不是执行效率问题；先恢复可信事实和承诺，才能决定是否继续实现 | 可追溯的事实、问题或规格更新；稳定后重新领取工作包 | 让实现代码替团队消化矛盾 |
 
 ## 质量门：什么时候可以把一个协作中的工作包交给下一位

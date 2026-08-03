@@ -1,4 +1,7 @@
-# 05 交付、运行与演进（Ship, Run and Evolve）
+# 交付、运行与演进（Ship, Run and Evolve）
+
+> [!NOTE]
+> 这是一篇按问题查阅的手册页，不是教程的下一堂课。先在 [教程 11](../tutorial/11-ship-with-a-small-boundary.md) 或 [教程 12](../tutorial/12-let-signals-start-next-loop.md) 处理眼前一次交付或一条信号；需要完整风险结论、运行路线或持续改进时，再从这里查。
 
 验证和评审已经说明当前变更在受控条件下兑现了什么、还缺什么证据、是否值得合入。交付阶段要面对另一个问题：**是否应该把这一版产物暴露给真实用户、真实数据、外部系统和不可完全重放的运行条件？**
 
@@ -202,10 +205,10 @@ AI 的价值是让更多证据、异常模式和交接信息在有限时间内�
 
 | 你现在看到的信号 | 调用前给 AI 什么 | **直接调用的 Skill / Slash Command** | 为什么此刻用它 | 结果回写与下一步 | 不把它当成什么 |
 | --- | --- | --- | --- | --- | --- |
-| 关键行为、审查或未关闭风险还没有固定输入 | 当前 fixed point、承诺-证据表、来源 spec、diff、项目标准、评审发现和残余风险 | <mark>**[`/code-review <fixed-point>`](../skills/engineering/code-review/SKILL.md)**</mark> | 交付结论不能跳过“这份 diff 是否符合承诺与工程标准”；先固定两轴输入，才知道哪些风险仍未关闭 | 当前评审包、承诺证据和明确残余风险；再填写交付风险结论 | 用发布清单覆盖没有完成的验证或评审 |
-| 风险、范围、owner 或恢复条件说不清，且需要面对真实取舍 | 当前暴露范围、候选风险、已有证据、恢复假设、受影响 owner 与有权决策者 | <mark>**[`/grill-with-docs`](../skills/engineering/grill-with-docs/SKILL.md)**</mark> | 此时缺的不是更多测试名称，而是把“应该可以”转成可接受、可拒绝或待补证的决定 | 风险决定、glossary / ADR / spec 更新或待决问题；再由 owner 形成交付结论 | 让 AI 自己回答业务和风险取舍 |
-| 预检、演练、迁移或观察已出现真实 red | 最小症状、环境、版本、trace、影响范围、已采取的止损和恢复权限 | <mark>**[`/diagnosing-bugs`](../skills/engineering/diagnosing-bugs/SKILL.md)**</mark> | 发布窗口不应成为无反馈试错窗口；先保全并重放真实 red，才知道该回流哪里 | 失败回流记录、止损和新的验证证据；修复后重新评估交付决定 | 在发布窗口里继续试错，或强行把 red 解释为环境噪声 |
-| 用户影响、自动动作或非目标本身需要改变 | 受影响 spec、运行证据、提出的范围变化、后果与 decision owner | 先用 <mark>**[`/grill-with-docs`](../skills/engineering/grill-with-docs/SKILL.md)**</mark> 形成决定；共识稳定后用 <mark>**[`/to-spec`](../skills/engineering/to-spec/SKILL.md)**</mark> | `/to-spec` 不会替团队接受新的产品风险；先确认变化，再让规格和验证线索同步 | 有 owner 的新 spec、非目标和验收线索；重新建立证据与评审 | 用 feature flag 或发布备注暗中改变产品承诺 |
+| 关键行为、审查或未关闭风险还没有固定输入 | 当前 fixed point、承诺-证据表、来源 spec、diff、项目标准、评审发现和残余风险 | <mark>**[`/code-review <fixed-point>`](../../skills/engineering/code-review/SKILL.md)**</mark> | 交付结论不能跳过“这份 diff 是否符合承诺与工程标准”；先固定两轴输入，才知道哪些风险仍未关闭 | 当前评审包、承诺证据和明确残余风险；再填写交付风险结论 | 用发布清单覆盖没有完成的验证或评审 |
+| 风险、范围、owner 或恢复条件说不清，且需要面对真实取舍 | 当前暴露范围、候选风险、已有证据、恢复假设、受影响 owner 与有权决策者 | <mark>**[`/grill-with-docs`](../../skills/engineering/grill-with-docs/SKILL.md)**</mark> | 此时缺的不是更多测试名称，而是把“应该可以”转成可接受、可拒绝或待补证的决定 | 风险决定、glossary / ADR / spec 更新或待决问题；再由 owner 形成交付结论 | 让 AI 自己回答业务和风险取舍 |
+| 预检、演练、迁移或观察已出现真实 red | 最小症状、环境、版本、trace、影响范围、已采取的止损和恢复权限 | <mark>**[`/diagnosing-bugs`](../../skills/engineering/diagnosing-bugs/SKILL.md)**</mark> | 发布窗口不应成为无反馈试错窗口；先保全并重放真实 red，才知道该回流哪里 | 失败回流记录、止损和新的验证证据；修复后重新评估交付决定 | 在发布窗口里继续试错，或强行把 red 解释为环境噪声 |
+| 用户影响、自动动作或非目标本身需要改变 | 受影响 spec、运行证据、提出的范围变化、后果与 decision owner | 先用 <mark>**[`/grill-with-docs`](../../skills/engineering/grill-with-docs/SKILL.md)**</mark> 形成决定；共识稳定后用 <mark>**[`/to-spec`](../../skills/engineering/to-spec/SKILL.md)**</mark> | `/to-spec` 不会替团队接受新的产品风险；先确认变化，再让规格和验证线索同步 | 有 owner 的新 spec、非目标和验收线索；重新建立证据与评审 | 用 feature flag 或发布备注暗中改变产品承诺 |
 | 输入已经齐备，只缺一项有范围的交付决定 | 当前评审包、风险行、暴露限制、观察 / 停止阈值、恢复动作和批准人 | 不输入专用 skill 命令，填写本单元的交付风险结论 | 最后一步是可追责的业务与运行决定，不能委托给“release ready”评分 | 可复核的交付决定、观察和恢复安排；进入首个运行观察窗口 | 自动化的“release ready”分数或无人拥有的 checklist |
 
 ## 质量门：什么时候一项交付结论足以开始暴露
@@ -433,11 +436,11 @@ AI 可以比人更快地从大量信号中找出候选联系；人必须拒绝�
 
 | 你现在看到的信号 | 调用前给 AI 什么 | **直接调用的 Skill / Slash Command** | 为什么此刻用它 | 结果回写与下一步 | 不把它当成什么 |
 | --- | --- | --- | --- | --- | --- |
-| 来自用户、外部贡献者或支持渠道的原始报告信息不足 | issue / PR 引用、报告原文、环境、截图 / trace、现有标签和缺失信息 | <mark>**[`/triage <issue-or-PR>`](../skills/engineering/triage/SKILL.md)**</mark> | 这是一条外部输入，先要确认类别、资料状态和下一位能否可靠接手 | 有状态的工单、需要的信息或 agent-ready brief；可信故障再用 `/diagnosing-bugs` | 对团队自己已经定义好的 work package 再做一次 triage |
-| 运行信号已显示真实故障、回归、性能异常或高风险动作 | 已确认症状、影响范围、版本、trace、可用环境、止损动作和恢复权限 | <mark>**[`/diagnosing-bugs`](../skills/engineering/diagnosing-bugs/SKILL.md)**</mark> | 当前需要的是会 red 的最小回路和可证伪假设，不是从生产日志猜根因 | 最小重放、假设、修复与回归证据；依失败类型回到 4.4 | 直接在生产日志上猜根因，或把一次拒绝当作安全证明 |
-| 信号指向新摩擦或机会，尚未有共同问题与范围 | 运行证据、受影响对象、可能目标、候选非目标、风险与 decision owner | <mark>**[`/grill-with-docs`](../skills/engineering/grill-with-docs/SKILL.md)**</mark> | 运行数据可以暴露问题，不能自动选择范围或优先级；反问把它转成共同问题 | 变更工作卡、non-goals、owner、术语和待决项；稳定后进入 `/to-spec` | 直接让 AI 从指标生成 backlog 或完整方案 |
-| 信号无法推出正确产品行为，因为状态、角色或责任含义冲突 | 冲突的指标解释、真实例子、glossary / spec、相关角色和 owner | <mark>**[`/domain-modeling`](../skills/engineering/domain-modeling/SKILL.md)**</mark> | 指标和当前代码不能决定业务含义；先用反例稳定共同语言，才有正确的下一轮行为 | glossary、决定和可观察行为；更新定义或 spec 输入 | 由当前 metric、prompt 或代码默认决定业务含义 |
-| 再进入工作卡已经稳定，准备让跨角色团队继续 | 已确认问题、行为、边界、验证线索、glossary 和决定记录 | <mark>**[`/to-spec`](../skills/engineering/to-spec/SKILL.md)**</mark> | 此时对话已经有可综合的共同意图；它把运行信号转成可设计、拆分和验证的规格 | 可被设计、拆分和实现消费的 spec；之后按需要 `/to-tickets` | 把原始图表、trace 或单次投诉直接当 spec |
+| 来自用户、外部贡献者或支持渠道的原始报告信息不足 | issue / PR 引用、报告原文、环境、截图 / trace、现有标签和缺失信息 | <mark>**[`/triage <issue-or-PR>`](../../skills/engineering/triage/SKILL.md)**</mark> | 这是一条外部输入，先要确认类别、资料状态和下一位能否可靠接手 | 有状态的工单、需要的信息或 agent-ready brief；可信故障再用 `/diagnosing-bugs` | 对团队自己已经定义好的 work package 再做一次 triage |
+| 运行信号已显示真实故障、回归、性能异常或高风险动作 | 已确认症状、影响范围、版本、trace、可用环境、止损动作和恢复权限 | <mark>**[`/diagnosing-bugs`](../../skills/engineering/diagnosing-bugs/SKILL.md)**</mark> | 当前需要的是会 red 的最小回路和可证伪假设，不是从生产日志猜根因 | 最小重放、假设、修复与回归证据；依失败类型回到 4.4 | 直接在生产日志上猜根因，或把一次拒绝当作安全证明 |
+| 信号指向新摩擦或机会，尚未有共同问题与范围 | 运行证据、受影响对象、可能目标、候选非目标、风险与 decision owner | <mark>**[`/grill-with-docs`](../../skills/engineering/grill-with-docs/SKILL.md)**</mark> | 运行数据可以暴露问题，不能自动选择范围或优先级；反问把它转成共同问题 | 变更工作卡、non-goals、owner、术语和待决项；稳定后进入 `/to-spec` | 直接让 AI 从指标生成 backlog 或完整方案 |
+| 信号无法推出正确产品行为，因为状态、角色或责任含义冲突 | 冲突的指标解释、真实例子、glossary / spec、相关角色和 owner | <mark>**[`/domain-modeling`](../../skills/engineering/domain-modeling/SKILL.md)**</mark> | 指标和当前代码不能决定业务含义；先用反例稳定共同语言，才有正确的下一轮行为 | glossary、决定和可观察行为；更新定义或 spec 输入 | 由当前 metric、prompt 或代码默认决定业务含义 |
+| 再进入工作卡已经稳定，准备让跨角色团队继续 | 已确认问题、行为、边界、验证线索、glossary 和决定记录 | <mark>**[`/to-spec`](../../skills/engineering/to-spec/SKILL.md)**</mark> | 此时对话已经有可综合的共同意图；它把运行信号转成可设计、拆分和验证的规格 | 可被设计、拆分和实现消费的 spec；之后按需要 `/to-tickets` | 把原始图表、trace 或单次投诉直接当 spec |
 
 ## 质量门：什么时候一条运行信号可以安全地进入下一步
 
@@ -688,11 +691,11 @@ AI 可以帮助人看见跨多份记录的模式，但它看不到所有业务�
 
 | 你现在看到的信号 | 调用前给 AI 什么 | **直接调用的 Skill / Slash Command** | 为什么此刻用它 | 结果回写与下一步 | 不把它当成什么 |
 | --- | --- | --- | --- | --- | --- |
-| 怀疑代码库有反复出现的结构摩擦，但还不清楚哪里最值得改 | 近期变更热点、维护痛点、相关路径、glossary 与现有 ADR | <mark>**[`/improve-codebase-architecture`](../skills/engineering/improve-codebase-architecture/SKILL.md)**</mark> | 此时还不能假定解法；它从真实热点扫描深模块机会，并给出带前后对比的候选报告 | OS 临时目录中的架构机会报告；人选定一个候选后再进入 `/codebase-design` 或 `/grill-with-docs` | 一次无范围的“重构全仓库”命令，或已经确定接口的实现方案 |
-| 已选定一项架构改进，需要决定模块、interface、seam 与测试怎样承担共同规则 | 选中的候选、真实调用者、最小反例、现有模块、依赖和测试痛点 | <mark>**[`/codebase-design`](../skills/engineering/codebase-design/SKILL.md)**</mark> | 候选已经明确，当前需要把复杂度收回能提供局部性与杠杆的深模块 | 模块职责、interface、不变量、adapter 和测试切口；稳定后形成正常改进 spec | 只按文件夹或框架层命名模块，或为了 mock 新增假 seam |
-| 反复成本来自术语、责任、阈值或批准权冲突 | 历史反例、冲突用法、相关 owner、glossary 和受影响行为 | <mark>**[`/domain-modeling`](../skills/engineering/domain-modeling/SKILL.md)**</mark> | 如果共同语言不稳，结构重构会把错误的规则做得更难改；先确认业务边界 | glossary、必要的 ADR 或可消费的 spec 输入；再判断是否仍需要设计改进 | 把当前默认实现升格为业务规则 |
-| 改进目标很大、依赖多个还不清楚的决定，无法在一个 session 看清路线 | 目标、已知约束、候选决策、风险、相关 owner 和 issue tracker 位置 | <mark>**[`/wayfinder`](../skills/engineering/wayfinder/SKILL.md)**</mark> | 这是“目的可见、路径未见”的情形；它先维护 decision ticket map，只解决阻塞下一步的决定 | 有 frontier、blocking edge 与已决结论的决策地图；路线稳定后进入 `/to-spec`，不直接编码 | 用它执行一个已经很小且清楚的 refactor，或把整张 map 当 backlog |
-| 改进提案已经稳定，需要实施为一组正常工程工作 | 已选设计、证据、影响范围、行为 / 验收线索和已接受的取舍 | <mark>**[`/to-spec`](../skills/engineering/to-spec/SKILL.md)**</mark>，随后 <mark>**[`/to-tickets`](../skills/engineering/to-tickets/SKILL.md)**</mark> | 架构提案仍需变成可验证的产品 / 维护承诺和有 blocker 的工作包，才能进入正常工程循环 | spec、work packages、反馈证据和完成记录；再由 `/implement` 领取 frontier | 让改进项目绕过定义、验证、评审和交付 |
+| 怀疑代码库有反复出现的结构摩擦，但还不清楚哪里最值得改 | 近期变更热点、维护痛点、相关路径、glossary 与现有 ADR | <mark>**[`/improve-codebase-architecture`](../../skills/engineering/improve-codebase-architecture/SKILL.md)**</mark> | 此时还不能假定解法；它从真实热点扫描深模块机会，并给出带前后对比的候选报告 | OS 临时目录中的架构机会报告；人选定一个候选后再进入 `/codebase-design` 或 `/grill-with-docs` | 一次无范围的“重构全仓库”命令，或已经确定接口的实现方案 |
+| 已选定一项架构改进，需要决定模块、interface、seam 与测试怎样承担共同规则 | 选中的候选、真实调用者、最小反例、现有模块、依赖和测试痛点 | <mark>**[`/codebase-design`](../../skills/engineering/codebase-design/SKILL.md)**</mark> | 候选已经明确，当前需要把复杂度收回能提供局部性与杠杆的深模块 | 模块职责、interface、不变量、adapter 和测试切口；稳定后形成正常改进 spec | 只按文件夹或框架层命名模块，或为了 mock 新增假 seam |
+| 反复成本来自术语、责任、阈值或批准权冲突 | 历史反例、冲突用法、相关 owner、glossary 和受影响行为 | <mark>**[`/domain-modeling`](../../skills/engineering/domain-modeling/SKILL.md)**</mark> | 如果共同语言不稳，结构重构会把错误的规则做得更难改；先确认业务边界 | glossary、必要的 ADR 或可消费的 spec 输入；再判断是否仍需要设计改进 | 把当前默认实现升格为业务规则 |
+| 改进目标很大、依赖多个还不清楚的决定，无法在一个 session 看清路线 | 目标、已知约束、候选决策、风险、相关 owner 和 issue tracker 位置 | <mark>**[`/wayfinder`](../../skills/engineering/wayfinder/SKILL.md)**</mark> | 这是“目的可见、路径未见”的情形；它先维护 decision ticket map，只解决阻塞下一步的决定 | 有 frontier、blocking edge 与已决结论的决策地图；路线稳定后进入 `/to-spec`，不直接编码 | 用它执行一个已经很小且清楚的 refactor，或把整张 map 当 backlog |
+| 改进提案已经稳定，需要实施为一组正常工程工作 | 已选设计、证据、影响范围、行为 / 验收线索和已接受的取舍 | <mark>**[`/to-spec`](../../skills/engineering/to-spec/SKILL.md)**</mark>，随后 <mark>**[`/to-tickets`](../../skills/engineering/to-tickets/SKILL.md)**</mark> | 架构提案仍需变成可验证的产品 / 维护承诺和有 blocker 的工作包，才能进入正常工程循环 | spec、work packages、反馈证据和完成记录；再由 `/implement` 领取 frontier | 让改进项目绕过定义、验证、评审和交付 |
 
 ## 质量门：什么时候一项持续改进值得进入实施
 

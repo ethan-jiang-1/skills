@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="450" viewBox="0 0 1200 450" role="img" aria-labelledby="title desc">
+  <title id="title">协作前先对齐共同事实</title>
+  <desc id="desc">三位参与者在开始各自工作前，先读取同一份共同记录、行为卡和完成记录，并明确可改范围、决定 owner 与停止条件。</desc>
+  <style>
+    .bg { fill: #fbfcfa; }
+    .title { font: 600 27px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .label { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: 1px; fill: #587077; }
+    .body { font: 15px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .strong { font: 600 18px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .line { fill: none; stroke: #4f676d; stroke-width: 2.5; stroke-linecap: round; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 Z" fill="#4f676d"/></marker>
+  </defs>
+  <rect class="bg" width="1200" height="450" rx="16"/>
+  <text x="52" y="47" class="label">TUTORIAL 09 / SHARED FACTS BEFORE HANDOFF</text>
+  <text x="52" y="87" class="title">先让每个人读同一份事实，再开始分工</text>
+  <text x="52" y="115" class="body">协作的第一步不是分任务，而是让“已经决定什么”有一个人人可见的来源。</text>
+
+  <circle cx="185" cy="211" r="47" fill="#eff7fd" stroke="#2f78b7" stroke-width="2"/>
+  <circle cx="185" cy="195" r="13" fill="#2f78b7" opacity=".8"/>
+  <path d="M160 236 C166 216 204 216 210 236" fill="none" stroke="#2f78b7" stroke-width="7" stroke-linecap="round"/>
+  <text x="145" y="286" class="strong">你</text>
+
+  <circle cx="1015" cy="185" r="47" fill="#edf8f1" stroke="#397b60" stroke-width="2"/>
+  <circle cx="1015" cy="169" r="13" fill="#397b60" opacity=".8"/>
+  <path d="M990 210 C996 190 1034 190 1040 210" fill="none" stroke="#397b60" stroke-width="7" stroke-linecap="round"/>
+  <text x="969" y="260" class="strong">Agent A</text>
+
+  <circle cx="1024" cy="322" r="47" fill="#fff6df" stroke="#a8781b" stroke-width="2"/>
+  <circle cx="1024" cy="306" r="13" fill="#a8781b" opacity=".85"/>
+  <path d="M999 347 C1005 327 1043 327 1049 347" fill="none" stroke="#a8781b" stroke-width="7" stroke-linecap="round"/>
+  <text x="978" y="397" class="strong">Agent B</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M238 211 C318 211 340 220 414 230"/>
+  <path class="line" marker-end="url(#arrow)" d="M965 187 C887 187 855 198 788 223"/>
+  <path class="line" marker-end="url(#arrow)" d="M969 318 C890 312 856 294 788 266"/>
+
+  <rect x="429" y="154" width="340" height="171" rx="16" fill="#fff" stroke="#4f676d" stroke-width="2.5"/>
+  <path d="M715 154 V205 H769" fill="#edf8f1" stroke="#4f676d" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="465" y="189" class="label">唯一可信来源</text>
+  <text x="465" y="224" class="strong">共同记录</text>
+  <text x="465" y="253" class="body">+ 行为卡 + 完成记录</text>
+  <path d="M465 274 H731" stroke="#d9e4e3" stroke-width="2"/>
+  <text x="465" y="300" class="body">下一位从这里开始，而不是猜聊天。</text>
+
+  <rect x="269" y="358" width="208" height="55" rx="11" fill="#eff7fd" stroke="#2f78b7" stroke-width="1.5"/>
+  <text x="292" y="391" class="body">我能改什么，不能改什么？</text>
+  <rect x="496" y="358" width="208" height="55" rx="11" fill="#fff6df" stroke="#a8781b" stroke-width="1.5"/>
+  <text x="527" y="391" class="body">哪个决定只能找 owner？</text>
+  <rect x="723" y="358" width="208" height="55" rx="11" fill="#fff0ed" stroke="#bf624e" stroke-width="1.5"/>
+  <text x="750" y="391" class="body">看到什么必须停下来？</text>
+</svg>

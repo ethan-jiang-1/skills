@@ -1,4 +1,7 @@
-# 02 设计与计划（Design and Plan）
+# 设计与计划（Design and Plan）
+
+> [!NOTE]
+> 这是一篇按问题查阅的手册页，不是教程的下一堂课。先在 [教程 05](../tutorial/05-turn-a-promise-into-behavior.md) 走完一条小循环；只有需要设计模块、选择 seam 或拆成工作包时，再从这里查。
 
 定义阶段回答“我们承诺什么”。设计与计划阶段回答“怎样把这些承诺放进一个可实现、可测试、可交接的形状里”。这里不要求一次确定全部架构；它要求每一步都保持与用户行为、责任边界和验证证据的联系。
 
@@ -155,9 +158,9 @@
 | 你现在看到的信号 | 调用前给 AI 什么 | **直接调用的 Skill / Slash Command** | 为什么此刻用它 | 结果回写与下一步 | 不把它当成什么 |
 | --- | --- | --- | --- | --- | --- |
 | spec 已经稳定，但行为仍像抽象愿望 | 当前 spec、角色、动作、结果、禁止行为和已有验证线索 | 不输入新命令，先完成本单元的行为地图 | 缺口是把承诺翻译为可反驳行为；`/to-spec` 已完成它应做的上游综合 | 行为地图和验收例子；选出最高且团队认可的第一条切口 | 用用户故事数量代替清晰行为 |
-| 已确认一个行为和一个公共 seam，准备实现第一条路径 | spec 中的承诺、行为地图、公共 seam、独立预期和一条应当失败的反例 | **[`/tdd`](../skills/engineering/tdd/SKILL.md)** | 此刻已有可独立判断的行为，先 red 才能防止实现把预期倒推出来 | red -> green 的反馈循环卡、行为测试和最小实现；随后继续当前切片或交给 `/implement` | 一次性生成全部测试，或测试私有实现 |
-| 找不到既能代表承诺、又能被验证的切口 | 行为地图、当前调用路径、测试痛点和候选 seam | **[`/codebase-design`](../skills/engineering/codebase-design/SKILL.md)** | 问题已经不是“测试怎么写”，而是共同规则被散落在错误的模块形状里 | 模块形状卡、接口与真实 seam；再回到 `/tdd` 建立第一条反馈 | 用更深的 mock 或数据库查询逃避设计问题 |
-| 同一案例有两种合理解释，预期无法独立确定 | 冲突的例子、当前 spec / glossary、受影响行为和 decision owner | **[`/grill-with-docs`](../skills/engineering/grill-with-docs/SKILL.md)** | 测试不能替团队选择业务含义；先把歧义变成有 owner 的决定 | 更新的 glossary、决定或 spec；再重新画行为地图 | 让测试名称替团队作业务决定 |
+| 已确认一个行为和一个公共 seam，准备实现第一条路径 | spec 中的承诺、行为地图、公共 seam、独立预期和一条应当失败的反例 | **[`/tdd`](../../skills/engineering/tdd/SKILL.md)** | 此刻已有可独立判断的行为，先 red 才能防止实现把预期倒推出来 | red -> green 的反馈循环卡、行为测试和最小实现；随后继续当前切片或交给 `/implement` | 一次性生成全部测试，或测试私有实现 |
+| 找不到既能代表承诺、又能被验证的切口 | 行为地图、当前调用路径、测试痛点和候选 seam | **[`/codebase-design`](../../skills/engineering/codebase-design/SKILL.md)** | 问题已经不是“测试怎么写”，而是共同规则被散落在错误的模块形状里 | 模块形状卡、接口与真实 seam；再回到 `/tdd` 建立第一条反馈 | 用更深的 mock 或数据库查询逃避设计问题 |
+| 同一案例有两种合理解释，预期无法独立确定 | 冲突的例子、当前 spec / glossary、受影响行为和 decision owner | **[`/grill-with-docs`](../../skills/engineering/grill-with-docs/SKILL.md)** | 测试不能替团队选择业务含义；先把歧义变成有 owner 的决定 | 更新的 glossary、决定或 spec；再重新画行为地图 | 让测试名称替团队作业务决定 |
 
 ## 质量门：什么时候可以开始第一条实现与测试循环
 
@@ -387,9 +390,9 @@ AI 很适合快速提出多个形状，也能找出调用链和重复规则。�
 
 | 你现在看到的信号 | 调用前给 AI 什么 | **直接调用的 Skill / Slash Command** | 为什么此刻用它 | 结果回写与下一步 | 不把它当成什么 |
 | --- | --- | --- | --- | --- | --- |
-| 行为已经清楚，却分散在多个调用者、状态或外部依赖中 | 行为地图、现有调用者、依赖、候选模块和已有测试痛点 | **[`/codebase-design`](../skills/engineering/codebase-design/SKILL.md)** | 当前风险是规则分散和调用者负担；它用深模块、interface、seam 与 adapter 的语言收拢复杂度 | 模块形状卡、接口、不变量和 adapter 策略；再交给 2.3 拆分或 `/tdd` 验证 | 一份泛泛的架构图或强制的抽象层数 |
-| 两种接口都看似合理，而且选择难以逆转 | 两个真正不同的接口候选、调用者例子、反例、依赖策略和评判 owner | **[`/codebase-design`](../skills/engineering/codebase-design/SKILL.md)** | 该 skill 的 Design It Twice 让候选接口并列接受深度、杠杆和局部性检验，而不是先实现后凭直觉选 | 比较过的模块形状与具名选择；难逆转取舍必要时写 ADR | 让多个 agent 同时实现同一方案，再靠 diff 投票 |
-| 测试只能通过私有方法、数据库旁路或大量 mock 才能写 | 当前测试尝试、最小反例、外部调用者和真正需要观察的行为 | **[`/codebase-design`](../skills/engineering/codebase-design/SKILL.md)**，随后 **[`/tdd`](../skills/engineering/tdd/SKILL.md)** | 测试痛点是接口形状的信号；先找调用者和测试共享的 seam，才值得进入 red -> green | 新的测试表面和模块形状卡；随后建立一条行为反馈回路 | 增加 facade 却保留旧的穿透式测试作为第二真相 |
+| 行为已经清楚，却分散在多个调用者、状态或外部依赖中 | 行为地图、现有调用者、依赖、候选模块和已有测试痛点 | **[`/codebase-design`](../../skills/engineering/codebase-design/SKILL.md)** | 当前风险是规则分散和调用者负担；它用深模块、interface、seam 与 adapter 的语言收拢复杂度 | 模块形状卡、接口、不变量和 adapter 策略；再交给 2.3 拆分或 `/tdd` 验证 | 一份泛泛的架构图或强制的抽象层数 |
+| 两种接口都看似合理，而且选择难以逆转 | 两个真正不同的接口候选、调用者例子、反例、依赖策略和评判 owner | **[`/codebase-design`](../../skills/engineering/codebase-design/SKILL.md)** | 该 skill 的 Design It Twice 让候选接口并列接受深度、杠杆和局部性检验，而不是先实现后凭直觉选 | 比较过的模块形状与具名选择；难逆转取舍必要时写 ADR | 让多个 agent 同时实现同一方案，再靠 diff 投票 |
+| 测试只能通过私有方法、数据库旁路或大量 mock 才能写 | 当前测试尝试、最小反例、外部调用者和真正需要观察的行为 | **[`/codebase-design`](../../skills/engineering/codebase-design/SKILL.md)**，随后 **[`/tdd`](../../skills/engineering/tdd/SKILL.md)** | 测试痛点是接口形状的信号；先找调用者和测试共享的 seam，才值得进入 red -> green | 新的测试表面和模块形状卡；随后建立一条行为反馈回路 | 增加 facade 却保留旧的穿透式测试作为第二真相 |
 | 模块形状改变了规格承诺或暴露缺失规则 | 受影响行为、原 spec、设计反例和 decision owner | 不输入设计或实现命令；回到行为地图与定义 artifact | 产品承诺不能由架构选择悄悄改写，先恢复共同契约才有正确的模块输入 | 修订后的行为、工作卡或 spec；稳定后再重新设计模块 | 让架构决定悄悄改变产品范围 |
 
 ## 质量门：什么时候模块形状可以交给工作拆分和构建
@@ -611,10 +614,10 @@ AI 很适合把现有 artifact 变成首版工作包和 blocker 图，但它无�
 
 | 你现在看到的信号 | 调用前给 AI 什么 | **直接调用的 Skill / Slash Command** | 为什么此刻用它 | 结果回写与下一步 | 不把它当成什么 |
 | --- | --- | --- | --- | --- | --- |
-| 已有 spec 和模块形状，需要变成多人可领取的工作 | spec 路径或 tracker 引用、行为地图、模块形状、已知 blocker 和每项验收条件 | **[`/to-tickets`](../skills/engineering/to-tickets/SKILL.md)** | 它按可验证的 tracer-bullet 垂直切片和真实 blocking edge 拆分，而不是按前端、后端、测试横切 | 经 owner 确认并发布的 tickets；frontier 上的每张由新上下文中的 `/implement` 领取 | 一次性生成的层级待办、故事点表或无依赖含义的 checklist |
-| 一个包太大，无法在新上下文完成 | 当前 ticket、最小可观察行为、验收条件、实际 blocker 和该包为何过宽的证据 | **[`/to-tickets`](../skills/engineering/to-tickets/SKILL.md)** | 此时需要重新校正粒度，使每张票仍交付一条完整行为而不是切成技术层 | 更小的 tracer-bullet tickets 和更新后的 blocker 图；再选择新的 frontier | 把一个包按前端 / 后端 / 测试切成横向小包 |
-| 一项机械改动同时打破很多调用者 | 变更的 blast radius、兼容方式、调用者分组和最终验证条件 | **[`/to-tickets`](../skills/engineering/to-tickets/SKILL.md)** | 它为宽幅重构提供 expand - migrate - contract 例外，让每一批迁移仍有真实依赖关系 | expand、迁移批次、contract 与最终整合 ticket 的依赖序列 | 假装每个批次都是独立的用户功能切片 |
-| 工作包暴露接口或行为未稳定 | 受影响 ticket、反例、当前模块形状与 spec / 行为地图 | **[`/codebase-design`](../skills/engineering/codebase-design/SKILL.md)** 或 **[`/to-spec`](../skills/engineering/to-spec/SKILL.md)**，取决于缺的是接口还是产品承诺 | ticket 应消费决定，不能成为替代决定的地方 | 更新后的模块卡或 spec；之后重新运行 `/to-tickets` | 让 ticket 成为业务决定的替代品 |
+| 已有 spec 和模块形状，需要变成多人可领取的工作 | spec 路径或 tracker 引用、行为地图、模块形状、已知 blocker 和每项验收条件 | **[`/to-tickets`](../../skills/engineering/to-tickets/SKILL.md)** | 它按可验证的 tracer-bullet 垂直切片和真实 blocking edge 拆分，而不是按前端、后端、测试横切 | 经 owner 确认并发布的 tickets；frontier 上的每张由新上下文中的 `/implement` 领取 | 一次性生成的层级待办、故事点表或无依赖含义的 checklist |
+| 一个包太大，无法在新上下文完成 | 当前 ticket、最小可观察行为、验收条件、实际 blocker 和该包为何过宽的证据 | **[`/to-tickets`](../../skills/engineering/to-tickets/SKILL.md)** | 此时需要重新校正粒度，使每张票仍交付一条完整行为而不是切成技术层 | 更小的 tracer-bullet tickets 和更新后的 blocker 图；再选择新的 frontier | 把一个包按前端 / 后端 / 测试切成横向小包 |
+| 一项机械改动同时打破很多调用者 | 变更的 blast radius、兼容方式、调用者分组和最终验证条件 | **[`/to-tickets`](../../skills/engineering/to-tickets/SKILL.md)** | 它为宽幅重构提供 expand - migrate - contract 例外，让每一批迁移仍有真实依赖关系 | expand、迁移批次、contract 与最终整合 ticket 的依赖序列 | 假装每个批次都是独立的用户功能切片 |
+| 工作包暴露接口或行为未稳定 | 受影响 ticket、反例、当前模块形状与 spec / 行为地图 | **[`/codebase-design`](../../skills/engineering/codebase-design/SKILL.md)** 或 **[`/to-spec`](../../skills/engineering/to-spec/SKILL.md)**，取决于缺的是接口还是产品承诺 | ticket 应消费决定，不能成为替代决定的地方 | 更新后的模块卡或 spec；之后重新运行 `/to-tickets` | 让 ticket 成为业务决定的替代品 |
 
 `to-tickets` 的本质不是“批量建 issue”。它把已形成的计划转成示踪弹工作包，并把真正的阻塞边作为一等信息。它要求先向人展示粒度、blocker 和每项交付行为，得到确认后才发布；这样 tracker 不是另一个脱离工程事实的待办列表。
 

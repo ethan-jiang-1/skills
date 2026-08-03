@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="475" viewBox="0 0 1200 475" role="img" aria-labelledby="title desc">
+  <title id="title">让运行信号回到正确入口</title>
+  <desc id="desc">先把观察到的事实和原因猜测分开，再依据一条信号的形状，把它路由到补齐事实、诊断故障、重新澄清需求或积累改进证据的正确入口。</desc>
+  <style>
+    .bg { fill: #fbfcfa; }
+    .title { font: 600 27px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .label { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: 1px; fill: #587077; }
+    .body { font: 15px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .strong { font: 600 18px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .line { fill: none; stroke: #4f676d; stroke-width: 2.5; stroke-linecap: round; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 Z" fill="#4f676d"/></marker>
+  </defs>
+  <rect class="bg" width="1200" height="475" rx="16"/>
+  <text x="52" y="47" class="label">TUTORIAL 12 / SIGNALS START THE NEXT LOOP</text>
+  <text x="52" y="87" class="title">先分开事实和猜测，再让信号回到正确入口</text>
+  <text x="52" y="115" class="body">一条告警、反馈或摩擦不是“立刻修”的命令；先让它成为可继续判断的输入。</text>
+
+  <rect x="64" y="163" width="292" height="181" rx="16" fill="#eff7fd" stroke="#2f78b7" stroke-width="2"/>
+  <text x="93" y="196" class="label">运行信号卡</text>
+  <text x="93" y="230" class="strong">10 分钟仍是 provisioning</text>
+  <path d="M93 250 H327" stroke="#c9e0f1" stroke-width="2"/>
+  <text x="93" y="278" class="body">事实：记录、来源、时间</text>
+  <text x="93" y="306" class="body">未知：是不是队列问题？</text>
+  <text x="93" y="331" class="body">下一步：先取得哪条证据？</text>
+  <path class="line" marker-end="url(#arrow)" d="M381 253 H468"/>
+
+  <circle cx="558" cy="253" r="81" fill="#fff6df" stroke="#a8781b" stroke-width="3"/>
+  <circle cx="558" cy="253" r="45" fill="#fff" stroke="#a8781b" stroke-width="2"/>
+  <path d="M558 220 V255" stroke="#a8781b" stroke-width="5" stroke-linecap="round"/>
+  <path d="M558 253 L585 271" stroke="#a8781b" stroke-width="5" stroke-linecap="round"/>
+  <text x="524" y="317" class="strong">判断形状</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M632 211 C696 171 722 172 770 173"/>
+  <path class="line" marker-end="url(#arrow)" d="M642 246 H770"/>
+  <path class="line" marker-end="url(#arrow)" d="M632 294 C696 332 722 333 770 332"/>
+  <path class="line" marker-end="url(#arrow)" d="M603 327 C640 385 693 400 780 397"/>
+
+  <rect x="797" y="142" width="330" height="59" rx="12" fill="#fff" stroke="#70858a" stroke-width="1.5"/>
+  <text x="822" y="168" class="strong">信息还不完整</text>
+  <text x="822" y="189" class="body">先验证、分类，补齐事实</text>
+  <rect x="797" y="218" width="330" height="59" rx="12" fill="#fff0ed" stroke="#bf624e" stroke-width="1.5"/>
+  <text x="822" y="244" class="strong">可重放的真实故障</text>
+  <text x="822" y="265" class="body">先建立反馈，再诊断原因</text>
+  <rect x="797" y="294" width="330" height="59" rx="12" fill="#edf8f1" stroke="#397b60" stroke-width="1.5"/>
+  <text x="822" y="320" class="strong">目标或边界不再成立</text>
+  <text x="822" y="341" class="body">回到 grilling，重新说清共同问题</text>
+  <rect x="797" y="370" width="330" height="59" rx="12" fill="#eff7fd" stroke="#2f78b7" stroke-width="1.5"/>
+  <text x="822" y="396" class="strong">反复出现的摩擦</text>
+  <text x="822" y="417" class="body">积累证据，再决定是否改进</text>
+
+  <path d="M144 394 C280 450 513 454 697 433" fill="none" stroke="#d9e4e3" stroke-width="2.5" stroke-dasharray="7 8"/>
+  <path d="M691 425 L710 431 L695 442" fill="none" stroke="#d9e4e3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="195" y="439" class="body">正确的下一步会带来下一轮更准确的工作。</text>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="435" viewBox="0 0 1200 435" role="img" aria-labelledby="title desc">
+  <title id="title">只让当前这一小步变绿</title>
+  <desc id="desc">当前红色反馈只要求一个最小实现变绿。未来功能保持灰色，发现新的规则或接口问题时停下并回到上游。</desc>
+  <style>
+    .bg { fill: #fbfcfa; }
+    .title { font: 600 27px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .label { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: 1px; fill: #587077; }
+    .body { font: 15px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .strong { font: 600 18px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .line { fill: none; stroke: #4f676d; stroke-width: 2.5; stroke-linecap: round; }
+  </style>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 Z" fill="#4f676d"/></marker></defs>
+  <rect class="bg" width="1200" height="435" rx="16"/>
+  <text x="52" y="47" class="label">TUTORIAL 07 / ONE SMALL SLICE</text>
+  <text x="52" y="87" class="title">只做足以让这一条 red 变绿的最小实现</text>
+  <text x="52" y="115" class="body">不要把“既然开始了”变成一大片猜测。当前反馈决定本轮范围。</text>
+
+  <rect x="96" y="168" width="188" height="126" rx="16" fill="#fff0ed" stroke="#bf624e" stroke-width="2"/>
+  <text x="125" y="202" class="label">眼前反馈</text>
+  <text x="125" y="238" class="strong">状态不该是 active</text>
+  <text x="125" y="266" class="body">只处理这一条缺口</text>
+  <path class="line" marker-end="url(#arrow)" d="M310 231 H390"/>
+
+  <rect x="420" y="163" width="244" height="136" rx="16" fill="#edf8f1" stroke="#397b60" stroke-width="3"/>
+  <text x="449" y="198" class="label">本轮唯一要变绿的切片</text>
+  <path d="M470 244 L507 281 L574 204" fill="none" stroke="#397b60" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="449" y="330" class="body">最小实现 + 同一条检查</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M690 231 H758"/>
+  <rect x="789" y="154" width="116" height="154" rx="14" fill="#f2f5f4" stroke="#c8d4d2" stroke-width="2"/>
+  <rect x="927" y="154" width="116" height="154" rx="14" fill="#f2f5f4" stroke="#c8d4d2" stroke-width="2"/>
+  <text x="811" y="195" class="label">以后</text>
+  <text x="811" y="236" class="body">通知</text>
+  <text x="811" y="263" class="body">审计</text>
+  <text x="811" y="290" class="body">更多规则</text>
+  <text x="949" y="195" class="label">以后</text>
+  <text x="949" y="236" class="body">新接口</text>
+  <text x="949" y="263" class="body">更多状态</text>
+  <text x="949" y="290" class="body">更多自动化</text>
+  <text x="770" y="351" class="body">还没有被反馈要求的内容，先保持灰色。</text>
+  <rect x="273" y="367" width="654" height="36" rx="18" fill="#fff" stroke="#d9e4e3" stroke-width="2"/>
+  <text x="313" y="391" class="body">发现词义、权限、接口或范围改变时：停下，写回上游，不在实现里悄悄决定。</text>
+</svg>

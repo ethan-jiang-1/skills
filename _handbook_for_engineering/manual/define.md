@@ -1,7 +1,14 @@
-# 01 定义（Define）
+# 定义：把共同问题做扎实（Define）
 
 > [!NOTE]
-> 本章是全书的起点，完整演示每个实战单元的写法：从真实工作情境出发，用两条贯穿案例形成能被下一步消费的产物，再回看相关 skill 在工程中真正承担的角色。
+> 这是一篇按问题查阅的手册页。第一次阅读请从 [教程（tutorial）](../tutorial/README.md) 开始；当共同问题、事实、术语、证据或 spec 需要补扎实时，再从这里查，不必一口气读完四个单元。
+
+| 当你遇到的阻塞 | 从这里读起 |
+| --- | --- |
+| 需要把第一次 grilling 的结果变成可交接的共同问题 | [1.1 从手头变更到共同问题](#11-从手头变更到共同问题) |
+| 不知道一句话是事实、假设、意见还是尚未回答的问题 | [1.2 把事实、假设、意见与未知项分开](#12-把事实假设意见与未知项分开) |
+| 一项答案需要调研、原型或其他证据才能决定 | [1.3 拿不定主意时，先获得会改变决定的证据](#13-拿不定主意时先获得会改变决定的证据) |
+| 共同理解已经稳定，需要交给设计、多人或下一次 session | [1.4 把已经足够清楚的意图固定成可执行规格](#14-把已经足够清楚的意图固定成可执行规格) |
 
 ## 1.1 从手头变更到共同问题
 
@@ -213,11 +220,11 @@ AI 可以加快探索和整理，但不能替组织拥有目标、批准风险�
 
 | 你现在看到的信号 | 调用前给 AI 什么 | **直接调用的 Skill / Slash Command** | 为什么此刻用它 | 结果回写与下一步 | 不把它当成什么 |
 | --- | --- | --- | --- | --- | --- |
-| 有代码库的新想法还没有共同理解 | 原始请求、当前代码库、工作卡草稿、已知术语与决定 owner | <mark>**[`/grill-with-docs`](../skills/engineering/grill-with-docs/SKILL.md)**</mark> | 用一次一个决定的面试，把“听起来都同意”变成可以确认的目标、边界与术语 | `CONTEXT.md`、必要的 ADR、变更工作卡；稳定后 `/to-spec` | 还没确认边界就直接写 spec 或代码 |
-| 同一个领域词让不同人想到不同对象 | 冲突用法、一个正例和一个反例、相关 owner | <mark>**[`/domain-modeling`](../skills/engineering/domain-modeling/SKILL.md)**</mark> | 当前风险是词义漂移，不是缺少更多散文 | `CONTEXT.md` 中的规范词；必要时回写工作卡或 ADR | 把 `CONTEXT.md` 写成需求草稿或实现笔记 |
-| 缺的是可查的外部事实，而不是人的偏好 | 一个可回答的问题、优先来源、停止条件和研究笔记位置 | <mark>**[`/research`](../skills/engineering/research/SKILL.md)**</mark> | 它把阅读工作交给后台 agent，并要求每条结论能回到拥有答案的一手来源 | 带引用的研究笔记，再更新事实底稿和工作卡 | 用搜索摘要或模型记忆替代来源 |
-| 一项逻辑、状态或交互问题靠讨论无法决定 | 唯一要回答的问题、必须走过的反例和原型的 throwaway 边界 | <mark>**[`/prototype`](../skills/engineering/prototype/SKILL.md)**</mark> | 此时缺少可观察行为，最小实验比继续争论更能改变决定 | 原型结论、关键状态与限制回写工作卡；再决定进入设计或定义 | 把未经验证的原型当成生产实现 |
-| 已有足够稳定的对话和工作卡，准备让多人或多 session 消费 | 通过定义质量门的工作卡、glossary、ADR、已确认行为与验证线索 | <mark>**[`/to-spec`](../skills/engineering/to-spec/SKILL.md)**</mark> | 它只综合已达成的共识，把它变成下游可消费的规格，而不重新面试或补造事实 | issue tracker 中的 spec；再进入设计、OpenSpec 或 `/to-tickets` | 再从头面试，或把未决项伪装成决定 |
+| 有代码库的新想法还没有共同理解 | 原始请求、当前代码库、工作卡草稿、已知术语与决定 owner | <mark>**[`/grill-with-docs`](../../skills/engineering/grill-with-docs/SKILL.md)**</mark> | 用一次一个决定的面试，把“听起来都同意”变成可以确认的目标、边界与术语 | `CONTEXT.md`、必要的 ADR、变更工作卡；稳定后 `/to-spec` | 还没确认边界就直接写 spec 或代码 |
+| 同一个领域词让不同人想到不同对象 | 冲突用法、一个正例和一个反例、相关 owner | <mark>**[`/domain-modeling`](../../skills/engineering/domain-modeling/SKILL.md)**</mark> | 当前风险是词义漂移，不是缺少更多散文 | `CONTEXT.md` 中的规范词；必要时回写工作卡或 ADR | 把 `CONTEXT.md` 写成需求草稿或实现笔记 |
+| 缺的是可查的外部事实，而不是人的偏好 | 一个可回答的问题、优先来源、停止条件和研究笔记位置 | <mark>**[`/research`](../../skills/engineering/research/SKILL.md)**</mark> | 它把阅读工作交给后台 agent，并要求每条结论能回到拥有答案的一手来源 | 带引用的研究笔记，再更新事实底稿和工作卡 | 用搜索摘要或模型记忆替代来源 |
+| 一项逻辑、状态或交互问题靠讨论无法决定 | 唯一要回答的问题、必须走过的反例和原型的 throwaway 边界 | <mark>**[`/prototype`](../../skills/engineering/prototype/SKILL.md)**</mark> | 此时缺少可观察行为，最小实验比继续争论更能改变决定 | 原型结论、关键状态与限制回写工作卡；再决定进入设计或定义 | 把未经验证的原型当成生产实现 |
+| 已有足够稳定的对话和工作卡，准备让多人或多 session 消费 | 通过定义质量门的工作卡、glossary、ADR、已确认行为与验证线索 | <mark>**[`/to-spec`](../../skills/engineering/to-spec/SKILL.md)**</mark> | 它只综合已达成的共识，把它变成下游可消费的规格，而不重新面试或补造事实 | issue tracker 中的 spec；再进入设计、OpenSpec 或 `/to-tickets` | 再从头面试，或把未决项伪装成决定 |
 
 在两个案例里，第一条入口都通常是 `grill-with-docs`：它适用于已有代码库、又需要把讨论留下来供后续工作使用的情况。案例 A 随后很可能较快进入 `to-spec`；案例 B 可能先绕到 `research` 或 `prototype`，因为资料来源、身份匹配或审核状态的行为还需要证据。
 
@@ -456,10 +463,10 @@ OpenSpec 擅长把**已经足够清楚**的意图组织成一个 change 的提�
 
 | 当前卡点 | 调用前给 AI 什么 | **直接调用的 Skill / Slash Command** | 为什么此刻用它 | 结果回写与下一步 | 不把它当成什么 |
 | --- | --- | --- | --- | --- | --- |
-| 核心对象名称含混、同一个词有多个边界 | 互相冲突的用法、正例、反例和相关角色 | <mark>**[`/domain-modeling`](../skills/engineering/domain-modeling/SKILL.md)**</mark> | 需要先稳定共同语言，之后的事实、spec 和测试才能指向同一对象 | glossary；必要时 ADR，并更新事实底稿 | 自动生成的词表或实施方案 |
-| 关键事实缺失，且答案应来自一手资料 | 明确问题、优先来源、停止条件和研究笔记应放的位置 | <mark>**[`/research`](../skills/engineering/research/SKILL.md)**</mark> | 缺口是可验证信息，不是 owner 的价值取舍；后台查证能并行推进 | 带来源的研究笔记，供事实底稿和工作卡引用 | 没有边界的“多找些资料”任务 |
+| 核心对象名称含混、同一个词有多个边界 | 互相冲突的用法、正例、反例和相关角色 | <mark>**[`/domain-modeling`](../../skills/engineering/domain-modeling/SKILL.md)**</mark> | 需要先稳定共同语言，之后的事实、spec 和测试才能指向同一对象 | glossary；必要时 ADR，并更新事实底稿 | 自动生成的词表或实施方案 |
+| 关键事实缺失，且答案应来自一手资料 | 明确问题、优先来源、停止条件和研究笔记应放的位置 | <mark>**[`/research`](../../skills/engineering/research/SKILL.md)**</mark> | 缺口是可验证信息，不是 owner 的价值取舍；后台查证能并行推进 | 带来源的研究笔记，供事实底稿和工作卡引用 | 没有边界的“多找些资料”任务 |
 | 一个“事实”只需查当前代码或本地配置即可验证 | 文件、服务、配置或日志的明确定位线索 | 不输入新命令，直接探索当前环境 | 这不是需要委派的阅读工作；AI 应先自己验证可访问的本地事实 | 可定位的本地证据，再更新事实底稿 | 先问人一个本可自己查到的问题 |
-| 证据互相冲突，且结果会影响目标或范围 | 冲突证据、各自适用范围、受影响决定和 decision owner | <mark>**[`/grill-with-docs`](../skills/engineering/grill-with-docs/SKILL.md)**</mark> | 证据不能自动推出可接受的风险或范围；需要具名的人逐项作取舍 | 共同理解、术语更新和必要的决定记录；再补证或更新工作卡 | 用多数材料或模型语气替人作决定 |
+| 证据互相冲突，且结果会影响目标或范围 | 冲突证据、各自适用范围、受影响决定和 decision owner | <mark>**[`/grill-with-docs`](../../skills/engineering/grill-with-docs/SKILL.md)**</mark> | 证据不能自动推出可接受的风险或范围；需要具名的人逐项作取舍 | 共同理解、术语更新和必要的决定记录；再补证或更新工作卡 | 用多数材料或模型语气替人作决定 |
 
 本单元不要求每一份事实都启动 research，也不要求每一个术语都更新 CONTEXT.md。skill 是在状态需要改变时才调用的路标：要稳定语言，用 domain-modeling；要找一手证据，用 research；要解决人之间的取舍，用 grill-with-docs。
 
@@ -653,7 +660,7 @@ OpenSpec 擅长把**已经足够清楚**的意图组织成一个 change 的提�
 > - 若权限服务在当前操作中给出确定的生效结果，规格可以把批准与生效设计为同一成功结果。
 > - 若它只接受请求，后续通过事件或任务完成，规格必须有 `approved`、`provisioning`、`active` 与失败 / 重试出口的区分。
 >
-> **最小证据动作**：使用 [`research`](../skills/engineering/research/SKILL.md) 查当前权限服务的受控接口契约、处理代码、审计事件定义和代表性运行记录；不做一个假服务原型来猜真实服务会怎样。
+> **最小证据动作**：使用 [`research`](../../skills/engineering/research/SKILL.md) 查当前权限服务的受控接口契约、处理代码、审计事件定义和代表性运行记录；不做一个假服务原型来猜真实服务会怎样。
 >
 > **停止条件**：至少两类一手来源能说明“批准调用的返回语义”和“最终生效如何被观察”；若契约与运行记录冲突，停止搜集，保留冲突并交给服务 owner。
 
@@ -679,7 +686,7 @@ OpenSpec 擅长把**已经足够清楚**的意图组织成一个 change 的提�
 > - 若状态模型允许自动升级，必须明确何种证据、阈值、审计和例外足以授权这一动作。
 > - 若状态模型不允许自动升级，`identity-unresolved` 必须阻断调研建议的提交，并提供人工审核动作。
 >
-> **最小证据动作**：使用 [`prototype`](../skills/engineering/prototype/SKILL.md) 做一个只处理状态转换的逻辑原型。它不连真实 CRM、不调用模型、不做页面；核心是纯状态机，终端界面让负责人逐步输入动作并观察完整状态。
+> **最小证据动作**：使用 [`prototype`](../../skills/engineering/prototype/SKILL.md) 做一个只处理状态转换的逻辑原型。它不连真实 CRM、不调用模型、不做页面；核心是纯状态机，终端界面让负责人逐步输入动作并观察完整状态。
 >
 > **停止条件**：团队亲手走完三条路径，并能说明“何时可以提交建议、何时必须阻断、谁能解除阻断”。
 
@@ -713,10 +720,10 @@ AI 很适合扩大探索速度，也能很快生成一个供人驱动的原型�
 
 | 你现在看到的信号 | 调用前给 AI 什么 | **直接调用的 Skill / Slash Command** | 为什么此刻用它 | 结果回写与下一步 | 不把它当成什么 |
 | --- | --- | --- | --- | --- | --- |
-| 需要确认外部事实、现有契约、代码行为或官方能力 | 决策分岔、一个可回答的问题、优先一手来源、停止条件和研究笔记位置 | <mark>**[`/research`](../skills/engineering/research/SKILL.md)**</mark> | 当前缺的是能改变决定的可查证事实；它把阅读交给后台 agent，同时留下可回溯的一手来源 | 带引用的 Markdown 研究笔记、事实底稿和决策证据卡；由 owner 判断它支持哪一条分岔 | 开放式搜索、二手资料汇编或自动决策器 |
-| 状态、逻辑、数据形状或交互顺序靠讨论无法决定 | 唯一要回答的问题、必须走过的正反例、可手动驱动的范围和 throwaway 边界 | <mark>**[`/prototype`](../skills/engineering/prototype/SKILL.md)**</mark> | 当前缺的是可观察行为；一个受限实验比把不同假设写成生产代码更快暴露错误模型 | 原型观察、未通过的反例和结论回写决策证据卡；稳定后回到工作卡或 `/to-spec` | 生产实现、漂亮 demo 或长期维护的分支功能 |
+| 需要确认外部事实、现有契约、代码行为或官方能力 | 决策分岔、一个可回答的问题、优先一手来源、停止条件和研究笔记位置 | <mark>**[`/research`](../../skills/engineering/research/SKILL.md)**</mark> | 当前缺的是能改变决定的可查证事实；它把阅读交给后台 agent，同时留下可回溯的一手来源 | 带引用的 Markdown 研究笔记、事实底稿和决策证据卡；由 owner 判断它支持哪一条分岔 | 开放式搜索、二手资料汇编或自动决策器 |
+| 状态、逻辑、数据形状或交互顺序靠讨论无法决定 | 唯一要回答的问题、必须走过的正反例、可手动驱动的范围和 throwaway 边界 | <mark>**[`/prototype`](../../skills/engineering/prototype/SKILL.md)**</mark> | 当前缺的是可观察行为；一个受限实验比把不同假设写成生产代码更快暴露错误模型 | 原型观察、未通过的反例和结论回写决策证据卡；稳定后回到工作卡或 `/to-spec` | 生产实现、漂亮 demo 或长期维护的分支功能 |
 | 证据已经足够，但争论的是范围、优先级或风险取舍 | 已确认的证据、可选动作、后果与具名 decision owner | 不输入 skill 命令，直接请求 owner 作决定 | 此时没有新的事实或实验会自动推出“该选哪一个”；把价值判断伪装成 AI 任务只会掩盖责任 | 有理由、日期和 owner 的决定记录，再更新工作卡与 spec 输入 | 让 AI 用“更可能”代替批准权 |
-| 结论已经稳定，需要让后续多人或多 session 按同一行为工作 | 通过质量门的工作卡、决策证据卡、glossary、ADR、行为和验证线索 | <mark>**[`/to-spec`](../skills/engineering/to-spec/SKILL.md)**</mark> | 它只综合已经达成的共识，避免重新面试或在规格里补造答案 | issue tracker 中的 spec；接着进入 2.1 的行为地图、OpenSpec change 或 `/to-tickets` | 把仍未回答的问题洗成确定需求 |
+| 结论已经稳定，需要让后续多人或多 session 按同一行为工作 | 通过质量门的工作卡、决策证据卡、glossary、ADR、行为和验证线索 | <mark>**[`/to-spec`](../../skills/engineering/to-spec/SKILL.md)**</mark> | 它只综合已经达成的共识，避免重新面试或在规格里补造答案 | issue tracker 中的 spec；接着进入 2.1 的行为地图、OpenSpec change 或 `/to-tickets` | 把仍未回答的问题洗成确定需求 |
 
 ## 质量门：什么时候证据足以让工作继续
 
@@ -949,10 +956,10 @@ AI 的速度在这里来自综合，不来自猜测。它可以把分散的已�
 
 | 你现在看到的信号 | 调用前给 AI 什么 | **直接调用的 Skill / Slash Command** | 为什么此刻用它 | 结果回写与下一步 | 不把它当成什么 |
 | --- | --- | --- | --- | --- | --- |
-| 已有对话、工作卡和证据，想把它们整理成可交接的 spec | 已通过定义质量门的工作卡、事实底稿、决策证据卡、glossary、ADR、行为与验证线索 | <mark>**[`/to-spec`](../skills/engineering/to-spec/SKILL.md)**</mark> | 它把当前已经形成的共同理解发布为下游可消费的规格，不重新面试，也不凭空补齐事实 | issue tracker 中有 owner 的 spec；接着进入 2.1 的行为地图，或在需要长期拆分时 `/to-tickets` | 新一轮访谈工具，或凭空补齐事实的生成器 |
-| 规格里仍有关键术语、事实或行为边界不稳定 | 冲突的原文、已知证据、受影响行为和 decision owner | <mark>**[`/grill-with-docs`](../skills/engineering/grill-with-docs/SKILL.md)**</mark> | 当前质量门失败的是共同理解；先把冲突变成可决定的问题，才不会让 spec 的格式把分歧压平 | 更新后的工作卡、事实底稿、glossary 或 ADR；补证后再回到 `/to-spec` | 用 spec 的文档结构替代真正的决定 |
+| 已有对话、工作卡和证据，想把它们整理成可交接的 spec | 已通过定义质量门的工作卡、事实底稿、决策证据卡、glossary、ADR、行为与验证线索 | <mark>**[`/to-spec`](../../skills/engineering/to-spec/SKILL.md)**</mark> | 它把当前已经形成的共同理解发布为下游可消费的规格，不重新面试，也不凭空补齐事实 | issue tracker 中有 owner 的 spec；接着进入 2.1 的行为地图，或在需要长期拆分时 `/to-tickets` | 新一轮访谈工具，或凭空补齐事实的生成器 |
+| 规格里仍有关键术语、事实或行为边界不稳定 | 冲突的原文、已知证据、受影响行为和 decision owner | <mark>**[`/grill-with-docs`](../../skills/engineering/grill-with-docs/SKILL.md)**</mark> | 当前质量门失败的是共同理解；先把冲突变成可决定的问题，才不会让 spec 的格式把分歧压平 | 更新后的工作卡、事实底稿、glossary 或 ADR；补证后再回到 `/to-spec` | 用 spec 的文档结构替代真正的决定 |
 | 规格稳定，需要把它交给 OpenSpec | 当前 spec、已确认边界、验证线索和未决项 | 不输入新的 Matt skill 命令；进入 OpenSpec change 工作流 | OpenSpec 是已澄清意图的承接器，不是这里的需求发现工具 | OpenSpec change 中的 proposal、spec、design 与 tasks；每一环仍可按真实卡点调用本手册的命令 | 把 OpenSpec 当作替人审批或填补未知项的工具 |
-| spec 暴露出一个只有运行实验才能回答的问题 | spec 中的具体未决项、决策分岔、停止条件和需要走过的反例 | <mark>**[`/research`](../skills/engineering/research/SKILL.md)**</mark> 或 <mark>**[`/prototype`](../skills/engineering/prototype/SKILL.md)**</mark> | 规格诚实地暴露了未知项时，应回到能产生证据的动作，而不是在文本里猜实现答案 | 决策证据和修订后的工作卡 / spec；再重新检查定义质量门 | 在 spec 里假装该问题已经有答案 |
+| spec 暴露出一个只有运行实验才能回答的问题 | spec 中的具体未决项、决策分岔、停止条件和需要走过的反例 | <mark>**[`/research`](../../skills/engineering/research/SKILL.md)**</mark> 或 <mark>**[`/prototype`](../../skills/engineering/prototype/SKILL.md)**</mark> | 规格诚实地暴露了未知项时，应回到能产生证据的动作，而不是在文本里猜实现答案 | 决策证据和修订后的工作卡 / spec；再重新检查定义质量门 | 在 spec 里假装该问题已经有答案 |
 
 `to-spec` 的本质不是“写一份 PRD”。它要求先理解当前代码库、使用既有领域词和 ADR，并把**已经讨论过**的内容综合成规格，而不是重新面试用户。它还会先找后续验证可依赖的高层 seam，并让人确认这些 seam 是否代表预期。若一个原型已经把状态机或 reducer 的决定表达得比散文精确，可以只把决定密集的部分内联到实现决定中，并注明来源；不要把整套临时 demo 误当规格内容。
 

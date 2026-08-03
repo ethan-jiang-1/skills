@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430" role="img" aria-labelledby="title desc">
+  <title id="title">先让错误露出来</title>
+  <desc id="desc">一条独立预期经过公共观察位置，形成一个红色失败信号。红色不是挫败，而是证明这把尺子能量出当前缺口。</desc>
+  <style>
+    .bg { fill: #fbfcfa; }
+    .title { font: 600 27px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .label { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: 1px; fill: #587077; }
+    .body { font: 15px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .strong { font: 600 18px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .line { fill: none; stroke: #4f676d; stroke-width: 2.5; stroke-linecap: round; }
+  </style>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 Z" fill="#4f676d"/></marker></defs>
+  <rect class="bg" width="1200" height="430" rx="16"/>
+  <text x="52" y="47" class="label">TUTORIAL 06 / RED BEFORE GREEN</text>
+  <text x="52" y="87" class="title">先造一条会拒绝错误实现的信号</text>
+  <text x="52" y="115" class="body">预期必须来自共同记录、spec 或真实事实，而不是从即将写出的实现里倒推。</text>
+
+  <rect x="88" y="164" width="306" height="146" rx="16" fill="#fff6df" stroke="#a8781b" stroke-width="2"/>
+  <text x="116" y="196" class="label">独立预期</text>
+  <text x="116" y="231" class="strong">提交后是 submitted</text>
+  <text x="116" y="259" class="body">在审批和权限确认前，</text>
+  <text x="116" y="282" class="body">绝不能是 active。</text>
+  <path class="line" marker-end="url(#arrow)" d="M420 238 H498"/>
+
+  <rect x="520" y="154" width="238" height="165" rx="16" fill="#eff7fd" stroke="#2f78b7" stroke-width="2"/>
+  <text x="548" y="186" class="label">确认过的公共入口</text>
+  <rect x="548" y="209" width="182" height="78" rx="10" fill="#fff" stroke="#2f78b7" stroke-width="2"/>
+  <text x="571" y="240" class="strong">提交申请</text>
+  <text x="571" y="266" class="body">观察同一个外部结果</text>
+  <path class="line" marker-end="url(#arrow)" d="M783 238 H861"/>
+
+  <circle cx="969" cy="233" r="78" fill="#fff0ed" stroke="#bf624e" stroke-width="3"/>
+  <circle cx="969" cy="233" r="47" fill="#bf624e" opacity=".16"/>
+  <path d="M969 194 V247" stroke="#bf624e" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="969" cy="271" r="6" fill="#bf624e"/>
+  <text x="925" y="340" class="strong">red</text>
+  <text x="870" y="369" class="body">这不是失败，是一把有效的尺子。</text>
+  <path d="M173 354 H1027" stroke="#d9e4e3" stroke-width="2" stroke-dasharray="7 8"/>
+  <text x="395" y="394" class="body">一条清楚的 red，比十条猜出来的 green 更能让下一步稳住。</text>
+</svg>

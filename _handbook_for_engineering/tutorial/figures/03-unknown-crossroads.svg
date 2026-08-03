@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="470" viewBox="0 0 1200 470" role="img" aria-labelledby="title desc">
+  <title id="title">给一个未知项选择正确的回答方式</title>
+  <desc id="desc">一个会改变方向的未知项可能缺事实、缺决策或缺可观察实验。分别查来源、请具名的人决定或制作最小原型，并设定停止条件。</desc>
+  <style>
+    .bg { fill: #fbfcfa; }
+    .title { font: 600 27px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .label { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: 1px; fill: #587077; }
+    .body { font: 15px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .strong { font: 600 17px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .line { fill: none; stroke: #4f676d; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 Z" fill="#4f676d"/></marker></defs>
+  <rect class="bg" width="1200" height="470" rx="16"/>
+  <text x="52" y="47" class="label">TUTORIAL 03 / ONE UNKNOWN</text>
+  <text x="52" y="87" class="title">不确定时，先判断缺的是哪一种答案</text>
+  <text x="52" y="115" class="body">不是每个未知项都该让 AI 猜，也不是每个问题都该开会讨论。</text>
+
+  <rect x="452" y="145" width="296" height="84" rx="18" fill="#fff6df" stroke="#a8781b" stroke-width="2"/>
+  <text x="481" y="176" class="label">只挑一个会改变方向的问题</text>
+  <text x="481" y="207" class="strong">“批准后，权限会立刻生效吗？”</text>
+  <path class="line" d="M600 229 V273"/>
+  <path class="line" marker-end="url(#arrow)" d="M600 273 C600 302 245 290 245 329"/>
+  <path class="line" marker-end="url(#arrow)" d="M600 273 V329"/>
+  <path class="line" marker-end="url(#arrow)" d="M600 273 C600 302 955 290 955 329"/>
+
+  <rect x="92" y="337" width="306" height="94" rx="14" fill="#eff7fd" stroke="#2f78b7" stroke-width="2"/>
+  <text x="120" y="367" class="label">缺事实</text>
+  <text x="120" y="396" class="strong">查系统、政策或一手资料</text>
+  <text x="120" y="418" class="body">到可信来源停下，而不是让 AI 凭记忆补。</text>
+
+  <rect x="447" y="337" width="306" height="94" rx="14" fill="#fff0ed" stroke="#bf624e" stroke-width="2"/>
+  <text x="475" y="367" class="label">缺取舍</text>
+  <text x="475" y="396" class="strong">请具名的人作决定</text>
+  <text x="475" y="418" class="body">AI 可以给建议，不能把建议伪装成政策。</text>
+
+  <rect x="802" y="337" width="306" height="94" rx="14" fill="#edf8f1" stroke="#397b60" stroke-width="2"/>
+  <text x="830" y="367" class="label">缺可观察答案</text>
+  <text x="830" y="396" class="strong">做一个最小实验</text>
+  <text x="830" y="418" class="body">让原型回答状态、交互或逻辑，而非猜测。</text>
+
+  <rect x="422" y="250" width="356" height="36" rx="18" fill="#fff" stroke="#d9e4e3" stroke-width="2"/>
+  <text x="455" y="274" class="body">每条路都要先写：什么时候答案已经足够？</text>
+</svg>

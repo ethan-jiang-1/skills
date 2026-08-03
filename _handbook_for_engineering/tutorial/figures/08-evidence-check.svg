@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="450" viewBox="0 0 1200 450" role="img" aria-labelledby="title desc">
+  <title id="title">把承诺和证据并排检查</title>
+  <desc id="desc">一条绿色测试和完成记录并不自动支持完整承诺。把原来的承诺和当前证据并排，选择已支持、补证或回到上游三种诚实结论。</desc>
+  <style>
+    .bg { fill: #fbfcfa; }
+    .title { font: 600 27px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .label { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: 1px; fill: #587077; }
+    .body { font: 15px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .strong { font: 600 17px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .line { fill: none; stroke: #4f676d; stroke-width: 2.5; stroke-linecap: round; }
+  </style>
+  <rect class="bg" width="1200" height="450" rx="16"/>
+  <text x="52" y="47" class="label">TUTORIAL 08 / PROMISE AND EVIDENCE</text>
+  <text x="52" y="87" class="title">绿色信号通过后，再问：它真的支持原来的承诺吗？</text>
+  <text x="52" y="115" class="body">不要把“测试绿了”误当作完整验收。证据只证明它实际经过的边界。</text>
+
+  <rect x="85" y="155" width="338" height="182" rx="16" fill="#fff6df" stroke="#a8781b" stroke-width="2"/>
+  <text x="114" y="189" class="label">原来的承诺</text>
+  <text x="114" y="222" class="strong">提交后可追踪，</text>
+  <text x="114" y="249" class="strong">且不能直接显示已生效。</text>
+  <text x="114" y="291" class="body">它包含状态、可见性和边界。</text>
+  <rect x="542" y="154" width="338" height="182" rx="16" fill="#edf8f1" stroke="#397b60" stroke-width="2"/>
+  <text x="571" y="189" class="label">当前证据</text>
+  <text x="571" y="222" class="strong">公共入口显示 submitted</text>
+  <text x="571" y="252" class="body">已检查状态；还没检查权限服务失败。</text>
+  <path d="M572 283 L584 296 L608 267" fill="none" stroke="#397b60" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="624" y="294" class="body">诚实写下它只证明了什么</text>
+
+  <path d="M455 246 H510" stroke="#4f676d" stroke-width="3" stroke-linecap="round"/>
+  <path d="M510 222 L534 246 L510 270" fill="none" stroke="#4f676d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="936" y="152" width="186" height="187" rx="16" fill="#fff" stroke="#70858a" stroke-width="2"/>
+  <text x="962" y="186" class="label">下一步只选一个</text>
+  <circle cx="969" cy="223" r="8" fill="#397b60"/><text x="990" y="229" class="body">证据已支持</text>
+  <circle cx="969" cy="263" r="8" fill="#a8781b"/><text x="990" y="269" class="body">补一条证据</text>
+  <circle cx="969" cy="303" r="8" fill="#bf624e"/><text x="990" y="309" class="body">回到上游</text>
+  <path d="M142 384 H1060" stroke="#d9e4e3" stroke-width="2"/>
+  <text x="344" y="414" class="body">第二座山的终点不是“全做完”，而是学会用同一小循环继续下一条承诺。</text>
+</svg>
