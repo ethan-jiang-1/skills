@@ -1,4 +1,7 @@
-# 05 协作与审核（Collaborate and Review）
+# 协作、审核与交接（Collaboration and Handoff）
+
+> [!NOTE]
+> 这是一篇按问题查阅的手册页，不是教程的下一课。先在 [04 多人或多个 AI 共同处理一项工作](../tutorial/04_coordinate-shared-work.md) 完成一次小协作；需要完整协作约定、审核记录、交接或并行汇合方法时，再从这里查。
 
 信息工作一旦跨越多人、多个 AI、多个 session 或多个审核角色，质量就不再只取决于某个人写得好不好。更常见的失败是：大家各自保存一份版本；AI 摘要变成没有来源的“共同事实”；审核意见散在聊天里；下一位接手时只能重新读会议记录猜测上下文。
 
@@ -184,7 +187,7 @@ AI 可以在审核前检查证据 ID 是否遗漏、找出同一术语的不同�
 ### Skill 接入点：需要换 session 或 agent 时，使用 `handoff` 压缩对话上下文
 
 > [!TIP]
-> **直接调用：<mark>**[`/handoff <下一轮要继续的工作>`](../skills/productivity/handoff/SKILL.md)**</mark>**
+> **直接调用：<mark>**[`/handoff <下一轮要继续的工作>`](../../skills/productivity/handoff/SKILL.md)**</mark>**
 >
 > **何时触发：** 权威 artifact 和业务交接包已经更新，但当前人或 AI 即将换 session、换 agent 或暂时停止。
 >
@@ -273,4 +276,4 @@ AI 或 agent 可以并行阅读已授权的独立来源集合、提取同一格�
 3. 在换人或换 session 前做一个业务交接包；需要压缩当前对话时再输入 `/handoff`；
 4. 若要并行，先写共同口径和汇合规则，再分配可独立验证的子问题。
 
-当同一种协作或交付不断发生返工时，进入 [06 稳定做法](./06-make-repeated-work-reliable.md)。若协作暴露事实不清、术语冲突或判断越界，分别回到 [02 找齐事实](./02-establish-the-facts.md) 或 [03 加工判断](./03-develop-the-judgment.md)。
+当同一种协作或交付不断发生返工时，进入 [让重复工作稳定](./reliable-repetition.md)。若协作暴露事实不清、术语冲突或判断越界，分别回到 [事实与证据](./facts-and-evidence.md) 或 [判断与取舍](./judgment-and-options.md)。

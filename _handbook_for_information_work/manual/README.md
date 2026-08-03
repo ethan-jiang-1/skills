@@ -1,0 +1,34 @@
+# 信息工作手册（Manual）
+
+这里不是一门需要顺读的课程。你已经能说出眼前的问题，或刚从一篇场景教程走出来、遇到了具体复杂度时，从下面直接查。
+
+每页保留完整模板、两条贯穿案例、例外、质量门和可迁移方法。读到当前问题已经有一个可靠的下一步时就可以停，不需要把整页记住。
+
+## 从当前卡点进入
+
+| 你现在卡在哪里 | 打开这页 | 读完带走什么 |
+| --- | --- | --- |
+| 不确定这是不是信息工作，或不知道最早应该修正哪个 artifact | [从当前问题选择入口](./choose-an-entry.md) | 范围判断卡、任务入口卡和不过度流程化的下一步。 |
+| 目标、使用者、范围、完成条件或工作包还不稳定 | [任务与交付物简报](./task-and-brief.md) | 任务加工单、artifact brief 和可领取工作包。 |
+| 材料、数据、主体、日期或说法还不能当成事实 | [事实与证据](./facts-and-evidence.md) | 调研问题、证据台账、冲突处理和共同口径。 |
+| 有材料却不能形成可信的推荐、比较或取舍 | [判断与取舍](./judgment-and-options.md) | 判断框架、主张链、方案比较和小验证。 |
+| 要形成报告、PPT、brief 或决定，但还不能让读者审核和行动 | [可审核交付与读者审核](./delivery-and-review.md) | 交付结构、行动链和读者审核方法。 |
+| 多人、人机或多 agent 要加工、审核、换手或重新汇合 | [协作、审核与交接](./collaboration-and-handoff.md) | 协作约定、审核记录、业务交接包和汇合规则。 |
+| 同类工作反复返工，想稳定下一次但不想启动流程改造 | [让重复工作稳定](./reliable-repetition.md) | 可复用工作包、针对性质量门和微改进记录。 |
+
+## Skill 的边界
+
+这里只把少数与信息工作完成条件相容的 skill 作为直接入口：
+
+- [**`/grill-me`**](../../skills/productivity/grill-me/SKILL.md)：人必须确认目标、取舍或授权时，帮助一次问清一个决定。
+- [**`/research`**](../../skills/engineering/research/SKILL.md)：需要一手来源和引用，且有约定的共享工作区保存研究笔记时使用。
+- [**`/handoff`**](../../skills/productivity/handoff/SKILL.md)：换 session 或 agent 时压缩对话上下文；长期事实仍在业务 artifact 中。
+- [**`/teach`**](../../skills/productivity/teach/SKILL.md)：需要跨多个 session 学会一个会反复用到的业务领域时，在专属学习工作区中使用；见[教程 05](../tutorial/05_learn-a-domain-over-time.md)。
+- [**`/grill-with-docs`**](../../skills/engineering/grill-with-docs/SKILL.md)：团队术语、对象边界或指标口径反复混淆时，在可安全写入的共享工作区中维护 `CONTEXT.md`；见[教程 06](../tutorial/06_build-a-shared-language.md)。
+- [**`/writing-great-skills`**](../../skills/productivity/writing-great-skills/SKILL.md)：一个重复场景已经稳定运行、团队准备设计专用 skill 时才使用；见[教程 07](../tutorial/07_turn-a-repeatable-workflow-into-a-skill.md)。
+
+工程专用 skill 不在这里伪装成命令。它们的证据、责任、拆分或审核原则会在对应页中被明确地作为方法迁移，而不是让业务团队照搬 SDLC 流程。
+
+## 和教程的关系
+
+[场景教程](../tutorial/README.md) 让你先完成一件具体工作；手册只接住教程中已经显露的复杂度。两者之间没有毕业顺序，也不要求读者补齐全部章节。

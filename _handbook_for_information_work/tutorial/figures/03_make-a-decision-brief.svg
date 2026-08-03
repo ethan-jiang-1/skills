@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="455" viewBox="0 0 1200 455" role="img" aria-labelledby="title desc">
+  <title id="title">把已有判断压缩成可决定的 brief</title>
+  <desc id="desc">分散的材料和判断不直接变成一长篇报告，而是被整理成一份包含决定、建议、证据限制和下一步的短 brief，供真正的读者使用。</desc>
+  <style>
+    .bg { fill: #fbfcfa; }
+    .title { font: 600 27px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .label { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: 1px; fill: #587077; }
+    .body { font: 15px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .strong { font: 600 18px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .line { fill: none; stroke: #4f676d; stroke-width: 2.5; stroke-linecap: round; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 Z" fill="#4f676d"/></marker>
+  </defs>
+  <rect class="bg" width="1200" height="455" rx="16"/>
+  <text x="52" y="47" class="label">TUTORIAL / MAKE A DECISION BRIEF</text>
+  <text x="52" y="87" class="title">brief 先服务一个决定，再服务文件格式</text>
+  <text x="52" y="115" class="body">读者不需要重新拼材料；他需要看见现在要决定什么、凭什么、接着谁做。</text>
+
+  <rect x="78" y="176" width="244" height="130" rx="15" fill="#f3f5f4" stroke="#70858a" stroke-width="2"/>
+  <rect x="100" y="157" width="244" height="130" rx="15" fill="#eff7fd" stroke="#2f78b7" stroke-width="2"/>
+  <rect x="122" y="138" width="244" height="130" rx="15" fill="#fff6df" stroke="#a8781b" stroke-width="2"/>
+  <text x="151" y="172" class="label">已有材料</text>
+  <text x="151" y="204" class="strong">证据、比较、限制</text>
+  <text x="151" y="231" class="body">不必全部塞进结果里</text>
+  <path class="line" marker-end="url(#arrow)" d="M398 223 H477"/>
+
+  <rect x="500" y="133" width="352" height="229" rx="16" fill="#fff" stroke="#4f676d" stroke-width="2.5"/>
+  <path d="M799 133 V185 H852" fill="#edf8f1" stroke="#4f676d" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="531" y="166" class="label">决定 brief</text>
+  <rect x="531" y="186" width="289" height="35" rx="8" fill="#fff6df"/>
+  <text x="548" y="209" class="strong">现在要支持的决定</text>
+  <rect x="531" y="230" width="289" height="35" rx="8" fill="#edf8f1"/>
+  <text x="548" y="253" class="strong">当前建议或可选项</text>
+  <rect x="531" y="274" width="289" height="35" rx="8" fill="#eff7fd"/>
+  <text x="548" y="297" class="body">关键证据、比较与限制</text>
+  <rect x="531" y="318" width="289" height="27" rx="8" fill="#fff0ed"/>
+  <text x="548" y="337" class="body">下一步、owner 与复核时刻</text>
+  <path class="line" marker-end="url(#arrow)" d="M881 223 H958"/>
+
+  <circle cx="1042" cy="190" r="40" fill="#edf8f1" stroke="#397b60" stroke-width="2"/>
+  <circle cx="1042" cy="176" r="11" fill="#397b60" opacity=".85"/>
+  <path d="M1020 211 C1025 192 1059 192 1064 211" fill="none" stroke="#397b60" stroke-width="6" stroke-linecap="round"/>
+  <text x="991" y="259" class="strong">真正的读者</text>
+  <text x="941" y="290" class="body">能说出决定、依据、限制和下一步。</text>
+  <path d="M163 394 H1037" stroke="#d9e4e3" stroke-width="2" stroke-dasharray="7 8"/>
+  <text x="340" y="426" class="body">先让结果可决定、可回查、可行动；是否做成 PPT 是后面的呈现选择。</text>
+</svg>

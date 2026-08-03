@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="465" viewBox="0 0 1200 465" role="img" aria-labelledby="title desc">
+  <title id="title">共享事实后再并行和汇合</title>
+  <desc id="desc">三位参与者先读取同一张协作卡和权威 artifact，只拆分可独立核验的证据工作，最后由汇合 owner 形成一份包含冲突和下一步的汇合记录。</desc>
+  <style>
+    .bg { fill: #fbfcfa; }
+    .title { font: 600 27px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .label { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: 1px; fill: #587077; }
+    .body { font: 15px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .strong { font: 600 18px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .line { fill: none; stroke: #4f676d; stroke-width: 2.5; stroke-linecap: round; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 Z" fill="#4f676d"/></marker>
+  </defs>
+  <rect class="bg" width="1200" height="465" rx="16"/>
+  <text x="52" y="47" class="label">TUTORIAL / COORDINATE SHARED WORK</text>
+  <text x="52" y="87" class="title">先共享同一份事实，再让人和 AI 各自处理一小块</text>
+  <text x="52" y="115" class="body">并行的是可独立核验的证据工作；最终判断不会被分散成几份自由摘要。</text>
+
+  <circle cx="151" cy="194" r="39" fill="#eff7fd" stroke="#2f78b7" stroke-width="2"/>
+  <circle cx="151" cy="181" r="10" fill="#2f78b7" opacity=".85"/>
+  <path d="M130 215 C135 197 167 197 172 215" fill="none" stroke="#2f78b7" stroke-width="6" stroke-linecap="round"/>
+  <text x="111" y="254" class="body">核对成本</text>
+  <circle cx="151" cy="332" r="39" fill="#edf8f1" stroke="#397b60" stroke-width="2"/>
+  <circle cx="151" cy="319" r="10" fill="#397b60" opacity=".85"/>
+  <path d="M130 353 C135 335 167 335 172 353" fill="none" stroke="#397b60" stroke-width="6" stroke-linecap="round"/>
+  <text x="100" y="392" class="body">查来源材料</text>
+  <circle cx="1039" cy="194" r="39" fill="#fff6df" stroke="#a8781b" stroke-width="2"/>
+  <circle cx="1039" cy="181" r="10" fill="#a8781b" opacity=".85"/>
+  <path d="M1018 215 C1023 197 1055 197 1060 215" fill="none" stroke="#a8781b" stroke-width="6" stroke-linecap="round"/>
+  <text x="988" y="254" class="body">提取日期字段</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M195 194 C270 194 305 205 392 224"/>
+  <path class="line" marker-end="url(#arrow)" d="M195 332 C270 332 305 304 392 274"/>
+  <path class="line" marker-end="url(#arrow)" d="M995 194 C920 194 888 208 805 229"/>
+  <rect x="415" y="151" width="365" height="179" rx="16" fill="#fff" stroke="#4f676d" stroke-width="2.5"/>
+  <text x="447" y="184" class="label">协作卡 + 权威 artifact</text>
+  <text x="447" y="220" class="strong">同一个目标、术语和证据字段</text>
+  <path d="M447 239 H748" stroke="#d9e4e3" stroke-width="2"/>
+  <text x="447" y="268" class="body">每个人知道：能处理什么，不能决定什么。</text>
+  <text x="447" y="296" class="body">发现冲突时：回到谁，写到哪里。</text>
+  <path class="line" marker-end="url(#arrow)" d="M597 355 V398"/>
+
+  <rect x="393" y="405" width="408" height="42" rx="12" fill="#fff0ed" stroke="#bf624e" stroke-width="1.8"/>
+  <text x="424" y="432" class="body">汇合记录：已确认什么、仍冲突什么、下一步由谁接住。</text>
+</svg>

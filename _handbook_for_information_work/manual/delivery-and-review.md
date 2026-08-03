@@ -1,4 +1,7 @@
-# 04 形成结果（Produce a Reviewable Outcome）
+# 可审核交付与读者审核（Delivery and Review）
+
+> [!NOTE]
+> 这是一篇按问题查阅的手册页，不是教程的下一课。先在 [03 做一份能支持决定的 brief](../tutorial/03_make-a-decision-brief.md) 形成一个可用结果；报告、PPT、行动安排或读者审核需要更完整的做法时，再从这里查。
 
 到这一章，团队已经有了 brief、事实台账和判断底稿。它们仍不是读者实际会使用的结果。管理层可能需要在会议里比较选项，采购与合规可能需要审查一份推荐，下一位执行者需要看到行动、owner 和依赖。
 
@@ -206,7 +209,7 @@ AI 可以依据叙事板起草页面标题、将分析改写成图表说明、�
 ### Skill 接入点：审核暴露了不能由 AI 关闭的取舍时，回到澄清而不是让它代选
 
 > [!TIP]
-> **直接调用：<mark>**[`/grill-me`](../skills/productivity/grill-me/SKILL.md)**</mark>**
+> **直接调用：<mark>**[`/grill-me`](../../skills/productivity/grill-me/SKILL.md)**</mark>**
 >
 > **何时触发：** 审核发现的 blocker 不是格式或事实缺口，而是“目标到底是什么”“能否接受这个限制”“谁有权批准”的未决取舍。
 >
@@ -234,4 +237,4 @@ AI 可以依据叙事板起草页面标题、将分析改写成图表说明、�
 4. 将会议结论或待补证项写成行动记录；
 5. 请一个真实读者用审核记录检查一次，并把所有 blocker 回写到权威 artifact。
 
-完成后，若结果要跨人、跨 AI 或跨 session 协作、审核和交接，进入 [05 协作与审核](./05-collaborate-and-review.md)。若同类返工正在重复发生，进入 [06 稳定做法](./06-make-repeated-work-reliable.md)。
+完成后，若结果要跨人、跨 AI 或跨 session 协作、审核和交接，进入 [协作、审核与交接](./collaboration-and-handoff.md)。若同类返工正在重复发生，进入 [让重复工作稳定](./reliable-repetition.md)。

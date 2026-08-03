@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="460" viewBox="0 0 1200 460" role="img" aria-labelledby="title desc">
+  <title id="title">从调研问题、证据到带限制的建议</title>
+  <desc id="desc">一个关于供应商是否进入下一轮审核的问题，将来源材料逐条写入证据记录，最终形成一条明确支持范围和未决事项的条件化建议。</desc>
+  <style>
+    .bg { fill: #fbfcfa; }
+    .title { font: 600 27px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .label { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: 1px; fill: #587077; }
+    .body { font: 15px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .strong { font: 600 18px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .line { fill: none; stroke: #4f676d; stroke-width: 2.5; stroke-linecap: round; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 Z" fill="#4f676d"/></marker>
+  </defs>
+  <rect class="bg" width="1200" height="460" rx="16"/>
+  <text x="52" y="47" class="label">TUTORIAL / RESEARCH TO RECOMMENDATION</text>
+  <text x="52" y="87" class="title">让每条材料回答一个问题，而不是堆成一份摘要</text>
+  <text x="52" y="115" class="body">证据支持到哪里，建议就只能走到哪里。</text>
+
+  <rect x="62" y="159" width="295" height="128" rx="16" fill="#fff6df" stroke="#a8781b" stroke-width="2.5"/>
+  <text x="91" y="191" class="label">调研问题卡</text>
+  <text x="91" y="225" class="strong">S-03 是否足以进入</text>
+  <text x="91" y="251" class="strong">下一轮审核？</text>
+  <text x="91" y="275" class="body">停止：足够 / 无法取得 / 升级</text>
+  <path class="line" marker-end="url(#arrow)" d="M383 223 H453"/>
+
+  <rect x="477" y="142" width="319" height="183" rx="16" fill="#eff7fd" stroke="#2f78b7" stroke-width="2.5"/>
+  <text x="507" y="174" class="label">最小证据记录</text>
+  <path d="M507 192 H765" stroke="#c9e0f1" stroke-width="2"/>
+  <text x="507" y="220" class="strong">主体证照</text>
+  <text x="625" y="220" class="body">支持：该日期的资质</text>
+  <text x="507" y="251" class="strong">风险材料</text>
+  <text x="625" y="251" class="body">状态：仍然冲突</text>
+  <text x="507" y="282" class="strong">限制</text>
+  <text x="625" y="282" class="body">不能直接等于准入结论</text>
+  <path class="line" marker-end="url(#arrow)" d="M822 223 H891"/>
+
+  <rect x="916" y="142" width="222" height="183" rx="16" fill="#edf8f1" stroke="#397b60" stroke-width="2.5"/>
+  <text x="943" y="174" class="label">当前建议</text>
+  <text x="943" y="209" class="strong">可进入下一轮</text>
+  <text x="943" y="235" class="strong">审核，不作准入结论</text>
+  <path d="M943 251 H1110" stroke="#cce5d7" stroke-width="2"/>
+  <text x="943" y="278" class="body">仍需 reviewer 确认</text>
+  <text x="943" y="303" class="body">冲突风险材料</text>
+
+  <circle cx="158" cy="365" r="8" fill="#397b60"/><text x="178" y="371" class="body">它已经支持什么</text>
+  <circle cx="466" cy="365" r="8" fill="#a8781b"/><text x="486" y="371" class="body">它仍然没有回答什么</text>
+  <circle cx="810" cy="365" r="8" fill="#bf624e"/><text x="830" y="371" class="body">谁必须确认下一步</text>
+  <path d="M125 400 H1075" stroke="#d9e4e3" stroke-width="2"/>
+  <text x="373" y="431" class="body">一条诚实的“有条件建议”，比流畅而越界的结论更能推动工作。</text>
+</svg>

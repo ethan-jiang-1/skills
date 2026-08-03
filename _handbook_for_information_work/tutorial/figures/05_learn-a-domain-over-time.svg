@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="460" viewBox="0 0 1200 460" role="img" aria-labelledby="title desc">
+  <title id="title">从真实学习使命到下一次可用的参考卡</title>
+  <desc id="desc">学习者以未来要做好的真实业务工作为使命，AI 将一个小主题做成短 lesson 和参考卡，并用学习记录决定下一次该学什么。</desc>
+  <style>
+    .bg { fill: #fbfcfa; }
+    .title { font: 600 27px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .label { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: 1px; fill: #587077; }
+    .body { font: 15px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .strong { font: 600 18px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .line { fill: none; stroke: #4f676d; stroke-width: 2.5; stroke-linecap: round; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 Z" fill="#4f676d"/></marker>
+  </defs>
+  <rect class="bg" width="1200" height="460" rx="16"/>
+  <text x="52" y="47" class="label">TUTORIAL / LEARN A DOMAIN OVER TIME</text>
+  <text x="52" y="87" class="title">不从一堆知识开始，从下一次要做好的工作开始</text>
+  <text x="52" y="115" class="body">每次只学一小块，并把它留下来，让下一次真实工作能接着用。</text>
+
+  <rect x="65" y="157" width="273" height="157" rx="16" fill="#fff0ed" stroke="#bf624e" stroke-width="2.5"/>
+  <path d="M286 157 V204 H338" fill="#eff7fd" stroke="#bf624e" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="94" y="189" class="label">真实学习使命</text>
+  <text x="94" y="223" class="strong">“六周后，我能判断</text>
+  <text x="94" y="249" class="strong">供应商材料缺什么。”</text>
+  <path d="M94 268 H304" stroke="#f1c8bd" stroke-width="2"/>
+  <text x="94" y="293" class="body">从一份近期真实材料练习。</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M369 234 H441"/>
+  <rect x="463" y="144" width="282" height="183" rx="16" fill="#fff6df" stroke="#a8781b" stroke-width="2.5"/>
+  <circle cx="514" cy="195" r="25" fill="#f0c86c"/>
+  <path d="M501 181 H527 V209 H501 Z" fill="#fffaf0" stroke="#a8781b" stroke-width="2"/>
+  <path d="M514 181 V209" stroke="#a8781b" stroke-width="2"/>
+  <text x="557" y="178" class="label">这次的一小课</text>
+  <text x="557" y="212" class="strong">主体识别</text>
+  <text x="557" y="238" class="body">来源：可信规则或专家</text>
+  <path d="M493 264 H715" stroke="#ecd89d" stroke-width="2"/>
+  <text x="493" y="292" class="body">短 lesson + 一个小练习</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M776 234 H847"/>
+  <rect x="870" y="157" width="266" height="157" rx="16" fill="#edf8f1" stroke="#397b60" stroke-width="2.5"/>
+  <path d="M1089 157 V204 H1136" fill="#eff7fd" stroke="#397b60" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="899" y="189" class="label">下次还能用</text>
+  <text x="899" y="222" class="strong">一张参考卡</text>
+  <text x="899" y="248" class="body">材料支持什么、不能支持什么</text>
+  <path d="M899 266 H1106" stroke="#cce5d7" stroke-width="2"/>
+  <text x="899" y="293" class="body">带回下一轮真实工作</text>
+
+  <path d="M172 376 H1028" stroke="#d9e4e3" stroke-width="2" stroke-dasharray="7 8"/>
+  <circle cx="288" cy="376" r="10" fill="#bf624e"/>
+  <text x="308" y="382" class="body">这次：完成一个小练习</text>
+  <circle cx="649" cy="376" r="10" fill="#a8781b"/>
+  <text x="669" y="382" class="body">下次：学习记录决定下一题</text>
+  <circle cx="989" cy="376" r="10" fill="#397b60"/>
+  <text x="1009" y="382" class="body">带回工作</text>
+  <text x="353" y="425" class="body">学习工作区保存使命、lesson、参考卡和记录；业务事实仍回到原来的权威 artifact。</text>
+</svg>

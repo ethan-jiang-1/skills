@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="460" viewBox="0 0 1200 460" role="img" aria-labelledby="title desc">
+  <title id="title">从多轮真实工作到可试运行的团队 skill</title>
+  <desc id="desc">团队比较几轮完成记录和一次返工，提炼每次必须经过的输入、检查和回写，再形成一份可在下一轮真实工作中试运行的团队 skill。</desc>
+  <style>
+    .bg { fill: #fbfcfa; }
+    .title { font: 600 27px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .label { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: 1px; fill: #587077; }
+    .body { font: 15px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .strong { font: 600 18px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .line { fill: none; stroke: #4f676d; stroke-width: 2.5; stroke-linecap: round; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 Z" fill="#4f676d"/></marker>
+  </defs>
+  <rect class="bg" width="1200" height="460" rx="16"/>
+  <text x="52" y="47" class="label">TUTORIAL / TURN A REPEATABLE WORKFLOW INTO A SKILL</text>
+  <text x="52" y="87" class="title">先从几轮真实工作找规律，再把必要过程写成 skill</text>
+  <text x="52" y="115" class="body">固定的是输入、检查和回写，不是每一次业务结论都必须相同。</text>
+
+  <rect x="84" y="206" width="203" height="122" rx="14" fill="#f3f5f4" stroke="#70858a" stroke-width="2"/>
+  <rect x="104" y="181" width="203" height="122" rx="14" fill="#eff7fd" stroke="#2f78b7" stroke-width="2"/>
+  <rect x="124" y="156" width="203" height="122" rx="14" fill="#fff6df" stroke="#a8781b" stroke-width="2"/>
+  <text x="153" y="188" class="label">三轮真实记录</text>
+  <text x="153" y="221" class="strong">每次都核对主体</text>
+  <text x="153" y="247" class="body">每次都记录证据限制</text>
+  <rect x="92" y="338" width="246" height="41" rx="10" fill="#fff0ed" stroke="#bf624e" stroke-width="1.8"/>
+  <text x="114" y="364" class="body">一次返工：遗漏对象标识</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M367 247 H443"/>
+  <rect x="466" y="145" width="277" height="200" rx="16" fill="#fff" stroke="#4f676d" stroke-width="2.5"/>
+  <text x="496" y="177" class="label">候选过程，只留下必要项</text>
+  <rect x="496" y="198" width="215" height="26" rx="7" fill="#fff6df"/>
+  <text x="509" y="217" class="body">何时触发 + 必需输入</text>
+  <rect x="496" y="233" width="215" height="26" rx="7" fill="#eff7fd"/>
+  <text x="509" y="252" class="body">检查 + 人工升级边界</text>
+  <rect x="496" y="268" width="215" height="26" rx="7" fill="#edf8f1"/>
+  <text x="509" y="287" class="body">完成标准 + 回写位置</text>
+  <text x="496" y="322" class="body">删掉一次性格式和空话。</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M772 247 H847"/>
+  <rect x="870" y="146" width="264" height="199" rx="16" fill="#edf8f1" stroke="#397b60" stroke-width="2.5"/>
+  <path d="M1087 146 V197 H1134" fill="#eff7fd" stroke="#397b60" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="898" y="178" class="label">团队候选 SKILL.md</text>
+  <text x="898" y="213" class="strong">下一轮先试运行</text>
+  <text x="898" y="240" class="body">owner 审核后才发布</text>
+  <path d="M898 258 H1104" stroke="#cce5d7" stroke-width="2"/>
+  <text x="898" y="286" class="body">观察：返工是否更早暴露？</text>
+  <text x="898" y="313" class="body">无效步骤可删除或调整。</text>
+
+  <path d="M174 405 H1026" stroke="#d9e4e3" stroke-width="2" stroke-dasharray="7 8"/>
+  <text x="316" y="437" class="body">候选稿不是批准。真正的验收发生在下一次真实工作能否更稳定地完成。</text>
+</svg>

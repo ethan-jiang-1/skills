@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="450" viewBox="0 0 1200 450" role="img" aria-labelledby="title desc">
+  <title id="title">从原始请求到任务启动卡</title>
+  <desc id="desc">一句关于季度复盘的原始请求先由 AI 提出一个会改变方向的问题，经人确认后成为一张包含使用者、决定、边界和下一题的任务启动卡。</desc>
+  <style>
+    .bg { fill: #fbfcfa; }
+    .title { font: 600 27px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .label { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: 1px; fill: #587077; }
+    .body { font: 15px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .strong { font: 600 18px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .line { fill: none; stroke: #4f676d; stroke-width: 2.5; stroke-linecap: round; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 Z" fill="#4f676d"/></marker>
+  </defs>
+  <rect class="bg" width="1200" height="450" rx="16"/>
+  <text x="52" y="47" class="label">TUTORIAL / START A REAL TASK</text>
+  <text x="52" y="87" class="title">先把要解决的事说清，再决定做哪种文件</text>
+  <text x="52" y="115" class="body">原话不用完美。真正需要的是一次能改变方向的确认。</text>
+
+  <path d="M83 173 Q83 151 105 151 H326 Q350 151 350 175 V260 Q350 283 326 283 H176 L143 311 V283 H105 Q83 283 83 260 Z" fill="#fff0ed" stroke="#bf624e" stroke-width="2.5"/>
+  <text x="112" y="184" class="label">原始请求</text>
+  <text x="112" y="221" class="strong">“下周开会，做一份</text>
+  <text x="112" y="247" class="strong">Q3 复盘。”</text>
+  <text x="112" y="270" class="body">文件名还不是目标。</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M380 219 H457"/>
+  <path d="M477 158 Q477 136 499 136 H704 Q729 136 729 161 V271 Q729 294 704 294 H578 L548 320 V294 H499 Q477 294 477 271 Z" fill="#fff6df" stroke="#a8781b" stroke-width="2.5"/>
+  <text x="505" y="169" class="label">AI 先问第一题</text>
+  <text x="505" y="207" class="strong">“读完它的人，</text>
+  <text x="505" y="233" class="strong">现在要决定什么？”</text>
+  <text x="505" y="264" class="body">只问一个会改变方向的问题。</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M759 219 H838"/>
+  <rect x="861" y="145" width="269" height="180" rx="16" fill="#edf8f1" stroke="#397b60" stroke-width="2.5"/>
+  <path d="M1081 145 V196 H1130" fill="#eff7fd" stroke="#397b60" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="891" y="177" class="label">任务启动卡</text>
+  <text x="891" y="211" class="strong">渠道负责人要决定</text>
+  <text x="891" y="237" class="strong">哪些投入继续试行</text>
+  <path d="M891 253 H1103" stroke="#cce5d7" stroke-width="2"/>
+  <text x="891" y="277" class="body">边界：不重算归因模型</text>
+  <text x="891" y="302" class="body">下一题：成本口径谁确认？</text>
+
+  <path d="M164 378 H1038" stroke="#d9e4e3" stroke-width="2" stroke-dasharray="7 8"/>
+  <text x="352" y="414" class="body">现在可以停：使用者、决定、边界和下一题已经能被下一位复述。</text>
+</svg>

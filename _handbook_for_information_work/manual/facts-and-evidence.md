@@ -1,4 +1,7 @@
-# 02 找齐事实（Establish the Facts）
+# 事实与证据（Facts and Evidence）
+
+> [!NOTE]
+> 这是一篇按问题查阅的手册页，不是教程的下一课。先在 [02 从调研走到建议](../tutorial/02_research-to-recommendation.md) 完成一轮小而可回查的查证；材料冲突、证据台账或术语开始变复杂时，再从这里查。
 
 有了任务加工单和交付物简报，团队才知道**为了什么**找资料。下一步不是打开搜索引擎或把一堆 PDF 丢给 AI，而是把“可能有用的材料”加工成“在当前问题里可被核查和引用的事实”。
 
@@ -15,7 +18,7 @@
 
 ### 带走什么
 
-完成本单元后，留下一个**调研问题卡（research question card）**。它把一轮查找限制为一个能回答的问题，并说明证据要进入哪里。若发现问题本身不清楚，回到 [01 接住任务](./01-receive-the-work.md) 补 brief，而不是先扩大搜索范围。
+完成本单元后，留下一个**调研问题卡（research question card）**。它把一轮查找限制为一个能回答的问题，并说明证据要进入哪里。若发现问题本身不清楚，回到 [任务与交付物简报](./task-and-brief.md) 补 brief，而不是先扩大搜索范围。
 
 ```md
 ## 调研问题卡（Research Question Card）
@@ -73,7 +76,7 @@
 ### Skill 接入点：需要高可信一手资料时，调用 research 并把结果接回证据台账
 
 > [!TIP]
-> **直接调用：<mark>**[`/research`](../skills/engineering/research/SKILL.md)**</mark>**
+> **直接调用：<mark>**[`/research`](../../skills/engineering/research/SKILL.md)**</mark>**
 >
 > **何时触发：** 调研问题已明确，关键主张需要可回查的官方、一手或拥有答案的来源，而不是人的偏好或尚待批准的取舍。
 >
@@ -263,4 +266,4 @@ AI 可以批量抽取表格字段、找出重复实体、建议候选证据 ID�
 3. 把一条不一致内容写进冲突清单，指定最小补证和 owner；
 4. 为一个会改变判断的词写出正例和反例。
 
-当证据台账已足以支撑或限制关键主张时，进入 [03 加工判断](./03-develop-the-judgment.md)。若事实补充改变了任务目标、范围或审核人，回到 [01 接住任务](./01-receive-the-work.md) 更新 brief 和工作包。
+当证据台账已足以支撑或限制关键主张时，进入 [判断与取舍](./judgment-and-options.md)。若事实补充改变了任务目标、范围或审核人，回到 [任务与交付物简报](./task-and-brief.md) 更新 brief 和工作包。
