@@ -25,6 +25,7 @@
 | 没有可维护的代码库，只需要把一个计划或设计想清 | [**`/grill-me`**](../../skills/productivity/grill-me/SKILL.md) | 同样的面试协议，但不假设 repo 或长期文档。 | 已确认决定，之后视需要进入研究、原型或工程工作区。 |
 | 关键答案应该来自官方文档、源代码、规格或一手系统资料 | [**`/research`**](../../skills/engineering/research/SKILL.md) | 后台 agent 查拥有答案的来源，并留下带引用的笔记。 | 事实底稿、变更工作卡或 spec。 |
 | 状态、交互、业务逻辑或 UI 靠讨论无法决定 | [**`/prototype`**](../../skills/engineering/prototype/SKILL.md) | 用一个可观察的最小程序回答一个具体问题。 | 原型结论回写到定义、行为或模块设计。 |
+| 关键信息在某个不在场的人脑子里，查资料或做实验都拿不到 | [**`/to-questionnaire`**](../../skills/productivity/to-questionnaire/SKILL.md) | 不 interview 你关于 subject（你也不知道），而是 interview 你关于 send——发给谁、需要拿回什么。 | `to-questionnaire-<slug>.md` 发出后继续推进其他工作；回信后结论回写工作卡或事实底稿。 |
 | 这是一项巨大、目标可见但路线还看不清的工程 | [**`/wayfinder`**](../../skills/engineering/wayfinder/SKILL.md) | 先清掉阻塞路线的决定，形成可推进的 decision map。 | 稳定后进入 `/to-spec`，而不是直接编码。 |
 | 收到的是外部 bug 报告或功能请求，信息不完整 | [**`/triage <issue-or-PR>`**](../../skills/engineering/triage/SKILL.md) | 先验证、分类和补齐事实，形成 agent-ready issue。 | 确认后的 issue，随后由 `/implement` 接手。 |
 | 已出现真实 bug、回归、偶发错误或性能退化 | [**`/diagnosing-bugs`**](../../skills/engineering/diagnosing-bugs/SKILL.md) | 先建立会 red 的紧反馈回路，再验证假设。 | 最小复现、失败回流记录和回归证据。 |
