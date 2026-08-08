@@ -3,7 +3,7 @@
 > [!TIP]
 > **这一页的起点不是“一次做得不错”，而是几轮真实工作的证据。** 当同类调研、复盘或审核已经多次成功完成，却仍因输入、检查或回写位置不同而返工时，才考虑把稳定过程沉淀成团队 skill。
 >
-> **本页会学到：** [**`/writing-great-skills`**](../../skills/productivity/writing-great-skills/SKILL.md)，用“何时触发、怎样完成、哪些内容后置”的方法，审视一份候选 skill 是否真能带来可预测的过程。
+> **本页会学到：** [**`/writing-for-agents`**](../../skills/productivity/writing-for-agents/SKILL.md)，用“何时触发、怎样完成、哪些内容后置”的方法，审视一份候选 skill 是否真能带来可预测的过程。
 
 一个好用的 skill 不是把某次漂亮的输出复制下来，也不是把所有业务判断自动化。它保留每次都必须经过的输入、检查、人工边界和回写位置，让不同人或 AI 在相同场景下走一条可信的工作路径。
 
@@ -31,7 +31,7 @@
 
 只有当这几轮的触发条件和必要检查已经稳定，才继续。若工作还在探索、风险边界经常改变，保留工作包和人工判断，先看 [手册：让重复工作稳定](../manual/reliable-repetition.md)。
 
-## 操作卡：用 `/writing-great-skills` 检查候选 skill
+## 操作卡：用 `/writing-for-agents` 检查候选 skill
 
 **什么时候用：** 同一项信息工作已经经过至少几轮真实运行，团队想降低可避免的差异和返工，并且愿意为这一个边界明确的场景维护一份可版本化的团队 skill。
 
@@ -40,7 +40,7 @@
 **输入：** 先输入：
 
 ```text
-/writing-great-skills
+/writing-for-agents
 ```
 
 随后给 AI：

@@ -44,14 +44,14 @@
 
 | 教程 | 此刻要输入什么 | 命令的可见产出 |
 | --- | --- | --- |
-| `00–01` | [**`/grill-me`**](../../skills/productivity/grill-me/SKILL.md) | 一次一个问题的澄清、已确认决定和仍待确认的 owner；随后写成任务启动卡。 |
+| `00–01` | [**`/grill-me`**](../../skills/productivity/grill-me/SKILL.md) | 逐轮访谈的澄清、已确认决定和仍待确认的 owner；随后写成任务启动卡。 |
 | `02` | [**`/research`**](../../skills/engineering/research/SKILL.md) | 一份带一手来源引用的研究笔记；再写入证据记录，而不是直接当作推荐。 |
 | `03` | [**`/grill-me`**](../../skills/productivity/grill-me/SKILL.md) 做读者检查 | 读者真正需要的决定、证据、限制和下一步，以及要修改的 brief 结构。 |
 | `04` | [**`/handoff <下一轮要继续的工作>`**](../../skills/productivity/handoff/SKILL.md) | 临时交接文档的路径；长期业务事实仍留在共享 artifact。 |
 | `05` | [**`/teach <你要逐步学会的真实工作能力>`**](../../skills/productivity/teach/SKILL.md) | 一个专属学习工作区中的学习使命、短 lesson、参考卡和学习记录。 |
 | `06` | [**`/grill-with-docs`**](../../skills/engineering/grill-with-docs/SKILL.md) | 经确认的 `CONTEXT.md` 词表条目；只有高门槛决定才会有 ADR。 |
-| `07` | [**`/writing-great-skills`**](../../skills/productivity/writing-great-skills/SKILL.md) | 对候选团队 skill 的触发、完成标准、信息层级和失败边界的设计检查。 |
+| `07` | [**`/writing-for-agents`**](../../skills/productivity/writing-for-agents/SKILL.md) | 对候选团队 skill 的触发、完成标准、信息层级和失败边界的设计检查。 |
 
-`/teach` 必须在专属学习工作区中运行；`/grill-with-docs` 必须在团队认可、可安全写入的共享工作区中运行。它们都会留下文件，因此不能把任意当前目录当作练习场。`/writing-great-skills` 是设计参考，不会自动批准或发布团队流程。
+`/teach` 必须在专属学习工作区中运行；`/grill-with-docs` 必须在团队认可、可安全写入的共享工作区中运行。它们都会留下文件，因此不能把任意当前目录当作练习场。`/writing-for-agents` 是设计参考，不会自动批准或发布团队流程。
 
 其他 Matt skills 在手册中只借鉴其问题拆分、证据、审核或交接纪律，不把 SDLC 前提误带进业务信息工作。

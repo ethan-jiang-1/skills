@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+  <title id="title">逐轮推进，每轮涵盖当前所有可确定的决策</title>
+  <desc id="desc">每轮 AI 提出当前 frontier 上所有可问的问题，每题带推荐答案；人逐题确认后，答案推开 frontier，解锁下一轮新问题。</desc>
+  <style>
+    .bg { fill: #fbfcfa; }
+    .title { font: 600 27px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .label { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: 1px; fill: #587077; }
+    .body { font: 15px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .strong { font: 600 16px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .small { font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #587077; }
+    .line { fill: none; stroke: #4f676d; stroke-width: 2.5; stroke-linecap: round; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 Z" fill="#4f676d"/></marker>
+    <marker id="arrowGreen" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 Z" fill="#397b60"/></marker>
+  </defs>
+  <rect class="bg" width="1200" height="520" rx="16"/>
+  <text x="52" y="47" class="label">TUTORIAL 01 / ROUND-BY-ROUND</text>
+  <text x="52" y="87" class="title">逐轮推进，每轮把当前能确定的决策一起提出来</text>
+  <text x="52" y="115" class="body">每轮 AI 提出 frontier 上所有可问的问题，每题带推荐答案；你逐题确认后，答案推开下一轮的新问题。</text>
+
+  <!-- Round label -->
+  <rect x="52" y="143" width="88" height="28" rx="14" fill="#2f78b7" opacity=".14"/>
+  <text x="96" y="162" text-anchor="middle" class="label" fill="#2f78b7">第 1 轮</text>
+
+  <!-- Q1 -->
+  <rect x="160" y="140" width="460" height="72" rx="12" fill="#eff7fd" stroke="#2f78b7" stroke-width="2"/>
+  <text x="182" y="166" class="label" fill="#2f78b7">❓ Q1 · 带推荐答案</text>
+  <text x="182" y="192" class="strong">"这次不重写审批权限，只改追踪方式，对吗？"</text>
+
+  <!-- Q2 -->
+  <rect x="640" y="140" width="460" height="72" rx="12" fill="#eff7fd" stroke="#2f78b7" stroke-width="2"/>
+  <text x="662" y="166" class="label" fill="#2f78b7">❓ Q2 · 带推荐答案</text>
+  <text x="662" y="192" class="strong">"处理过程可追踪是这次的范围，审批不等于生效？"</text>
+
+  <!-- User response area -->
+  <rect x="160" y="230" width="940" height="58" rx="12" fill="#edf8f1" stroke="#397b60" stroke-width="2"/>
+  <text x="185" y="255" class="label" fill="#397b60">你逐题回答</text>
+  <text x="185" y="278" class="body">"Q1 对。Q2 也同意——审批不等于生效，但审批完成的节点需要能被后续步骤消费。"</text>
+
+  <!-- Transition to next round -->
+  <path class="line" marker-end="url(#arrowGreen)" d="M630 300 V330"/>
+  <rect x="480" y="328" width="300" height="28" rx="14" fill="#397b60" opacity=".12"/>
+  <text x="630" y="347" text-anchor="middle" class="small" fill="#397b60">答案推开 frontier → 解锁下一轮新问题</text>
+
+  <!-- Round 2 hint -->
+  <rect x="52" y="318" width="88" height="28" rx="14" fill="#a8781b" opacity=".14"/>
+  <text x="96" y="337" text-anchor="middle" class="label" fill="#a8781b">第 2 轮</text>
+  <rect x="160" y="315" width="940" height="34" rx="12" fill="#fff6df" stroke="#a8781b" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="185" y="337" class="body">❓ Q3 · 审批完成的节点谁来消费？ ➡️ 推荐由通知模块监听  ·  ❓ Q4 · 是否需要回退入口？ ➡️ 推荐暂不需要</text>
+
+  <!-- Bottom result -->
+  <path d="M185 395 H1015" stroke="#d9e4e3" stroke-width="2" stroke-dasharray="6 8"/>
+  <rect x="340" y="370" width="520" height="96" rx="12" fill="#fff" stroke="#70858a" stroke-width="2"/>
+  <text x="370" y="399" class="label">frontier 为空时结束，留下</text>
+  <text x="370" y="427" class="body">共同问题  ·  明确不做什么  ·  关键术语  ·  已确认决定与 owner</text>
+  <text x="370" y="451" class="body">不是整份需求，也不是 AI 自己补出的答案。</text>
+</svg>

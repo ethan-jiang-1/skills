@@ -21,6 +21,8 @@
 
 换 session 本身不是调用 [**`/to-spec`**](../../skills/engineering/to-spec/SKILL.md) 的理由。[**`/to-spec`**](../../skills/engineering/to-spec/SKILL.md) 不是需求发现工具：还说不清楚时，回到 grilling；答案还缺证据时，回到上一段。只有已经稳定、下一阶段确实要消费的东西才值得交给它固化。
 
+这里只覆盖了 handoff 和 to-spec 两种选择。在两个 phase 之间的**边界**上，实际上有五个有序选项——Continue → `/clear` → `/handoff` → Subagent → `/compact`——第一个 yes 就停。`/handoff` 只在跨 harness、跨目录、发给同事或 mid-phase 分叉这四个场景才需要；`/compact` 是默认但不是第一个到达。完整决策树见 [ask-matt 的 PHASE-BOUNDARIES.md](../../skills/engineering/ask-matt/PHASE-BOUNDARIES.md)。
+
 ## 写下最小共同记录
 
 无论记录长短，先确保下面五行能被下一位看到：

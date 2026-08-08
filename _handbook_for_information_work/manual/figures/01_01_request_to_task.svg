@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1400" height="790" viewBox="0 0 1400 790" role="img" aria-labelledby="title desc">
   <title id="title">从原始请求到任务加工单</title>
-  <desc id="desc">季度经营复盘和供应商准入调研都从一句模糊请求开始。经过一次只确认一个方向性问题的澄清，形成保留未知项和具名 owner 的任务加工单，再进入交付物简报。</desc>
+  <desc id="desc">季度经营复盘和供应商准入调研都从一句模糊请求开始。经过逐轮访谈的澄清，形成保留未知项和具名 owner 的任务加工单，再进入交付物简报。</desc>
   <style>
     .bg { fill: #fbfcfc; }
     .lane-blue { fill: #eff7fd; stroke: #2f78b7; stroke-width: 2; }
@@ -24,7 +24,7 @@
   <rect class="bg" width="1400" height="790" rx="12"/>
   <text x="45" y="43" class="eyebrow">01 RECEIVE THE WORK / REQUEST TO INTAKE</text>
   <text x="45" y="78" class="heading">先接住真实任务，再开始加工</text>
-  <text x="45" y="105" class="body">一次澄清只推进一个会改变后续方向的问题。未知项保持可见，并由具名 owner 接住下一步。</text>
+  <text x="45" y="105" class="body">逐轮澄清，每轮把当前能确定的问题一起推进。未知项保持可见，并由具名 owner 接住下一步。</text>
 
   <rect class="lane-blue" x="40" y="135" width="1320" height="245" rx="9"/>
   <rect x="40" y="135" width="9" height="245" rx="4" fill="#2f78b7"/>

@@ -10,7 +10,7 @@
 
 > "A skill exists to wrangle determinism out of a stochastic system."
 
-一个 skill 的目标不是消除模型的创造力，而是让**行为路径**可预期。同样是 interview，每次问的问题会因为具体情况不同而不同——但每次都是"一次一个问题、每题带答案、fact 自己查、decision 问用户"。流程不变，输出可变。
+一个 skill 的目标不是消除模型的创造力，而是让**行为路径**可预期。同样是 interview，每次问的问题会因为具体情况不同而不同——但每次都是"逐轮 frontier 访谈、❓/➡️ 固定格式、fact 自己查、decision 问用户"。流程不变，输出可变。
 
 ## 核心张力：Context Load vs Cognitive Load
 

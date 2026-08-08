@@ -32,7 +32,7 @@ Matt 的步骤型 skill 不是把“好习惯”罗列出来，而是在给 agen
 
 ### 人类决策 gate：事实可代查，方向不可代选
 
-`grilling` 的所有权划得很清楚：环境中能找到的 fact 由 agent 查；decision 属于用户；每次只问一个问题；没有共同理解之前不行动。 [来源：`grilling`](../../skills/productivity/grilling/SKILL.md#L6-L12) `triage` 同样要求先提出推荐并等待 maintainer 方向，再验证 claim、必要时再 grill。 [来源：`triage`](../../skills/engineering/triage/SKILL.md#L68-L90)
+`grilling` 的所有权划得很清楚：环境中能找到的 fact 由 agent 查；decision 属于用户；每轮问完整个 frontier（所有前置已 settle 的决策），每题带推荐答案；没有共同理解之前不行动。 [来源：`grilling`](../../skills/productivity/grilling/SKILL.md#L6-L12) `triage` 同样要求先提出推荐并等待 maintainer 方向，再验证 claim、必要时再 grill。 [来源：`triage`](../../skills/engineering/triage/SKILL.md#L68-L90)
 
 这避免了 agent 把“可研究的不确定性”和“必须由人确认的选择”混为一谈。
 

@@ -28,7 +28,7 @@
   <text x="505" y="169" class="label">AI 先问第一题</text>
   <text x="505" y="207" class="strong">“读完它的人，</text>
   <text x="505" y="233" class="strong">现在要决定什么？”</text>
-  <text x="505" y="264" class="body">只问一个会改变方向的问题。</text>
+  <text x="505" y="264" class="body">逐轮把能确定的决策一起提出来。</text>
 
   <path class="line" marker-end="url(#arrow)" d="M759 219 H838"/>
   <rect x="861" y="145" width="269" height="180" rx="16" fill="#edf8f1" stroke="#397b60" stroke-width="2.5"/>

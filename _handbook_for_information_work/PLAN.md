@@ -71,10 +71,13 @@ README.md
 
 - `/grill-me`：目标、取舍、责任或边界未确认；
 - `/research`：需要一手来源与引用，并有共享位置保存研究记录；
+- `/to-questionnaire`：关键信息在别人脑子里——grill the send, not the subject；
 - `/handoff`：权威 artifact 已更新、需要跨 session 或 agent 换手；
+- `/wait-what`：agent 的消息没跟上——用简易英语和 CONTEXT.md 术语重新表达；
+- `/wizard`：配共享工作区、数据源或工具访问——只有人能做的配置步骤；
 - `/teach`：需要跨多个 session 学会一个会反复用到的领域，且有专属学习工作区；
 - `/grill-with-docs`：关键术语、对象边界或指标口径反复混淆，且有可安全写入的共享工作区；
-- `/writing-great-skills`：同类工作已稳定重复，准备把团队做法沉淀成专用 skill。
+- `/writing-for-agents`：同类工作已稳定重复，准备把团队做法沉淀成专用 skill。
 
 其他 Matt skills 只迁移其问题拆分、证据、审核和交接纪律，不把 SDLC 前提带进业务信息工作。事实确认、业务取舍、批准和最终责任始终由具名的人承担。
 

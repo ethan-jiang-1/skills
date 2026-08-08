@@ -58,6 +58,8 @@
 
 **结果写回哪里：** 不需要把临时 handoff 再复制回业务文档。把路径交给下一位；如果交接过程中出现新的事实、决定或 blocker，再更新原来的任务卡、证据记录、brief 或审核记录。
 
+`/handoff` 是换 session 时的临时桥接，不是唯一的会话边界选项。在两个 phase 之间的**边界**上，实际上有五个有序选项——Continue → `/clear` → `/handoff` → Subagent → `/compact`——第一个 yes 就停。`/handoff` 只在跨 harness、跨目录、发给同事或 mid-phase 分叉时才需要；否则优先 Continue（不花成本、不丢信息），最后才考虑 `/compact`。完整决策树见 [ask-matt 的 PHASE-BOUNDARIES.md](../../skills/engineering/ask-matt/PHASE-BOUNDARIES.md)。
+
 ## 换手和汇合时留下结果
 
 当各自的小包回来时，写一张最小汇合记录：

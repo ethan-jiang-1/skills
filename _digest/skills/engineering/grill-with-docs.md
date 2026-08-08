@@ -14,7 +14,7 @@
 
 ## 核心机制
 
-`grill-with-docs` 是 `grilling` 引擎的**另一个 wrapper**——和 `grill-me` 共用同一个面试协议（一次一个问题、每题带推荐答案、fact 自己查、decision 问用户），但同时在面试过程中运行 `domain-modeling`：
+`grill-with-docs` 是 `grilling` 引擎的**另一个 wrapper**——和 `grill-me` 共用同一个面试协议（逐轮 frontier 访谈、❓/➡️ 固定格式、fact 自己查、decision 问用户），但同时在面试过程中运行 `domain-modeling`：
 
 - 每当一个领域术语被确定 → 立刻写入 `CONTEXT.md`
 - 当一个难逆转的架构决策做出（改主意成本有意义） → 写入 `docs/adr/`

@@ -29,7 +29,7 @@ AI 可以收集、整理、起草和检查一致性。事实确认、业务取�
 
 ## Skill 怎样接入工作
 
-Skill 是当前 artifact 被具体缺口卡住时的工具，不是本手册的课程目录。直接适用的包括：[**`/grill-me`**](../skills/productivity/grill-me/SKILL.md) 用于把目标、边界或责任问清；在有共享写入位置时的 [**`/research`**](../skills/engineering/research/SKILL.md) 用于查证；换上下文时的 [**`/handoff`**](../skills/productivity/handoff/SKILL.md) 用于交接；在专属学习工作区中的 [**`/teach`**](../skills/productivity/teach/SKILL.md) 用于长期学会一个领域；在安全的共享工作区中的 [**`/grill-with-docs`**](../skills/engineering/grill-with-docs/SKILL.md) 用于统一团队语言；以及工作已稳定重复后才使用的 [**`/writing-great-skills`**](../skills/productivity/writing-great-skills/SKILL.md)。
+Skill 是当前 artifact 被具体缺口卡住时的工具，不是本手册的课程目录。直接适用的包括：[**`/grill-me`**](../skills/productivity/grill-me/SKILL.md) 用于把目标、边界或责任问清；在有共享写入位置时的 [**`/research`**](../skills/engineering/research/SKILL.md) 用于查证；关键信息在别人脑子里的 [**`/to-questionnaire`**](../skills/productivity/to-questionnaire/SKILL.md) 用于把缺口变成结构化问卷；换上下文时的 [**`/handoff`**](../skills/productivity/handoff/SKILL.md) 用于交接；agent 消息没跟上时的 [**`/wait-what`**](../skills/productivity/wait-what/SKILL.md) 用于让 agent 用简易英语重新表达；配共享工作区或数据源时的 [**`/wizard`**](../skills/engineering/wizard/SKILL.md) 用于生成人类才能执行的交互式配置脚本；在专属学习工作区中的 [**`/teach`**](../skills/productivity/teach/SKILL.md) 用于长期学会一个领域；在安全的共享工作区中的 [**`/grill-with-docs`**](../skills/engineering/grill-with-docs/SKILL.md) 用于统一团队语言；以及工作已稳定重复后才使用的 [**`/writing-for-agents`**](../skills/productivity/writing-for-agents/SKILL.md)。
 
 工程专用 skill 不会被伪装成业务工作的快捷键；手册只在需要时借用其问题拆分、证据、审核或交接纪律。每次直接调用都要带着已有 artifact，结果必须回写到权威位置，而不是留在聊天中。
 

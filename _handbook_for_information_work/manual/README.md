@@ -20,12 +20,12 @@
 
 这里只把少数与信息工作完成条件相容的 skill 作为直接入口：
 
-- [**`/grill-me`**](../../skills/productivity/grill-me/SKILL.md)：人必须确认目标、取舍或授权时，帮助一次问清一个决定。
+- [**`/grill-me`**](../../skills/productivity/grill-me/SKILL.md)：人必须确认目标、取舍或授权时，帮助逐轮问清关键决定。
 - [**`/research`**](../../skills/engineering/research/SKILL.md)：需要一手来源和引用，且有约定的共享工作区保存研究笔记时使用。
 - [**`/handoff`**](../../skills/productivity/handoff/SKILL.md)：换 session 或 agent 时压缩对话上下文；长期事实仍在业务 artifact 中。
 - [**`/teach`**](../../skills/productivity/teach/SKILL.md)：需要跨多个 session 学会一个会反复用到的业务领域时，在专属学习工作区中使用；见[教程 05](../tutorial/05_learn-a-domain-over-time.md)。
 - [**`/grill-with-docs`**](../../skills/engineering/grill-with-docs/SKILL.md)：团队术语、对象边界或指标口径反复混淆时，在可安全写入的共享工作区中维护 `CONTEXT.md`；见[教程 06](../tutorial/06_build-a-shared-language.md)。
-- [**`/writing-great-skills`**](../../skills/productivity/writing-great-skills/SKILL.md)：一个重复场景已经稳定运行、团队准备设计专用 skill 时才使用；见[教程 07](../tutorial/07_turn-a-repeatable-workflow-into-a-skill.md)。
+- [**`/writing-for-agents`**](../../skills/productivity/writing-for-agents/SKILL.md)：一个重复场景已经稳定运行、团队准备设计专用 skill 时才使用；见[教程 07](../tutorial/07_turn-a-repeatable-workflow-into-a-skill.md)。
 
 工程专用 skill 不在这里伪装成命令。它们的证据、责任、拆分或审核原则会在对应页中被明确地作为方法迁移，而不是让业务团队照搬 SDLC 流程。
 
