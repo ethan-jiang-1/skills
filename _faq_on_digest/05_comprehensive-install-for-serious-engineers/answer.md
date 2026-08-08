@@ -12,7 +12,9 @@ claude plugins install mattpocock-skills
 
 如果你需要在项目中拥有并修改这些文件，使用 `npx skills@latest add mattpocock/skills`，并选择整套要使用的 promoted skill 和目标 harness。无论走哪条路径，第一次在一个 repo 中使用工程工作流前，都运行一次 `/setup-matt-pocock-skills`。
 
-完整安装不是“每个任务都跑一遍全部能力”。它给你的是一个有主流程、入口匝道、旁路和共享词汇层的系统；当前任务只走其中相关的路径。
+完整安装不是”每个任务都跑一遍全部能力”。它给你的是一个有主流程、入口匝道、旁路和共享词汇层的系统；当前任务只走其中相关的路径。
+
+如果你走 plugin 路径，更新是自动的——Claude Code 官方 marketplace 默认启用 auto-update，而 `sync-plugin-version.mjs`（2026-08 新增）在每次 release 时自动从 `package.json` 同步 plugin version，不再有手动版本不一致的风险。`npx skills` 路径的更新由你手动控制——运行 `npx skills@latest update`。
 
 ## 用流程理解集合
 
@@ -25,6 +27,9 @@ claude plugins install mattpocock-skills
 | 外部 issue 或 PR 进入系统 | `/triage` | 验证、分类、补齐 agent-ready brief，再进入相应构建路径。 |
 | 遇到难以解释的 bug | `/diagnosing-bugs` | 先复现、缩小、验证假设，再修复并加回归测试。 |
 | 工作大到一个 session 无法看清 | `/wayfinder` | 建立决策地图，逐个解决前沿问题，路径清晰后再 hand off。 |
+| 需要配外部服务、CI secret 或走 dashboard | `/wizard` | 生成交互式 bash 向导，你一步步跟着做——agent 碰到人机边界时自动触发。 |
+| 需要别人提供信息才能继续 | `/to-questionnaire` | 把 gap 变成结构化问卷发给对应的人。 |
+| agent 的消息没跟上 | `/wait-what` | 让 agent 用简洁英语和 context 术语重新表达刚才的内容。 |
 | 想持续降低代码库复杂度 | `/improve-codebase-architecture` | 发现深模块机会，把值得做的改进重新送入主流程。 |
 
 不知道入口时，`/ask-matt` 是人为路由器。它把“记住所有命令”变成“记住一个入口”，但由人决定进入哪条需要显式确认的流程。

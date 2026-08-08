@@ -6,7 +6,7 @@
 
 ## 根本美德：Predictability
 
-来自 `writing-great-skills` 的第一句话：
+来自 `writing-for-agents` 的第一句话：
 
 > "A skill exists to wrangle determinism out of a stochastic system."
 
@@ -37,11 +37,11 @@ SKILL.md body (skill 被调用时加载)
 
 ## Single Source of Truth
 
-每个含义只存在于一个地方。改行为就是改一个地方。这是 `writing-great-skills` 的核心 pruning 原则。
+每个含义只存在于一个地方。改行为就是改一个地方。这是 `writing-for-agents` 的核心 pruning 原则。
 
 例子：
 - `grilling` 是面试逻辑的 single source of truth——`grill-me` 和 `grill-with-docs` 都不重复它。
-- `GLOSSARY.md` 是 skill-writing 术语的 single source of truth——`writing-great-skills` 只引用不重复定义。
+- `SKILL-MECHANICS.md` 是 skill 打包机制（frontmatter、invocation、router）的 single source of truth——`writing-for-agents` 只指向它，不重复定义。
 
 ## Leading Words
 
@@ -53,7 +53,7 @@ SKILL.md body (skill 被调用时加载)
 
 ## 失败模式即设计约束
 
-`writing-great-skills` 列出的六种失败模式其实是六条设计约束：
+`writing-for-agents` 列出的六种失败模式其实是六条设计约束：
 
 1. **Premature completion** → 每个步骤要有 checkable 的 completion criterion
 2. **Duplication** → single source of truth
@@ -61,6 +61,7 @@ SKILL.md body (skill 被调用时加载)
 4. **Sprawl** → progressive disclosure
 5. **No-op** → 每句话都要通过"删掉它行为会变吗"的测试
 6. **Negation** → 不靠禁止靠正向描述（被禁止的行为会被拉进 context 变得更可用——粉红大象效应）
+7. **Cache** → 文档不应复述 agent 自己查得到的环境事实（`package.json` scripts、目录结构等）。Cache 是环境的副本，只在查询昂贵时才值它的负载。把环境能自曝的真相当作 single source of truth。
 
 ## 出发点：四个要修的失败模式
 
@@ -93,4 +94,4 @@ README 的 "Why These Skills Exist" 给出了这个体系被建造的四个动�
 
 1. **这个体系的设计哲学是一致且自洽的**。从 invocation 模型到信息层级到 dependency 表达方式，每个决策都指向同一个目标：让 agent 的行为可预测。
 2. **"predictability ≠ determinism" 是一个被反复强调的区分**。不是让模型每次都输出同样的内容——那不可能也不应该。而是让模型的**决策路径**每次都一样。
-3. **这个体系的方法论是可迁移的**。`writing-great-skills` 定义的写 skill 的原则——leading words、progressive disclosure、single source of truth——不只适用于这个 repo，而是任何写 AI agent skill 的人都可以用的。
+3. **这个体系的方法论是可迁移的**。`writing-for-agents` 定义的写 agent 文档的原则——leading words、progressive disclosure、single source of truth——不只适用于这个 repo，而是任何写 AI agent skill 或文档的人都可以用的。

@@ -4,7 +4,7 @@
 
 Matt 的步骤型 skill 不是把“好习惯”罗列出来，而是在给 agent 写一个带状态、所有者和转移条件的协议。关键动作被放在 **gate** 后：条件没有满足，不能自然地滑进下一阶段。
 
-`writing-great-skills` 将每个 in-skill step 的 completion criterion 定义为可检查、必要时穷尽的“done/not-done”条件，并把它视为对 premature completion 的首要防线。 [来源：`writing-great-skills`](../../skills/productivity/writing-great-skills/SKILL.md#L30-L42) [来源：`writing-great-skills`](../../skills/productivity/writing-great-skills/SKILL.md#L74-L83)
+`writing-for-agents` 将每个 in-skill step 的 completion criterion 定义为可检查、必要时穷尽的“done/not-done”条件，并把它视为对 premature completion 的首要防线。 [来源：`writing-for-agents`](../../skills/productivity/writing-for-agents/SKILL.md#L30-L42) [来源：`writing-for-agents`](../../skills/productivity/writing-for-agents/SKILL.md#L74-L83)
 
 ![一个行动 gate 的组成](./figures/decision-gates.svg)
 
@@ -51,4 +51,4 @@ Matt 的步骤型 skill 不是把“好习惯”罗列出来，而是在给 agen
 
 ## 何时不该加 gate
 
-并非每个小动作都要停顿。`writing-great-skills` 的取舍是先收紧 completion criterion；只有当后续步骤确实诱发提前完成、且单靠 criterion 仍不能解决时，才按 sequence 拆 skill。 [来源：`writing-great-skills`](../../skills/productivity/writing-great-skills/SKILL.md#L46-L51) Gate 的目标是保护高代价、不可逆或容易自欺的转移，不是把 agent 变成每一步都要征询的工作流引擎。
+并非每个小动作都要停顿。`writing-for-agents` 的取舍是先收紧 completion criterion；只有当后续步骤确实诱发提前完成、且单靠 criterion 仍不能解决时，才按 sequence 拆 skill。 [来源：`writing-for-agents`](../../skills/productivity/writing-for-agents/SKILL.md#L46-L51) Gate 的目标是保护高代价、不可逆或容易自欺的转移，不是把 agent 变成每一步都要征询的工作流引擎。

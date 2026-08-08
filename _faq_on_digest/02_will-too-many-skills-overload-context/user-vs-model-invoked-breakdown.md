@@ -15,11 +15,11 @@
 
 **user-invoked 人类入口：**
 
-`ask-matt`、`grill-with-docs`、`triage`、`improve-codebase-architecture`、`setup-matt-pocock-skills`、`to-spec`、`to-tickets`、`implement`、`wayfinder`、`grill-me`、`handoff`、`teach`、`writing-great-skills`。
+`ask-matt`、`grill-with-docs`、`triage`、`improve-codebase-architecture`、`setup-matt-pocock-skills`、`to-spec`、`to-tickets`、`implement`、`wayfinder`、`grill-me`、`handoff`、`teach`、`to-questionnaire`、`wait-what`。
 
 **model-invoked 可复用协议：**
 
-`prototype`、`diagnosing-bugs`、`research`、`tdd`、`domain-modeling`、`codebase-design`、`code-review`、`resolving-merge-conflicts`、`grilling`。
+`prototype`、`diagnosing-bugs`、`research`、`tdd`、`domain-modeling`、`codebase-design`、`code-review`、`resolving-merge-conflicts`、`grilling`、`wizard`、`writing-for-agents`。
 
 这份清单是一个便于阅读的快照；要确认当前状态，应以各目录的 [`SKILL.md`](../../skills/engineering/ask-matt/SKILL.md) 与 `agents/openai.yaml` 为准。
 

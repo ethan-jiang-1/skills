@@ -8,9 +8,10 @@
 | --- | --- | --- |
 | `engineering/`、`productivity/` | 日常工程与工作流能力 | 是，属于 promoted 集合 |
 | `misc/` | 保留但不推广的工具 | 否 |
-| `personal/` | 作者自己的环境或工作流 | 否 |
 | `in-progress/` | 尚未完成的草稿 | 否 |
 | `deprecated/` | 不再使用的历史能力 | 否，应避免安装 |
+
+`personal/` bucket 在 2026-08 已被删除（连同其中的 edit-article 和 obsidian-vault）。
 
 Claude Code plugin 的 [`skills` manifest](../../.claude-plugin/plugin.json) 明确只分发 promoted 目录。这个边界保证发布、README 与公开 docs 指向同一组能力；它不是文件格式能否运行的判定。
 

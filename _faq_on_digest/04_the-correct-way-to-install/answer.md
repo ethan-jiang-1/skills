@@ -4,17 +4,16 @@
 
 ## 直接回答
 
-先决定**谁拥有这些文件**，再决定装多少：
+**两条路径，选一条：**
 
 | 你的情况 | 推荐路径 |
 | --- | --- |
-| 你使用 Claude Code，想获得完整、托管、随发布更新的集合 | `claude plugins install mattpocock-skills` |
-| 你使用 Codex 或其他兼容 harness，或在 Claude Code 中只想选一部分、想编辑协议 | `npx skills@latest add mattpocock/skills` |
-| 你正在维护这个仓库的本地 checkout | [`scripts/link-skills.sh`](../../scripts/link-skills.sh)，仅限维护者开发环境 |
+| 你使用 Claude Code，想获得完整、托管、随发布自动更新的集合 | `claude plugins install mattpocock-skills`（官方 marketplace，每个 Claude Code 自带） |
+| 你使用 Codex 或其他兼容 harness，或想在项目级编辑/fork/精选 skill | `npx skills@latest add mattpocock/skills`（文件复制到项目，你拥有它们） |
 
-不要在同一个 Claude Code harness 中同时保留 plugin 和同名的 `npx skills` 副本。前者是上游托管的整包；后者是当前项目拥有的普通文件。混装只会造成重复与更新责任不清。
+不要两条都装——每条 skill 会出现两遍。plugin 是托管只读包（订阅），`npx skills` 是你拥有的项目文件（fork）。选一条。
 
-## 安装后的第二步
+### 安装后的第二步
 
 如果你要使用工程流程，而不只是单独运行某个无状态工具，在目标 repo 中运行一次：
 
@@ -24,7 +23,7 @@
 
 它会确定 issue tracker、triage 标签与领域文档位置。它是**项目初始化**，不是第三种安装方式。选择 `npx skills` 时，记得把它和你需要的工程入口一起选中。
 
-## 不要寻找固定的“核心七个”
+### 不要寻找固定的"核心七个"
 
 最小集合取决于你要进入哪条路：
 
@@ -43,4 +42,3 @@
 - [为什么安装、所有权和初始化是三件事](./why-this-works.md)
 - [选择性安装与依赖](../01_how-to-install-only-some-skills/answer.md)
 - [完整工程工作流](../05_comprehensive-install-for-serious-engineers/answer.md)
-- [根目录的安装命令](../../README.md)

@@ -89,7 +89,7 @@ description 面向浏览命令列表的人，只需一行说明“什么时候�
 
 例如：
 
-- `writing-great-skills`：skill 写作的词汇和设计原则。
+- `writing-for-agents`：agent 文档写作的词汇和设计原则。
 - `codebase-design`：deep module、interface、seam 和 locality。
 - `tdd`：测试质量、mocking 边界和 red-green-refactor 纪律。
 
@@ -117,7 +117,7 @@ disclosed / external ref    按需加载
 
 | Skill | 按需加载的材料 |
 |---|---|
-| `writing-great-skills` | `GLOSSARY.md` |
+| `writing-for-agents` | `SKILL-MECHANICS.md` |
 | `teach` | `MISSION-FORMAT.md`、`RESOURCES-FORMAT.md`、`LEARNING-RECORD-FORMAT.md`、`GLOSSARY-FORMAT.md` |
 | `domain-modeling` | `ADR-FORMAT.md`、`CONTEXT-FORMAT.md` |
 | `codebase-design` | `DEEPENING.md`、`DESIGN-IT-TWICE.md` |
@@ -138,11 +138,10 @@ reference 文件数量能提示一个 skill 有多少按需分支或模板，但
 | `engineering/` | 工作领域 + 发布状态 | 日常代码工作，已推广 | 是 |
 | `productivity/` | 工作领域 + 发布状态 | 日常非代码流程，已推广 | 是 |
 | `misc/` | 推广范围 | 保留但不推广 | 否 |
-| `personal/` | 适用范围 | 绑定作者个人设置 | 否 |
 | `in-progress/` | 生命周期 | 尚未准备发布的草稿 | 否 |
 | `deprecated/` | 生命周期 | 已退出使用 | 否 |
 
-一个 skill 从 `in-progress/` 移到 `engineering/`，同时发生两件事：生命周期从草稿变为 promoted，并被归入工程领域。反过来，`engineering/` 与 `productivity/` 彼此不是成熟度高低关系。
+一个 skill 从 `in-progress/` 移到 `engineering/` 或 `productivity/`，同时发生两件事：生命周期从草稿变为 promoted，并被归入工作领域。反过来，`engineering/` 与 `productivity/` 彼此不是成熟度高低关系。`personal/` bucket 已在 2026-08 被删除——它的 skill 要么废弃、要么不再维护。
 
 promoted skill 会进入 top-level README、Claude Code plugin manifest 和 human-facing docs；其余 bucket 不进入这些发布面。
 

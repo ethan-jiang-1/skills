@@ -23,13 +23,13 @@ Matt 把这套东西组织成一张 **skill graph**，不是一份互不相干�
 
 ## 抽象边界怎么切
 
-Matt 的切法首先不是按文件、技术栈或团队拆，而是按 **独立触发** 和 **序列风险** 拆：一个行为有自己的 leading word、需要被其他 skill 调用时，按 invocation 拆；后续步骤会诱使 agent 草率完成当前步骤时，按 sequence 拆。 [来源：`writing-great-skills`](../../skills/productivity/writing-great-skills/SKILL.md#L46-L51)
+Matt 的切法首先不是按文件、技术栈或团队拆，而是按 **独立触发** 和 **序列风险** 拆：一个行为有自己的 leading word、需要被其他 skill 调用时，按 invocation 拆；后续步骤会诱使 agent 草率完成当前步骤时，按 sequence 拆。 [来源：`writing-for-agents`](../../skills/productivity/writing-for-agents/SKILL.md#L46-L51)
 
 因此，一个深的 flow 可以保持很短：`implement` 只声明“在既定 seam 使用 `/tdd`、完成后 `/code-review`、再提交”，并不重写 TDD 或 review 的规则。共享语义留在它们各自的 skill，编排只描述何时接上。 [来源：`implement`](../../skills/engineering/implement/SKILL.md#L7-L15) 这与 [Thin Wrapper](thin-wrapper.md) 的单入口/单引擎拆分是同一条原则在更大粒度上的应用。
 
 ## 为什么 router 很重要
 
-user-invoked skill 省 context，但人要记住它们；`writing-great-skills` 的答案不是把每个 skill 都变成 model-invoked，而是增加一个 user-invoked router。 [来源：`writing-great-skills`](../../skills/productivity/writing-great-skills/SKILL.md#L13-L20) `ask-matt` 因此不是帮助文档，而是图的 **human-facing index**：它写明何时走哪条边、何时停在一个分支、何时换 session。
+user-invoked skill 省 context，但人要记住它们；`writing-for-agents` 的答案不是把每个 skill 都变成 model-invoked，而是增加一个 user-invoked router。 [来源：`writing-for-agents`](../../skills/productivity/writing-for-agents/SKILL.md#L13-L20) `ask-matt` 因此不是帮助文档，而是图的 **human-facing index**：它写明何时走哪条边、何时停在一个分支、何时换 session。
 
 ## 可以迁移的写法
 

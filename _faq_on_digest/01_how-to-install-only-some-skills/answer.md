@@ -22,7 +22,7 @@
 
 ## 非 promoted skill 怎么办
 
-`engineering/` 与 `productivity/` 是这个仓库承诺发布和维护的 promoted 集合。其他 bucket 中的目录即使在文件系统层面可被某个 harness 使用，也不等于它属于 plugin 的支持承诺。先看 [不在 promoted 集合的 skill 能装吗？](./non-promoted.md)，再决定是否把它作为本地实验。
+`engineering/` 与 `productivity/` 是这个仓库承诺发布和维护的 promoted 集合。其他 bucket（`misc/`、`in-progress/`、`deprecated/`）中的目录即使在文件系统层面可被某个 harness 使用，也不等于它属于 plugin 的支持承诺。2026-08 的上游清理中，`personal/` bucket 已被整体删除，`deprecated/` 从 8 个减到 4 个——非 promoted skill 的数量和存在本身都不是稳定的。
 
 ## 继续阅读
 

@@ -19,8 +19,11 @@
 | 代码越来越难改，想主动维护架构 | [`improve-codebase-architecture`](./engineering/improve-codebase-architecture.md) **U** | 候选 idea → `grill-with-docs` |
 | 当前 session 太长或需要分叉 | [`handoff`](./productivity/handoff.md) **U** | 在 fresh session 读取交接文档 |
 | 正在解决 merge/rebase 冲突 | [`resolving-merge-conflicts`](./engineering/resolving-merge-conflicts.md) **M** | 按双方意图逐 hunk 解决并完成操作 |
+| 需要配外部服务、CI secret 或 dashboard | [`wizard`](./engineering/wizard.md) **M** | 生成交互式 bash 向导，捕获全部分步值 |
+| 需要别人提供信息才能继续 | [`to-questionnaire`](./productivity/to-questionnaire.md) **U** | 产出结构化问卷发给对应的人 |
+| agent 的消息没跟上，需要重新表达 | [`wait-what`](./productivity/wait-what.md) **U** | 用简洁英语和 context 术语 re-pitch |
 | 想系统学习一个主题 | [`teach`](./productivity/teach.md) **U** | 建立跨 session 的学习工作区 |
-| 想设计或改进 skill | [`writing-great-skills`](./productivity/writing-great-skills.md) **U** | 使用统一词汇检查信息层级和失败模式 |
+| 想设计或改进 skill 或 agent 文档 | [`writing-for-agents`](./productivity/writing-for-agents.md) **M** | 使用统一词汇检查信息层级和失败模式 |
 
 ## 主流程
 

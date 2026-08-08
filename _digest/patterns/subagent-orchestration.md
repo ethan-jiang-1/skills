@@ -73,7 +73,7 @@ Matt 的 skill 确实会显式使用 subagent，但不是把它当成泛用的�
 
 **权衡与 guardrail：** 多个 worker 很容易生成同质答案，因此 prompt 必须显式制造张力，而不是只说“给我三个方案”。统一 vocabulary 和输出 schema 让候选可比较；不同约束让它们真的不同；最终 recommendation 仍属于了解问题全貌的 parent，而不是交给 worker 投票。
 
-这是一个很好的 **progressive disclosure** 例子。`codebase-design` 的主文件通常只是共享 vocabulary；只有进入“alternative interfaces”分支才加载并行调度细节。[`writing-great-skills/SKILL.md`](../../skills/productivity/writing-great-skills/SKILL.md) 第 32--44 行正好说明：只在某些 branch 需要的 reference 应放到带触发条件的 context pointer 后面，主文件才不会因少用分支而膨胀。
+这是一个很好的 **progressive disclosure** 例子。`codebase-design` 的主文件通常只是共享 vocabulary；只有进入“alternative interfaces”分支才加载并行调度细节。[`writing-for-agents/SKILL.md`](../../skills/productivity/writing-for-agents/SKILL.md) 第 32--44 行正好说明：只在某些 branch 需要的 reference 应放到带触发条件的 context pointer 后面，主文件才不会因少用分支而膨胀。
 
 ## 5. 单个侦察 worker：先收窄，再委派
 
@@ -104,4 +104,4 @@ Matt 的 skill 确实会显式使用 subagent，但不是把它当成泛用的�
 3. **把 worker 当作没有隐式上下文的调用边界。** 传入已 pin 的输入、术语、文件或规则；写明输出字段、证据要求和长度。`code-review` 的“the sub-agent has no other access to it”是最直白的提醒。
 4. **为不同目标选择不同收敛方式。** 审查保持分栏，研究留下可引用文件，长任务回写 ticket/branch/pointer，设计探索由 parent 比较并推荐。不要把所有返回拼成一段无结构总结。
 5. **把罕见编排分支下沉。** 主 `SKILL.md` 保留每次都需要的流程和 vocabulary；把只在特定条件触发的复杂 prompt 放进 sibling reference，并写清触发 pointer。这既降低 context load，也让子代理协议有单一来源。
-6. **真实的 dispatch 是 context boundary。** [`writing-great-skills/GLOSSARY.md`](../../skills/productivity/writing-great-skills/GLOSSARY.md) 第 155--157 行指出，只有 user-invoked handoff 或 subagent dispatch 能真正隐藏后续步骤，抑制 premature completion；inline model-invoked call 不会清空后续上下文。因此，不要仅为了拆文本而伪造 subagent，应该在确有独立工作和上下文边界时才派发。
+6. **真实的 dispatch 是 context boundary。** [`writing-for-agents/SKILL-MECHANICS.md`](../../skills/productivity/writing-for-agents/SKILL-MECHANICS.md) 第 155--157 行指出，只有 user-invoked handoff 或 subagent dispatch 能真正隐藏后续步骤，抑制 premature completion；inline model-invoked call 不会清空后续上下文。因此，不要仅为了拆文本而伪造 subagent，应该在确有独立工作和上下文边界时才派发。

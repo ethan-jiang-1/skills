@@ -33,7 +33,7 @@
 | `/grill-me` 与 `/grilling` | 在动笔前澄清决策、受众、成功标准、已知事实和未知事实。 |
 | `/research` | 建一个带来源、结论和未决问题的证据包，而不是让 agent 直接从模糊材料拼一份报告。 |
 | `/handoff` | 将当前结论、待定事项和下一步压缩给新的 agent session；需要人际协作时，再把结论落进共享 brief 或 review record。 |
-| `/writing-great-skills` | 当某类交付物反复出现时，用它设计一条真正适合该组织的办公 skill，而不是长期依赖通用提示词。 |
+| `/writing-for-agents` | 当某类交付物反复出现时，用它设计一条真正适合该组织的办公 skill，而不是长期依赖通用提示词。 |
 
 `/grill-with-docs` 与 `/domain-modeling` 也很有价值，但应把 workspace 明确设为某个业务主题或项目，维护的内容是术语、口径、背景和决策，而不是假装有 codebase。
 

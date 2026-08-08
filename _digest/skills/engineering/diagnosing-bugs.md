@@ -13,7 +13,11 @@
 
 ## 核心机制
 
-六个阶段，Phase 1 是整个 skill 的灵魂：
+六个阶段（前置 Redact 步骤 + 六个诊断阶段），Phase 1 是整个 skill 的灵魂：
+
+**前置 — Redact secrets**
+
+在开始任何诊断之前，先识别并脱敏日志、错误输出、配置文件中可能泄露的 API key、token、密码等——避免敏感信息进入 context 持久化存储。
 
 **Phase 1 — Build a feedback loop（这是核心）**
 
@@ -59,5 +63,6 @@
 ## 关键洞察
 
 1. **"This is the skill. Everything else is mechanical."** 这句话是整个 skill 的哲学。建 loop 是难的、创造性的部分；二分搜索、假设验证是机械的。把 90% 的精力花在 Phase 1。
-2. **10 种 loop 建造方法是按可自动化程度排序的**。failing test 最好（全自动），HITL 最差（需要人操作）。但即使 HITL 也被结构化了——`hitl-loop.template.sh` 用 KEY=VALUE 来捕获人的操作结果。
-3. **"No correct seam = architectural problem"** 这个 post-mortem 判断把 bug 修复和架构改进连接在了一起。不是每个 bug 都是孤立事件——有些 bug 的存在本身就是架构有问题的症状。
+2. **Redact first** 是 2026-08 新增的安全层——再好的 loop 也不值得把 API key 泄露到 context 里。诊断和安全的顺序不可颠倒。
+3. **10 种 loop 建造方法是按可自动化程度排序的**。failing test 最好（全自动），HITL 最差（需要人操作）。但即使 HITL 也被结构化了——`hitl-loop.template.sh` 用 KEY=VALUE 来捕获人的操作结果。
+4. **"No correct seam = architectural problem"** 这个 post-mortem 判断把 bug 修复和架构改进连接在了一起。不是每个 bug 都是孤立事件——有些 bug 的存在本身就是架构有问题的症状。

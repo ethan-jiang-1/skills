@@ -63,7 +63,7 @@
 | 为什么换 session 后还能继续？ | [Artifact Boundary](./patterns/artifact-boundaries.md) | [`handoff`](./skills/productivity/handoff.md) |
 | 怎样防止 agent 跳步骤或过早宣布完成？ | [Decision Gate](./patterns/decision-gates.md) | [`diagnosing-bugs`](./skills/engineering/diagnosing-bugs.md) |
 | 什么时候值得用 subagent？ | [Subagent Orchestration](./patterns/subagent-orchestration.md) | [`code-review`](./skills/engineering/code-review.md) |
-| 怎样写自己的 skill？ | [`writing-great-skills`](./skills/productivity/writing-great-skills.md) | [SKILL.md 结构解剖](./system/skill-anatomy.md) |
+| 怎样写自己的 skill？ | [`writing-for-agents`](./skills/productivity/writing-for-agents.md) | [SKILL.md 结构解剖](./system/skill-anatomy.md) |
 
 ## 目录边界
 

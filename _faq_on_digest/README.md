@@ -11,7 +11,7 @@
 | 为什么有的 skill 能直接输入命令，有的看不见？ | [03：发现与命令界面](./03_does-skill-need-special-config-for-slash-command/answer.md) | [SKILL.md 结构解剖](../_digest/system/skill-anatomy.md) |
 | 到底该选 plugin 还是 `npx skills`？ | [04：正确安装方式](./04_the-correct-way-to-install/answer.md) | [安装与分发](../_digest/system/installation.md) |
 | 我想把整套工程流程跑起来。 | [05：完整工程工作流](./05_comprehensive-install-for-serious-engineers/answer.md) | [系统总览](../_digest/system/README.md) |
-| 我维护本地 checkout，怎样迁移旧项目？ | [06：迁移到全局链接层](./06_how-to-link-local-skills-to-global/answer.md) | [`scripts/link-skills.sh`](../scripts/link-skills.sh) |
+| 上游更新了，我的 skill 怎么跟上？ | [06：更新本地 skill](./06_how-to-update-global-and-project-skills/answer.md) | [安装与分发](../_digest/system/installation.md) |
 | 我的工作对象是 PPT、PDF、报告或方案，能借鉴工程 flow 吗？ | [07：迁移到办公信息加工](./07_can-engineering-skills-transfer-to-office-information-workflows/answer.md) | [Artifact Boundary](../_digest/patterns/artifact-boundaries.md) |
 
 ## 两条阅读路径
@@ -39,11 +39,11 @@
 
 7. [工程 skill 的思路能迁移到办公信息加工吗？](./07_can-engineering-skills-transfer-to-office-information-workflows/question.md)
 
-### 维护者本地流程
+### 更新与维护
 
-6. [怎样把旧项目的本地 skill 迁移到全局链接层？](./06_how-to-link-local-skills-to-global/question.md)
+6. [上游更新了，我的 skill 怎么跟上？](./06_how-to-update-global-and-project-skills/question.md)
 
-06 是本仓库维护者的本地开发流程，不是一般使用者的安装指南。一般使用者应从 [04](./04_the-correct-way-to-install/answer.md) 开始。
+06 覆盖三种安装方式各自的更新机制：plugin（自动）、`npx skills`（手动 `update`）、本地 checkout symlink（`link-skills.sh` + 迁移脚本）。先确认你走的是哪条路，再按那条路的说明操作。
 
 ## 以后怎样追加问题
 
