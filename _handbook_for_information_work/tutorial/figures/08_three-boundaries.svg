@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" font-family="system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="arrowOut" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#d97706"/>
+    </marker>
+    <marker id="arrowIn" markerWidth="8" markerHeight="6" refX="0" refY="3" orient="auto">
+      <path d="M8,0 L0,3 L8,6 Z" fill="#7c3aed"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="520" fill="#fafafa" rx="8"/>
+
+  <!-- Central bubble: you + agent -->
+  <ellipse cx="340" cy="240" rx="175" ry="100" fill="#fff" stroke="#2563eb" stroke-width="2" filter="url(#shadow)"/>
+  <text x="340" y="225" text-anchor="middle" font-size="18" font-weight="700" fill="#1e40af">你 + agent</text>
+  <text x="340" y="250" text-anchor="middle" font-size="13" fill="#64748b">任务卡 · 证据 · brief · 协作卡</text>
+  <text x="340" y="272" text-anchor="middle" font-size="12" fill="#94a3b8">00–04 的核心路径</text>
+
+  <!-- Boundary 1: Outward to person (to-questionnaire) - top right -->
+  <line x1="490" y1="185" x2="630" y2="90" stroke="#d97706" stroke-width="2" marker-end="url(#arrowOut)" stroke-dasharray="6,3"/>
+  <rect x="580" y="30" width="190" height="70" rx="6" fill="#fff" stroke="#d97706" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="675" y="52" text-anchor="middle" font-size="14" font-weight="700" fill="#92400e">别人的知识</text>
+  <text x="675" y="72" text-anchor="middle" font-size="11" fill="#78716c">采购 owner 的判断</text>
+  <text x="675" y="90" text-anchor="middle" font-size="11" fill="#78716c">→ /to-questionnaire</text>
+
+  <!-- Boundary 2: Outward to system (wizard) - bottom right -->
+  <line x1="490" y1="275" x2="630" y2="370" stroke="#d97706" stroke-width="2" marker-end="url(#arrowOut)" stroke-dasharray="6,3"/>
+  <rect x="580" y="370" width="190" height="70" rx="6" fill="#fff" stroke="#d97706" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="675" y="392" text-anchor="middle" font-size="14" font-weight="700" fill="#92400e">只人可碰的系统</text>
+  <text x="675" y="412" text-anchor="middle" font-size="11" fill="#78716c">BI 导出 · API key</text>
+  <text x="675" y="430" text-anchor="middle" font-size="11" fill="#78716c">→ /wizard</text>
+
+  <!-- Boundary 3: Inward (wait-what) - left -->
+  <line x1="190" y1="215" x2="100" y2="170" stroke="#7c3aed" stroke-width="2" marker-end="url(#arrowIn)" stroke-dasharray="4,2"/>
+  <rect x="10" y="100" width="160" height="70" rx="6" fill="#fff" stroke="#7c3aed" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="90" y="122" text-anchor="middle" font-size="14" font-weight="700" fill="#5b21b6">沟通裂缝</text>
+  <text x="90" y="142" text-anchor="middle" font-size="11" fill="#78716c">术语 · 上下文缺失</text>
+  <text x="90" y="160" text-anchor="middle" font-size="11" fill="#78716c">→ /wait-what</text>
+
+  <!-- Labels for direction -->
+  <text x="540" y="165" font-size="11" fill="#d97706" font-style="italic">向外</text>
+  <text x="540" y="365" font-size="11" fill="#d97706" font-style="italic">向外</text>
+  <text x="200" y="190" font-size="11" fill="#7c3aed" font-style="italic">向内</text>
+
+  <!-- Bottom: shared pattern -->
+  <rect x="100" y="460" width="600" height="42" rx="6" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="400" y="475" text-anchor="middle" font-size="12" fill="#475569">共享模式：不是方法不对——是</text>
+  <text x="400" y="493" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">当前这个二人系统在这些方向上天然够不到</text>
+
+  <!-- Legend -->
+  <rect x="30" y="30" width="10" height="10" rx="2" fill="#d97706"/>
+  <text x="46" y="39" font-size="10" fill="#78716c">向外——够不到人/系统</text>
+  <rect x="170" y="30" width="10" height="10" rx="2" fill="#7c3aed"/>
+  <text x="186" y="39" font-size="10" fill="#78716c">向内——够不到彼此</text>
+</svg>
