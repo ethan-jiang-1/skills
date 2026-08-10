@@ -1,6 +1,6 @@
 # Codex / Claude Code skill 安装与重复项调查
 
-> 这是[手工修复 Codex / Claude Code 的重复 skill](./repair-codex-and-claude-code-skills.md)的证据记录，不是可直接执行的迁移脚本。结论按 `skills@1.5.22`、`codex-cli 0.147.0` 和本机 Claude Code `2.1.220` 核实；升级版本后应重新验证。目标项目通过定制启动方式使用这两个客户端，因此这些结论是盘点依据，不替代用实际启动方式进行的人工验收；启动器额外注入的 root 必须另行纳入盘点。
+> 这是[通用手工清理 Codex / Claude Code 的重复与旧 skill](./repair-codex-and-claude-code-skills.md)的证据记录，不是可直接执行的迁移脚本。结论按 `skills@1.5.22`、`codex-cli 0.147.0` 和本机 Claude Code `2.1.220` 核实；升级版本后应重新验证。目标项目通过定制启动方式使用这两个客户端，因此这些结论是盘点依据，不替代用实际启动方式进行的人工验收；启动器额外注入的 root 必须另行纳入盘点。
 
 ## 结论
 
@@ -8,11 +8,15 @@
 - `skills@1.5.22 experimental_install` 只是从**当前工作目录**的 lock 恢复 universal skill 到 `.agents/skills/`。它不扫描父/子项目、不比较两个 lock、不删除旧副本，也不重建 `.claude/skills/` 或处理 `.codex/skills/`。
 - 同名但不同物理文件对 Codex 是“裸名称不能选中”的直接原因；对 Claude Code，较早加载的全局项会遮蔽项目项。只有多个入口最终解析到**同一个** `SKILL.md` 文件，才可安全共存。
 
-因此，修复的对象不是 lock 文件的文本差异，而是每个运行时实际可见的 skill 根目录。先盘点、备份和确定唯一所有者，再使用安装器恢复该所有者；不要把 `experimental_install` 或本 FAQ 的旧 shell 脚本当作去重器。
+因此，修复的对象不是 lock 文件的文本差异，而是每个运行时实际可见的 skill 根目录。先盘点、备份和确定唯一所有者；本 FAQ 选择全局 owner，所以 local scope 只建立指向全局 source 的 symlink，不使用安装器。只有另行决定项目 owner 时，才在清理完成后考虑安装器；不要把 `experimental_install` 当作去重器。本目录不提供自动迁移脚本。
 
-## 目标项目的事实
+## 目标项目的初始调查快照
 
-`/Users/bowhead/ai_deerflow_deep_research_v2` 与其子目录 `deep_research_harness/` 各有一份 `skills-lock.json`。两份 lock 各记录 22 个同名 skill，来源和路径相同，只有 `to-tickets.computedHash` 不同。同时磁盘上存在根目录 `.agents/skills/`、`.claude/skills/`、`.codex/skills/`，以及嵌套目录自己的 `.agents/skills/` 和 `.claude/skills/`。以 `ask-matt` 为例，至少有根 `.agents`、根 `.codex`、嵌套 `.agents` 与全局 `~/.agents` 四个不同的 canonical 文件位置。
+本次调查开始时，`/Users/bowhead/ai_deerflow_deep_research_v2` 与其子目录 `deep_research_harness/` 各有一份 `skills-lock.json`。两份 lock 各记录 22 个同名 skill，来源和路径相同，只有 `to-tickets.computedHash` 不同。同时磁盘上存在根目录 `.agents/skills/`、`.claude/skills/`、`.codex/skills/`，以及嵌套目录自己的 `.agents/skills/` 和 `.claude/skills/`。以 `ask-matt` 为例，当时至少有根 `.agents`、根 `.codex`、嵌套 `.agents` 与全局 `~/.agents` 四个不同的 canonical 文件位置。
+
+这是一份初始证据快照，不是该工作区的永久状态。修复期间文件可能已被人移动或删除；再次操作任何项目时，都必须按[通用手工清理手册](./repair-codex-and-claude-code-skills.md)重新建立 scope map，不能直接照抄这里的目录清单。
+
+旧名也在运行时范围内：全局 `~/.agents/skills/writing-great-skills` 与 `~/.claude/skills/writing-great-skills` 仍是 symlink，但它们的 target 已不存在；当前有效 source 是 `writing-for-agents`。根和嵌套的 lock 仍记录 `writing-great-skills`。这证明只刷新当前 symlink 不能完成清理：改名、删除、deprecated 与断链 entry 也必须从全局、项目和 nested scope 逐项移走，且不能把旧名 alias 到 successor。
 
 两个 lock 是两个独立的“安装/更新所有权”状态：在各自目录运行恢复或更新会各自写出一套 `.agents/skills/`。这会**间接**制造重复项，但 lock 没有 agent 目标目录、symlink 拓扑或“哪个 lock 是唯一所有者”的字段，不能据此完成去重。
 
