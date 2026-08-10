@@ -43,7 +43,7 @@
 
 6. [上游更新了，我的 skill 怎么跟上？](./06_how-to-update-global-and-project-skills/question.md)
 
-06 覆盖三种安装方式各自的更新机制：plugin（自动）、`npx skills`（手动 `update`）、本地 checkout symlink（`link-skills.sh` + 迁移脚本）。先确认你走的是哪条路，再按那条路的说明操作。
+06 覆盖三种安装方式各自的更新机制：plugin（自动）、`npx skills`（手动 `update`）、本地 checkout symlink（`link-skills.sh` + 迁移脚本）。遇到 Codex / Claude Code 的同名副本、嵌套 lock 或 `$name` 选不中时，先读 [Codex / Claude Code 手工修复手册](./06_how-to-update-global-and-project-skills/repair-codex-and-claude-code-skills.md)，再决定是否迁移。先确认你走的是哪条路，再按那条路的说明操作。
 
 ## 以后怎样追加问题
 

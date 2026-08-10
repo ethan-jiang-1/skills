@@ -2,6 +2,8 @@
 
 > [FAQ 首页](../README.md) · [问题原文](./question.md) · [`scripts/link-skills.sh`](../../scripts/link-skills.sh)
 
+> Codex 或 Claude Code 里出现同名 skill、`$name` 选不中，或项目里同时有 `.agents`、`.claude`、`.codex` 目录时，先读[手工修复 Codex / Claude Code 的重复 skill](./repair-codex-and-claude-code-skills.md)。不要先运行本目录的迁移脚本；它不是这类问题的诊断或去重工具。
+
 ## 先确认你走的是哪条路
 
 这套 skill 有三种安装方式，更新机制完全不同。**先找到你的那条路，再按它的方式更新**——混用会制造混乱。
@@ -91,6 +93,8 @@ npx skills@latest update <name>
 - Codex 目前通过这条路径安装。
 - 在 Claude Code 中不要和 plugin 混装（同名 skill 会重复）。
 
+当一个项目同时需要 Codex 和 Claude Code 时，安装时明确选择这两个 agent，并选择 **Symlink** 安装方式：`.agents/skills/` 是 canonical copy，`.claude/skills/` 应是它的入口链接。 `skills-lock.json` 只记录来源和 hash，不能自己消除历史 copy 或判断父/子项目哪个 lock 应拥有同一套 skill。当前 `experimental_install` 只从当前目录的 lock 恢复 universal `.agents/skills/`，不是跨 harness 的去重或修复命令；具体检查和人工恢复步骤见[修复手册](./repair-codex-and-claude-code-skills.md)。
+
 ---
 
 ## 方式三：本地 checkout + symlink
@@ -134,6 +138,8 @@ rm -rf ~/.agents/skills/<old-name>
 ### 第三步：处理旧项目的残留副本（如果需要）
 
 如果早期把 skill 直接复制到了某些项目的 `.claude/skills` 目录，这些副本不会随全局层自动更新。对于想切换为依赖全局层的旧项目，运行仓库自带的迁移脚本：
+
+**这条脚本路径只适用于单一 checkout + 全局 symlink 的旧模式。** 对同时支持 Codex 和 Claude Code、或已经有 `.agents/skills`、`.codex/skills`、嵌套 `skills-lock.json` 的项目，先按[修复手册](./repair-codex-and-claude-code-skills.md)人工确认唯一所有者；不要把 `--apply` 当成通用修复。
 
 ```bash
 bash <checkout>/_faq_on_digest/06_how-to-update-global-and-project-skills/migrate-project-skills.sh --dry-run
