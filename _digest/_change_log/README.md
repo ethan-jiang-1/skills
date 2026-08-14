@@ -42,7 +42,8 @@ _change_log/
 ├── _TEMPLATE.md              # 空模板，供后续同步复用
 ├── 0001-baseline.md          # 基线记录：首次记录时的上游状态
 ├── 0002-spec-tickets-wayfinder.md  # 规划管线重塑 + wayfinder 毕业 + 插件化发布
-└── 0003-...                  # 后续每次同步
+├── 0003-...                  # 后续每次同步
+├── 0004-domain-modeling-trigger-context-adr.md  # domain-modeling 触发词调整（PR #848）
 ```
 
 ## 每次同步的流程

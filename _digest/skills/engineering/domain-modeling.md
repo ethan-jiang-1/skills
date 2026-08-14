@@ -8,7 +8,7 @@
 
 ## 调用方式
 
-- **model-invoked**（无 `disable-model-invocation`，trigger：需要固定术语、记录 ADR、或被其他 skill 拉入）
+- **model-invoked**（无 `disable-model-invocation`，trigger：讨论代码库术语、写/改 `CONTEXT.md`、记录/改 ADR）
 - 参数：无
 
 ## 核心机制
