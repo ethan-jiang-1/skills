@@ -32,7 +32,7 @@ argument-hint: "Optional argument guidance"
 在这个仓库中：
 
 - `name`：必填，定义 skill 名称。
-- `description`：必填；user-invoked 时面向浏览命令的人，model-invoked 时面向负责发现 skill 的模型。
+- `description`：必填；user-invoked 时面向浏览命令的人，model-invoked 时面向负责发现 skill 的模型。**含冒号的 description 必须整体加引号**（`description: "Stop. That last message did not land: re-pitch it."`）——未加引号的冒号会破坏 YAML 解析（2026-09 #911 修复的 bug，六个 SKILL.md 中招）。
 - `disable-model-invocation: true`：可选；存在时表示只有人能触发。省略时允许模型触发。
 - `argument-hint`：可选；告诉人调用时可以提供什么参数。
 

@@ -28,7 +28,7 @@
 
 `domain-modeling` 区分了**被动消费** glossary（"读一下 CONTEXT.md"——任何 skill 都能做）和**主动构建** glossary（挑战、sharpen、写 ADR——这是 `domain-modeling` 的职责）。这个区分在 `SKILL.md` 中明确写出：
 
-> "Merely reading CONTEXT.md for vocabulary is not this skill — that's a one-line habit any skill can do. This skill is for when you're changing the model, not just consuming it."
+> "Merely reading CONTEXT.md for vocabulary is not this skill: that's a one-line habit any skill can do. This skill is for when you're changing the model, not just consuming it."
 
 关键设计：
 - **ADR 格式极其极简**："An ADR can be a single paragraph." 默认模板没有任何 section——只有标题和 1-3 句话。这是对工业界 heavy ADR 模板（MADR、Nygard 格式）的明确拒绝。哲学："价值在于记录决策被做出了以及为什么——不在于填 section。"

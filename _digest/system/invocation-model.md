@@ -64,6 +64,15 @@ user-invoked ─────→ model-invoked
 
 这条边界让 user-invoked skill 成为真正的人类入口：进入该流程本身就是一个由人拥有的决定。
 
+## 依赖如何表达（Skill tool 调用）
+
+2026-09 的 #878/#880 之后，`.agents/invocation.md` 把跨 skill 依赖的写法固定为四条规则：
+
+1. **显式调用工具，不写斜杠散文**。operative 指令（skill 自己的步骤要求 agent 现在就去跑另一个 skill）统一写 `Call the Skill tool with "grilling"`——命名工具比"在散文里丢一个 `/name` 祈祷模型读成命令"命中率更高，且去掉 `/` 前缀后反而更 harness-neutral。
+2. **一次调用只吃一个 skill**。需要两个 skill 的步骤写 `Call the Skill tool twice, for "grilling" and "domain-modeling"`，而不是"call it with X and Y"（后者读起来像一次调用带两个参数）。
+3. **只对 model-invoked 目标成立**。前置条件是 user-invoked skill 时（典型：`setup-matt-pocock-skills`），写 `tell the user to run /setup-matt-pocock-skills`——这是给人类行动的指令，永远不是 Skill tool 调用。#880 修的正是 #878 没检查这条时留下的五个反向调用。
+4. **Router prose 不受此约束**。`ask-matt` 和 bucket README 只是在给人列举可选项，不调用任何东西，所以保留 `/skill` 式名字作为普通标签。
+
 ## Thin Wrapper 为什么出现
 
 当一套逻辑既需要一个易记的人类命令，又需要被其他流程复用时，通常拆成：

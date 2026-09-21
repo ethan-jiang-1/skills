@@ -10,7 +10,7 @@
 
 - **user-invoked**（`disable-model-invocation: true`）
 - 参数：无
-- 整个 `SKILL.md` 正文只有一行：`Run a /grilling session, using the /domain-modeling skill.`
+- 整个 `SKILL.md` 正文只有一行：`Call the Skill tool twice, for "grilling" and "domain-modeling".`（2026-09 #878 之前是 `Run a /grilling session, using the /domain-modeling skill.`）
 
 ## 核心机制
 
@@ -39,4 +39,4 @@
 
 1. **它是整个体系主流程的入口**。`ask-matt` 的路线图第一步就是它。如果你有一个 codebase 和一个 idea，从这里开始。
 2. **"边面试边写文档"这个设计很关键**。不是分两个阶段，而是交织在一起。因为术语被精确化的那一刻，就应该被记录——延迟记录意味着可能忘记或记错。
-3. **它是 thin-wrapper 模式最有野心的实例**：两行 `SKILL.md`，同时驱动两个 model-invoked skill（`grilling` + `domain-modeling`），产出持久化的领域知识。wrapper 薄，但效果不小。
+3. **它是 thin-wrapper 模式最有野心的实例**：一行 `SKILL.md`，通过两次 Skill tool 调用同时驱动两个 model-invoked skill（`grilling` + `domain-modeling`），产出持久化的领域知识。wrapper 薄，但效果不小。

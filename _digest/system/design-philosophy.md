@@ -6,9 +6,9 @@
 
 ## 根本美德：Predictability
 
-来自 `writing-for-agents` 的第一句话：
+来自 `writing-for-agents` 的第一段：
 
-> "A skill exists to wrangle determinism out of a stochastic system."
+> "The same levers make each one predictable, since the agent takes the same _process_ every run rather than producing the same output."
 
 一个 skill 的目标不是消除模型的创造力，而是让**行为路径**可预期。同样是 interview，每次问的问题会因为具体情况不同而不同——但每次都是"逐轮 frontier 访谈、❓/➡️ 固定格式、fact 自己查、decision 问用户"。流程不变，输出可变。
 
@@ -82,13 +82,19 @@ README 的 "Why These Skills Exist" 给出了这个体系被建造的四个动�
 
 `engineering` 和 `productivity` 都是 promoted，不存在谁比谁更成熟。一个 skill 从 `in-progress` 进入其中之一，才同时发生“生命周期毕业”和“归入工作领域”。promoted 是发布与质量承诺的边界，不代表其他目录中的 skill 在技术上不可运行。
 
-## Dependency 表达：Prose over Paths
+## Dependency 表达：命名调用 over 物理路径
 
-来自 `invocation.md`：
+来自 `invocation.md`（2026-09 #878 成文）：
 
-> "Dependencies are expressed as `/skill`-style prose invocation, not deep `../other-skill/FILE.md` cross-references."
+> "Dependencies are expressed as an explicit instruction to call the Skill tool with the named skill (`Call the Skill tool with "grilling"`), not deep `../other-skill/FILE.md` cross-references."
 
-这意味着 skill 之间的依赖是**符号引用**（调用名），不是**物理引用**（文件路径）。实现可以移动目录或重组辅助文件，只要 `/skill-name` 这个调用契约不变，调用方就不需要知道物理布局。
+这仍然意味着 skill 之间的依赖是**符号引用**（调用名），不是**物理引用**（文件路径）：实现可以移动目录或重组辅助文件，只要 skill 名这个调用契约不变，调用方就不需要知道物理布局。变化的是符号的落点——从 `/skill`-style 斜杠散文（靠模型把名字读成命令）升级为显式的 Skill tool 调用（命名工具本身），因为后者命中率更高，而且不带 Claude Code 特有的 `/` 语法，反而更跨 harness。
+
+同一个文件还划了一条 operative/router 界线：只有 skill 自己步骤里的 operative 指令必须用 Skill tool 措辞；`ask-matt` 这类只给人看选项的 router prose 保留 `/skill` 式名字当普通标签。
+
+## 排版即约束：无 em-dash 规则
+
+2026-09 #905 之后，CLAUDE.md/AGENTS.md 有一条正式写作规则：本仓库所有 prose（SKILL.md、docs、README、CHANGELOG、ADR、changeset、代码注释）不出现 em-dash，句子需要停顿时按语境改写为逗号、冒号、句号、括号或连词——明确禁止机械字符替换。这是 "predictability" 哲学在排版层的延续：格式的一致性和行为的一致性同源。（本地 `_digest`/`_faq` 中文层不在此规则约束内。）
 
 ## 关键洞察
 

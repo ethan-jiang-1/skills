@@ -36,7 +36,7 @@ Smart zone 限制：~150k tokens。如果 session 在 `/to-tickets` 之前接近
 ### 匝道（外部输入 → 主流程）
 
 - 积压的 bug/request → `/triage` → agent-ready tickets → `/implement`
-- 东西坏了 → `/diagnosing-bugs` → 修复后可选 hand off 给 `/improve-codebase-architecture`
+- 东西坏了 → `/diagnosing-bugs` → 建 loop、修复、回归测试。（注意：上游 ask-matt 的 SKILL.md 此处仍写着"修复后 post-mortem hand off 给 `/improve-codebase-architecture`"，但该 hand-off 已于 2026-09 #880 从 diagnosing-bugs 中删除——router 措辞滞后于实际行为，以 diagnosing-bugs 为准。）
 - **边界**：triage 只处理你没创建、原始进入的东西。`/to-tickets` 产出的 ticket 已经 agent-ready——**不要 triage**。
 
 ### 代码健康

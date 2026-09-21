@@ -12,4 +12,4 @@
 
 symlink 的优势不是“更高级的安装”，而是让同一个 checkout 成为唯一编辑点。它的代价也相同：checkout 被移动、删除或切换到不兼容版本时，所有链接都受影响。
 
-本仓库的 [`scripts/link-skills.sh`](../../scripts/link-skills.sh) 已明确标为 dev-only 工具。它把非 deprecated skill 链接到维护者本机的 harness 目录，不能替代 plugin 或 `npx skills` 的公开安装与更新流程。旧项目迁移到这层以及全局层如何保持最新的做法见 [06](../06_how-to-update-global-and-project-skills/answer.md)。
+本仓库的 [`scripts/link-skills.sh`](../../scripts/link-skills.sh) 已明确标为 dev-only 工具。它把 `engineering/`、`productivity/` 和 `in-progress/` 的 skill 链接到维护者本机的 harness 目录（`deprecated/` 与 `misc/` 均排除），不能替代 plugin 或 `npx skills` 的公开安装与更新流程。旧项目迁移到这层以及全局层如何保持最新的做法见 [06](../06_how-to-update-global-and-project-skills/answer.md)。

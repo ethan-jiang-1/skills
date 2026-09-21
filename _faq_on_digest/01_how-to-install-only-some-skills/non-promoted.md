@@ -17,4 +17,4 @@ Claude Code plugin 的 [`skills` manifest](../../.claude-plugin/plugin.json) 明
 
 若要试验非 promoted skill，把它当作本地实验：先读其 `SKILL.md`，确认目标 harness 的发现方式，再自行承担兼容性和后续维护。不要依据 plugin manifest 推断第三方文件安装器是否会在某个版本的界面中展示它；那是安装器自己的行为。
 
-维护者用的 [`scripts/link-skills.sh`](../../scripts/link-skills.sh) 会链接所有非 deprecated skill，正好说明“本地开发可见集合”和“公开 plugin 发布集合”是两条不同边界。
+维护者用的 [`scripts/link-skills.sh`](../../scripts/link-skills.sh) 只链接 `engineering/`、`productivity/` 和 `in-progress/` 三个 bucket 的 skill（`deprecated/` 和 `misc/` 都被排除——2026-09 #1025 起 `misc/` 也不再链接，理由是"日常不用的东西不该出现在 daily-driver skill 目录"），正好说明"本地开发可见集合"和"公开 plugin 发布集合"是两条不同边界。

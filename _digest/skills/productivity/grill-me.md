@@ -17,10 +17,10 @@
 整个 `SKILL.md` 只有一行正文：
 
 ```
-Run a /grilling session.
+Call the Skill tool with "grilling".
 ```
 
-这就是全部。`grill-me` 本身没有任何逻辑——它是一个**薄包装（thin wrapper）**，唯一的职责是给人一个可以输入的 slash command 名字，然后把所有工作委托给 model-invoked 的 `grilling`。
+这就是全部。`grill-me` 本身没有任何逻辑——它是一个**薄包装（thin wrapper）**，唯一的职责是给人一个可以输入的 slash command 名字，然后把所有工作委托给 model-invoked 的 `grilling`。2026-09 #878 之前这一行写的是 `Run a /grilling session.`；改成显式的 Skill tool 调用是为了让委托更可靠地发生。
 
 ## 设计意图
 
@@ -40,6 +40,6 @@ Run a /grilling session.
 
 ## 关键洞察
 
-1. **薄包装不是偷懒，是刻意设计**。一行正文的 `SKILL.md`（`Run a /grilling session.`）提供了不新增模型可见 description 的人类入口，同时让 `grilling` 保持可复用，并让两者各自使用适合受众的描述。
+1. **薄包装不是偷懒，是刻意设计**。一行正文的 `SKILL.md`（`Call the Skill tool with "grilling".`）提供了不新增模型可见 description 的人类入口，同时让 `grilling` 保持可复用，并让两者各自使用适合受众的描述。
 2. **这是整个体系里最干净的 "wrapper-over-primitive" 实例**。理解了这个模式，就理解了 `writing-for-agents` 里 "split by invocation" 的核心思想。
 3. **grill-me 不是唯一的 wrapper**。`grill-with-docs`（engineering/）也是 `grilling` 的 wrapper——同样的面试引擎，加上写 ADR 和 glossary 的状态化输出。`grilling` 是共享引擎，多个 wrapper 各自给它不同的入口和输出格式。

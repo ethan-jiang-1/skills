@@ -10,7 +10,7 @@
 
 - **user-invoked**（`disable-model-invocation: true`）
 - 参数：无
-- 明确禁止面试："Do NOT interview the user — just synthesize what you already know."
+- 明确禁止面试："Do NOT interview the user; just synthesize what you already know."
 
 ## 核心机制
 

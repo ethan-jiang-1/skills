@@ -16,13 +16,13 @@
 
 整个 skill 就是一段极短的 prompt：
 
-> Wait — I don't understand where you've got to here. Re-pitch that: give me a little bit of context, talk in ASD-STE100 Simplified Technical English, and use the ubiquitous language from `CONTEXT.md`.
+> Wait, I don't understand where you've got to here. Re-pitch that: give me a little bit of context, talk in ASD-STE100 Simplified Technical English, and use the ubiquitous language from `CONTEXT.md` (follow `CONTEXT-MAP.md` to the right one if the repo has more than one).
 
 三个指令：
 
 1. **Re-pitch with context**：agent 重新表达刚才的内容，加上用户说自己缺了的上下文——不是重新开始，是填补缺口。
 2. **ASD-STE100 Simplified Technical English**：用受控词汇和简单句式——砍掉 jargon、嵌套从句、过于抽象的表达。
-3. **Use ubiquitous language**：用项目 `CONTEXT.md` 里的术语——而不是 agent 自己发明的同义词。
+3. **Use ubiquitous language**：用项目 `CONTEXT.md` 里的术语——而不是 agent 自己发明的同义词。仓库有多个 CONTEXT.md 时按根目录 `CONTEXT-MAP.md` 找到正确的那个（2026-09 #904 修复的 bug：多上下文仓库此前可能读错文件）。
 
 ## 设计意图
 

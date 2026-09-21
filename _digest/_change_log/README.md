@@ -42,13 +42,15 @@ _change_log/
 ├── _TEMPLATE.md              # 空模板，供后续同步复用
 ├── 0001-baseline.md          # 基线记录：首次记录时的上游状态
 ├── 0002-spec-tickets-wayfinder.md  # 规划管线重塑 + wayfinder 毕业 + 插件化发布
-├── 0003-...                  # 后续每次同步
+├── 0003-writing-for-agents-grilling-upgrade-skill-cleanup.md  # writing-for-agents 重构 + grilling 升级 + 集合收束
 ├── 0004-domain-modeling-trigger-context-adr.md  # domain-modeling 触发词调整（PR #848）
+├── 0005-skill-tool-invocation-em-dash-sweep.md  # Skill tool 调用规范化 + em-dash 清除（PR #878~#1092）
+└── 后续每次同步按编号递增
 ```
 
 ## 每次同步的流程
 
-1. 配置 upstream remote（首次）: `git remote add upstream https://github.com/mattpocock/skills.git`
+1. 配置 upstream remote（首次）: `git remote add upstream git@github.com:mattpocock/skills.git`（SSH；https 在部分网络不可达，见 0004）
 2. 同步上游: `git checkout main && git fetch upstream && git merge upstream/main`
 3. 把新内容并入本地工作分支: `git checkout ethan && git merge main`
 4. 研究上游 merge diff，按模板写新一条变更记录（编号递增）

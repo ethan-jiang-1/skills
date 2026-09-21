@@ -11,7 +11,7 @@
 ```text
 grill-me
   user-invoked wrapper
-  "Run a /grilling session."
+  "Call the Skill tool with \"grilling\"."
         │
         ▼
 grilling
@@ -19,7 +19,7 @@ grilling
   共享访谈协议
 ```
 
-人也可以直接输入 `/grilling`。wrapper 的价值不是阻止直接调用，也不是消除 engine 已经承担的 context load；它是在不新增模型可见 description 的前提下，提供一个更适合人的入口，并把行为继续留在单一来源中。
+人也可以直接输入 `/grilling`。wrapper 的价值不是阻止直接调用，也不是消除 engine 已经承担的 context load；它是在不新增模型可见 description 的前提下，提供一个更适合人的入口，并把行为继续留在单一来源中。2026-09 #878 起，wrapper 的委托语句统一写显式的 Skill tool 调用（`grill-with-docs` 的一行正文是 `Call the Skill tool twice, for "grilling" and "domain-modeling".`），而不是 `/skill`-style 散文——命中更可靠，也更跨 harness。
 
 ## 为什么需要这个模式
 
