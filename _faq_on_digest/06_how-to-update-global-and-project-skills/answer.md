@@ -1,6 +1,6 @@
 # 这套 skill 上游更新了，我本地怎么跟上？
 
-> [FAQ 首页](../README.md) · [问题原文](./question.md) · [`scripts/link-skills.sh`](../../scripts/link-skills.sh)
+> [FAQ 首页](../README.md) · [问题原文](./question.md) · [本机全局安装策略](./personal-global-setup.md) · [`scripts/link-skills.sh`](../../scripts/link-skills.sh)
 
 > Codex 或 Claude Code 里出现同名 skill、旧名/断链 skill、`$name` 选不中，或项目里同时有 `.agents`、`.claude`、`.codex` 目录时，先读[通用手工清理 Codex / Claude Code 的重复与旧 skill](./repair-codex-and-claude-code-skills.md)。本目录刻意不提供自动迁移脚本：这类问题必须先建立完整 scope map，再逐项清理。
 
@@ -19,7 +19,7 @@
 
 **不要两条都装进同一个 harness。** plugin + 同名的 `npx skills` 副本会让每个 skill 出现两次。plugin + 同名的 symlink 同理。
 
-**本机 Codex / Claude Code 的策略固定为方式三。** 全局 checkout 是共享 skill 的唯一 owner；项目和任意深度子目录不能运行方式二重新安装 copy。需要本地入口时，按[通用手工清理手册](./repair-codex-and-claude-code-skills.md)建立指向全局 canonical source 的本地 symlink。
+**本机策略（2026-09-22 起）：方式二的用户级全局形态。** 全局层由官方 skills CLI 管理——canonical 实体在 `~/.agents/skills`（安装器所有），Claude Code 与 PI 走 symlink，Codex 与 DSH 原生读 canonical；完整的架构、更新程序与不变量见[本机全局安装与更新策略](./personal-global-setup.md)。项目和任意深度子目录仍不得把共享 skill 重装为 local copy；plugin 不装（会与本层同名双宿主）。
 
 下面逐个展开。
 

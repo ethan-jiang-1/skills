@@ -43,7 +43,7 @@
 
 6. [上游更新了，我的 skill 怎么跟上？](./06_how-to-update-global-and-project-skills/question.md)
 
-06 覆盖三种安装方式各自的更新机制：plugin（自动）、`npx skills`（手动 `update`）、本地 checkout symlink（`link-skills.sh`）。遇到 Codex / Claude Code 的同名副本、嵌套 lock、旧名/断链 skill 或 `$name` 选不中时，先读 [Codex / Claude Code 手工清理入口](./06_how-to-update-global-and-project-skills/README.md)。它以全局 skill 为唯一 owner，处理任意深度目录中的 copy、旧 lock 和旧名；本目录不提供迁移脚本。先确认你走的是哪条路，再按那条路的说明操作。
+06 覆盖三种安装方式各自的更新机制：plugin（自动）、`npx skills`（手动 `update`）、本地 checkout symlink（`link-skills.sh`）。**本机的既定做法（2026-09-22 起）是 `npx skills` 的用户级全局形态**（`add -g`，canonical 在 `~/.agents/skills`，四个 harness 全覆盖），架构、更新程序与不变量见 [06 的本机全局安装与更新策略](./06_how-to-update-global-and-project-skills/personal-global-setup.md)。遇到 Codex / Claude Code 的同名副本、嵌套 lock、旧名/断链 skill 或 `$name` 选不中时，先读 [Codex / Claude Code 手工清理入口](./06_how-to-update-global-and-project-skills/README.md)。它以全局 skill 为唯一 owner，处理任意深度目录中的 copy、旧 lock 和旧名；本目录不提供迁移脚本。先确认你走的是哪条路，再按那条路的说明操作。
 
 ## 以后怎样追加问题
 
