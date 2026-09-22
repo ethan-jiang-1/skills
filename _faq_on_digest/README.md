@@ -13,6 +13,7 @@
 | 我想把整套工程流程跑起来。 | [05：完整工程工作流](./05_comprehensive-install-for-serious-engineers/answer.md) | [系统总览](../_digest/system/README.md) |
 | 上游更新了，我的 skill 怎么跟上？ | [06：更新本地 skill](./06_how-to-update-global-and-project-skills/answer.md) | [安装与分发](../_digest/system/installation.md) |
 | 我的工作对象是 PPT、PDF、报告或方案，能借鉴工程 flow 吗？ | [07：迁移到办公信息加工](./07_can-engineering-skills-transfer-to-office-information-workflows/answer.md) | [Artifact Boundary](../_digest/patterns/artifact-boundaries.md) |
+| 全局已经装好，新项目里还要做什么？ | [08：新项目接入](./08_new-project-setup-when-global-installed/answer.md) | [本机全局安装与更新策略](./06_how-to-update-global-and-project-skills/personal-global-setup.md) |
 
 ## 两条阅读路径
 
@@ -29,6 +30,7 @@
 1. [可以只装一部分 skill 吗？如何处理依赖？](./01_how-to-install-only-some-skills/question.md)
 2. [到底应该怎样安装这套 skill？](./04_the-correct-way-to-install/question.md)
 3. [怎样把整套工程工作流用起来？](./05_comprehensive-install-for-serious-engineers/question.md)
+8. [全局已经装好，新项目里还要做什么？](./08_new-project-setup-when-global-installed/question.md)
 
 ### Context 与调用
 

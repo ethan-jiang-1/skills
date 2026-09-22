@@ -1,0 +1,20 @@
+# setup-matt-pocock-skills 会在这个 repo 里写什么
+
+> [FAQ 首页](../README.md) · [主回答](./answer.md) · [setup 源码](../../skills/engineering/setup-matt-pocock-skills/SKILL.md)
+
+本页列出 setup 运行一次之后的落盘产物，供"跑完想验收"或"以后想手改"时对照。当前行为以 [SKILL.md](../../skills/engineering/setup-matt-pocock-skills/SKILL.md) 为准；它是 prompt 驱动的 skill（探索、呈现、确认、再写），不是确定性脚本。
+
+## 落盘产物
+
+| 产物 | 位置 | 作用 |
+| --- | --- | --- |
+| `## Agent skills` 块 | repo 根目录已有的 `CLAUDE.md` 或 `AGENTS.md`（优先改已存在的那个；两者都不存在时会问你要建哪个，不替你选） | 三行索引：issue tracker、triage 标签、领域文档布局，各自指向 `docs/agents/` 下的详情文件 |
+| issue tracker 配置 | `docs/agents/issue-tracker.md` | 记录 issue 放哪：GitHub（`gh` CLI）、GitLab（`glab` CLI）、本地 markdown（`.scratch/<feature>/`），或按你描述记录的其他 tracker；GitHub/GitLab 模板带"PR 作为请求面"开关，默认关 |
+| triage 标签 | `docs/agents/triage-labels.md` | 仅当 `triage` skill 已安装才有此文件；默认五个角色标签（`needs-triage`、`needs-info`、`ready-for-agent`、`ready-for-human`、`wontfix`），可按现有 tracker 的习惯覆盖，避免重复建标签 |
+| 领域文档布局 | `docs/agents/domain.md` | single-context（根 `CONTEXT.md` + `docs/adr/`，默认，不问）或 multi-context（根 `CONTEXT-MAP.md` 指向多个 `CONTEXT.md`；探索到 monorepo 信号才提出并确认） |
+
+## 之后的维护
+
+- 这些文件都是普通 Markdown，直接编辑即可；skills 在运行时读取它们。
+- 重跑 `/setup-matt-pocock-skills` 只在换 issue tracker 或想从头来过时才需要。
+- `CONTEXT.md` 的内容不是 setup 写的：setup 只定布局和消费规则，词表与决定由 `domain-modeling` 在实际工作里维护。
