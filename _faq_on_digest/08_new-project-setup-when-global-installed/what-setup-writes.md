@@ -4,6 +4,14 @@
 
 本页列出 setup 运行一次之后的落盘产物，供"跑完想验收"或"以后想手改"时对照。当前行为以 [SKILL.md](../../skills/engineering/setup-matt-pocock-skills/SKILL.md) 为准；它是 prompt 驱动的 skill（探索、呈现、确认、再写），不是确定性脚本。
 
+## setup 本体在哪儿、是什么
+
+setup 不是 bash 脚本，也没有任何可执行文件：整个 skill 就是一个装着 Markdown 的文件夹。主文件 `SKILL.md` 是一份操作说明书（frontmatter 元数据 + 步骤正文），其余是它写配置时用的种子模板。你输入命令后，agent 把说明书读进上下文，按步骤执行（探索仓库、逐节提问、写文件）；"运行者"是模型，不是 shell。
+
+- 源头（上游项目源码）：`skills/engineering/setup-matt-pocock-skills/`
+- 本机全局安装：`~/.agents/skills/setup-matt-pocock-skills/`（`~/.claude/skills/` 下是 symlink 指向它）
+- 触发方式：由人输入 `/setup-matt-pocock-skills`（Claude Code；Codex 用 `$名字`）。它是 user-invoked（frontmatter 标了 `disable-model-invocation: true`），故意不出现在模型可自行调用的技能目录里，模型不能替你决定初始化一个项目。
+
 ## 落盘产物
 
 | 产物 | 位置 | 作用 |
