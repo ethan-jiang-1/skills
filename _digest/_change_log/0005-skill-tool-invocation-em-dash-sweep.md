@@ -90,10 +90,30 @@ Promoted 集合零变化：没有毕业、删除或改名，仍是 25 个（engi
 | 06 如何更新全局与项目 skill | 🟢 | link-skills 的 symlink 行为（只建换不删）未变 |
 | 07 工程技能迁移到办公场景 | 🟢 | 未变 |
 
+## 对 `_handbook_*` 的影响
+
+补记（2026-09-22，0005 合入后补做的手册层审计）。两本手册最后一次吸收上游是 v1.2.3（`7d5eb08` / `7ede178`，2026-08-08），本批 47 个上游提交到达时手册层未做同步。逐项核对结论：**两本手册的 tutorial 与 manual 正文均无需改动**。逐条留痕如下。
+
+| 0005 变更条目 | 手册层涉及位置 | 结论 | 说明 |
+|---|---|---|---|
+| #878 Skill tool 调用措辞 | 手册以读者视角用 `/name` 斜杠命令指路；skill 间依赖只描述能力关系（如 grill-with-docs 调 grilling 与 domain-modeling） | 🟢 不改 | 措辞规范约束的是 SKILL.md 的 operative prose，不约束面向人的文档 |
+| #880 user-invoked 不可达修复 | engineering manual/README、tutorial 00/01 一直写"由人运行一次 `/setup-matt-pocock-skills`" | 🟢 已对齐 | 手册的人称写法与 #880 修正后的语义一致，本批反而验证了手册的写法 |
+| #880 diagnosing-bugs 删 post-mortem hand-off | verify.md / ship-run-evolve.md 的 diagnosing-bugs 单元均为方法论四段卡（先 red、失败回流四分类）；improve-codebase-architecture 的入口是 5.3"反复摩擦"，从未写成诊断收尾的 hand-off | 🟢 不改 | 手册从未引用被删除的机制 |
+| #917 grilling 问题间 HR | 手册对 grilling 的描述停留在"逐轮访谈、复述并由人纠正"，无输出格式细节 | 🟢 不改 | 分隔线是输出排版，低于手册抽象层级 |
+| #904 wait-what 按 CONTEXT-MAP 定位 | 多处写"用简易英语和项目共同术语 / CONTEXT.md 术语重新表达" | 🟢 不改 | 多 CONTEXT.md 仓库的定位机制是 skill 内部细节，不改变读者何时、为何使用 |
+| #911 YAML 引号 | 无涉及 | 🟢 不改 | frontmatter 机制 |
+| em-dash 清除及写作规则 | 手册为中文 prose，`——` 是既定中文标点风格 | 🟢 不改 | 本地下层文件不受此规则约束（见上文"基础设施/文档"表）；规则列名的文件类型也不含 `_handbook_*` |
+| 三个新 in-progress skill（implement-spec / retro / pr） | 手册只覆盖 promoted 方法论；promoted 集合本批零变化 | 🟢 不改 | 毕业时再评估：implement-spec ↔ build.md 实现单元；retro ↔ ship-run-evolve 5.3 / 复盘；pr ↔ tutorial 09 与 code-review 材料 |
+| #1025 link-skills 排除 misc | 手册安装章节指向仓库 README，不描述 link-skills 行为 | 🟢 不改 | 安装故事未变 |
+| #891 grill-with-docs docs 页删节 | info-work 06 无"单写者"讨论 | 🟢 不改 | 手册未镜像 docs 页内容 |
+| invocation.md "Dependencies between them" 成文 | 手册以能力关系描述依赖 | 🟢 不改 | 与手册写法一致 |
+
+链接完整性：两本手册所有指向 `skills/**/SKILL.md` 与 ask-matt `PHASE-BOUNDARIES.md` 的相对链接逐一验证有效（promoted 集合未变，25 个不变）。
+
 ## 优先级建议
 
 1. **第一优先**: `invocation-model.md`（新约定成文）+ `diagnosing-bugs.md`（行为变更）+ `grilling.md`（输出格式变更）——这三个是读者会直接感知的行为差异
 2. **第二优先**: `design-philosophy.md`、`ask-matt.md`、`wait-what.md`、`grill-me.md`、`grill-with-docs.md`、`skill-anatomy.md`、FAQ 01
 3. **可选**: 三个纯引文修正（to-spec、domain-modeling、improve-codebase-architecture）和 `thin-wrapper.md`
 
-（本次同步中以上各项已全部完成。）
+（本次同步中以上各项已全部完成；手册层审计为 0005 合入后补做，见"对 `_handbook_*` 的影响"一节。）

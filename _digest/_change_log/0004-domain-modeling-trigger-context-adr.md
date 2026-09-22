@@ -40,6 +40,10 @@
 |---|---|---|
 | 全部条目 | 🟢 | 仅提及 domain-modeling 存在，不涉及触发词细节；无需改动 |
 
+## 对 `_handbook_*` 的影响
+
+补记（2026-09-22）：两本手册当时停在 v1.2.3（`7d5eb08`，2026-08-08），未含本批 #848。唯一变更（domain-modeling 触发词）不触及手册层：两本手册从未引用旧触发词（"被其他 skill 拉入 / another skill needs to maintain the domain model"一类措辞零命中），对 domain-modeling 的描述停留在方法论层（写 CONTEXT.md / ADR / glossary）。🟢 正文无需改动。
+
 ## 优先级建议
 
 1. **第一优先**: `_digest/skills/engineering/domain-modeling.md` 的「调用方式」trigger 措辞对齐（本次已改）

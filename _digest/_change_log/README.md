@@ -19,6 +19,7 @@
 - 按文件域的变更拆解（具体哪些 skill / 基础设施变了）
 - 对 `_digest/` 三个子目录的影响评估（🟢🟡🔴）
 - 对 `_faq_on_digest/` 的影响评估
+- 对 `_handbook_for_engineering/` 与 `_handbook_for_information_work/` 的影响评估（0005 起补列为固定条目；更早的记录不含）
 - 优先级建议（先修什么、后修什么）
 
 ## 命名约定
@@ -55,3 +56,4 @@ _change_log/
 3. 把新内容并入本地工作分支: `git checkout ethan && git merge main`
 4. 研究上游 merge diff，按模板写新一条变更记录（编号递增）
 5. 按影响表和优先级建议更新 `_digest/` 与 `_faq_on_digest/`
+6. 审计两本手册（`_handbook_for_engineering/`、`_handbook_for_information_work/`）：逐项核对本批变更是否触及手册层，把结论写进本条记录的"对 `_handbook_*` 的影响"小节（0005 起的惯例；手册正文只在变更触及读者可感知的方法论时才改）
