@@ -4,7 +4,7 @@
 
 Matt 的步骤型 skill 不是把“好习惯”罗列出来，而是在给 agent 写一个带状态、所有者和转移条件的协议。关键动作被放在 **gate** 后：条件没有满足，不能自然地滑进下一阶段。
 
-`writing-for-agents` 将每个 in-skill step 的 completion criterion 定义为可检查、必要时穷尽的“done/not-done”条件，并把它视为对 premature completion 的首要防线。 [来源：`writing-for-agents`](../../skills/productivity/writing-for-agents/SKILL.md#L30-L42) [来源：`writing-for-agents`](../../skills/productivity/writing-for-agents/SKILL.md#L74-L83)
+`writing-for-agents` 将每个 in-skill step 的 completion criterion 定义为可检查、必要时穷尽的“done/not-done”条件，并把它视为对 premature completion 的首要防线。 [来源：`writing-for-agents`](../../skills/productivity/writing-for-agents/SKILL.md#L45-L52)
 
 ![一个行动 gate 的组成](./figures/decision-gates.svg)
 
@@ -26,13 +26,13 @@ Matt 的步骤型 skill 不是把“好习惯”罗列出来，而是在给 agen
 
 ### 硬性证据 gate：先有 red，再谈 hypothesis
 
-`diagnosing-bugs` 将“tight 且 red-capable 的单一命令已实际运行”写为 Phase 1 completion criterion；没有它就不能进入 Phase 2，更不能在读代码后直接猜原因。无法建立 loop 时，流程要求列出已尝试项并向用户请求环境、artifact 或临时 instrumentation。 [来源：`diagnosing-bugs`](../../skills/engineering/diagnosing-bugs/SKILL.md#L47-L60)
+`diagnosing-bugs` 将“tight 且 red-capable 的单一命令已实际运行”写为 Phase 1 completion criterion；没有它就不能进入 Phase 2，更不能在读代码后直接猜原因。无法建立 loop 时，流程要求列出已尝试项并向用户请求环境、artifact 或临时 instrumentation。 [来源：`diagnosing-bugs`](../../skills/engineering/diagnosing-bugs/SKILL.md#L53-L66)
 
 这是一条很强的抽象：把“不要过早猜测”从价值观变成可执行的 `command + output + assertion` 前置条件。
 
 ### 人类决策 gate：事实可代查，方向不可代选
 
-`grilling` 的所有权划得很清楚：环境中能找到的 fact 由 agent 查；decision 属于用户；每轮问完整个 frontier（所有前置已 settle 的决策），每题带推荐答案；没有共同理解之前不行动。 [来源：`grilling`](../../skills/productivity/grilling/SKILL.md#L6-L12) `triage` 同样要求先提出推荐并等待 maintainer 方向，再验证 claim、必要时再 grill。 [来源：`triage`](../../skills/engineering/triage/SKILL.md#L68-L90)
+`grilling` 的所有权划得很清楚：环境中能找到的 fact 由 agent 查；decision 属于用户；每轮问完整个 frontier（所有前置已 settle 的决策），每题带推荐答案；没有共同理解之前不行动。 [来源：`grilling`](../../skills/productivity/grilling/SKILL.md#L6-L12) [来源：`grilling`（fact/decision 与不行动）](../../skills/productivity/grilling/SKILL.md#L26-L28) `triage` 同样要求先提出推荐并等待 maintainer 方向，再验证 claim、必要时再 grill。 [来源：`triage`](../../skills/engineering/triage/SKILL.md#L68-L90)
 
 这避免了 agent 把“可研究的不确定性”和“必须由人确认的选择”混为一谈。
 
@@ -51,4 +51,4 @@ Matt 的步骤型 skill 不是把“好习惯”罗列出来，而是在给 agen
 
 ## 何时不该加 gate
 
-并非每个小动作都要停顿。`writing-for-agents` 的取舍是先收紧 completion criterion；只有当后续步骤确实诱发提前完成、且单靠 criterion 仍不能解决时，才按 sequence 拆 skill。 [来源：`writing-for-agents`](../../skills/productivity/writing-for-agents/SKILL.md#L46-L51) Gate 的目标是保护高代价、不可逆或容易自欺的转移，不是把 agent 变成每一步都要征询的工作流引擎。
+并非每个小动作都要停顿。`writing-for-agents` 的取舍是先收紧 completion criterion；只有当后续步骤确实诱发提前完成、且单靠 criterion 仍不能解决时，才按 sequence 拆 skill。 [来源：`writing-for-agents`](../../skills/productivity/writing-for-agents/SKILL.md#L56-L58) Gate 的目标是保护高代价、不可逆或容易自欺的转移，不是把 agent 变成每一步都要征询的工作流引擎。

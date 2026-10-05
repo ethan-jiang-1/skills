@@ -8,7 +8,7 @@
 
 来自 `writing-for-agents` 的第一段：
 
-> "The same levers make each one predictable, since the agent takes the same _process_ every run rather than producing the same output."
+> "the same levers make each one predictable, since the agent takes the same _process_ every run rather than producing the same output."
 
 一个 skill 的目标不是消除模型的创造力，而是让**行为路径**可预期。同样是 interview，每次问的问题会因为具体情况不同而不同——但每次都是"逐轮 frontier 访谈、❓/➡️ 固定格式、fact 自己查、decision 问用户"。流程不变，输出可变。
 
@@ -53,7 +53,7 @@ SKILL.md body (skill 被调用时加载)
 
 ## 失败模式即设计约束
 
-`writing-for-agents` 列出的六种失败模式其实是六条设计约束：
+`writing-for-agents` 现在有七条失败模式，即七条设计约束（第 7 条 Cache 是 2026-08 #682 增补；最初六条见 0002 记录）：
 
 1. **Premature completion** → 每个步骤要有 checkable 的 completion criterion
 2. **Duplication** → single source of truth
@@ -74,11 +74,11 @@ README 的 "Why These Skills Exist" 给出了这个体系被建造的四个动�
 
 ## Bucket：领域、推广与生命周期
 
-仓库的六个 bucket 不是一条单轴成熟度阶梯，而是同时表达三件事：
+仓库的五个 bucket 不是一条单轴成熟度阶梯，而是同时表达三件事：
 
 - **工作领域**：`engineering` 与 `productivity`
-- **推广范围**：promoted、`misc`、`personal`
-- **生命周期**：`in-progress` 与 `deprecated`
+- **发布边界**：promoted（= `engineering` + `productivity`）与非 promoted——promoted 是发布与质量承诺的**状态**，不是一个目录
+- **生命周期**：`in-progress` 与 `deprecated`（`personal` 已于 2026-08 整体删除，不再是 bucket）
 
 `engineering` 和 `productivity` 都是 promoted，不存在谁比谁更成熟。一个 skill 从 `in-progress` 进入其中之一，才同时发生“生命周期毕业”和“归入工作领域”。promoted 是发布与质量承诺的边界，不代表其他目录中的 skill 在技术上不可运行。
 
@@ -86,7 +86,7 @@ README 的 "Why These Skills Exist" 给出了这个体系被建造的四个动�
 
 来自 `invocation.md`（2026-09 #878 成文）：
 
-> "Dependencies are expressed as an explicit instruction to call the Skill tool with the named skill (`Call the Skill tool with "grilling"`), not deep `../other-skill/FILE.md` cross-references."
+> "Dependencies are expressed as an explicit instruction to call the Skill tool with the named skill (`Call the Skill tool with "grilling"`), not deep `../other-skill/FILE.md` cross-references…"（源句在此之后还有 "and not a bare `/skill`-style mention left for the model to interpret"）
 
 这仍然意味着 skill 之间的依赖是**符号引用**（调用名），不是**物理引用**（文件路径）：实现可以移动目录或重组辅助文件，只要 skill 名这个调用契约不变，调用方就不需要知道物理布局。变化的是符号的落点——从 `/skill`-style 斜杠散文（靠模型把名字读成命令）升级为显式的 Skill tool 调用（命名工具本身），因为后者命中率更高，而且不带 Claude Code 特有的 `/` 语法，反而更跨 harness。
 
@@ -94,7 +94,7 @@ README 的 "Why These Skills Exist" 给出了这个体系被建造的四个动�
 
 ## 排版即约束：无 em-dash 规则
 
-2026-09 #905 之后，CLAUDE.md/AGENTS.md 有一条正式写作规则：本仓库所有 prose（SKILL.md、docs、README、CHANGELOG、ADR、changeset、代码注释）不出现 em-dash，句子需要停顿时按语境改写为逗号、冒号、句号、括号或连词——明确禁止机械字符替换。这是 "predictability" 哲学在排版层的延续：格式的一致性和行为的一致性同源。（本地 `_digest`/`_faq` 中文层不在此规则约束内。）
+2026-09 #905 之后，CLAUDE.md/AGENTS.md 有一条正式写作规则：本仓库所有 prose（SKILL.md、docs、README、CHANGELOG、ADR、changeset、代码注释）不出现 em-dash，句子需要停顿时按语境改写为逗号、冒号、句号、括号或连词——明确禁止机械字符替换。这是 "predictability" 哲学在排版层的延续：格式的一致性和行为的一致性同源。（本地 `_digest`/`_faq` 中文层不在此规则约束内：规则列名的文件类型是 SKILL.md、docs、README、CHANGELOG、ADR、changeset、代码注释，不含本地下层文件；中文破折号"——"是既定中文标点风格。）
 
 ## 关键洞察
 

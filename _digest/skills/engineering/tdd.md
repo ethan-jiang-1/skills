@@ -25,7 +25,7 @@ Red → Green 循环，但有精确的约束——测试必须写在预先确认
 
 ### 三种反模式
 1. **Implementation-coupled** — mock 内部协作者、测试 private 方法。标志：重构但行为没变时测试坏了。
-2. **Tautological** — 断言用和代码相同的方式重新计算期望值（`expect(add(a,b)).toBe(a+b)`）。
+2. **Tautological** — 断言用和代码相同的方式重新计算期望值（`expect(add(a, b)).toBe(a + b)`）。
 3. **Horizontal slicing** — 先写全部测试、再写全部实现。这测试的是**你想象中的**行为，不是真实行为。
 
 ### 两个补充规则
@@ -45,8 +45,8 @@ Seam 纪律是另一个独特的设计：**"先同意 seam 再写测试"** 是�
 
 ## 依赖关系
 
-- **依赖**：自身的 `tests.md` 和 `mocking.md`（disclosed reference）。读 `GLOSSARY.md` 和 ADR（soft dependency）。
-- **被依赖**：`implement` 内部驱动它
+- **依赖**：自身的 `tests.md` 和 `mocking.md`（disclosed reference）；`codebase-design`（确认 seam 时调用它获取模块词汇）。读 `GLOSSARY.md` 和 ADR（soft dependency）。
+- **被依赖**：`implement` 内部驱动它；`implement-spec` 的每个 implementer subagent 同样调用它
 - **独立可用**：是。拷出去就能用。
 
 ## 关键洞察

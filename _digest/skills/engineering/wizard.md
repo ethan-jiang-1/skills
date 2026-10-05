@@ -26,7 +26,7 @@
 
 2. **Map each stage's journey**：为每步写出精确路径——"Dashboard → Developers → API keys → Reveal test key → copy"。不知道当前 UI 时就说不知道，不要编造可能不存在的步骤。
 
-3. **Author the wizard**：copy 模板，逐个写 stage。用 library helper（`stage`、`open_url`、`ask`/`ask_secret`、`write_env`、`set_secret`、`confirm`），每个 stage 清屏只显当前步骤，保持每 stage 一个聚焦任务。
+3. **Author the wizard**：copy 模板，逐个写 stage。用 library helper（`stage`、`open_url`、`say`、`ask`/`ask_secret`、`set_var`、`write_env`、`set_secret`、`confirm`、`pause`），每个 stage 清屏只显当前步骤，保持每 stage 一个聚焦任务。
 
 4. **Verify and hand off**：`bash -n` 语法检查，静态验证每个值从步骤 1 到落点，`secrets.*` 引用和 `set_secret` 名称完全匹配。告诉用户怎么运行。
 

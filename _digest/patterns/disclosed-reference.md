@@ -36,14 +36,14 @@ Skill 的核心内容在 `SKILL.md` 里，但辅助内容推到同目录的其�
 不是 "see `GLOSSARY.md` for details"——太弱，模型可能忽略。而是把 pointer 和触发条件绑定：
 
 ```
-**Bold terms** are defined in [`GLOSSARY.md`](GLOSSARY.md); look them up there for the full meaning.
+- **"Does this logic / state model feel right?"** → [LOGIC.md](LOGIC.md). Build a single shareable HTML file (free-play buttons plus tabbed guided walkthroughs) that pushes the state machine through cases that are hard to reason about on paper, and that a non-developer can drive.
 ```
 
 ```
-Identify which question is being answered:
-- "Does this logic feel right?" → [LOGIC.md](LOGIC.md)
-- "What should this look like?" → [UI.md](UI.md)
+- **"What should this look like?"** → [UI.md](UI.md). Generate several radically different UI variations on a single route, switchable via a URL search param and a floating bottom bar.
 ```
+
+（两条均逐字引自 `prototype/SKILL.md` 的 reference 指针。）
 
 好的 context pointer 告诉模型**什么时候**去读、**读什么**、**为什么要读**。
 

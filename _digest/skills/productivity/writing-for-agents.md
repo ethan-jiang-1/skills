@@ -83,12 +83,12 @@
 ## 依赖关系
 
 - **依赖**：自身的 `SKILL-MECHANICS.md`（disclosed reference，仅在写 skill 时需要）
-- **被依赖**：无（但它的概念被体系中每个 skill 的设计所依赖）
+- **被依赖**：`retro`（2026-09 v1.3.0 毕业，其步骤 1 调用它获取写作风格指南）；它的概念也被体系中每个 skill 的设计所依赖
 - **独立可用**：是。
 
 ## 关键洞察
 
 1. **Predictability（可预测性）是根本美德**——不是输出一样，而是走一样的流程。这个区分至关重要：skill 的目标不是消灭创造力，而是让行为路径可预期。
 2. **Leading word 是这个方法论最原创的概念**。它不是技术机制（不是 RAG、不是 tool call），而是认知机制——利用预训练中已经存在的概念来节省 token 并增强一致性。这是"懂模型怎么想"的设计。
-3. **"Cache what the agent can't find by looking"是实用性最强的 pruning 规则**。大量 prompt 复述了 agent 一个 `ls` 或 `cat package.json` 就能查到的东西——这些 cache 迟早过时。只留环境不会自曝的真相。
+3. **"Cache what the agent cannot find by looking"是实用性最强的 pruning 规则**。大量 prompt 复述了 agent 一个 `ls` 或 `cat package.json` 就能查到的东西——这些 cache 迟早过时。只留环境不会自曝的真相。
 4. **Negation 是 writing-for-agents 特有的失败模式**。普通技术写作不会遇到粉红大象效应，但 agent 会——因为禁止语和被禁概念在同一个 token 空间里竞争，被禁的那个更具体所以赢。正向措辞不是更礼貌，是更精确。

@@ -28,7 +28,7 @@ Call the Skill tool with "grilling".
 
 `grill-me` 把这个关系翻转过来：
 - `grill-me`（user-invoked）→ description 不常驻模型索引，人记住这个名字
-- `grilling`（model-invoked）→ 付出 context load，但换来了被其他 skill（`grill-with-docs`、`triage`、`improve-codebase-architecture`）复用的能力
+- `grilling`（model-invoked）→ 付出 context load，但换来了被其他 skill（`grill-with-docs`、`triage`、`wayfinder`、`improve-codebase-architecture`）复用的能力
 
 这是一个**关注点分离**：入口（给人用的）和引擎（给模型和其他 skill 用的）分开。
 

@@ -18,7 +18,7 @@
 | 术语 | 定义 | 避免说 |
 |---|---|---|
 | **Module** | 任何有接口和实现的东西（函数、类、包、跨层切片），故意 scale-agnostic | unit、component、service |
-| **Interface** | 调用者需要知道的一切：类型签名 + 不变量 + 排序约束 + 错误模式 + 性能特征 | API、signature（太窄） |
+| **Interface** | 调用者需要知道的一切：类型签名 + 不变量 + 排序约束 + 错误模式 + 必需配置 + 性能特征 | API、signature（太窄） |
 | **Implementation** | 模块内部的东西——它的代码主体。与 Adapter 区分（Adapter 是接口的满足者，Implementation 是模块自身的内部） | — |
 | **Depth** | 接口后隐藏的行为量 / 接口复杂度。深模块 = 小接口 + 大实现 | — |
 | **Seam** | 可以不编辑那个地方就能改变行为的位置（Feathers） | boundary（DDD 重载） |
@@ -37,7 +37,7 @@
 - **Depth is a property of the interface, not the implementation.**
 - **The deletion test**：删除这个模块，复杂度是集中还是转移？
 - **The interface is the test surface.** 调用者和测试跨越同一个 seam。
-- **One adapter = hypothetical seam. Two adapters = real one.** 不要为不会变化的东西引入 seam。
+- **One adapter means a hypothetical seam. Two adapters means a real one.** 不要为不会变化的东西引入 seam。
 
 **Deep vs shallow 的判断**（设计接口时问三个问题）：
 - 能减少方法的数量吗？

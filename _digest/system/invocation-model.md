@@ -73,6 +73,8 @@ user-invoked ─────→ model-invoked
 3. **只对 model-invoked 目标成立**。前置条件是 user-invoked skill 时（典型：`setup-matt-pocock-skills`），写 `tell the user to run /setup-matt-pocock-skills`——这是给人类行动的指令，永远不是 Skill tool 调用。#880 修的正是 #878 没检查这条时留下的五个反向调用。
 4. **Router prose 不受此约束**。`ask-matt` 和 bucket README 只是在给人列举可选项，不调用任何东西，所以保留 `/skill` 式名字作为普通标签。
 
+同一个文件还划了一条"被动 vs 主动"的界线（Passive vs active domain work）：仅仅**读取** `GLOSSARY.md` 取词汇，只是一句 prose pointer，不是 `domain-modeling` skill；只有主动的 build/sharpen 纪律（挑战术语、构造边界案例、写 ADR、随手更新 `GLOSSARY.md`）才算是它。换句话说，"读某个文件"人人可做，不构成对某个 skill 的调用；"改变状态"才需要调用对应的 skill。
+
 ## Thin Wrapper 为什么出现
 
 当一套逻辑既需要一个易记的人类命令，又需要被其他流程复用时，通常拆成：

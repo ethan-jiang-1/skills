@@ -42,5 +42,5 @@
 ## 关键洞察
 
 1. **"Always resolve; never --abort" 是一个强姿态**。没有例外。它迫使 agent 面对冲突而不是逃避。
-2. **它的简短（921 bytes）反映了它的单一职责**。不像 `diagnosing-bugs` 那样有丰富的方法论，merge conflict 是一个相对机械的任务——但"理解为什么"这个要求把它从机械提升到了有判断的。
+2. **它的简短（918 bytes）反映了它的单一职责**。不像 `diagnosing-bugs` 那样有丰富的方法论，merge conflict 是一个相对机械的任务——但"理解为什么"这个要求把它从机械提升到了有判断的。
 3. **它是体系中少数直接操作 git 的 skill**——大多数 engineering skill 操作的是设计、文档、或测试，不是版本控制本身。

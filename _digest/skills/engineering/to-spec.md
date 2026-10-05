@@ -38,7 +38,7 @@ spec 直接发布到 issue tracker，加上 `ready-for-agent` 标签——意味
 
 几个设计选择值得注意：
 - **不面试**——因为面试已经在 `grill-with-docs` 阶段做完了。再问一遍是浪费。
-- **术语从 PRD 统一为 spec**——"(you may know this document as a PRD)" 桥接句保留了旧术语，但规范名称是 spec。PRD 是偏产品管理的行话，spec 更通用、更工程化。
+- **术语从 PRD 统一为 spec**——重命名时源文件曾用 "(you may know this document as a PRD)" 桥接旧术语；现行 SKILL.md 已把桥接句删去，PRD 这个词在全部 skill 正文中零残留。PRD 是偏产品管理的行话，spec 更通用、更工程化。
 - **发布时直接加 ready-for-agent 标签**——这条 spec 本身就是 agent-ready 的，不需要再走 triage。triage 是给"外部来的 raw issue"用的。
 - **user stories 要"极长"**——这是刻意对抗 model 的偷懒倾向。短的 user story 列表通常意味着 model 跳过了细节。
 

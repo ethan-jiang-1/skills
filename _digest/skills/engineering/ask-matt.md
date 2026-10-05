@@ -14,7 +14,7 @@
 
 ## 核心机制
 
-`ask-matt` 把体系中所有 user-invoked skill 组织成一张路线图。2026-08 的更新新增了 phase boundary decision tree、三个 skill 的 on-ramp（wizard、to-questionnaire、wait-what）、`/grilling` 的直接入口，并收紧了 `/handoff` 的使用场景。2026-09 的更新（v1.3）给主流程装上了"实现的并行分支"（`/implement-spec`）与收尾三件套（`/pr`、`/retro`），并删除了 `/resolving-merge-conflicts`。
+`ask-matt` 把体系中所有 user-invoked skill 组织成一张路线图。2026-08 的更新新增了 phase boundary decision tree、三个 standalone 入口（wizard、to-questionnaire、wait-what）、`/grilling` 的直接入口，并收紧了 `/handoff` 的使用场景。2026-09 的更新（v1.3）给主流程装上了"实现的并行分支"（`/implement-spec`）与收尾两件套（`/pr`、`/retro`），并删除了 `/resolving-merge-conflicts`。
 
 ### 主流程（idea → ship）
 
@@ -78,7 +78,7 @@ Smart zone 限制：~150k tokens。如果 session 在 `/to-tickets` 之前接近
 
 ### 前置条件
 
-`/setup-matt-pocock-skills` — 一次性配置本地的 issue tracker 引用、triage labels、domain docs。不跑它，`triage`、`to-spec`、`to-tickets`、`code-review` 跑不起来；`wayfinder` 是软依赖——未配 tracker 时回退到本地 markdown。
+`/setup-matt-pocock-skills` — 一次性配置本地的 issue tracker 引用、triage labels、domain docs。`triage`、`to-spec`、`to-tickets`、`code-review`、`implement-spec` 都依赖这份配置——未配置时它们不会硬失败，而是让 agent 告诉你先去跑一次 setup；`wayfinder` 是软依赖——未配 tracker 时回退到本地 markdown。
 
 ## 设计意图
 

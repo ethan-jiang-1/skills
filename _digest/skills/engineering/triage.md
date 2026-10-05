@@ -9,7 +9,7 @@
 ## 调用方式
 
 - **user-invoked**（`disable-model-invocation: true`）
-- 参数：自然语言描述意图（"show me what needs attention"、"triage #42"、"move #42 to ready-for-agent"）
+- 参数：自然语言描述意图（"Show me anything that needs my attention"、"triage #42"、"move #42 to ready-for-agent"）
 - 硬依赖 `setup-matt-pocock-skills`
 
 ## 核心机制

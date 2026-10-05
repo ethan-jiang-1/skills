@@ -6,7 +6,7 @@ Matt 把这套东西组织成一张 **skill graph**，不是一份互不相干�
 
 ![从意图到交付的技能图](./figures/skill-graph.svg)
 
-这个图的关键不是让所有工作强行走同一路，而是让每种起点都在合适的位置汇入同一条“可交付”主线。`triage` 产出 agent-ready issue，`wayfinder` 在路线清晰后交给 `/to-spec`，而不是自己越权直接实现。 [来源：`ask-matt`](../../skills/engineering/ask-matt/SKILL.md#L34-L46)
+这个图的关键不是让所有工作强行走同一路，而是让每种起点都在合适的位置汇入同一条“可交付”主线。`triage` 产出 agent-ready issue，`wayfinder` 在路线清晰后交给 `/to-spec`，而不是自己越权直接实现。 [来源：`ask-matt`](../../skills/engineering/ask-matt/SKILL.md#L44) [来源：`ask-matt`（wayfinder → to-spec）](../../skills/engineering/ask-matt/SKILL.md#L50-L52)
 
 ## 节点不是同一种东西
 
@@ -19,17 +19,17 @@ Matt 把这套东西组织成一张 **skill graph**，不是一份互不相干�
 | **流程节点** | 把一种工作状态转成下一种状态 | `to-spec`、`to-tickets`、`implement` |
 | **旁路探针** | 为主流程回答一个不能只靠对话解决的问题 | `prototype`、`research` |
 
-这不是任意的分类。`ask-matt` 将 `domain-modeling` 和 `codebase-design` 明定为“在其他 skill 下方运行”的词汇单一事实来源；`prototype` 和 `research` 则是回答具体问题后把证据带回主流程的 detour。 [来源：`ask-matt`](../../skills/engineering/ask-matt/SKILL.md#L54-L59) [来源：`ask-matt`](../../skills/engineering/ask-matt/SKILL.md#L66-L74)
+这不是任意的分类。`ask-matt` 将 `domain-modeling` 和 `codebase-design` 明定为“在其他 skill 下方运行”的词汇单一事实来源；`prototype` 和 `research` 则是回答具体问题后把证据带回主流程的 detour。 [来源：`ask-matt`](../../skills/engineering/ask-matt/SKILL.md#L60-L65) [来源：`ask-matt`（prototype/research）](../../skills/engineering/ask-matt/SKILL.md#L85-L86)
 
 ## 抽象边界怎么切
 
-Matt 的切法首先不是按文件、技术栈或团队拆，而是按 **独立触发** 和 **序列风险** 拆：一个行为有自己的 leading word、需要被其他 skill 调用时，按 invocation 拆；后续步骤会诱使 agent 草率完成当前步骤时，按 sequence 拆。 [来源：`writing-for-agents`](../../skills/productivity/writing-for-agents/SKILL.md#L46-L51)
+Matt 的切法首先不是按文件、技术栈或团队拆，而是按 **独立触发** 和 **序列风险** 拆：一个行为有自己的 leading word、需要被其他 skill 调用时，按 invocation 拆；后续步骤会诱使 agent 草率完成当前步骤时，按 sequence 拆。 [来源：`writing-for-agents`](../../skills/productivity/writing-for-agents/SKILL.md#L56-L59) [来源：`writing-for-agents/SKILL-MECHANICS.md`（invocation 拆分）](../../skills/productivity/writing-for-agents/SKILL-MECHANICS.md#L16-L18)
 
 因此，一个深的 flow 可以保持很短：`implement` 只声明“在既定 seam 使用 `/tdd`、完成后 `/code-review`、再提交”，并不重写 TDD 或 review 的规则。共享语义留在它们各自的 skill，编排只描述何时接上。 [来源：`implement`](../../skills/engineering/implement/SKILL.md#L7-L15) 这与 [Thin Wrapper](thin-wrapper.md) 的单入口/单引擎拆分是同一条原则在更大粒度上的应用。
 
 ## 为什么 router 很重要
 
-user-invoked skill 省 context，但人要记住它们；`writing-for-agents` 的答案不是把每个 skill 都变成 model-invoked，而是增加一个 user-invoked router。 [来源：`writing-for-agents`](../../skills/productivity/writing-for-agents/SKILL.md#L13-L20) `ask-matt` 因此不是帮助文档，而是图的 **human-facing index**：它写明何时走哪条边、何时停在一个分支、何时换 session。
+user-invoked skill 省 context，但人要记住它们；`writing-for-agents` 的答案不是把每个 skill 都变成 model-invoked，而是增加一个 user-invoked router。 [来源：`writing-for-agents/SKILL-MECHANICS.md`](../../skills/productivity/writing-for-agents/SKILL-MECHANICS.md#L20-L22) `ask-matt` 因此不是帮助文档，而是图的 **human-facing index**：它写明何时走哪条边、何时停在一个分支、何时换 session。
 
 ## 可以迁移的写法
 

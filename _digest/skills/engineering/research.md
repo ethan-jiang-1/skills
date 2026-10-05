@@ -36,5 +36,5 @@
 ## 关键洞察
 
 1. **"一手来源"是这个 skill 唯一的硬约束**。没有这个约束，它就是 "让 agent 去 Google 一下"——模型凭参数知识就能给答案，但那些答案不可靠。一手来源把它变成了真正的调研。
-2. **它极度简短（799 bytes，engineering 里最短的几个之一）**。但它解决了一个真实的问题——在 agent 环境中，同步等 research 是浪费 context window。后台 agent 是更聪明的资源利用。
+2. **它极度简短（794 bytes，engineering 里最短的几个之一）**。但它解决了一个真实的问题——在 agent 环境中，同步等 research 是浪费 context window。后台 agent 是更聪明的资源利用。
 3. **它没有指定文件格式、目录结构、或调研方法**——和 `teach`、`triage` 的详细规范相比，`research` 极度信任 agent 的判断。这是有意为之：不同的调研问题需要不同的方法，过度规范反而限制。

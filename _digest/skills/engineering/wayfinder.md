@@ -11,6 +11,7 @@
 - **user-invoked**（`disable-model-invocation: true`）
 - 参数：两种模式——**Chart the map**（带来一个模糊的想法）或 **Work through the map**（传一个 map URL/编号，可选一个 ticket）
 - 硬性规则：**一个 session 只解决一个 ticket**（research tickets 除外）
+- 备注：本文沿用 `/skill` 式斜杠记法描述路由；skill 正文里的 operative 调用自 2026-09 #878 起统一为 `Call the Skill tool with "name"`（见[调用模型](../../system/invocation-model.md)）
 
 ## 核心机制
 

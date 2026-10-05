@@ -50,9 +50,9 @@
 
 ## 依赖关系
 
-- **依赖**：`setup-matt-pocock-skills`（条件依赖——发真实 tracker 需要它跑过一次；本地文件输出路径零依赖，随时可用）
-- **被依赖**：产出的 ticket 被 `implement` 消费；是 `to-spec` 的下游（spec → tickets）
-- **独立可用**：可以（本地文件模式不需要 setup）
+- **依赖**：`setup-matt-pocock-skills`（前置无条件——没有 tracker 配置时，它会让你先跑一次 setup；本地 markdown 文件本身就是 setup 配置的输出选项之一，不是绕过 setup 的豁免）
+- **被依赖**：产出的 ticket 被 `implement` 逐张消费、被 `implement-spec` 当 task graph 并行消费；是 `to-spec` 的下游（spec → tickets）
+- **独立可用**：调用本身可以，但首次使用前仍应跑一次 setup（决定 ticket 落在本地文件还是真实 tracker）
 
 ## 关键洞察
 

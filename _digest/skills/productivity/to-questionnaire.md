@@ -48,7 +48,7 @@
 ## 依赖关系
 
 - **依赖**：无。纯 prompt，不需要外部文件或脚本。
-- **被依赖**：ask-matt 路由中作为 Standalone on-ramp 列出——与 `/grill-with-docs`、`/to-spec` 接续
+- **被依赖**：ask-matt 路由的 Standalone 区块列出——与 `/grill-with-docs`、`/to-spec` 接续
 - **独立可用**：是。
 
 ## 关键洞察

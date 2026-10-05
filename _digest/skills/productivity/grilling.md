@@ -51,7 +51,7 @@
 
 ### 适用范围
 
-从 plan/decision/idea 三类扩展为覆盖任何需要逐层检验取舍的场景。`/grilling` 本身可以直接调用——不再必须通过 wrapper（grill-me / grill-with-docs），但两者仍然是主要入口。
+正文覆盖任何需要逐层检验取舍的场景（description 仍以 plan/decision/idea 为触发示例）。`/grilling` 本身可以直接调用——不再必须通过 wrapper（grill-me / grill-with-docs），但两者仍然是主要入口。
 
 ## 设计意图
 

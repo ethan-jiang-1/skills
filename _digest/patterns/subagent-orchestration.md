@@ -13,7 +13,7 @@ Matt 的 skill 确实会显式使用 subagent，但不是把它当成泛用的�
 | [`skills/engineering/code-review/SKILL.md`](../../skills/engineering/code-review/SKILL.md) | 两个平行 review subagent | 按 `Standards` / `Spec` 分栏，禁止混合或重排 |
 | [`skills/engineering/research/SKILL.md`](../../skills/engineering/research/SKILL.md) | 一个后台 research agent | 一份带 citation 的 Markdown artifact |
 | [`skills/engineering/wayfinder/SKILL.md`](../../skills/engineering/wayfinder/SKILL.md) | 每个 research ticket 一个 `/research` worker，可并行 | ticket、`research/<name>` 分支和 context pointer |
-| [`skills/engineering/improve-codebase-architecture/SKILL.md`](../../skills/engineering/improve-codebase-architecture/SKILL.md) | 一个 `Explore` worker | 由父流程产出候选并让用户选择 |
+| [`skills/engineering/improve-codebase-architecture/SKILL.md`](../../skills/engineering/improve-codebase-architecture/SKILL.md) | 一个通用 sub-agent 探索代码库 | 由父流程产出候选并让用户选择 |
 | [`skills/engineering/codebase-design/DESIGN-IT-TWICE.md`](../../skills/engineering/codebase-design/DESIGN-IT-TWICE.md) | 3+ 平行设计 worker | 顺序展示、按固定维度比较、父 agent 给推荐 |
 
 最后一项的调度细节不在主 `SKILL.md`：[`codebase-design/SKILL.md`](../../skills/engineering/codebase-design/SKILL.md) 第 114 行用条件明确的 context pointer 把“exploring alternative interfaces”导向 `DESIGN-IT-TWICE.md`。这本身就是组织手法，而不是遗漏。
@@ -23,9 +23,9 @@ Matt 的 skill 确实会显式使用 subagent，但不是把它当成泛用的�
 [`code-review/SKILL.md`](../../skills/engineering/code-review/SKILL.md) 第 11 行说两个轴并行是为了让它们“don't pollute each other's context”；第 58--80 行给出了完整的 fork-join 协议：
 
 1. 父 agent 先固定 three-dot diff，并验证 ref 可解析且 diff 非空（第 17--23 行）。这是共享前提的 fail-fast，不让两个 worker 各自白跑一轮。
-2. 在**同一条消息**中发出两个 `Agent` tool call（第 58--60 行）：一个只查 Standards，一个只查 Spec。
-3. 每个 worker 都得到封闭的 brief：共同的 diff/commit list，加上该轴专属的 source 和不超过 400 字的 report schema。第 65 行特别说明 smell baseline 必须全文塞进 prompt，因为“the sub-agent has no other access to it”。
-4. 没有 spec 时不硬凑并行：跳过 Spec worker，并在最终报告中说明（第 74 行）。
+2. 两个 `Agent` tool call 并行发出（第 58--60 行，"Spawn both sub-agents in parallel"）：一个只查 Standards，一个只查 Spec。
+3. 每个 worker 都得到封闭的 brief：共同的 diff/commit list，加上该轴专属的 source 和不超过 400 字的 report schema。第 63 行特别说明 smell baseline 必须全文塞进 prompt，因为“the sub-agent has no other access to it”。
+4. 没有 spec 时不硬凑并行：跳过 Spec worker，并在最终报告中说明（第 72 行）。
 5. 父 agent 只做轻度清理并分栏呈现；“Do **not** merge or rerank findings”（第 76--80 行）。
 
 **何时适用：** 两个判断都读同一个对象，但彼此没有输出依赖，而且混成一个 prompt 会相互抢注意力，例如规范符合性和需求符合性。
@@ -93,7 +93,7 @@ Matt 的 skill 确实会显式使用 subagent，但不是把它当成泛用的�
 | [`triage/AGENT-BRIEF.md`](../../skills/engineering/triage/AGENT-BRIEF.md) | 规定 brief 是 AFK agent 的 authoritative specification（第 1--5 行） | 这是 durable handoff 格式：行为契约、可测试 acceptance criteria、out-of-scope；不是调度指令 |
 | [`to-tickets/SKILL.md`](../../skills/engineering/to-tickets/SKILL.md) | 生成带 blocking edges 的 `ready-for-agent` tracer-bullet tickets（第 58--65 行） | 它建立可并发领取的工作图，但不在本次运行中创建 worker |
 | [`handoff/SKILL.md`](../../skills/productivity/handoff/SKILL.md) | 把当前对话保存为临时目录的 handoff document（第 8--16 行） | 新 session 由人另行打开；skill 本身只制作输入 artifact |
-| [`ask-matt/SKILL.md`](../../skills/engineering/ask-matt/SKILL.md) | 说明 `/research` 会委托 background agent（第 72 行） | router 只路由，不执行 spawn |
+| [`ask-matt/SKILL.md`](../../skills/engineering/ask-matt/SKILL.md) | 说明 `/research` 会委托 background agent（第 86 行） | router 只路由，不执行 spawn |
 
 这个边界很重要：**agent-ready 是消息格式和队列状态；subagent orchestration 是当前流程真的发起一个独立 worker。** 前者强调时间上的耐久性，因而避免路径和行号、写清行为与验收标准；后者强调本次调用的输入封闭、调度和收敛规则。
 
@@ -104,4 +104,4 @@ Matt 的 skill 确实会显式使用 subagent，但不是把它当成泛用的�
 3. **把 worker 当作没有隐式上下文的调用边界。** 传入已 pin 的输入、术语、文件或规则；写明输出字段、证据要求和长度。`code-review` 的“the sub-agent has no other access to it”是最直白的提醒。
 4. **为不同目标选择不同收敛方式。** 审查保持分栏，研究留下可引用文件，长任务回写 ticket/branch/pointer，设计探索由 parent 比较并推荐。不要把所有返回拼成一段无结构总结。
 5. **把罕见编排分支下沉。** 主 `SKILL.md` 保留每次都需要的流程和 vocabulary；把只在特定条件触发的复杂 prompt 放进 sibling reference，并写清触发 pointer。这既降低 context load，也让子代理协议有单一来源。
-6. **真实的 dispatch 是 context boundary。** [`writing-for-agents/SKILL-MECHANICS.md`](../../skills/productivity/writing-for-agents/SKILL-MECHANICS.md) 第 155--157 行指出，只有 user-invoked handoff 或 subagent dispatch 能真正隐藏后续步骤，抑制 premature completion；inline model-invoked call 不会清空后续上下文。因此，不要仅为了拆文本而伪造 subagent，应该在确有独立工作和上下文边界时才派发。
+6. **真实的 dispatch 是 context boundary。** [`writing-for-agents/SKILL.md`](../../skills/productivity/writing-for-agents/SKILL.md#L49) 指出，只有跨真实 context 边界（a hand-off or a subagent dispatch）才能真正隐藏后续步骤，抑制 premature completion；inline call 会把后续步骤留在 context 里，什么也清不掉。因此，不要仅为了拆文本而伪造 subagent，应该在确有独立工作和上下文边界时才派发。

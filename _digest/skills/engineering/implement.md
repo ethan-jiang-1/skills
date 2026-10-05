@@ -4,7 +4,7 @@
 
 ## 一句话
 
-主流程的**执行终点**——拿到一个 spec + ticket，用 TDD 构建，用 code-review 验证，然后 commit。
+主流程的**实现终点**——拿到一个 spec + ticket，用 TDD 构建，用 code-review 验证，然后 commit（其后还有 `/pr` 塑形 PR、`/retro` 复盘收尾）。
 
 ## 调用方式
 
@@ -33,7 +33,7 @@ Commit your work to the current branch.
 
 ## 设计意图
 
-在 `ask-matt` 的主流程中，`implement` 是最后一步。它假设前面的 `grill-with-docs` → `to-spec` → `to-tickets` 已经把问题分解为 agent-ready 的独立 ticket，`implement` 只负责执行一个 ticket。
+在 `ask-matt` 的主流程中，`implement` 是实现阶段的串行路径。它假设前面的 `grill-with-docs` → `to-spec` → `to-tickets` 已经把问题分解为 agent-ready 的独立 ticket，`implement` 只负责执行一个 ticket；想整份 spec 一口气并行实现时，改走它的并行替代 `/implement-spec`。
 
 关键设计选择：
 - **不定义"怎么实现"**——委托给 `tdd` 和 `code-review`。`implement` 的职责是编排，不是执行。
@@ -49,5 +49,5 @@ Commit your work to the current branch.
 ## 关键洞察
 
 1. **`implement` 的简洁是它最大的优点**。它不重复 `tdd` 或 `code-review` 的内容——它只定义"先做什么、再做什么、什么时候算完"。这是 single source of truth 的实践。
-2. **它是主流程中唯一会修改代码的步骤**。前面的 `grill-with-docs`、`to-spec`、`to-tickets` 都在产出文档和 ticket——`implement` 是写代码的那个。
+2. **它是串行路径中唯一会修改代码的步骤**。前面的 `grill-with-docs`、`to-spec`、`to-tickets` 都在产出文档和 ticket——`implement` 是写代码的那个（并行路径里，`implement-spec` 的 implementer subagent 同样写代码，但每个仍内嵌 `/tdd` 纪律）。
 3. **"commit at the end"不是可有可无的**。它关闭了这个 ticket 的工作循环——commit message 中应该包含 spec 和 ticket 的引用，让后续的考古者能追溯到原始需求。

@@ -17,7 +17,7 @@
 
 **分支 A：LOGIC.md — "这个逻辑/状态机感觉对吗？"**
 - 构建一个**单文件 HTML demo**——双击打开，无需安装，可邮件分享给非开发者
-- 核心是纯逻辑模块（reducer、state machine、纯函数），在单个 `<script>` 块中，没有 DOM、没有 `document`——它可以被直接提升到生产代码
+- 核心是纯逻辑模块（reducer、state machine、纯函数，或逻辑真拥有内部状态时：有清晰 method surface 的 class/module），在单个 `<script>` 块中，没有 DOM、没有 `document`——它可以被直接提升到生产代码
 - 页面用**领域语言**而不是代码术语——按钮和状态读起来像业务，不像 reducer
 - 包含两种交互：**free-play 按钮**（随意按随意探索）和 **guided walkthroughs**（分 tab 的场景，每个 tab 描述一个场景 + 逐步按钮，每次从已知初始状态开始）
 
@@ -29,11 +29,11 @@
 
 **两个分支共同规则：**
 - 从第一天就标注为一次性代码
-- 一条命令启动
+- 一条命令启动（UI 原型；logic demo 是双击 HTML 即开）
 - 无持久化（除非问题本身涉及数据库）
 - 不写测试、不做错误处理（只做到能跑）
 - 每次操作后输出完整状态
-- **Capture it when done**——把验证后的决策 fold 进真正的代码（进 main），但原型本体（含落选变体、switcher、TUI shell）**提交到 throwaway branch 作为 primary source**，在实现 ticket 上留一个指向该 branch 的 context 指针。main 只保留验证过的决策。
+- **Capture it when done**——把验证后的决策 fold 进真正的代码（进 main），但原型本体（含落选变体、switcher、HTML shell）**提交到 throwaway branch 作为 primary source**，在实现 ticket 上留一个指向该 branch 的 context 指针。main 只保留验证过的决策。
 
 ## 设计意图
 
@@ -41,7 +41,7 @@
 
 关键设计选择：
 - **"throwaway from day one"**——不是"先写一个 V1 再慢慢改"。这个心理设定很重要：不能把 prototype 代码当产品代码维护。
-- **纯逻辑模块可提升**——TUI shell 归档，但被 TUI 驱动的纯逻辑模块可以原封不动进入生产。这是 "clean core, throwaway shell" 模式。
+- **纯逻辑模块可提升**——HTML shell 归档，但被页面驱动的纯逻辑模块可以原封不动进入生产。这是 "clean core, throwaway shell" 模式。
 - **归档为 primary source**——原型作为决策证据存入 throwaway branch，并由 context pointer 连接回实现工作。落选变体为什么落选、switcher 怎样支持比较，都保留在证据中。
 - **先判断问题类型**——"getting this wrong wastes the whole prototype"。为逻辑问题建 UI prototype 或反过来，都会完全浪费。
 
