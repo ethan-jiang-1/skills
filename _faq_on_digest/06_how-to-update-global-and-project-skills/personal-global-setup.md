@@ -8,7 +8,7 @@
 
 ```text
 mattpocock/skills @ GitHub HEAD（上游 main，不是 release）
-        │  npx skills add mattpocock/skills -g -a claude-code pi -s <25 个 promoted>
+        │  npx skills add mattpocock/skills -g -a claude-code pi -s <27 个 promoted>
         ▼
 ~/.agents/skills/<name>/           ← canonical 实体目录（安装器所有）
         ├── Codex 原生读
@@ -17,7 +17,7 @@ mattpocock/skills @ GitHub HEAD（上游 main，不是 release）
         └── ~/.pi/agent/skills/<name> → 相对 symlink → PI
 ```
 
-- **25 个 promoted skill**，清单以上游 `.claude-plugin/plugin.json` 的 `skills` 数组为准；in-progress / misc / deprecated 不装。
+- **27 个 promoted skill**（2026-09-22 v1.3.1 起为 27：engineering 20 + productivity 7；当日早些时候的初始安装是 25，上游 0006 毕业三个、删除一个后已同步），清单以上游 `.claude-plugin/plugin.json` 的 `skills` 数组为准；in-progress / misc / deprecated 不装。
 - `find-skills`（`~/.agents/skills/` 实体目录）和 `youtube-transcript`（`~/.claude/skills/` 实体目录）是外来户，安装器不碰，保留原状。
 - 每个 skill 只有一个物理 `SKILL.md`（canonical 在 `~/.agents/skills/<name>`），其余入口全部是 symlink 且 realpath 归一——这是[安装器与运行时调查](./skills-installation-research.md)确立的安全共存不变量。
 - 机制核实（`skills@1.7.0`）：`getCanonicalSkillsDir(global) = ~/.agents/skills`；claude-code 全局目录 `~/.claude/skills`；pi 全局目录 `~/.pi/agent/skills`（与 pi 自身源码 `getAgentDir()` 一致）；`-a` 的合法值是全部 agent key（`Object.keys(agents)`），不要求该 agent 已安装；`-a` / `-s` 都是**空格分隔**，不是逗号。
@@ -61,7 +61,7 @@ mattpocock/skills @ GitHub HEAD（上游 main，不是 release）
      find "$d" -maxdepth 1 -type l | while read -r l; do [ -e "$l" ] || echo "BROKEN: $l"; done
    done
    realpath ~/.claude/skills/tdd/SKILL.md ~/.pi/agent/skills/tdd/SKILL.md ~/.agents/skills/tdd/SKILL.md
-   # 三行输出应完全相同；目录计数应为 26 / 27 / 25（含外来户）
+   # 三行输出应完全相同；目录计数应为 28 / 29 / 27（含外来户：.agents 多 find-skills，.claude 多 youtube-transcript）
    ```
 
 5. **上游新增或毕业 skill 时**：对照上游 `plugin.json` 的 `skills` 数组，用原命令补装新名字（注意 `-s` 空格分隔）：

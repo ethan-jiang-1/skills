@@ -12,6 +12,9 @@
 | `/research` | 高可信来源、带 citation 的结论和可复查的 Markdown artifact 对任何知识工作都成立。 | 报告中的关键数据、政策、客户信息需要核实时。 |
 | `/handoff` | 把当前 context 压缩为下一次 agent session 可接续的状态，与代码无关。 | 一轮调研或起草结束，要在新 session 中继续时；对人际协作再将结论写入共享 brief。 |
 | `/teach` | 可以把反复出现的办公流程变成带状态的学习空间。 | 团队要学习某种报告、分析或客户沟通方法时。 |
+| `/to-questionnaire` | 不 interview 你关于 subject（你也不知道），而是 interview 你关于 send——领域无关。 | 关键口径在某个不在场的同事或客户手里，需要异步取回时。 |
+| `/wait-what` | 澄清沟通是纯语言活动，与代码无关。 | agent 的消息用了你看不懂的术语或跳了步，需要它重新表达时。 |
+| `/wizard` | 它生成的是"引导人完成只有人能做的步骤"的交互脚本，本身不绑定代码。 | 需要走第三方后台、配权限或做一次性导出迁移时。 |
 | `/writing-for-agents` | 它讨论的是如何让 agent 过程可预测，不是如何写代码。 | 某类报告、投标材料或调研反复出现，值得固化为专用 skill 时。 |
 
 ## 应迁移方法、重写协议
@@ -27,12 +30,16 @@
 | `/diagnosing-bugs` | 先建立反馈，再复现、缩小、假设、验证和复盘。 | 诊断“报告总被打回”“数据总不一致”等重复质量故障。 |
 | `/tdd`、`/code-review` | 在生产前定义可观察标准，并从独立维度审查结果。 | `artifact-acceptance` 与 `artifact-review`：证据、受众、结构、呈现、合规。 |
 | `/codebase-design` | 复杂性应被收进少量深接口。 | 设计可复用的模板、数据口径、素材库与知识库，而不是让每份报告从零拼起。 |
+| `/improve-codebase-architecture` | 改进应从真实热点出发、以证据提案，而不是凭印象重构。 | 定期审视哪些模板、口径、素材库反复制造摩擦，选出最值得收拢的一个。 |
+| `/retro` | 复盘改进的是工作环境而非单次产物；机械错误上确定性检查，判断题才进人写的规则。 | 一轮办公加工结束后，把"这次为什么返工"变成 checklist、模板修订或流程 gate，而不是让大家"下次注意"。 |
 
 ## 不应直接调用现有正文
 
 | Skill | 原因 |
 | --- | --- |
 | `/implement` | 它明确要求实现 spec/ticket、运行测试、code review 并提交 Git。办公交付需要另一条生产协议。 |
+| `/implement-spec` | 它把 tickets 当 task graph、在 worktree 里并行实现并汇入 integration branch——绑定 Git 与代码验证，与 `/implement` 同理。 |
+| `/pr` | 它塑形的是 pull request body（diff 可视化、测试证据、merge danger），前提是"改动以 PR 合入"。办公交付的评审包需要自己的形态。 |
 | `/setup-matt-pocock-skills` | 它配置工程 tracker、triage labels 和领域文档；办公团队需要自己的权限、文件位置、审阅角色和交付渠道 setup。 |
 | `/ask-matt` | 它是这套工程 skill 的 router，不知道办公团队后来定义的新能力。新的办公 skill 集合应该有自己的 router。 |
 
@@ -40,4 +47,4 @@
 
 `skills/in-progress/loop-me` 已经把“反复出现的生活或工作模式”看成可被规范化和委派的 loop，并提出将人工 checkpoint 尽量推迟、只交付决策就绪 brief。这个思路非常接近办公自动化，但它仍是 `in-progress/`，不属于 promoted 支持集合。
 
-同样，`to-questionnaire` 对“知识在别人手里、需要异步取回”的协作场景很有启发；`writing-fragments`、`writing-shape` 和 `writing-beats` 对内容产出有探索价值。它们应被当作设计材料或试验，而不是未经验证地要求整个团队安装。
+同样，`writing-fragments`、`writing-shape` 和 `writing-beats` 对内容产出有探索价值。它们应被当作设计材料或试验，而不是未经验证地要求整个团队安装。（`to-questionnaire` 已于 2026-08 毕业进 productivity promoted，上移到"可以直接纳入"表。）

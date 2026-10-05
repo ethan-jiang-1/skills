@@ -10,7 +10,7 @@
 
 | | 方式一：Claude Code plugin | 方式二：`npx skills` | 方式三：本地 checkout + symlink |
 |---|---|---|---|
-| 装了什么 | 全部 promoted skill，托管只读包 | 选的 skill，复制为项目文件 | 全部非 deprecated skill，symlink 回 checkout |
+| 装了什么 | 全部 promoted skill，托管只读包 | 选的 skill，复制为项目文件 | engineering + productivity + in-progress（deprecated 和 misc 都排除），symlink 回 checkout |
 | 文件在哪 | Claude Code 内部管理 | `<project>/.claude/skills/` 等 | `~/.claude/skills/`、`~/.agents/skills/`（全局层） |
 | 谁拥有文件 | 上游发布者 | **你**（项目里的普通文件） | checkout 拥有者 |
 | 如何更新 | **自动**——官方 marketplace 默认 auto-update | **手动**——`npx skills@latest update` | **手动**——`scripts/link-skills.sh` |
@@ -115,7 +115,7 @@ bash <checkout>/scripts/link-skills.sh
 
 `<checkout>` 是仓库 clone 的绝对路径，如 `~/code/skills`。
 
-脚本遍历 checkout 中除 `deprecated/` 外的所有 bucket，在 `~/.claude/skills` 和 `~/.agents/skills` 下为每个 skill 建 symlink。
+脚本遍历 checkout 中的 `engineering/`、`productivity/` 和 `in-progress/` 三个 bucket（`deprecated/` 与 `misc/` 都被排除，2026-09 #1025 起），在 `~/.claude/skills` 和 `~/.agents/skills` 下为每个 skill 建 symlink。
 
 **它做什么：**
 
@@ -158,7 +158,8 @@ bash <checkout>/scripts/link-skills.sh
 | `/plugin install mattpocock-skills` | 方式一 |
 | `npx skills@latest add mattpocock/skills` | 方式二 |
 | `bash scripts/link-skills.sh` 或手动建了 symlink | 方式三 |
-| 不记得了——但 `~/.claude/skills/ask-matt` 是个 symlink | 方式三 |
+| 不记得了——但 `~/.agents/skills/ask-matt` 是**实体目录**且内容与上游 release 一致 | 方式二 |
+| 不记得了——但 `~/.claude/skills/ask-matt` 是指向 `~/.agents/skills` 的 symlink | 方式二（用户级全局形态）或方式三（指向某个 checkout），用 `readlink` 看目标区分：目标是 `~/.agents/skills` 是方式二，目标是某个仓库路径是方式三 |
 | 不记得了——但 `/plugin list` 能看到 mattpocock-skills | 方式一 |
 
 还是不确定？看 [04：正确安装方式](../04_the-correct-way-to-install/answer.md)，它会帮先选分发方式。

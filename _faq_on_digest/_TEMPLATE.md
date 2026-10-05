@@ -1,6 +1,6 @@
 # 新 FAQ 模板
 
-新问题按编号建立目录，例如 `08_short-descriptive-slug/`。编号保留提问历史，slug 描述读者面对的实际问题。
+新问题按编号建立目录，例如 `09_short-descriptive-slug/`。编号保留提问历史，slug 描述读者面对的实际问题。
 
 ## 必需文件
 
