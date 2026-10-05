@@ -713,6 +713,7 @@ AI 可以帮助人看见跨多份记录的模式，但它看不到所有业务�
 | 反复成本来自术语、责任、阈值或批准权冲突 | 历史反例、冲突用法、相关 owner、glossary 和受影响行为 | <mark>**[`/domain-modeling`](../../skills/engineering/domain-modeling/SKILL.md)**</mark> | 如果共同语言不稳，结构重构会把错误的规则做得更难改；先确认业务边界 | glossary、必要的 ADR 或可消费的 spec 输入；再判断是否仍需要设计改进 | 把当前默认实现升格为业务规则 |
 | 改进目标很大、依赖多个还不清楚的决定，无法在一个 session 看清路线 | 目标、已知约束、候选决策、风险、相关 owner 和 issue tracker 位置 | <mark>**[`/wayfinder`](../../skills/engineering/wayfinder/SKILL.md)**</mark> | 这是“目的可见、路径未见”的情形；它先维护 decision ticket map，只解决阻塞下一步的决定 | 有 frontier、blocking edge 与已决结论的决策地图；路线稳定后进入 `/to-spec`，不直接编码 | 用它执行一个已经很小且清楚的 refactor，或把整张 map 当 backlog |
 | 改进提案已经稳定，需要实施为一组正常工程工作 | 已选设计、证据、影响范围、行为 / 验收线索和已接受的取舍 | <mark>**[`/to-spec`](../../skills/engineering/to-spec/SKILL.md)**</mark>，随后 <mark>**[`/to-tickets`](../../skills/engineering/to-tickets/SKILL.md)**</mark> | 架构提案仍需变成可验证的产品 / 维护承诺和有 blocker 的工作包，才能进入正常工程循环 | spec、work packages、反馈证据和完成记录；再由 `/implement` 领取 frontier | 让改进项目绕过定义、验证、评审和交付 |
+| 一轮 coding session 结束（尤其跑偏的那种），想改进的是 agent 的工作环境而不是某段代码 | session 日志或当前 session、现有 steering 文件（AGENTS.md / CODING_STANDARDS.md）、已有的检查命令与 CI workflow | <mark>**[`/retro`](../../skills/engineering/retro/SKILL.md)**</mark> | 它按七个类别（导航、自动化检查、coding standards、全局 AGENTS.md、工具经济、no-op 指令、信息通路）盘点环境改进，机械违规直接推向确定性检查，没有 guardrail 的仓库本身记为 finding | 按严重程度排序的改进清单与落点（linter 规则、pre-commit hook、CI、steering 文件）；再用摩擦证据账本验证摩擦是否真的降低 | 用它改产品代码，或把判断题塞进本该只放确定性检查的规则文件 |
 
 ## 质量门：什么时候一项持续改进值得进入实施
 
@@ -753,6 +754,13 @@ AI 可以帮助人看见跨多份记录的模式，但它看不到所有业务�
 2. **它完成的 artifact 转换**：它把大而有雾的改进转成共享的决策地图、明确的 frontier 和 blocker；每次 session 只解决一个决定，不假装已经开始交付。
 3. **人仍要承担的事**：人定义终点、拥有难题取舍，并判断什么时候地图已清楚到可以交给 spec、tickets 和实施。
 4. **为什么接到下一步**：路线清楚后，改进仍回到 to-spec、to-tickets、implement 和质量门；wayfinder 不替团队构建交付物。
+
+### retro：把一次 session 的教训变成下一次的环境
+
+1. **它防止的深层风险**：复盘只停留在“这段代码要修”，同样的导航失败、漏掉的检查、靠记忆遵守的规则在下次 session 原样重演；或者反过来，把本该机械化的一切堆进 CODING_STANDARDS.md 靠人记住。
+2. **它完成的 artifact 转换**：它从 session 的 primary sources 出发，按七个类别把教训分流：机械违规变成 linter 规则、pre-commit hook 或 CI job，判断题才进 CODING_STANDARDS.md，缺失的 guardrail 本身记为 finding。
+3. **人仍要承担的事**：人确认每个改进值得占用 steering 文件的稀缺位置，选择真正便宜的检查形态，并决定哪些建议值得实施。
+4. **为什么接到下一步**：环境改进的效果要用摩擦证据账本验证：下一次相似工作的返工、错误或等待是否真的下降。
 
 ## 带回工作：用 55 分钟把一次重复痛点变成可验证改进
 

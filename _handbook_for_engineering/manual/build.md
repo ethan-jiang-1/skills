@@ -183,6 +183,7 @@ AI 可以让每一轮短得多，但速度只在反馈独立、范围小和回�
 | --- | --- | --- | --- | --- | --- |
 | 已领取一个有确认 seam 的工作包，准备兑现第一条行为 | ticket 中的行为和验收条件、行为地图、公共 seam、独立预期和应当失败的反例 | <mark>**[`/tdd`](../../skills/engineering/tdd/SKILL.md)**</mark> | 现在已有足够边界建立 red -> green；先有独立反馈，才能防止实现把规格倒推成自己的结果 | 反馈循环卡、行为测试、最小 green 实现；再选择当前工作包的下一条行为 | 批量补测试、私有方法测试或重构清单 |
 | 已有 spec、ticket 与行为地图，需要在当前分支完成一个工作包 | agent-ready ticket、来源 spec、模块 / seam、验收条件、现有测试和本轮写入范围 | <mark>**[`/implement`](../../skills/engineering/implement/SKILL.md)**</mark> | 该命令把有边界的工作包落实为小步实现，内部持续使用 `/tdd`，并在收尾进行 `/code-review` 与提交 | 可审查 diff、验证记录、评审入口和提交；再由 reviewer 或下一张 frontier ticket 消费 | “AI 已经改完”但没有反馈、审查或提交边界 |
+| 整份 spec 已切成 tickets，想一口气并行实现而不是逐张领取 | spec、ticket task graph（含 blocking edges）、issue tracker 位置、可用的 worktree 与检查命令 | <mark>**[`/implement-spec`](../../skills/engineering/implement-spec/SKILL.md)**</mark> | 它把 tickets 当 task graph，按 ready frontier 派 implementer subagent 各自在 worktree 用 `/tdd` 构建、汇入同一条 integration branch，收尾跑一次 `/code-review`；逐张人驱动的 `/implement` 仍是默认路径，这是编排粒度的并行替代 | integration branch 上的整份实现、一次评审结论与 worktree 清理记录；再进入验证与合入 | 把没有 blocker 关系的 tickets 伪装成可并行，或跳过每张 ticket 本应经过的行为验证 |
 | 一条 red 无法写出，或 green 也不能代表承诺 | 当前测试尝试、最小反例、行为地图、调用者和模块形状 | <mark>**[`/codebase-design`](../../skills/engineering/codebase-design/SKILL.md)**</mark> | 当前失败不是测试技巧不足，而是 seam 或模块职责未能承接已承诺的行为 | 更新后的模块形状和测试表面；再回到 `/tdd` 建立可信回路 | 用数据库旁路或更多 mock 强行让测试通过 |
 | 局部循环暴露规格、术语或责任冲突 | 反例、当前实现 / 测试、来源 spec、事实底稿和 decision owner | <mark>**[`/grill-with-docs`](../../skills/engineering/grill-with-docs/SKILL.md)**</mark> | 实现者不能在代码中替组织选择业务含义；此时需要把冲突还原为可确认的共同决定 | 更新的 glossary、决定或工作卡；稳定后使用 `/to-spec` 同步规格并重建反馈 | 让当前代码的行为自动成为组织规则 |
 
@@ -217,6 +218,13 @@ AI 可以让每一轮短得多，但速度只在反馈独立、范围小和回�
 2. **它完成的 artifact 转换**：它把已确认的 spec / ticket 推进为当前分支上的小变更，并要求在约定 seam 使用 TDD，定期运行类型检查和局部测试，结束时运行全量套件、请求代码评审并提交。
 3. **人仍要承担的事**：人确认当前包、审查范围、无法验证的环境风险和是否真的已满足验收条件；人也决定何时该停止实施并回到上游，而不是要求工具继续编写。
 4. **为什么接到下一步**：一个工作包完成后，会产生可交接的变更和验证证据。接下来需要把人、AI 和 Agent 的并行、审核与状态更新组织起来，才能让多个工作包同时推进而不互相污染。
+
+### implement-spec：把 task graph 并行兑现到一条 integration branch
+
+1. **它防止的深层风险**：十几张 ticket 逐张串行领取，人成为调度瓶颈；或者多个 agent 各改各的分支，最后汇合才发现互相冲突、无法 fast-forward。
+2. **它完成的 artifact 转换**：它把 `to-tickets` 的 blocking edges 当成任务图，按 ready frontier 并发派发 implementer subagent（各自 worktree、各自驱动 `/tdd`、汇报前先合并 integration tip），把成果收拢到一条 integration branch 上，收尾统一跑一次 `/code-review`。
+3. **人仍要承担的事**：人确认 frontier 真的并行安全、tracker 与验收条件就绪，并在合入前读一次评审结论、判断暴露风险。
+4. **为什么接到下一步**：integration branch 上的整份实现仍要走验证、评审与合入；它改变的是编排粒度，不是质量门的数量。
 
 ## 带回工作：用 25 分钟建立一条真正有反馈的首轮实现
 

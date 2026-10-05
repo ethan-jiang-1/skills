@@ -82,9 +82,9 @@
 
 | 0006 变更条目 | 手册层涉及位置 | 结论 | 说明 |
 |---|---|---|---|
-| implement-spec 毕业 | engineering manual build.md、tutorial 实现章节 | 🟢 暂不改 | 手册的实现单元写"逐 ticket 交给 agent"，未引用 implement-spec；它是实现的并行替代而非行为变更。0005 预判的对照点核对结果：不触及读者可感知方法论，后续修订实现单元时再吸收 |
-| retro 毕业 | engineering manual ship-run-evolve 5.3 / 复盘 | 🟢 暂不改 | 手册的复盘描述停留在"回看并改进环境"的方法论层，未引用不存在或过时的机制；retro 作为新命令入口在下次修订该单元时加入 |
-| pr 毕业 | engineering tutorial 09 与 code-review 材料 | 🟢 暂不改 | 手册以"合入评审包"描述收尾，未引用 PR body 形态；pr 是 model-invoked 的自动塑形，不改变读者手动流程 |
+| implement-spec 毕业 | engineering：manual/README 总表、build.md 3.1 接入点表 + 回看小节、PLAN.md 3.1 | 🔴 **已改**（补做） | build.md 3.1 新增接入点行（与逐张 `/implement` 的对照：编排粒度的并行替代）与"implement-spec"回看小节；README 总表新增症状行 |
+| retro 毕业 | engineering：manual/README 总表、ship-run-evolve.md 5.3 接入点表 + 回看小节、PLAN.md 5.3 | 🔴 **已改**（补做） | 5.3 持续改进单元新增接入点行（七个类别、机械/判断二分法）与"retro"回看小节；README 总表新增症状行 |
+| pr 毕业 | engineering：manual/README 总表、collaboration.md 6.2 接入点表 + 回看小节、PLAN.md 6.2 | 🔴 **已改**（补做） | 6.2 汇合单元新增接入点行（Summary/Evidence/Merge Danger）与"pr"回看小节；README 总表新增症状行。info-work 手册不覆盖：三个 skill 是代码专用，info-work 只收可迁移的方法论（grill-with-docs、wait-what 一类） |
 | resolving-merge-conflicts 删除 | engineering：tutorial/10 冲突表、manual/README 总表、manual/collaboration.md 接入点表 + 回看小节、PLAN.md 6.2 | 🔴 **已改** | 手册把该命令当作可调用入口，读者按手册操作会撞上不存在的命令。四处入口全部改为"无专门命令 + 直接指挥 agent 的方法"并标注移除时点；collaboration.md 的方法论四段（保全兼容意图、绝不 abort 等）保留，标题加"原 `/resolving-merge-conflicts`"并注明方法论不变 |
 | GLOSSARY 改名 | engineering：tutorial/02、manual/README、manual/define.md；info-work：tutorial/06、tutorial/README、tutorial/08、manual/README、manual/choose-an-entry.md、PLAN.md | 🔴 **已改** | 两本手册教读者"术语写进 `CONTEXT.md`"，而 skill 现在只认 `GLOSSARY.md`。全部约定引用改名；两本手册**自己的**域文档 `CONTEXT.md`（README 所称"本手册的术语表"）不受影响、保持原名 |
 | promoted 集合 25 → 27 | 手册无总数表述 | 🟢 不改 | 手册按单元覆盖方法论，不维护 skill 清单 |

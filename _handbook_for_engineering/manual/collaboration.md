@@ -483,6 +483,7 @@ AI 可以把大量差异和记录带到人面前，却不能把“没有发现�
 | 两条工作线对同一行为、术语、权限或非目标理解不同 | 冲突反例、当前 spec / glossary、完成记录、相关 owner 与受影响工作包 | 先输入 <mark>**[`/grill-with-docs`](../../skills/engineering/grill-with-docs/SKILL.md)**</mark>；共识稳定后再输入 <mark>**[`/to-spec`](../../skills/engineering/to-spec/SKILL.md)**</mark> | 这是语义冲突，Git 无法解决；先恢复共同承诺，再让所有工作线引用同一版本 | 更新后的 spec、glossary、模块形状或决定；重新运行联合验证 | 用文本冲突解决工具替代产品、领域或安全判断 |
 | 组合后出现真实 red，尚不清楚是实现、定义、设计还是验证问题 | 最小组合反例、fixed point、组合 trace、相关 diff、当前 spec 和影响范围 | <mark>**[`/diagnosing-bugs`](../../skills/engineering/diagnosing-bugs/SKILL.md)**</mark> | 当前需要先区分观察事实与原因假设，并建立紧的组合反馈回路 | 失败回流记录、最小重放和新的验证证据；按结果回到正确 artifact | 删除组合测试、把 red 归咎于“集成环境”而不调查 |
 | 已经合入，需要判断是否满足规格和工程标准 | 固定比较基线、非空 diff、来源 spec、承诺-证据表、标准与残余风险 | <mark>**[`/code-review <fixed-point>`](../../skills/engineering/code-review/SKILL.md)**</mark> | “大家都看过”不能代替独立的 standards 与 spec 评审；固定范围让结论可复核 | 合入评审包和继续 / 退回结论；再由交付 owner 决定暴露范围 | 因为“大家都看过”而省略正式评审 |
+| 汇合后的工作要开 PR 请求合入，需要写 PR body | 汇合后的 diff、来源 spec 与承诺-证据表、已知风险与暴露边界 | <mark>**[`/pr`](../../skills/engineering/pr/SKILL.md)**</mark> | model-invoked；它把 PR body 固定为 Summary（改动的最小可视化）+ Evidence（before / after 证据）+ Merge Danger（one-way / two-way door 与 blast radius），让评审者先看见证据再读主张 | 打开的 PR 与评审入口；door 判断和 blast radius 进入交付与暴露决定 | 用 PR 描述替代合入评审，或让“看起来不错”充当证据 |
 
 ## 质量门：什么时候一项汇合真的可交接
 
@@ -519,6 +520,13 @@ AI 可以把大量差异和记录带到人面前，却不能把“没有发现�
 2. **它完成的 artifact 转换**：它要求先理解两侧变更的原始目的和主要来源，尽可能保留兼容意图，解决每个 hunk，然后运行项目检查并完成 merge 或 rebase。
 3. **人仍要承担的事**：人判断共同意图确实稳定，确认任何不兼容之处属于技术取舍而非产品、领域、权限或风险决定；后一类必须先交给对应 owner。
 4. **为什么接到下一步**：文本解决后仍需要联合验证和汇合交接包。它让代码可组合，不自动证明组合后的用户行为、权限与运行风险已经可接受。
+
+### pr：让评审者先看见证据，再读主张
+
+1. **它防止的深层风险**：PR body 只有一句“实现了 XX”，评审者只能靠读 diff 自己反推意图、证据和风险；不可逆的合入在没有 door 判断的情况下被顺手做出。
+2. **它完成的 artifact 转换**：它把一次变更收拢为三段结构——Summary 用最小的可视化让改动一目了然，Evidence 用 before / after 证明它 work，Merge Danger 显式给出 one-way / two-way door 和 blast radius。
+3. **人仍要承担的事**：人核实证据真实、door 判断成立，并以合入 owner 的身份决定暴露范围；模板不替人做不可逆决定。
+4. **为什么接到下一步**：PR 是汇合的入口而不是终点；合入评审（`/code-review`）与交付暴露决定仍按各自的质量门走。
 
 ## 带回工作：用 45 分钟把一组并行结果变成可靠的下一次入口
 

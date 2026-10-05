@@ -30,13 +30,16 @@
 | 收到的是外部 bug 报告或功能请求，信息不完整 | [**`/triage <issue-or-PR>`**](../../skills/engineering/triage/SKILL.md) | 先验证、分类和补齐事实，形成 agent-ready issue。 | 确认后的 issue，随后由 `/implement` 接手。 |
 | 已出现真实 bug、回归、偶发错误或性能退化 | [**`/diagnosing-bugs`**](../../skills/engineering/diagnosing-bugs/SKILL.md) | 先建立会 red 的紧反馈回路，再验证假设。 | 最小复现、失败回流记录和回归证据。 |
 | 当前对话已有稳定结论，需要多人、多 session 或 tracker 消费 | [**`/to-spec`**](../../skills/engineering/to-spec/SKILL.md) | 不重开访谈，把已经达成的共识整理为可实现规格。 | spec；多 session 工作再进入 `/to-tickets`。 |
-| spec 已稳定，需要可独立领取、带 blocker 的工作 | [**`/to-tickets`**](../../skills/engineering/to-tickets/SKILL.md) | 把计划拆成可验证的垂直切片，而非按技术层分工。 | tickets；每张由 `/implement` 在新上下文中处理。 |
+| spec 已稳定，需要可独立领取、带 blocker 的工作 | [**`/to-tickets`**](../../skills/engineering/to-tickets/SKILL.md) | 把计划拆成可验证的垂直切片，而非按技术层分工。 | tickets；每张由 `/implement` 在新上下文中处理，或整份交给 `/implement-spec` 并行推进。 |
+| 整份 spec 已切成 tickets，想一口气并行实现而不是逐张领取 | [**`/implement-spec`**](../../skills/engineering/implement-spec/SKILL.md) | 把 tickets 当 task graph，implementer subagent 跨 ready frontier 并发，落在同一条 integration branch 上。 | integration branch 与一次 `/code-review` 结论。 |
 | 手里已有 agent-ready ticket，准备实现一个完整工作包 | [**`/implement`**](../../skills/engineering/implement/SKILL.md) | 它以 `/tdd` 驱动小步实现，并在收尾调用 `/code-review`。 | 可审查 diff、验证记录和提交。 |
 | 只需为一个具体行为建立 red -> green 回路 | [**`/tdd`**](../../skills/engineering/tdd/SKILL.md) | 它先建立独立反馈，不让实现先于证据。 | 行为测试、最小实现和回归保护。 |
 | 需要对固定 diff 做 standards 与 spec 两轴合入审查 | [**`/code-review <fixed-point>`**](../../skills/engineering/code-review/SKILL.md) | 两条独立评审轴避免“测试绿了”或“看起来不错”成为结论。 | 合入评审包与具名合入决定。 |
+| 工作要以 PR 形式提交，需要写 PR body | [**`/pr`**](../../skills/engineering/pr/SKILL.md) | model-invoked，写 PR 时自动触发：改动的最小可视化、before / after 证据、one-way / two-way door 判断。 | Summary + Evidence + Merge Danger 三段 PR body。 |
 | 词义、状态或责任边界互相冲突 | [**`/domain-modeling`**](../../skills/engineering/domain-modeling/SKILL.md) | 主动收紧共同语言，避免实现或测试各自理解业务。 | `GLOSSARY.md`、必要时 ADR 或更新的 spec。 |
 | 模块接口、seam、重复规则或测试切口有问题 | [**`/codebase-design`**](../../skills/engineering/codebase-design/SKILL.md) | 用深模块词汇重新收拢复杂度，并找到真实测试表面。 | 模块形状、接口、不变量与后续行为验证。 |
 | 代码库重复出现维护摩擦，尚不确定最值得改哪里 | [**`/improve-codebase-architecture`**](../../skills/engineering/improve-codebase-architecture/SKILL.md) | 扫描真实热点并提出有证据的改进候选。 | 改进提案；必要时 `/wayfinder` 或 `/to-spec`。 |
+| 一轮构建结束（尤其跑偏的那种），想让 agent 下次少犯同样的错 | [**`/retro`**](../../skills/engineering/retro/SKILL.md) | 复盘 session 本身，改进对象是 agent 环境：导航指针、自动化检查、coding standards、steering 文件、工具。 | 按严重程度排序的环境改进清单；机械错误变成确定性检查。 |
 | 需要配 CI secret、provision 基础设施、走第三方 dashboard、或执行只有人能做的一次性迁移 / 切换 | [**`/wizard`**](../../skills/engineering/wizard/SKILL.md) | agent 碰到人机边界时自动触发——生成交互式 bash 向导，打开每个 URL、捕获每个值、写入 `.env` 和 GitHub secrets。 | 可运行的向导脚本；跑完后环境前提就绪，工程 skills 可以继续。 |
 | 要换 agent、换 session 或临时中断，但长期事实已回写 | [**`/handoff <next-session-purpose>`**](../../skills/productivity/handoff/SKILL.md) | 压缩当前对话，不复制权威 artifact。 | 临时交接文档；下一 session 重新引用权威来源。 |
 | Git merge / rebase 已出现文本冲突，双方意图已清楚 | 无专门命令（上游 2026-09 v1.3.0 已移除 `/resolving-merge-conflicts`） | 直接让 agent 从两侧来源和意图解决冲突，并运行项目检查。 | 已验证的合并 / rebase；语义冲突则回到定义或 spec。 |
