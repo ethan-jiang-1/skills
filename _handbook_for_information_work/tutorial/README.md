@@ -21,7 +21,7 @@
 | 编号 | 你现在面对什么 | 从这里开始 | 这次带走什么 |
 | --- | --- | --- | --- |
 | 05 | 接下来会反复处理一个业务领域，却总卡在概念、判断边界或新材料上 | [05 为反复出现的工作学一个业务领域](./05_learn-a-domain-over-time.md) | 一个专属学习工作区、学习使命、第一份短 lesson 和参考卡。 |
-| 06 | 团队或多个 AI 对同一术语、对象边界或指标口径反复各说各话 | [06 让团队不用反复解释同一个词](./06_build-a-shared-language.md) | 一条经 owner 确认、可共同引用的 `CONTEXT.md` 词表定义。 |
+| 06 | 团队或多个 AI 对同一术语、对象边界或指标口径反复各说各话 | [06 让团队不用反复解释同一个词](./06_build-a-shared-language.md) | 一条经 owner 确认、可共同引用的 `GLOSSARY.md` 词表定义。 |
 | 07 | 同类工作已经做顺几轮，却因输入、检查或回写不一致而返工 | [07 把反复做顺的工作变成团队 skill](./07_turn-a-repeatable-workflow-into-a-skill.md) | 一份可审核、可试运行的团队 `SKILL.md` 候选稿。 |
 | 08 | 方法都对，但工作卡在"够不到"——别人的知识、只人可碰的系统、或沟通裂缝 | [08 当工作碰到边界](./08_when-work-hits-a-boundary.md) | 识别三种边界的能力，以及每个方向上的对应工具。 |
 
@@ -63,7 +63,7 @@
 | `03` | [**`/grill-me`**](../../skills/productivity/grill-me/SKILL.md) 做读者检查 | 读者真正需要的决定、证据、限制和下一步，以及要修改的 brief 结构。 |
 | `04` | [**`/handoff <下一轮要继续的工作>`**](../../skills/productivity/handoff/SKILL.md) | 临时交接文档的路径；长期业务事实仍留在共享 artifact。 |
 | `05` | [**`/teach <你要逐步学会的真实工作能力>`**](../../skills/productivity/teach/SKILL.md) | 一个专属学习工作区中的学习使命、短 lesson、参考卡和学习记录。 |
-| `06` | [**`/grill-with-docs`**](../../skills/engineering/grill-with-docs/SKILL.md) | 经确认的 `CONTEXT.md` 词表条目；只有高门槛决定才会有 ADR。 |
+| `06` | [**`/grill-with-docs`**](../../skills/engineering/grill-with-docs/SKILL.md) | 经确认的 `GLOSSARY.md` 词表条目；只有高门槛决定才会有 ADR。 |
 | `07` | [**`/writing-for-agents`**](../../skills/productivity/writing-for-agents/SKILL.md) | 对候选团队 skill 的触发、完成标准、信息层级和失败边界的设计检查。 |
 | `08` | [**`/to-questionnaire`**](../../skills/productivity/to-questionnaire/SKILL.md) · [**`/wizard`**](../../skills/engineering/wizard/SKILL.md) · [**`/wait-what`**](../../skills/productivity/wait-what/SKILL.md) | 三种边界的三把钥匙：够到别人的知识、够到只人可碰的系统、补上沟通裂缝。 |
 

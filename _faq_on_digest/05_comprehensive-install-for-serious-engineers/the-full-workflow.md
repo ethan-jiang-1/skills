@@ -29,7 +29,7 @@
 
 ## 主流程：从理解到实现
 
-有代码库的新想法从 `/grill-with-docs` 开始：它不仅澄清目标，也通过 `/domain-modeling` 把稳定术语和关键决定写进 `CONTEXT.md` 与 ADR。需要可运行证据的问题可以暂时 hand off 到 `/prototype`；已经解决的事实再回到主线程，而不是携带整个实验过程。
+有代码库的新想法从 `/grill-with-docs` 开始：它不仅澄清目标，也通过 `/domain-modeling` 把稳定术语和关键决定写进 `GLOSSARY.md` 与 ADR。需要可运行证据的问题可以暂时 hand off 到 `/prototype`；已经解决的事实再回到主线程，而不是携带整个实验过程。
 
 当对话已经形成可执行的理解时，`/to-spec` 只综合已有信息，不重新面试。`/to-tickets` 再把工作拆成有阻塞关系的垂直切片。`/implement` 负责构建、反馈循环、审查和提交。
 

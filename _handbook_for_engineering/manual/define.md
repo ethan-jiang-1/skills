@@ -220,8 +220,8 @@ AI 可以加快探索和整理，但不能替组织拥有目标、批准风险�
 
 | 你现在看到的信号 | 调用前给 AI 什么 | **直接调用的 Skill / Slash Command** | 为什么此刻用它 | 结果回写与下一步 | 不把它当成什么 |
 | --- | --- | --- | --- | --- | --- |
-| 有代码库的新想法还没有共同理解 | 原始请求、当前代码库、工作卡草稿、已知术语与决定 owner | <mark>**[`/grill-with-docs`](../../skills/engineering/grill-with-docs/SKILL.md)**</mark> | 用逐轮 frontier 访谈，把”听起来都同意”变成可以确认的目标、边界与术语 | `CONTEXT.md`、必要的 ADR、变更工作卡；稳定后 `/to-spec` | 还没确认边界就直接写 spec 或代码 |
-| 同一个领域词让不同人想到不同对象 | 冲突用法、一个正例和一个反例、相关 owner | <mark>**[`/domain-modeling`](../../skills/engineering/domain-modeling/SKILL.md)**</mark> | 当前风险是词义漂移，不是缺少更多散文 | `CONTEXT.md` 中的规范词；必要时回写工作卡或 ADR | 把 `CONTEXT.md` 写成需求草稿或实现笔记 |
+| 有代码库的新想法还没有共同理解 | 原始请求、当前代码库、工作卡草稿、已知术语与决定 owner | <mark>**[`/grill-with-docs`](../../skills/engineering/grill-with-docs/SKILL.md)**</mark> | 用逐轮 frontier 访谈，把”听起来都同意”变成可以确认的目标、边界与术语 | `GLOSSARY.md`、必要的 ADR、变更工作卡；稳定后 `/to-spec` | 还没确认边界就直接写 spec 或代码 |
+| 同一个领域词让不同人想到不同对象 | 冲突用法、一个正例和一个反例、相关 owner | <mark>**[`/domain-modeling`](../../skills/engineering/domain-modeling/SKILL.md)**</mark> | 当前风险是词义漂移，不是缺少更多散文 | `GLOSSARY.md` 中的规范词；必要时回写工作卡或 ADR | 把 `GLOSSARY.md` 写成需求草稿或实现笔记 |
 | 缺的是可查的外部事实，而不是人的偏好 | 一个可回答的问题、优先来源、停止条件和研究笔记位置 | <mark>**[`/research`](../../skills/engineering/research/SKILL.md)**</mark> | 它把阅读工作交给后台 agent，并要求每条结论能回到拥有答案的一手来源 | 带引用的研究笔记，再更新事实底稿和工作卡 | 用搜索摘要或模型记忆替代来源 |
 | 一项逻辑、状态或交互问题靠讨论无法决定 | 唯一要回答的问题、必须走过的反例和原型的 throwaway 边界 | <mark>**[`/prototype`](../../skills/engineering/prototype/SKILL.md)**</mark> | 此时缺少可观察行为，最小实验比继续争论更能改变决定 | 原型结论、关键状态与限制回写工作卡；再决定进入设计或定义 | 把未经验证的原型当成生产实现 |
 | 阻塞你的不在代码库、不在你的脑子里，而在**别人**那里 | 需要从谁那里获取什么信息、接收人的角色和专业领域、你拿回信息后要做的决定 | <mark>**[`/to-questionnaire`](../../skills/productivity/to-questionnaire/SKILL.md)**</mark> | 它不 interview 你关于 subject（你也不知道），而是 interview 你关于 send——发给谁、需要拿回什么——再把问题对准 gap | 当前目录的 `to-questionnaire-<slug>.md`；发出后继续推进其他可并行的工作 | 自己猜一个答案，或让 AI 替你编造别人的意图 |
@@ -269,7 +269,7 @@ OpenSpec 擅长把**已经足够清楚**的意图组织成一个 change 的提�
 1. **它防止的深层风险**：术语漂移。案例 A 的“审批”可能被理解为业务同意、权限生效或审计记录；案例 B 的“合作方”可能是品牌名、联系人或确定的法人实体。词不稳定，行为就不可能稳定。
 2. **它完成的 artifact 转换**：它把含混或冲突的用词变成可复用的 glossary；只有难以逆转、脱离上下文会令人困惑、且经过真实取舍的决定，才进入 ADR。
 3. **人仍要承担的事**：人确认组织真正采用哪个术语和边界，并决定是否接受某个难逆转的取舍。AI 可以提出场景和冲突，不能自行规定业务含义。
-4. **为什么接到下一步**：稳定术语会被 `to-spec`、设计、实现和验证持续读取。`CONTEXT.md` 因此保持为词汇表，而不是被塞进临时推理、方案细节或整个工作卡。
+4. **为什么接到下一步**：稳定术语会被 `to-spec`、设计、实现和验证持续读取。`GLOSSARY.md` 因此保持为词汇表，而不是被塞进临时推理、方案细节或整个工作卡。
 
 ## 带回工作：用 20 分钟启动你手头的一项变更
 
@@ -470,7 +470,7 @@ OpenSpec 擅长把**已经足够清楚**的意图组织成一个 change 的提�
 | 关键信息在某个不在场的人脑子里，查资料或做实验都拿不到 | 需要从谁那里获取什么、接收人的角色、你拿回信息后要做的决定 | <mark>**[`/to-questionnaire`](../../skills/productivity/to-questionnaire/SKILL.md)**</mark> | 此时缺的不是可查事实或可观察行为，而是别人的知识和判断；grill the send, not the subject | `to-questionnaire-<slug>.md` 发给对应的人；回信后把结论回写事实底稿或工作卡 | 用 AI 的猜测填充别人的领域知识 |
 | 证据互相冲突，且结果会影响目标或范围 | 冲突证据、各自适用范围、受影响决定和 decision owner | <mark>**[`/grill-with-docs`](../../skills/engineering/grill-with-docs/SKILL.md)**</mark> | 证据不能自动推出可接受的风险或范围；需要具名的人逐项作取舍 | 共同理解、术语更新和必要的决定记录；再补证或更新工作卡 | 用多数材料或模型语气替人作决定 |
 
-本单元不要求每一份事实都启动 research，也不要求每一个术语都更新 CONTEXT.md。skill 是在状态需要改变时才调用的路标：要稳定语言，用 domain-modeling；要找一手证据，用 research；要解决人之间的取舍，用 grill-with-docs。
+本单元不要求每一份事实都启动 research，也不要求每一个术语都更新 GLOSSARY.md。skill 是在状态需要改变时才调用的路标：要稳定语言，用 domain-modeling；要找一手证据，用 research；要解决人之间的取舍，用 grill-with-docs。
 
 ## 质量门：什么时候这些记录足以支持下一步
 

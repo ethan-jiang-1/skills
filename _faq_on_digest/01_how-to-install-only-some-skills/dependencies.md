@@ -30,7 +30,7 @@
 
 ## 可以先单独使用的能力
 
-例如 `/diagnosing-bugs`、`/tdd`、`/research`、`/prototype`、`/codebase-design` 和 `/resolving-merge-conflicts` 没有一个固定的前置入口。它们仍可能要求仓库、测试命令、外部文档或合并状态本身存在。
+例如 `/diagnosing-bugs`、`/tdd`、`/research`、`/prototype` 和 `/codebase-design` 没有一个固定的前置入口。它们仍可能要求仓库、测试命令、外部文档或合并状态本身存在。
 
 `/ask-matt` 也可以单独安装，作为“当前情境该走哪条路”的路由器；它能解释整个系统的流程，但不会自动把未安装的 skill 加进项目。
 

@@ -30,7 +30,7 @@ Red → Green 循环，但有精确的约束——测试必须写在预先确认
 
 ### 两个补充规则
 - **Mock 用 SDK 风格接口**：每个外部操作建一个具体函数，而不是一个带条件逻辑的通用 fetcher。
-- **测试名用领域词汇**：探索代码库时先读 `CONTEXT.md`（如果存在），让测试名和接口词汇匹配项目的领域语言——来自 codebase-design 的词汇。
+- **测试名用领域词汇**：探索代码库时先读 `GLOSSARY.md`（如果存在），让测试名和接口词汇匹配项目的领域语言——来自 codebase-design 的词汇。
 
 ### 循环规则
 - Red before green — 先写失败的测试
@@ -45,7 +45,7 @@ Seam 纪律是另一个独特的设计：**"先同意 seam 再写测试"** 是�
 
 ## 依赖关系
 
-- **依赖**：自身的 `tests.md` 和 `mocking.md`（disclosed reference）。读 `CONTEXT.md` 和 ADR（soft dependency）。
+- **依赖**：自身的 `tests.md` 和 `mocking.md`（disclosed reference）。读 `GLOSSARY.md` 和 ADR（soft dependency）。
 - **被依赖**：`implement` 内部驱动它
 - **独立可用**：是。拷出去就能用。
 

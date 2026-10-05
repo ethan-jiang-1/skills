@@ -4,7 +4,7 @@
 
 ## 一句话
 
-和 `grill-me` 使用同一个面试引擎（`grilling`），但多了**状态化输出**——面试过程中持续更新 `CONTEXT.md`（领域 glossary）和 ADR（架构决策记录）。
+和 `grill-me` 使用同一个面试引擎（`grilling`），但多了**状态化输出**——面试过程中持续更新 `GLOSSARY.md`（领域 glossary）和 ADR（架构决策记录）。
 
 ## 调用方式
 
@@ -16,7 +16,7 @@
 
 `grill-with-docs` 是 `grilling` 引擎的**另一个 wrapper**——和 `grill-me` 共用同一个面试协议（逐轮 frontier 访谈、❓/➡️ 固定格式、fact 自己查、decision 问用户），但同时在面试过程中运行 `domain-modeling`：
 
-- 每当一个领域术语被确定 → 立刻写入 `CONTEXT.md`
+- 每当一个领域术语被确定 → 立刻写入 `GLOSSARY.md`
 - 当一个难逆转的架构决策做出（改主意成本有意义） → 写入 `docs/adr/`
 - 这意味着面试不只是"聊清楚了"，而是**留下了可被后续 agent 消费的结构化产物**
 
@@ -27,12 +27,12 @@
 关键设计选择：
 - **不自己写面试逻辑**——委托给 `grilling`。这是 thin-wrapper 模式的又一个实例。
 - **面试和领域建模同时进行**——不是先面试完再建模。因为面试过程中术语被 sharpen 的时刻，就是建模的正确时机。
-- **产品是 CONTEXT.md + ADR**——不是一份对话总结。这些文件是持久化的、可被后续 agent 读取的结构化知识。
+- **产品是 GLOSSARY.md + ADR**——不是一份对话总结。这些文件是持久化的、可被后续 agent 读取的结构化知识。
 
 ## 依赖关系
 
 - **依赖**：`grilling`（面试引擎）、`domain-modeling`（领域建模 discipline）
-- **被依赖**：主流程的后续步骤预期读取它产出的 `CONTEXT.md` 和 ADR
+- **被依赖**：主流程的后续步骤预期读取它产出的 `GLOSSARY.md` 和 ADR
 - **独立可用**：不能——需要 `grilling` 和 `domain-modeling` 一起安装
 
 ## 关键洞察

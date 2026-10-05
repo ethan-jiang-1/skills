@@ -29,7 +29,7 @@
 
 | 你看到的冲突 | 正确动作 |
 | --- | --- |
-| 两段文本冲突，但两边意图和共同规则都稳定 | 用 [**`/resolving-merge-conflicts`**](../../skills/engineering/resolving-merge-conflicts/SKILL.md) 处理，并运行已有检查。 |
+| 两段文本冲突，但两边意图和共同规则都稳定 | 直接让 agent 基于两侧主要来源和意图解决冲突，并运行已有检查（上游已于 2026-09 v1.3.0 移除专门的 `/resolving-merge-conflicts` skill；方法不变：先读来源、保留兼容意图、不发明新行为、绝不 `--abort`）。 |
 | 两边改了不同文件，却对同一个规则有不同解释 | 不要 merge；回到共同记录或 [**`/grill-with-docs`**](../../skills/engineering/grill-with-docs/SKILL.md) 让决定 owner 对齐语义。 |
 | 联合行为变 red | 保留最小复现，进入 [**`/diagnosing-bugs`**](../../skills/engineering/diagnosing-bugs/SKILL.md)，再判断该回到定义、设计还是实现。 |
 

@@ -286,7 +286,7 @@
 | 单元 | 主题 | 读者带走的结果 | 可关联的 skill |
 | --- | --- | --- | --- |
 | 6.1 | 为同一项变更安排人、AI 与智能体 | 协作约定：artifact owner、审核点、权限、唯一事实源和升级路径 | `grill-with-docs`、`to-spec`、`to-tickets` |
-| 6.2 | 让并行工作重新汇合并可交接 | 合并与交接包：决定、证据、冲突、当前状态和下一位责任人 | `handoff`、`resolving-merge-conflicts`、`to-spec`、`diagnosing-bugs` |
+| 6.2 | 让并行工作重新汇合并可交接 | 合并与交接包：决定、证据、冲突、当前状态和下一位责任人 | `handoff`、`to-spec`、`diagnosing-bugs`（`resolving-merge-conflicts` 已于 2026-09 v1.3.0 被上游移除，冲突处理改为直接指挥 agent 的方法，见 collaboration.md） |
 
 OpenSpec 不拥有单独的正文文件。它会在 1.4、2.3、4.4 和 5.2 等合适位置以“与 OpenSpec 配合”小节出现，说明当前 artifact 如何进入、更新或继续一个 OpenSpec change / spec；这些小节不重复 OpenSpec 的操作手册。
 

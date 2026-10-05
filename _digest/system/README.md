@@ -27,7 +27,7 @@
 
 ### 1. 先形成共同理解
 
-有代码库时从 `grill-with-docs` 开始。它复用 `grilling` 的访谈协议，并让 `domain-modeling` 把稳定术语写进 `CONTEXT.md`、把难以逆转的决定写成 ADR。
+有代码库时从 `grill-with-docs` 开始。它复用 `grilling` 的访谈协议，并让 `domain-modeling` 把稳定术语写进 `GLOSSARY.md`、把难以逆转的决定写成 ADR。
 
 此时的产物不是代码，而是足以指导下一步的共同理解。事实由 agent 查，方向由人决定。
 

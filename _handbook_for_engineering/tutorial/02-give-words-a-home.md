@@ -20,7 +20,7 @@
 | 批准 | 业务同意 / 权限已经生效 | 这次需要记录的是哪一个状态？它们能否相隔一段时间？ |
 | 自动判断 | AI 给建议 / 系统直接改变业务状态 | 哪一个动作必须由具名的人确认？ |
 
-把其中一个交回给 AI。若你在代码库中使用 [**`/grill-with-docs`**](../../skills/engineering/grill-with-docs/SKILL.md)，它会借助 `domain-modeling` 持续做这件事；你不必先学会如何维护整本 `CONTEXT.md`。
+把其中一个交回给 AI。若你在代码库中使用 [**`/grill-with-docs`**](../../skills/engineering/grill-with-docs/SKILL.md)，它会借助 `domain-modeling` 持续做这件事；你不必先学会如何维护整本 `GLOSSARY.md`。
 
 可以这样要求它：
 

@@ -18,7 +18,7 @@
 
 | 现有 skill / 模式 | 保留的思想 | 办公场景应改成什么 |
 | --- | --- | --- |
-| `/grill-with-docs`、`/domain-modeling` | 共享语言、持久背景、决策记录 | 一个业务 `CONTEXT.md`、术语表、口径表和决策日志。 |
+| `/grill-with-docs`、`/domain-modeling` | 共享语言、持久背景、决策记录 | 一个业务 `GLOSSARY.md`、术语表、口径表和决策日志。 |
 | `/to-spec` | 不重开访谈，只把已对齐的信息编译成后续消费者可用的契约。 | `to-artifact-brief`：受众、目标决定、核心主张、证据、范围、约束、验收条件。 |
 | `/to-tickets` | 小工作包、显式依赖、可验收完成条件。 | `to-work-packages`：事实核验、访谈、数据准备、大纲、制作、审阅等有 owner 的工作包。 |
 | `/triage` | 先验证和分类原始输入，再决定是否进入生产流程。 | `intake-triage`：区分紧急、信息不足、重复请求、需人工决定和可交给 agent 的请求。 |
@@ -33,7 +33,6 @@
 | Skill | 原因 |
 | --- | --- |
 | `/implement` | 它明确要求实现 spec/ticket、运行测试、code review 并提交 Git。办公交付需要另一条生产协议。 |
-| `/resolving-merge-conflicts` | 处理的是 Git 合并或 rebase 的特定状态。 |
 | `/setup-matt-pocock-skills` | 它配置工程 tracker、triage labels 和领域文档；办公团队需要自己的权限、文件位置、审阅角色和交付渠道 setup。 |
 | `/ask-matt` | 它是这套工程 skill 的 router，不知道办公团队后来定义的新能力。新的办公 skill 集合应该有自己的 router。 |
 

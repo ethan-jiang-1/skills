@@ -46,6 +46,7 @@ _change_log/
 ├── 0003-writing-for-agents-grilling-upgrade-skill-cleanup.md  # writing-for-agents 重构 + grilling 升级 + 集合收束
 ├── 0004-domain-modeling-trigger-context-adr.md  # domain-modeling 触发词调整（PR #848）
 ├── 0005-skill-tool-invocation-em-dash-sweep.md  # Skill tool 调用规范化 + em-dash 清除（PR #878~#1092）
+├── 0006-graduate-implement-spec-pr-retro-glossary-rename.md  # 三 skill 毕业 + resolving-merge-conflicts 删除 + CONTEXT→GLOSSARY 改名（PR #876~#1160，v1.3.0/1.3.1）
 └── 后续每次同步按编号递增
 ```
 

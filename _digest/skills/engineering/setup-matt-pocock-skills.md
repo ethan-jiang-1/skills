@@ -16,11 +16,11 @@
 
 这是一个 **prompt-driven** 的配置向导，不是确定性的脚本。它分五步：
 
-1. **Explore** — 探查 repo 的当前状态（git remote、有无 CLAUDE.md/AGENTS.md、有无 CONTEXT.md、有无 docs/adr/、有无 `.scratch/`），并检查两个会改变向导分支的信号：**`triage` skill 是否已安装**（决定 Section B 是否执行）和 **monorepo 信号**（`pnpm-workspace.yaml`、package.json 的 workspaces、有 src/ 的 packages/*）。
+1. **Explore** — 探查 repo 的当前状态（git remote、有无 CLAUDE.md/AGENTS.md、有无 GLOSSARY.md、有无 docs/adr/、有无 `.scratch/`），并检查两个会改变向导分支的信号：**`triage` skill 是否已安装**（决定 Section B 是否执行）和 **monorepo 信号**（`pnpm-workspace.yaml`、package.json 的 workspaces、有 src/ 的 packages/*）。
 2. **Present and ask** — 每个 section **先给推荐答案**（用户一个字就能接受），只在选择真正分叉时才给一行 explainer。整节在探索阶段已确定时直接跳过：
    - **A: Issue tracker** — GitHub（gh CLI）、GitLab（glab CLI）、本地 markdown、还是其他。"PRs as a request surface" 在模板中默认关闭。
    - **B: Triage label vocabulary** — **`triage` 未安装则整节跳过**。安装时只问一个问题："keep default labels?（推荐 yes）"。五个角色定义从 SKILL.md 移到了 seed template。
-   - **C: Domain docs** — **默认 single-context**（根目录一个 CONTEXT.md + docs/adr/），不提问；只有发现 monorepo 信号才提供多上下文选项。
+   - **C: Domain docs** — **默认 single-context**（根目录一个 GLOSSARY.md + docs/adr/），不提问；只有发现 monorepo 信号才提供多上下文选项。
 3. **Confirm and edit** — 给用户看草稿，允许修改。
 4. **Write** — 编辑 `CLAUDE.md` 或 `AGENTS.md`（选已存在的那个），写入 `## Agent skills` 块。**如果该块已存在，就地更新而不是追加重复**——不要覆盖用户对周围 section 的编辑。然后创建 `docs/agents/issue-tracker.md`，`docs/agents/triage-labels.md` 条件性创建（依赖 triage 安装）、`docs/agents/domain.md`。
 5. **Done** — 告诉用户哪些 skill 现在会读这些文件。

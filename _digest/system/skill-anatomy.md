@@ -119,7 +119,7 @@ disclosed / external ref    按需加载
 |---|---|
 | `writing-for-agents` | `SKILL-MECHANICS.md` |
 | `teach` | `MISSION-FORMAT.md`、`RESOURCES-FORMAT.md`、`LEARNING-RECORD-FORMAT.md`、`GLOSSARY-FORMAT.md` |
-| `domain-modeling` | `ADR-FORMAT.md`、`CONTEXT-FORMAT.md` |
+| `domain-modeling` | `ADR-FORMAT.md`、`GLOSSARY-FORMAT.md` |
 | `codebase-design` | `DEEPENING.md`、`DESIGN-IT-TWICE.md` |
 | `prototype` | `LOGIC.md`、`UI.md` |
 | `tdd` | `tests.md`、`mocking.md` |

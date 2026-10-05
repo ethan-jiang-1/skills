@@ -10,7 +10,7 @@
 
 **什么叫"跑工程 flow"：** 把一件事交给一条互相接力的工程 skill 链去做，而不是只用一两个独立小工具。典型链路：澄清需求（`/grill-with-docs`）→ 固化 spec（`/to-spec`）→ 拆 ticket（`/to-tickets`）→ 领票实现（`/implement`，内部跑 `/tdd`、收尾 `/code-review`）→ 分诊外部报告（`/triage`）、诊断线上问题（`/diagnosing-bugs`）。
 
-这条链的特征是：每一环的输入和产物都是**仓库里的工作对象**，issue、spec、ticket、`CONTEXT.md`、ADR。这些对象放在哪、叫什么，每个仓库约定不同，skill 猜不出来：ticket 该 `gh issue create` 还是写 `.scratch/` 下的 markdown？标签是 `needs-triage` 还是你们已有的 `bug:triage`？这些仓库事实正是 setup 写下的配置（见 [落盘产物](./what-setup-writes.md)）；不跑 setup，链条就不知道往哪写 issue、用什么标签。
+这条链的特征是：每一环的输入和产物都是**仓库里的工作对象**，issue、spec、ticket、`GLOSSARY.md`、ADR。这些对象放在哪、叫什么，每个仓库约定不同，skill 猜不出来：ticket 该 `gh issue create` 还是写 `.scratch/` 下的 markdown？标签是 `needs-triage` 还是你们已有的 `bug:triage`？这些仓库事实正是 setup 写下的配置（见 [落盘产物](./what-setup-writes.md)）；不跑 setup，链条就不知道往哪写 issue、用什么标签。
 
 反过来，单独用不进入这条链的 skill（`/grill-me` 问清目标、`/wait-what` 让 agent 重说、`/to-questionnaire` 够到别人的知识、`/handoff` 交接、`/teach` 学习、`/wizard` 生成配置脚本、`/research` 查证），不产出也不消费 issue / spec / ticket 这类工作对象，就谈不上"跑工程 flow"，不需要 setup。判断口诀：**这个 skill 干活时需不需要知道"这个仓库的 issue 放哪、标签叫什么、领域文档在哪"？需要，先跑 setup；不需要，直接用。**
 
@@ -20,7 +20,7 @@
 | --- | --- |
 | 只用不读仓库配置的 skill：`/grill-me`、`/to-questionnaire`、`/wait-what`、`/handoff`、`/teach`、`/wizard`、`/research` 等 | 什么都不用做，直接用 |
 | 要跑工程 flow（上面解释的那条链：`/grill-with-docs`、`/domain-modeling`、`/to-spec`、`/to-tickets`、`/triage`、`/code-review`、`/diagnosing-bugs`、`/implement` 等） | 人在 repo 里运行一次 `/setup-matt-pocock-skills`；之后不重复 |
-| monorepo 或多个领域上下文 | 同样只跑一次 setup；它探索后会提出 multi-context 方案（根 `CONTEXT-MAP.md` 指向多个 `CONTEXT.md`），不需要预先自己搭 |
+| monorepo 或多个领域上下文 | 同样只跑一次 setup；它探索后会提出 multi-context 方案（根 `GLOSSARY-MAP.md` 指向多个 `GLOSSARY.md`），不需要预先自己搭 |
 | 不确定该走哪条流程 | 什么都不用配置，先问 `/ask-matt` |
 
 工程手册给的是宽口径（"首次在新代码库调用工程 skill 前先跑一次 setup"），照做也不会错；严格依赖 setup 产物的是第二行那一族。拿不准就跑一次，成本只是一次对话。

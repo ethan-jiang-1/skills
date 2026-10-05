@@ -1,6 +1,8 @@
 # resolving-merge-conflicts
 
-> [技能索引](../README.md) · [源码 SKILL.md](../../../skills/engineering/resolving-merge-conflicts/SKILL.md)
+> **Archived（2026-09，上游 v1.3.0 / PR #1120）**：此 skill 已从插件、README 与 ask-matt 路由中移除，上游明确"没有东西替代它"——agent 直接处理进行中的 merge/rebase 冲突，不再需要专门 skill。docs 页按新惯例（promoted skill 被 outright 删除时页面保留并标注 archived）继续在线。本文保留作历史解读，不再随上游更新；相关路由已从 [ask-matt](./ask-matt.md) 与 [技能索引](../README.md) 摘除。
+
+> [技能索引](../README.md) · 源码 SKILL.md（已随 skill 删除）
 
 ## 一句话
 

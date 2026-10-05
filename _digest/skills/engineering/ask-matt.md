@@ -14,18 +14,22 @@
 
 ## 核心机制
 
-`ask-matt` 把体系中所有 user-invoked skill 组织成一张路线图。2026-08 的更新新增了 phase boundary decision tree、三个 skill 的 on-ramp（wizard、to-questionnaire、wait-what）、`/grilling` 的直接入口，并收紧了 `/handoff` 的使用场景。
+`ask-matt` 把体系中所有 user-invoked skill 组织成一张路线图。2026-08 的更新新增了 phase boundary decision tree、三个 skill 的 on-ramp（wizard、to-questionnaire、wait-what）、`/grilling` 的直接入口，并收紧了 `/handoff` 的使用场景。2026-09 的更新（v1.3）给主流程装上了"实现的并行分支"（`/implement-spec`）与收尾三件套（`/pr`、`/retro`），并删除了 `/resolving-merge-conflicts`。
 
 ### 主流程（idea → ship）
 
 1. `/grill-with-docs` — 在有 working directory 时启动 interview + 建领域模型
 2. 可选：`/prototype` 旁路（通过 `/handoff` bridge 进出——prototype 活在独立目录，正是 handoff 的用武之地）
 3. 分叉：
-   - 多 session → `/to-spec` → `/to-tickets` → 每个 ticket 独立 `/implement`
+   - 多 session → `/to-spec` → `/to-tickets`，然后实现方式二选一：
+     - 逐 ticket 推进 → 每个 ticket 独立 `/implement`（每个之间 `/clear`）
+     - 整份 spec 一口气 → `/implement-spec`：把 tickets 当 task graph，implementer subagent 跨 ready frontier 并发，落在同一个 integration branch 上
    - 单 session → 直接 `/implement`
-4. `/implement` 内部驱动 `/tdd`，最后跑 `/code-review`
+4. 收尾：代码由 `/tdd` 驱动构建（一个 red-green 切片一次），最后跑 `/code-review`（Standards + Spec 两轴）。`/implement` 对每个 ticket 跑一遍；`/implement-spec` 的 implementer 各自驱动 `/tdd`，在 integration branch 上跑一次 `/code-review`。
+5. 当工作以 PR 形式提交时，`/pr` 塑形 PR body：展示改动的最小可视化 + before/after 证据 + one-way/two-way door 判断。它是 model-invoked——agent 写 PR 时自动触发。
+6. `/retro` 闭环：构建（尤其是跑偏的构建）之后回看 session，建议改进 agent 的**环境**而非代码——导航指针、自动化检查、code-review 执行的 coding standards、steering 文件、工具。机械错误变成 deterministic check，判断题变成 coding standards，下次构建从更好的环境起步。
 
-主流程 1-3 步在**一个不中断的 context window** 内完成——直到 `/to-tickets` 之前不 `/compact` 不 `/clear`，让 grilling、spec、tickets 都建立在同一个思考上。每个 `/implement` 从 `/clear` 开始。
+主流程 1-3 步在**一个不中断的 context window** 内完成——直到 `/to-tickets` 之前不 `/compact` 不 `/clear`，让 grilling、spec、tickets 都建立在同一个思考上。每个 `/implement` 从 `/clear` 开始。`/retro` 要在看它回看的那个 session 里、`/clear` 之前跑；已经清掉了就让它去读那个 session 的 log。
 
 Smart zone 限制：~150k tokens。如果 session 在 `/to-tickets` 之前接近上限，在最近的 phase boundary `/compact`，不要 push degraded。
 
@@ -36,7 +40,7 @@ Smart zone 限制：~150k tokens。如果 session 在 `/to-tickets` 之前接近
 ### 匝道（外部输入 → 主流程）
 
 - 积压的 bug/request → `/triage` → agent-ready tickets → `/implement`
-- 东西坏了 → `/diagnosing-bugs` → 建 loop、修复、回归测试。（注意：上游 ask-matt 的 SKILL.md 此处仍写着"修复后 post-mortem hand off 给 `/improve-codebase-architecture`"，但该 hand-off 已于 2026-09 #880 从 diagnosing-bugs 中删除——router 措辞滞后于实际行为，以 diagnosing-bugs 为准。）
+- 东西坏了 → `/diagnosing-bugs` → 建 loop、修复、回归测试。修完在**同一个 session** 里跑 `/retro`，问什么能预防这个 bug（机械的预防变成 check，判断题进 coding standards）；真正的发现是没有好 seam 来锁死 bug 时，才轮到 `/improve-codebase-architecture`。（2026-09 #1121：旧措辞"post-mortem hand off 给 improve-codebase-architecture"已删除——该 hand-off 早在 #880 就从 diagnosing-bugs 中移除，router 在此留痕一年后追平。）
 - **边界**：triage 只处理你没创建、原始进入的东西。`/to-tickets` 产出的 ticket 已经 agent-ready——**不要 triage**。
 
 ### 代码健康
@@ -67,9 +71,8 @@ Smart zone 限制：~150k tokens。如果 session 在 `/to-tickets` 之前接近
 - `/prototype` — 用 throwaway 代码回答一个设计问题（state model 对不对、UI 长什么样）。LOGIC 分支产出单文件 HTML demo——可直接分享给非开发者。Throwaway 是约束代码怎么写的，不是承诺要删掉；原型保存在 `prototype/<name>` branch 上作为 primary source。
 - `/wizard` — 只有人类能做的事：配 credential、点第三方 dashboard、跑一次性迁移。**model-invoked**——agent 碰到人机边界时自动触发，不需要你记得它在。
 - `/to-questionnaire` — 阻塞你的不在你脑子里、不在 codebase 里，在**别人**脑子里——写问卷发出去。`/grill-me` 的反面：不是 interview 你关于 subject，是 interview 你关于 send。
-- `/wait-what` — agent 刚才的消息你没跟上——触发它用简洁英语和 CONTEXT.md 术语重新表达。事后纠正（`/grill-with-docs` 是事前预防）。
+- `/wait-what` — agent 刚才的消息你没跟上——触发它用简洁英语和 GLOSSARY.md 术语重新表达。事后纠正（`/grill-with-docs` 是事前预防）。
 - `/research` — 后台调研。sub-agent 调查 primary source，产出带引用的 markdown。你继续工作。产出物是用来**带进**主流程 `/grill-with-docs` 的——research 提供 input，不代替思考。
-- `/resolving-merge-conflicts` — 合并冲突。"永不断谈 resolve，绝不 abort"。
 - `/teach` — 跨 session 学习一个概念，当前目录当状态化 workspace。
 - `/writing-for-agents` — 写 agent 会读的文档的元技能（skill、AGENTS.md、被指向的 doc）。
 

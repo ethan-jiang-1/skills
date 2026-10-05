@@ -38,7 +38,7 @@ claude plugins install mattpocock-skills
 
 1. **项目约定层。** `/setup-matt-pocock-skills` 写下 tracker、triage 标签和领域文档的位置，让多个工程 skill 读同一套约定。
 2. **可复用协议层。** `/grilling`、`/domain-modeling`、`/tdd`、`/code-review` 等不是每次都手动输入的入口，却是多个流程共享的纪律。
-3. **artifact 层。** spec、ticket、ADR、`CONTEXT.md` 和 handoff 文件让理解越过 session 边界，而不是依赖模型记住整段聊天。
+3. **artifact 层。** spec、ticket、ADR、`GLOSSARY.md` 和 handoff 文件让理解越过 session 边界，而不是依赖模型记住整段聊天。
 
 ## 继续阅读
 

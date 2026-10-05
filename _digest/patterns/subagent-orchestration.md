@@ -66,7 +66,7 @@ Matt 的 skill 确实会显式使用 subagent，但不是把它当成泛用的�
 
 1. 第 9--17 行先把约束、依赖和示意代码讲给用户；用户阅读和思考时，worker 开始并行工作。
 2. 第 19--30 行要求 3+ `Agent` tool worker，每人拿到**独立 technical brief**，并分配互相拉开的约束：最小接口、最大弹性、常见调用者优先，必要时 ports-and-adapters。
-3. 所有 worker 都注入 `SKILL.md` 的架构词汇和 `CONTEXT.md` 的领域词汇（第 30 行），但输出必须是相同的五段 schema：interface、usage、seam 后隐藏的实现、依赖策略、trade-off（第 32--38 行）。
+3. 所有 worker 都注入 `SKILL.md` 的架构词汇和 `GLOSSARY.md` 的领域词汇（第 30 行），但输出必须是相同的五段 schema：interface、usage、seam 后隐藏的实现、依赖策略、trade-off（第 32--38 行）。
 4. 父 agent 不把候选直接多数表决：第 40--44 行要求顺序展示，按 depth、locality、seam placement 用 prose 比较，随后给有判断的推荐，必要时提出 hybrid。
 
 **何时适用：** 模块接口有多种真实可行形状，错误的早期收敛代价很高，且可以用稳定评价维度比较候选时。
@@ -77,7 +77,7 @@ Matt 的 skill 确实会显式使用 subagent，但不是把它当成泛用的�
 
 ## 5. 单个侦察 worker：先收窄，再委派
 
-[`improve-codebase-architecture/SKILL.md`](../../skills/engineering/improve-codebase-architecture/SKILL.md) 第 20--35 行不是并行 fan-out，而是更轻的 Explore delegation：父 agent 先接受用户指向，或用 git history 找 hot spots，先读 `CONTEXT.md` 和相关 ADR；随后才用 `subagent_type=Explore` 探索代码库。worker 不是漫游式“找所有问题”，而是按 shallow module、泄漏的 seam、缺乏 locality、难测区域和 deletion test 这些 lens 调查。
+[`improve-codebase-architecture/SKILL.md`](../../skills/engineering/improve-codebase-architecture/SKILL.md) 第 20--35 行不是并行 fan-out，而是更轻的 Explore delegation：父 agent 先接受用户指向，或用 git history 找 hot spots，先读 `GLOSSARY.md` 和相关 ADR；随后才用 `subagent_type=Explore` 探索代码库。worker 不是漫游式“找所有问题”，而是按 shallow module、泄漏的 seam、缺乏 locality、难测区域和 deletion test 这些 lens 调查。
 
 **何时适用：** 父 agent 需要一轮较广的代码库勘察，但还不该做接口决策时。
 

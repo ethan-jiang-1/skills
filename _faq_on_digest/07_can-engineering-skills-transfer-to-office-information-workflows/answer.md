@@ -15,7 +15,7 @@
 | 工程中的概念 | 办公信息加工中的对应物 | 作用 |
 | --- | --- | --- |
 | grilling | 目标、受众、决定与约束的澄清 | 防止 agent 把“做一份 PPT”误当成完整需求。 |
-| domain model / `CONTEXT.md` | 术语表、背景、口径和决策记录 | 让多人和 agent 对指标、对象、缩写说同一种语言。 |
+| domain model / `GLOSSARY.md` | 术语表、背景、口径和决策记录 | 让多人和 agent 对指标、对象、缩写说同一种语言。 |
 | spec | artifact brief | 固定这次交付要帮助谁在什么情境下做什么决定。 |
 | tickets / blocking edges | 工作包与前置依赖 | 区分事实待核、负责人待确认、材料待拿到与真正可开始的写作。 |
 | prototype | 大纲、storyboard、示例页或低保真草稿 | 在昂贵排版之前暴露叙事和理解问题。 |
@@ -55,6 +55,6 @@
 
 ## 不要原样搬运的 skill
 
-`/implement`、`/tdd`、`/code-review`、`/resolving-merge-conflicts` 的现有正文直接绑定代码、测试、Git 或 PR。它们提供的反馈循环和双轴审查思想可以迁移，但办公场景应做出新的 `produce-artifact`、`review-artifact` 或 `intake-triage`，并把完成条件换成业务可验证的标准。
+`/implement`、`/tdd`、`/code-review` 的现有正文直接绑定代码、测试、Git 或 PR（`/resolving-merge-conflicts` 曾列于此，已在 2026-09 v1.3.0 从插件移除）。它们提供的反馈循环和双轴审查思想可以迁移，但办公场景应做出新的 `produce-artifact`、`review-artifact` 或 `intake-triage`，并把完成条件换成业务可验证的标准。
 
 完整映射见 [哪些 skill 可直接用，哪些应改造？](./skill-mapping.md)；面向 PPT/PDF/报告的实际流程见 [办公信息加工的 artifact 流](./office-information-flow.md)。想看一轮季度经营复盘究竟会产出哪些文件、各自写什么、怎样放进目录，读 [完整示例：季度经营复盘](./concrete-example-quarterly-operating-review.md)。

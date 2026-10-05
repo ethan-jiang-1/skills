@@ -57,7 +57,7 @@
 
 ## 依赖关系
 
-- **依赖**：无硬依赖。读 `CONTEXT.md` 和 ADR 是 soft dependency。HITL 模式依赖同目录 `scripts/` 下的 `hitl-loop.template.sh`。
+- **依赖**：无硬依赖。读 `GLOSSARY.md` 和 ADR 是 soft dependency。HITL 模式依赖同目录 `scripts/` 下的 `hitl-loop.template.sh`。
 - **被依赖**：无（没有其他 skill 调用它）。
 - **独立可用**：是。拷出去就能用。
 

@@ -479,7 +479,7 @@ AI 可以把大量差异和记录带到人面前，却不能把“没有发现�
 | 你现在看到的信号 | 调用前给 AI 什么 | **直接调用的 Skill / Slash Command** | 为什么此刻用它 | 结果回写与下一步 | 不把它当成什么 |
 | --- | --- | --- | --- | --- | --- |
 | 需要换人、换 agent 或换上下文，但长期事实已经回写 | 权威 artifact 引用、当前任务状态、风险、下一步和脱敏要求 | <mark>**[`/handoff <下一轮要继续的工作>`](../../skills/productivity/handoff/SKILL.md)**</mark> | 它将当前对话压缩为临时入口，使新 session 不必依赖某个人的记忆 | OS 临时目录中的短交接文档；新参与者重新读取 spec、完成记录和集成收据 | 永久 spec、决定库、PR 描述或敏感内容副本 |
-| 已在 Git merge / rebase 中出现明确文本冲突，且共同意图已经稳定 | 冲突文件、两侧提交、对应 ticket / spec、原始目的和项目检查入口 | <mark>**[`/resolving-merge-conflicts`](../../skills/engineering/resolving-merge-conflicts/SKILL.md)**</mark> | 它先找双方的主要来源和意图，再尽量保留兼容行为并运行项目检查 | 基于来源解决的 merge / rebase、验证结果与更新后的集成收据 | 让 AI 在不理解需求时猜一种新行为，或替代语义 owner |
+| 已在 Git merge / rebase 中出现明确文本冲突，且共同意图已经稳定 | 冲突文件、两侧提交、对应 ticket / spec、原始目的和项目检查入口 | 无专门命令：上游 2026-09 v1.3.0 已移除 `/resolving-merge-conflicts`，直接让 agent 处理 | 先找双方的主要来源和意图，再尽量保留兼容行为并运行项目检查（方法不变，skill 只是入口） | 基于来源解决的 merge / rebase、验证结果与更新后的集成收据 | 让 AI 在不理解需求时猜一种新行为，或替代语义 owner |
 | 两条工作线对同一行为、术语、权限或非目标理解不同 | 冲突反例、当前 spec / glossary、完成记录、相关 owner 与受影响工作包 | 先输入 <mark>**[`/grill-with-docs`](../../skills/engineering/grill-with-docs/SKILL.md)**</mark>；共识稳定后再输入 <mark>**[`/to-spec`](../../skills/engineering/to-spec/SKILL.md)**</mark> | 这是语义冲突，Git 无法解决；先恢复共同承诺，再让所有工作线引用同一版本 | 更新后的 spec、glossary、模块形状或决定；重新运行联合验证 | 用文本冲突解决工具替代产品、领域或安全判断 |
 | 组合后出现真实 red，尚不清楚是实现、定义、设计还是验证问题 | 最小组合反例、fixed point、组合 trace、相关 diff、当前 spec 和影响范围 | <mark>**[`/diagnosing-bugs`](../../skills/engineering/diagnosing-bugs/SKILL.md)**</mark> | 当前需要先区分观察事实与原因假设，并建立紧的组合反馈回路 | 失败回流记录、最小重放和新的验证证据；按结果回到正确 artifact | 删除组合测试、把 red 归咎于“集成环境”而不调查 |
 | 已经合入，需要判断是否满足规格和工程标准 | 固定比较基线、非空 diff、来源 spec、承诺-证据表、标准与残余风险 | <mark>**[`/code-review <fixed-point>`](../../skills/engineering/code-review/SKILL.md)**</mark> | “大家都看过”不能代替独立的 standards 与 spec 评审；固定范围让结论可复核 | 合入评审包和继续 / 退回结论；再由交付 owner 决定暴露范围 | 因为“大家都看过”而省略正式评审 |
@@ -511,7 +511,9 @@ AI 可以把大量差异和记录带到人面前，却不能把“没有发现�
 3. **人仍要承担的事**：人在 handoff 之前确认 spec、决定、完成记录、diff、验证和交接包已经各自回写到权威位置，并检查没有泄露敏感数据。
 4. **为什么接到下一步**：handoff 给新参与者一个入口，不替代汇合结论；新参与者仍从集成收据和权威 artifact 验证当前状态，再进入评审、交付、诊断或下一张工作包。
 
-### resolving-merge-conflicts：在意图已稳定时保全两边可兼容的工作
+### 冲突解决：在意图已稳定时保全两边可兼容的工作（原 `/resolving-merge-conflicts`，2026-09 v1.3.0 起无专门 skill）
+
+> 上游在 v1.3.0 移除了该 skill：agent 不需要专门命令就能这样处理冲突。以下方法论保留，作为直接指挥 agent 时的要求。
 
 1. **它防止的深层风险**：冲突标记出现后，参与者只选择其中一段文本，意外删除另一条已确认行为，或在不了解来源时临时发明第三种实现。
 2. **它完成的 artifact 转换**：它要求先理解两侧变更的原始目的和主要来源，尽可能保留兼容意图，解决每个 hunk，然后运行项目检查并完成 merge 或 rebase。

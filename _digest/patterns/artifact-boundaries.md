@@ -2,7 +2,7 @@
 
 ## 是什么
 
-Matt 把 conversation context 当作有限的 **working memory**，把 spec、ticket、ADR、`CONTEXT.md`、research note 等当作可跨 session 和 agent 的 **durable interface**。这不是“顺手写文档”：每次 context 需要被清空、分叉或并行时，先把下一步真正需要的知识压缩成一个可以定位的 artifact。
+Matt 把 conversation context 当作有限的 **working memory**，把 spec、ticket、ADR、`GLOSSARY.md`、research note 等当作可跨 session 和 agent 的 **durable interface**。这不是“顺手写文档”：每次 context 需要被清空、分叉或并行时，先把下一步真正需要的知识压缩成一个可以定位的 artifact。
 
 `ask-matt` 要求从 grilling 到 `to-tickets` 保持同一个 context window；ticket 生成后，每个 `/implement` 则从 fresh context 开始。这里的 ticket 不只是待办项，而是 context 的替代输入。 [来源：`ask-matt`](../../skills/engineering/ask-matt/SKILL.md#L22-L32)
 
@@ -12,14 +12,14 @@ Matt 把 conversation context 当作有限的 **working memory**，把 spec、ti
 
 | Artifact | 保存什么 | 刻意不保存什么 |
 |---|---|---|
-| `CONTEXT.md` | 统一术语 | 实现细节、临时推理 |
+| `GLOSSARY.md` | 统一术语 | 实现细节、临时推理 |
 | ADR | 难以逆转且需要解释取舍的决策 | 一般性、易逆转的讨论 |
 | spec | 用户视角的目标、测试与实现决策 | 易过期的文件路径和完整 demo |
 | ticket | 一个 fresh context 能完成的可验证 vertical slice 与 blocker | 整个项目的上下文 |
 | wayfinder map | 低分辨率索引、目的地、未成形的 fog | 每个决定的完整正文 |
 | handoff | 下一 session 的最小导览和已有 artifact 的 pointer | 对已有资料的复制 |
 
-这些不是后来的总结，而是源文件直接给每种 artifact 规定的边界：`CONTEXT.md` 只能是 glossary；spec/ticket 不写容易过期的文件路径；wayfinder map 是 index 而不是 store；handoff 应引用已有 artifact 而非复制。 [来源：`domain-modeling`](../../skills/engineering/domain-modeling/SKILL.md#L42-L56) [来源：`to-spec`](../../skills/engineering/to-spec/SKILL.md#L43-L57) [来源：`wayfinder`](../../skills/engineering/wayfinder/SKILL.md#L19-L25) [来源：`handoff`](../../skills/productivity/handoff/SKILL.md#L8-L16)
+这些不是后来的总结，而是源文件直接给每种 artifact 规定的边界：`GLOSSARY.md` 只能是 glossary；spec/ticket 不写容易过期的文件路径；wayfinder map 是 index 而不是 store；handoff 应引用已有 artifact 而非复制。 [来源：`domain-modeling`](../../skills/engineering/domain-modeling/SKILL.md#L42-L56) [来源：`to-spec`](../../skills/engineering/to-spec/SKILL.md#L43-L57) [来源：`wayfinder`](../../skills/engineering/wayfinder/SKILL.md#L19-L25) [来源：`handoff`](../../skills/productivity/handoff/SKILL.md#L8-L16)
 
 ## 两个关键规则
 
