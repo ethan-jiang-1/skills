@@ -24,7 +24,7 @@
 
 **工作对象不是代码。** 从 [07](./07_can-engineering-skills-transfer-to-office-information-workflows/answer.md) 开始。它区分可直接使用的 skill、应迁移的方法，以及必须为报告、PPT、PDF 等交付物重新设计的质量门。
 
-**有个智能体应用的想法，需求还很模糊。** 从 [09](./09_skills-for-requirements-engineering-of-agent-apps/answer.md) 开始。它只覆盖主流程的前半段：意图澄清、调研、可行性探针，直到 `/to-spec` 和 `/to-tickets` 形成初步计划；构建阶段仍按 [05](./05_comprehensive-install-for-serious-engineers/answer.md) 的完整工作流走。
+**有个智能体应用的想法，需求还很模糊。** 从 [09](./09_skills-for-requirements-engineering-of-agent-apps/answer.md) 开始。它只覆盖主流程的前半段：意图澄清、调研、可行性探针，直到 `/to-spec` 和 `/to-tickets` 形成初步计划；构建阶段仍按 [05](./05_comprehensive-install-for-serious-engineers/answer.md) 的完整工作流走。已经有自己需求流程的，看它的[嵌入指南](./09_skills-for-requirements-engineering-of-agent-apps/embed-into-existing-system.md)。
 
 ## 问题的边界
 
@@ -56,7 +56,7 @@
 
 ## 以后怎样追加问题
 
-保留编号目录作为问题历史；新增问题从下一个空闲编号 `09_...` 开始递增。使用 [FAQ 模板](./_TEMPLATE.md)，并遵守这几个规则：
+保留编号目录作为问题历史；新增问题从下一个空闲编号 `10_...` 开始递增。使用 [FAQ 模板](./_TEMPLATE.md)，并遵守这几个规则：
 
 1. `question.md` 写出读者真正会问的问题，而不是 `Q`。
 2. `answer.md` 先给一句可执行的结论，再解释适用条件、例外和下一步。

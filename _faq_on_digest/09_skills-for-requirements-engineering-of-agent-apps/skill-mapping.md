@@ -2,20 +2,20 @@
 
 > [FAQ 首页](../README.md) · [主回答](./answer.md) · [嵌入指南](./embed-into-existing-system.md)
 
-本页自包含，可与主回答独立阅读。讨论对象是 Matt Pocock 的 agent 技能体系（斜杠命令形式的 SKILL.md 技能）。判断标准不是 skill 在哪个目录，而是它处在"意图 → 计划"流水线的哪个位置、以及它消化的是哪类未知。下面按三层整理：核心接力、辅助工具、以及不属于需求工程的部分。
+本页自包含，可与主回答独立阅读。讨论对象是 Matt Pocock 的 agent 技能体系（以斜杠命令或模型自动调用的 SKILL.md 技能）。判断标准不是 skill 在哪个目录，而是它处在"意图 → 计划"流水线的哪个位置、以及它消化的是哪类未知。下面按三层整理：核心接力、辅助工具、以及不属于需求工程的部分。
 
 ## 第一层：核心接力（意图澄清到初步计划）
 
 | Skill | 需求工程中的角色 | 关键机制 |
 | --- | --- | --- |
 | `/grill-with-docs` | 意图澄清的默认入口 | 逐轮 frontier 面试（每轮问全所有前置已定、现在就能答的问题，每题附推荐答案）；过程中同步维护 `GLOSSARY.md`（项目术语表）和 ADR（架构决策记录），留下可被后续 agent 消费的记录。无工作目录时换成 `/grill-me`。 |
-| `/wayfinder` | 想法大到装不进一个 agent session 时的澄清入口 | 把迷雾画成决策 ticket 地图，一次解决一张；destination（目的地）先行、锁定范围；每张卡标 HITL（必须真人在环）或 AFK（agent 可独自完成），治理 agent 自主权；只产决策，不产交付物。 |
+| `/wayfinder` | 想法大到装不进一次对话（agent session）时的澄清入口 | 把迷雾画成决策 ticket（待解决问题的卡片）地图，一次解决一张；destination（目的地）先行、锁定范围；每张卡标 HITL（必须真人在环）或 AFK（agent 可独自完成），治理 agent 自主权；只产决策，不产交付物。 |
 | `/research` | 外部事实调研 | 一手来源、每个结论可溯源、后台 agent 并行跑（主线程继续推敲）、落一份带引用的 Markdown。 |
 | `/to-questionnaire` | 需求在别人脑子里时 | 不 interview 你关于 subject（答案，你也不知道），而是 interview 你关于 send（发给谁、要拿回什么），产出可异步发出的问卷。 |
 | `/prototype` | 必须跑起来才能回答的设计问题 | logic 分支产出双击即开的单文件 demo（含 free-play 自由操作和 guided walkthrough 分步场景），UI 分支产出结构性不同的变体；验证后的决策并入主流程，原型本体归档为决策证据。 |
-| `/to-spec` | 把已对齐的对话固化成 spec | 明确禁止重新面试；user stories 要求"extremely extensive"（对抗模型偷懒）；Out of Scope（明确不做什么）单列；发布即打 `ready-for-agent` 标签（agent 可直接领取开工）。 |
+| `/to-spec` | 把已对齐的对话固化成 spec（规格说明） | 明确禁止重新面试；user stories（用户故事）要求"extremely extensive"（对抗模型偷懒）；Out of Scope（明确不做什么）单列；发布即打 `ready-for-agent` 标签（agent 可直接领取开工）。 |
 | `/to-tickets` | 把计划拆成可执行的切片 | 垂直切片（每个 ticket 贯穿数据层到界面到测试，做完即可运行）、显式 blocking edges（必须先完成哪些其他 ticket）、每个 ticket 大小以一个 fresh context window（全新空对话窗口）为限。 |
-| `/triage` | 外部原始需求的入口 | 五状态状态机（未分类 → 待分诊 → 缺信息 → agent 可开工等）；缺信息时发结构化追问（已确认了什么/仍需要你什么）；被否决的请求记入防复犯档案，避免重复拒绝同类请求。 |
+| `/triage` | 外部原始需求的入口 | 五状态的状态机（待分诊、缺信息、agent 可开工、需人实现、不做）；缺信息时发结构化追问（已确认了什么/仍需要你什么）；被否决的请求记入防复犯档案，避免重复拒绝同类请求。 |
 
 `/grilling`（逐轮面试协议）和 `/domain-modeling`（术语表与 ADR 的词汇层）没有单独列出：它们是被上面这些技能内部调用的共享引擎，一般通过入口技能使用即可。
 
@@ -23,7 +23,7 @@
 
 | Skill | 什么时候用 |
 | --- | --- |
-| `/handoff` | 在主线程和 `/prototype` 之间往返（原型在独立目录，正适合交接）；或要把澄清工作交给同事、新 session 时。它把当前对话压成交接文档，供下一个 agent 无缝接手。 |
+| `/handoff` | 在主线程和 `/prototype` 之间往返（原型在独立目录，正适合交接）；或要把澄清工作交给同事、开新对话（session）时。它把当前对话压成交接文档，供下一个 agent 无缝接手。 |
 | `/wait-what` | 面试或调研中途，agent 的解释没跟上时，让它用平实英语加 `GLOSSARY.md` 词汇重说。事后纠正，任何技能进行中都能用。 |
 | `/setup-matt-pocock-skills` | 每个 repo 一次的前置：配置 issue tracker、triage 标签词汇和领域文档布局。`/to-spec`、`/to-tickets`、`/triage` 硬依赖它。 |
 | `/ask-matt` | 忘了下一步该走哪时问它。它是路由，不干活。 |
@@ -38,17 +38,10 @@
 
 ## 一张路线图
 
-```
-想法（装得进一个 session）          想法（装不下）              外部涌入的原始请求
-        │                              │                              │
-        ▼                              ▼                              ▼
- /grill-with-docs ──┐           /wayfinder（决策地图）          /triage（agent brief）
-                    │                  │ 地图清晰                        │
-   探针：/research  │  /to-questionnaire                └──────────┬──────────┘
-        /prototype（经 /handoff 往返）  │                           │
-                    │                  ▼                           ▼
-                    └──────────►  /to-spec ──► /to-tickets ──► 构建阶段
-                                  （初步计划在此成形）
-```
+三条入口，一个汇合点（初步计划在 `/to-spec` 加 `/to-tickets` 成形）：
 
-已经有一套自己的需求/意图生产流程（PRD、RFC、设计评审、自建 tracker 等，形态不限）时，不要按这张表整套搬家，按功能位逐个嵌入，见[嵌入指南](./embed-into-existing-system.md)。
+- **路线 A，想法装得进一次对话**：`/grill-with-docs` 面试澄清，途中按问题类型派探针（`/research`、`/to-questionnaire`、`/prototype`，原型经 `/handoff` 往返），然后 `/to-spec` → `/to-tickets` → 构建阶段。
+- **路线 B，想法装不下**：`/wayfinder` 画决策地图，一次解决一张，地图清晰后 → `/to-spec` → `/to-tickets` → 构建阶段（不直接进构建）。
+- **路线 C，外部涌入的原始请求**：`/triage` 产出 agent-ready brief，由构建阶段直接领取（不经 `/to-spec`）。
+
+已经有一套自己的需求/意图生产流程（PRD、RFC、设计评审、自建 tracker 等，形态不限）时，不要整套照搬上面的映射，按功能位逐个嵌入，见[嵌入指南](./embed-into-existing-system.md)。
