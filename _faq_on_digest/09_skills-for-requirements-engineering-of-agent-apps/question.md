@@ -6,4 +6,6 @@
 
 场景是：你有一个智能体应用（LLM agent 类产品或功能）的想法，或者刚接到一个还包着迷雾的需求。你还没到写代码的阶段，卡在更前面的事上：这个应用到底要替谁做什么决策？哪些事它自己定、哪些事必须问人？模型和工具能不能稳定做到？需求方嘴上说的和实际想要的差在哪里？最后你要拿到一份能开工的初步计划。
 
-这个问题覆盖需求工程的前半程：意图澄清（elicitation）、调研、外部信息收集、可行性探针、以及把结论固化成 spec 和 tickets。它不覆盖具体实现、测试和 review（那是主流程的下游），也不覆盖安装与配置问题（见 [01](../01_how-to-install-only-some-skills/answer.md) 和 [05](../05_comprehensive-install-for-serious-engineers/answer.md)）。
+这里的"skill"指 Matt Pocock 的 agent 技能体系（斜杠命令形式的 SKILL.md 技能，分 engineering 与 productivity 两组）。这个问题覆盖需求工程的前半程：意图澄清（elicitation）、调研、外部信息收集、可行性探针、以及把结论固化成 spec（规格说明）和 tickets（工作单元）。它不覆盖具体实现、测试和 review（那是主流程的下游），也不覆盖安装与配置问题本身。
+
+本目录回答两种处境：从零开始，直接按流程采用（见[主回答](./answer.md)）；或者已经有一套自己的需求/意图生产流程（PRD、RFC、设计评审、自建 tracker 等，形态不限），只想把 skill 当引擎嵌进去（见[嵌入指南](./embed-into-existing-system.md)）。各页自包含，术语在首次出现处就地解释。
