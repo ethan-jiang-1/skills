@@ -22,7 +22,7 @@
 
 在此之上还有一个项目级前置：每个 repo 跑一次 `/setup-matt-pocock-skills`，配置 issue tracker（任务与缺陷的追踪系统，GitHub Issues 这类）用哪个、triage 标签叫什么、领域文档放哪里；需要往 tracker 发布产物的 `/to-spec`、`/to-tickets`、`/triage` 依赖它，其余技能不需要。
 
-两个换挡条件：想法大到装不进一个 agent session（一个全新空对话窗口能承载的工作量）时，澄清入口换成 `/wayfinder`；需求不是你提的、而是外部涌进来的原始请求时，从 `/triage` 进。`/grilling`（逐轮面试协议）和 `/domain-modeling`（术语表与 ADR 的词汇层）是运行在这些技能下面的共享引擎，通常不必单独调用。
+两个换挡条件：想法大到装不进一个 agent session（一个全新空对话窗口能承载的工作量）时，澄清入口换成 `/wayfinder`；需求不是你提的、而是外部涌进来的原始请求时，从 `/triage` 进。`/grilling`（逐轮面试协议）和 `/domain-modeling`（术语表与 ADR 的词汇层）是运行在这些技能下面的共享引擎，通常不必单独调用。每个环节怎样用满、压榨出最大能力，见[压榨指南](./max-leverage.md)。
 
 ## 什么时候这样做
 
@@ -49,6 +49,6 @@
 
 ## 继续阅读
 
-- 本目录延伸：[需求工程各阶段分别用哪个 skill（三层映射表）](./skill-mapping.md)、[已经有一套自己的需求/意图生产流程时的嵌入指南](./embed-into-existing-system.md)
+- 本目录延伸：[需求工程各阶段分别用哪个 skill（三层映射表）](./skill-mapping.md)、[已经有一套自己的需求/意图生产流程时的嵌入指南](./embed-into-existing-system.md)、[每个环节怎样压榨最大能力](./max-leverage.md)
 - 技能源文件（当前行为）：[ask-matt 路由](../../skills/engineering/ask-matt/SKILL.md)、[grilling 面试协议](../../skills/productivity/grilling/SKILL.md)、[wayfinder 决策地图](../../skills/engineering/wayfinder/SKILL.md)
 - 系统背景（可选）：[Skill Graph 模式](../../_digest/patterns/skill-graph.md)、[完整工程工作流 FAQ](../05_comprehensive-install-for-serious-engineers/answer.md)

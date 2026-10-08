@@ -24,7 +24,7 @@
 
 **工作对象不是代码。** 从 [07](./07_can-engineering-skills-transfer-to-office-information-workflows/answer.md) 开始。它区分可直接使用的 skill、应迁移的方法，以及必须为报告、PPT、PDF 等交付物重新设计的质量门。
 
-**有个智能体应用的想法，需求还很模糊。** 从 [09](./09_skills-for-requirements-engineering-of-agent-apps/answer.md) 开始。前提是技能已用户级全局安装、能被 harness 发现，发现不到先告警排查安装（装法见 [04](./04_the-correct-way-to-install/answer.md) 和 [06](./06_how-to-update-global-and-project-skills/answer.md)）。它只覆盖主流程的前半段：意图澄清、调研、可行性探针，直到 `/to-spec` 和 `/to-tickets` 形成初步计划；构建阶段仍按 [05](./05_comprehensive-install-for-serious-engineers/answer.md) 的完整工作流走。已经有自己需求流程的，看它的[嵌入指南](./09_skills-for-requirements-engineering-of-agent-apps/embed-into-existing-system.md)。
+**有个智能体应用的想法，需求还很模糊。** 从 [09](./09_skills-for-requirements-engineering-of-agent-apps/answer.md) 开始。前提是技能已用户级全局安装、能被 harness 发现，发现不到先告警排查安装（装法见 [04](./04_the-correct-way-to-install/answer.md) 和 [06](./06_how-to-update-global-and-project-skills/answer.md)）。它只覆盖主流程的前半段：意图澄清、调研、可行性探针，直到 `/to-spec` 和 `/to-tickets` 形成初步计划；构建阶段仍按 [05](./05_comprehensive-install-for-serious-engineers/answer.md) 的完整工作流走。已经有自己需求流程的，看它的[嵌入指南](./09_skills-for-requirements-engineering-of-agent-apps/embed-into-existing-system.md)；想把每个环节用满，看它的[压榨指南](./09_skills-for-requirements-engineering-of-agent-apps/max-leverage.md)。
 
 ## 问题的边界
 

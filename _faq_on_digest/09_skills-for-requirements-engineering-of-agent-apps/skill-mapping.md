@@ -1,6 +1,6 @@
 # 需求工程各阶段分别用哪个 skill？
 
-> [FAQ 首页](../README.md) · [主回答](./answer.md) · [嵌入指南](./embed-into-existing-system.md)
+> [FAQ 首页](../README.md) · [主回答](./answer.md) · [嵌入指南](./embed-into-existing-system.md) · [压榨指南](./max-leverage.md)
 
 本页自包含，可与主回答独立阅读。讨论对象是 Matt Pocock 的 agent 技能体系（以斜杠命令或模型自动调用的 SKILL.md 技能）。使用前提：技能已做用户级全局安装（装在主目录、对所有项目可见）且能被 harness 发现；发现不到（斜杠命令不存在、agent 不知道该技能）时先当故障告警、排查安装，不要让 agent 凭空模仿技能行为。判断标准不是 skill 在哪个目录，而是它处在"意图 → 计划"流水线的哪个位置、以及它消化的是哪类未知。下面按三层整理：核心接力、辅助工具、以及不属于需求工程的部分。
 
@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | `/grill-with-docs` | 意图澄清的默认入口 | 逐轮 frontier 面试（每轮问全所有前置已定、现在就能答的问题，每题附推荐答案）；过程中同步维护 `GLOSSARY.md`（项目术语表）和 ADR（架构决策记录），留下可被后续 agent 消费的记录。无工作目录时换成 `/grill-me`。 |
 | `/wayfinder` | 想法大到装不进一次对话（agent session）时的澄清入口 | 把迷雾画成决策 ticket（待解决问题的卡片）地图，一次解决一张；destination（目的地）先行、锁定范围；每张卡标 HITL（必须真人在环）或 AFK（agent 可独自完成），治理 agent 自主权；只产决策，不产交付物。 |
-| `/research` | 外部事实调研 | 一手来源、每个结论可溯源、后台 agent 并行跑（主线程继续推敲）、落一份带引用的 Markdown。 |
+| `/research` | 外部事实调研 | 一手来源、每个结论可溯源、后台 agent 并行跑（主线程继续面试）、落一份带引用的 Markdown。 |
 | `/to-questionnaire` | 需求在别人脑子里时 | 不 interview 你关于 subject（答案，你也不知道），而是 interview 你关于 send（发给谁、要拿回什么），产出可异步发出的问卷。 |
 | `/prototype` | 必须跑起来才能回答的设计问题 | logic 分支产出双击即开的单文件 demo（含 free-play 自由操作和 guided walkthrough 分步场景），UI 分支产出结构性不同的变体；验证后的决策并入主流程，原型本体归档为决策证据。 |
 | `/to-spec` | 把已对齐的对话固化成 spec（规格说明） | 明确禁止重新面试；user stories（用户故事）要求"extremely extensive"（对抗模型偷懒）；Out of Scope（明确不做什么）单列；发布即打 `ready-for-agent` 标签（agent 可直接领取开工）。 |
@@ -36,9 +36,11 @@
 
 两个容易犹豫的：`/codebase-design` 是深模块设计词汇（模块、接口、缝），属于 spec 里写实现决策时的下游参考，不是需求澄清工具；`/wizard` 生成的是"只有人能做的步骤"的引导脚本（配密钥、开权限、点第三方后台），在计划落地后的部署阶段才出场，但它反过来提醒你一件事：访谈智能体应用需求时，"哪些环节必须有真人参与"本身就是该问清楚的问题。
 
+`/teach`（多 session 概念学习）与 `/writing-for-agents`（写技能与 agent 文档）与本阶段无直接关系，故未列入上表。至此归位清点：第一层八行（外加 `/grill-me` 作为 `/grill-with-docs` 的无目录变体）、第二层四个、第三层十二个（八个构建阶段技能、两个易犹豫、两个无关）、再加两个共享引擎（`/grilling`、`/domain-modeling`），全套二十七个技能无一遗漏。
+
 ## 一张路线图
 
-三条入口，一个汇合点（初步计划在 `/to-spec` 加 `/to-tickets` 成形）：
+三条入口：路线 A、B 的初步计划在 `/to-spec` 加 `/to-tickets` 成形；路线 C 不经过它们，直接进构建。
 
 - **路线 A，想法装得进一次对话**：`/grill-with-docs` 面试澄清，途中按问题类型派探针（`/research`、`/to-questionnaire`、`/prototype`，原型经 `/handoff` 往返），然后 `/to-spec` → `/to-tickets` → 构建阶段。
 - **路线 B，想法装不下**：`/wayfinder` 画决策地图，一次解决一张，地图清晰后 → `/to-spec` → `/to-tickets` → 构建阶段（不直接进构建）。
