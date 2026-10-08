@@ -14,6 +14,7 @@
 | 上游更新了，我的 skill 怎么跟上？ | [06：更新本地 skill](./06_how-to-update-global-and-project-skills/answer.md) | [安装与分发](../_digest/system/installation.md) |
 | 我的工作对象是 PPT、PDF、报告或方案，能借鉴工程 flow 吗？ | [07：迁移到办公信息加工](./07_can-engineering-skills-transfer-to-office-information-workflows/answer.md) | [Artifact Boundary](../_digest/patterns/artifact-boundaries.md) |
 | 全局已经装好，新项目里还要做什么？ | [08：新项目接入](./08_new-project-setup-when-global-installed/answer.md) | [本机全局安装与更新策略](./06_how-to-update-global-and-project-skills/personal-global-setup.md) |
+| 我想做智能体应用，需求还模糊：怎么摸清意图并形成初步计划？ | [09：需求工程的 skill 选择](./09_skills-for-requirements-engineering-of-agent-apps/answer.md) | [Skill Graph](../_digest/patterns/skill-graph.md) |
 
 ## 两条阅读路径
 
@@ -22,6 +23,8 @@
 **想理解完整系统。** 先读 [系统总览](../_digest/system/README.md)，再读 [调用模型](../_digest/system/invocation-model.md) 和 [Skill Graph](../_digest/patterns/skill-graph.md)。需要落到具体安装或迁移动作时，回到本目录的相应问题。
 
 **工作对象不是代码。** 从 [07](./07_can-engineering-skills-transfer-to-office-information-workflows/answer.md) 开始。它区分可直接使用的 skill、应迁移的方法，以及必须为报告、PPT、PDF 等交付物重新设计的质量门。
+
+**有个智能体应用的想法，需求还很模糊。** 从 [09](./09_skills-for-requirements-engineering-of-agent-apps/answer.md) 开始。它只覆盖主流程的前半段：意图澄清、调研、可行性探针，直到 `/to-spec` 和 `/to-tickets` 形成初步计划；构建阶段仍按 [05](./05_comprehensive-install-for-serious-engineers/answer.md) 的完整工作流走。
 
 ## 问题的边界
 
@@ -40,6 +43,10 @@
 ### 跨领域迁移
 
 7. [工程 skill 的思路能迁移到办公信息加工吗？](./07_can-engineering-skills-transfer-to-office-information-workflows/question.md)
+
+### 需求工程
+
+9. [哪些 skill 适合智能体应用的需求工程：摸清意图、调研、澄清并形成初步计划？](./09_skills-for-requirements-engineering-of-agent-apps/question.md)
 
 ### 更新与维护
 
