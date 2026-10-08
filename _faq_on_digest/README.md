@@ -15,7 +15,7 @@
 | 我的工作对象是 PPT、PDF、报告或方案，能借鉴工程 flow 吗？ | [07：迁移到办公信息加工](./07_can-engineering-skills-transfer-to-office-information-workflows/answer.md) | [Artifact Boundary](../_digest/patterns/artifact-boundaries.md) |
 | 全局已经装好，新项目里还要做什么？ | [08：新项目接入](./08_new-project-setup-when-global-installed/answer.md) | [本机全局安装与更新策略](./06_how-to-update-global-and-project-skills/personal-global-setup.md) |
 | 我想做智能体应用，需求还模糊：怎么摸清意图并形成初步计划？ | [09：需求工程的 skill 选择](./09_skills-for-requirements-engineering-of-agent-apps/answer.md) | [Skill Graph](../_digest/patterns/skill-graph.md) |
-| AI 把代码写完了：怎么验收、评估、确保质量？ | [10：验收评估与质量](./10_accepting-and-evaluating-ai-built-software/answer.md) | [Decision Gates](../_digest/patterns/decision-gates.md) |
+| AI 把代码写完了：怎么验收、评估、确保质量？ | [10：验收评估与质量](./10_skills-for-accepting-and-evaluating-ai-built-software/answer.md) | [Decision Gates](../_digest/patterns/decision-gates.md) |
 
 ## 阅读路径
 
@@ -27,7 +27,7 @@
 
 **有个智能体应用的想法，需求还很模糊。** 从 [09](./09_skills-for-requirements-engineering-of-agent-apps/answer.md) 开始。前提是技能已用户级全局安装、能被 harness 发现，发现不到先告警排查安装（装法见 [04](./04_the-correct-way-to-install/answer.md) 和 [06](./06_how-to-update-global-and-project-skills/answer.md)）。它只覆盖主流程的前半段：意图澄清、调研、可行性探针，直到 `/to-spec` 和 `/to-tickets` 形成初步计划；构建阶段仍按 [05](./05_comprehensive-install-for-serious-engineers/answer.md) 的完整工作流走。已经有自己需求流程的，看它的[嵌入指南](./09_skills-for-requirements-engineering-of-agent-apps/embed-into-existing-system.md)；想把每个环节用满，看它的[压榨指南](./09_skills-for-requirements-engineering-of-agent-apps/max-leverage.md)。
 
-**AI 把代码写完了，要收货。** 从 [10](./10_accepting-and-evaluating-ai-built-software/answer.md) 开始。收货对象是 harness + 传统程序 + 模型调用的混合体，它先教你按确定性分界拆成三类行为再选门：[质量门地图](./10_accepting-and-evaluating-ai-built-software/quality-gates.md) 给每道门的判据与证据，[行为评估自建区](./10_accepting-and-evaluating-ai-built-software/eval-for-agents.md) 补技能集合的空白，[压榨指南](./10_accepting-and-evaluating-ai-built-software/max-leverage.md) 讲每道门怎么用满。它消费的是 09 留下的判据，两个前置同 09。
+**AI 把代码写完了，要收货。** 从 [10](./10_skills-for-accepting-and-evaluating-ai-built-software/answer.md) 开始。收货对象是 harness + 传统程序 + 模型调用的混合体，它先教你按确定性分界拆成三类行为再选门：[质量门地图](./10_skills-for-accepting-and-evaluating-ai-built-software/quality-gates.md) 给每道门的判据与证据，[行为评估自建区](./10_skills-for-accepting-and-evaluating-ai-built-software/eval-for-agents.md) 补技能集合的空白，[压榨指南](./10_skills-for-accepting-and-evaluating-ai-built-software/max-leverage.md) 讲每道门怎么用满。它消费的是 09 留下的判据，两个前置同 09。
 
 ## 问题的边界
 
@@ -53,7 +53,7 @@
 
 ### 验收与质量
 
-10. [AI 把代码写完了：怎么验收、评估，并确保质量？](./10_accepting-and-evaluating-ai-built-software/question.md)
+10. [AI 把代码写完了：怎么验收、评估，并确保质量？](./10_skills-for-accepting-and-evaluating-ai-built-software/question.md)
 
 ### 更新与维护
 

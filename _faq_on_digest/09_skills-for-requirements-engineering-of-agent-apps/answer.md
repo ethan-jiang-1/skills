@@ -32,7 +32,7 @@
    - 要问的信息在别人脑子里（终端用户的真实期望、合规约束、数据权限）→ `/to-questionnaire`：不问你"答案是什么"（你也不知道），而问你"发给谁、要拿回什么"，产出一份可以异步发出去的问卷；
    - 必须跑起来才知道（状态机手感对不对、模型能不能稳定抽出这个字段、UI 长什么样）→ 用 `/handoff`（把当前对话压成交接文档）切到独立目录，`/prototype` 做一次性验证后把答案带回来；要判断的是"两个候选哪个对"时，各做一个可丢弃原型，同一批输入喂进去比较。
 3. **想法大到装不下**（全新智能体应用、巨大的功能面）→ 不用 `/grill-with-docs` 开场，用 `/wayfinder`：把迷雾画成一张决策 ticket 地图（每张 ticket 解决一个明确问题，产出决策而不是交付物），一次解决一张；每张卡标注 HITL（必须真人在环）或 AFK（agent 可独自完成），明确治理 agent 的自主权限；地图清晰后交给 `/to-spec`，不直接开工。
-4. **澄清完了，要形成初步计划** → `/to-spec` 把已对齐的对话编译成 spec（不重新面试；user stories（用户故事）要求"extremely extensive"以对抗偷懒；Out of Scope 单列明确不做什么），再 `/to-tickets` 拆成垂直切片 ticket（大小以一个 fresh context window 为限）。到这里"初步计划"成形，之后才进入 `/implement` 等构建阶段；AI 写完之后怎么验收、评估、确保质量，见姊妹篇 [10：验收评估与质量](../10_accepting-and-evaluating-ai-built-software/answer.md)。
+4. **澄清完了，要形成初步计划** → `/to-spec` 把已对齐的对话编译成 spec（不重新面试；user stories（用户故事）要求"extremely extensive"以对抗偷懒；Out of Scope 单列明确不做什么），再 `/to-tickets` 拆成垂直切片 ticket（大小以一个 fresh context window 为限）。到这里"初步计划"成形，之后才进入 `/implement` 等构建阶段；AI 写完之后怎么验收、评估、确保质量，见姊妹篇 [10：验收评估与质量](../10_skills-for-accepting-and-evaluating-ai-built-software/answer.md)。
 5. **应用上线后，原始需求从外部涌入** → `/triage` 把 bug report 和 feature request 推过一个五状态的状态机（待分诊、缺信息、agent 可开工、需人实现、不做），缺信息时向报告人发结构化追问（"已确认了什么 / 仍需要你什么"），最终产出 agent 能直接拿起干的 brief（交给 agent 的任务简述），由构建阶段直接领取；被否决的请求记入防复犯档案，避免重复拒绝同类请求。
 6. **已经有自己的一套需求/意图生产流程**（PRD、RFC、设计评审、自建 tracker、需求池，形态不限）→ 不要整套搬家。把 skill 当引擎按功能位嵌入：缺澄清就借 /grilling 的 frontier 访谈，缺取证就派 `/research` 后台调研，评审需要实物就 `/prototype`，规格与拆解阶段借 `/to-spec`、`/to-tickets` 的编译纪律；产出写回你流程已有的文档位，skill 不越过你的裁决点。逐个引入，每次只嵌一个。详见[嵌入指南](./embed-into-existing-system.md)。
 
