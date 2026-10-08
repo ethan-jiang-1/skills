@@ -4,6 +4,14 @@
 
 本文讨论的是 Matt Pocock 的 agent 技能体系：一组以斜杠命令（如 `/grill-with-docs`）调用、或由模型按描述自动调用的 SKILL.md 技能，分 engineering（工程）与 productivity（效率）两组。本页自包含：所有术语在首次出现处就地解释，链接仅作延伸阅读，不读仓库其他内容也能直接使用。
 
+## 使用前提：先安装，并确认可被发现
+
+本文提到的技能不是模型内置能力，而是一个个 SKILL.md 文件，必须先安装到你的 agent 运行环境（harness）里。全文假定**用户级全局安装**：技能装在你的主目录下、对所有项目可见，而不是只装进某一个仓库。常见安装路子有三条，选一条装齐本文用到的技能即可（不要两条都装，每条 skill 会出现两遍）：Claude Code 插件；`npx skills@latest add mattpocock/skills`（项目级，加 `-g` 则装成对所有项目可见的用户级全局）；本仓库开发者还可用 `scripts/link-skills.sh` 把 checkout 软链进本机 harness 目录（仅供维护者本地开发，见 [01](../01_how-to-install-only-some-skills/answer.md)）。三条路的适用面与更新机制见 [04](../04_the-correct-way-to-install/answer.md) 与 [06](../06_how-to-update-global-and-project-skills/answer.md)。
+
+装完做一次可发现性检查：开个会话输入 `/ask-matt` 或 `/grill-me`，能出现并被执行，就说明 harness 发现了它们；也可以直接问 agent"你有哪些可用技能"。**发现不到就当故障告警，先修安装再继续**：斜杠命令不存在、或 agent 表示不知道某技能时，停下来核对安装（技能目录在不在、harness 的发现机制覆盖没覆盖到它），不要硬往下走，更不要让 agent 凭对话印象"假装"执行某个技能，没有协议约束的模仿只会产出普通回答。
+
+安装和项目配置是两回事：安装（每台机器一次）让 harness 发现技能；每个 repo 再跑一次 `/setup-matt-pocock-skills`（见下文直接回答），让技能发现这个 repo 的 tracker 与文档布局。两者都就位，下文的流程才跑得通。
+
 ## 直接回答
 
 需求工程（想法还模糊时，摸清、调研、澄清智能体应用要做什么，并产出一份能开工的初步计划）正好是这套体系主流程"想法 → 上线"的前半段，六个技能接力：一个澄清入口（第 1 条）、三个按问题类型选用的探针（第 2 条）、两个计划技能（第 3 条）：
@@ -12,7 +20,7 @@
 2. **三个探针，补齐对话回答不了的部分**（按问题类型选用，见下文"什么时候这样做"第 2 条）：`/research`、`/to-questionnaire`、`/prototype`。
 3. **`/to-spec` 加 `/to-tickets`，把结论固化成初步计划。** spec（规格说明，后续实现的消费契约）只编译已对齐的对话、明确禁止重新面试，发布时打上 ready-for-agent 标签（agent 可直接领取，无需再人工澄清）；tickets 把 spec 拆成垂直切片（每个 ticket 贯穿数据层、界面到测试，做完即可运行）的工作单元，每个显式声明 blocking edges（必须先完成哪些其他 ticket）。
 
-前置只有一个：每个 repo 跑一次 `/setup-matt-pocock-skills`，配置 issue tracker（任务与缺陷的追踪系统，GitHub Issues 这类）用哪个、triage 标签叫什么、领域文档放哪里；需要往 tracker 发布产物的 `/to-spec`、`/to-tickets`、`/triage` 依赖它，其余技能不需要。
+在此之上还有一个项目级前置：每个 repo 跑一次 `/setup-matt-pocock-skills`，配置 issue tracker（任务与缺陷的追踪系统，GitHub Issues 这类）用哪个、triage 标签叫什么、领域文档放哪里；需要往 tracker 发布产物的 `/to-spec`、`/to-tickets`、`/triage` 依赖它，其余技能不需要。
 
 两个换挡条件：想法大到装不进一个 agent session（一个全新空对话窗口能承载的工作量）时，澄清入口换成 `/wayfinder`；需求不是你提的、而是外部涌进来的原始请求时，从 `/triage` 进。`/grilling`（逐轮面试协议）和 `/domain-modeling`（术语表与 ADR 的词汇层）是运行在这些技能下面的共享引擎，通常不必单独调用。
 
