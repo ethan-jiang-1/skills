@@ -18,27 +18,28 @@
   <text x="52" y="115" class="body">文本不冲突不等于规则一致。汇合前，先留下能让下一位检查的收据。</text>
 
   <rect x="69" y="163" width="243" height="98" rx="14" fill="#eff7fd" stroke="#2f78b7" stroke-width="2"/>
-  <text x="94" y="195" class="label">输入 A / 已完成</text>
+  <text x="94" y="195" class="label">工作线 1 / 已完成</text>
   <text x="94" y="226" class="strong">提交申请</text>
   <path d="M95 242 L103 250 L120 231" fill="none" stroke="#397b60" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
   <text x="130" y="250" class="body">有自己的完成记录</text>
-  <rect x="69" y="293" width="243" height="98" rx="14" fill="#edf8f1" stroke="#397b60" stroke-width="2"/>
-  <text x="94" y="325" class="label">输入 B / 已完成</text>
+  <rect x="69" y="293" width="243" height="98" rx="14" fill="#f5f0fa" stroke="#765aa6" stroke-width="2"/>
+  <text x="94" y="325" class="label">工作线 2 / 已完成</text>
   <text x="94" y="356" class="strong">审批可追溯</text>
   <path d="M95 372 L103 380 L120 361" fill="none" stroke="#397b60" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
   <text x="130" y="380" class="body">有自己的完成记录</text>
 
   <path class="line" marker-end="url(#arrow)" d="M337 211 C400 211 414 230 458 242"/>
   <path class="line" marker-end="url(#arrow)" d="M337 341 C400 341 414 310 458 288"/>
-  <rect x="477" y="154" width="300" height="235" rx="16" fill="#fff6df" stroke="#a8781b" stroke-width="2.5"/>
+  <rect x="477" y="154" width="300" height="265" rx="16" fill="#fff6df" stroke="#a8781b" stroke-width="2.5"/>
   <text x="510" y="188" class="label">先写下来</text>
   <text x="510" y="223" class="strong">汇合收据</text>
   <path d="M510 242 H745" stroke="#e2c77e" stroke-width="2"/>
-  <text x="510" y="270" class="body">共同引用的行为与术语</text>
+  <text x="510" y="270" class="body">共同引用的 spec、术语与行为卡</text>
   <text x="510" y="299" class="body">这次要重跑的联合行为</text>
   <text x="510" y="328" class="body">已知风险，以及谁接受结果</text>
-  <path d="M510 346 L518 354 L535 335" fill="none" stroke="#a8781b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="546" y="353" class="body">不是直接 merge 的替代品</text>
+  <text x="510" y="357" class="body">下一位从哪里继续</text>
+  <path d="M510 375 L518 383 L535 364" fill="none" stroke="#a8781b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="546" y="382" class="body">不是直接 merge 的替代品</text>
   <path class="line" marker-end="url(#arrow)" d="M805 271 H876"/>
 
   <rect x="898" y="168" width="226" height="119" rx="16" fill="#fff" stroke="#4f676d" stroke-width="2"/>

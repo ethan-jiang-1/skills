@@ -34,12 +34,14 @@
 
   <path class="line" marker-end="url(#arrow)" d="M848 212 H895"/>
   <path class="line" marker-end="url(#arrow)" d="M848 321 H895"/>
-  <rect x="915" y="145" width="222" height="244" rx="14" fill="#fff" stroke="#70858a" stroke-width="2"/>
+  <rect x="915" y="145" width="222" height="266" rx="14" fill="#fff" stroke="#70858a" stroke-width="2"/>
   <text x="943" y="180" class="label">共同语言卡</text>
   <path d="M943 201 H1108" stroke="#d9e4e3" stroke-width="2"/>
   <text x="943" y="233" class="strong">批准</text>
   <text x="943" y="258" class="body">负责人允许处理</text>
+  <text x="943" y="277" class="body" fill="#587077">不是指：权限已经生效</text>
   <text x="943" y="295" class="strong">已生效</text>
   <text x="943" y="320" class="body">权限服务完成变更</text>
-  <text x="943" y="355" class="body" fill="#587077">一个正常例子 + 一个反例</text>
+  <text x="943" y="339" class="body" fill="#587077">不是指：负责人刚点了同意</text>
+  <text x="943" y="378" class="body" fill="#587077">每个词都配一个正常例子和一个反例</text>
 </svg>
