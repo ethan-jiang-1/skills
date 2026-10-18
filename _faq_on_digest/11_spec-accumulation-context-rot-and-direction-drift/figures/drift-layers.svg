@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img" aria-labelledby="title desc">
+<title id="title">方向漂移的三档处理，以及唯一一处正面换向</title>
+<desc id="desc">左栏是方向漂移的三档：术语档用 GLOSSARY.md 当场对质，决定档用 ADR 的 supersede 状态与准入三条件，范围档用 .out-of-scope 档案防止重复讨论。右栏是唯一正面处理大范围换向的 wayfinder：destination 重画时关闭旧 effort，另起一次而不是续做。底部说明漂移可以被允许发生，但必须留下痕迹。</desc>
+<style>
+.bg{fill:#fbfcfb}.card{fill:#fff;stroke:#d7e0df;stroke-width:2}
+.hub{fill:#f5f0fa;stroke:#765aa6;stroke-width:2}.next{fill:#edf5fc;stroke:#1976b9;stroke-width:2}
+.artifact{fill:#fff6df;stroke:#bb8311;stroke-width:2}
+.pill{fill:#f5f0fa;stroke:#765aa6;stroke-width:1.5}.pill2{fill:#edf5fc;stroke:#1976b9;stroke-width:1.5}
+.pill3{fill:#fff6df;stroke:#bb8311;stroke-width:1.5}
+.note{fill:#fff;stroke:#d7e0df;stroke-width:2}
+.t{font:600 16px -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Segoe UI",sans-serif;fill:#173238}
+.bt{font:700 17px -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Segoe UI",sans-serif;fill:#173238}
+.s{font:13.5px -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Segoe UI",sans-serif;fill:#4c6266}
+.sm{font:12.5px -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Segoe UI",sans-serif;fill:#4c6266}
+.e{font:700 12px -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Segoe UI",sans-serif;letter-spacing:1.2px;fill:#577075}
+.line{fill:none;stroke:#557075;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 Z" fill="#557075"/></marker></defs>
+<rect class="bg" width="1200" height="620" rx="12"/>
+<text x="55" y="48" class="e">DRIFT LAYERS</text>
+<text x="55" y="80" class="t" style="font-size:25px">方向漂移的三档处理，以及唯一一处正面换向</text>
+
+<text x="55" y="128" class="bt" fill="#765aa6">三档：越往下，改起来越贵</text>
+
+<rect class="card" x="55" y="145" width="600" height="100" rx="8"/>
+<rect class="pill" x="77" y="164" width="66" height="26" rx="13"/>
+<text x="110" y="182" text-anchor="middle" class="sm" fill="#5b4483">术语档</text>
+<text x="165" y="183" class="bt">GLOSSARY.md</text>
+<text x="77" y="216" class="s">冲突当场对质：「你的 glossary 定义了 X，但你想说的是 Y。到底哪个？」</text>
+<text x="77" y="236" class="s">常驻规则：不要漂移到 glossary 明确避免的同义词</text>
+
+<rect class="card" x="55" y="261" width="600" height="100" rx="8"/>
+<rect class="pill2" x="77" y="280" width="66" height="26" rx="13"/>
+<text x="110" y="298" text-anchor="middle" class="sm" fill="#155f92">决定档</text>
+<text x="165" y="299" class="bt">ADR</text>
+<text x="77" y="332" class="s">Status：proposed / accepted / deprecated / superseded by ADR-NNNN</text>
+<text x="77" y="352" class="s">准入三条件缺一就跳过；写下来是为了让未来的审查不再重提</text>
+
+<rect class="card" x="55" y="377" width="600" height="100" rx="8"/>
+<rect class="pill3" x="77" y="396" width="66" height="26" rx="13"/>
+<text x="110" y="414" text-anchor="middle" class="sm" fill="#8a6109">范围档</text>
+<text x="165" y="415" class="bt">.out-of-scope/</text>
+<text x="77" y="448" class="s">用途：institutional memory + deduplication（不重新吵一遍）</text>
+<text x="77" y="468" class="s">每次分诊先读一遍找相似的历史否决；被拒的 enhancement 写进去再关闭</text>
+
+<text x="690" y="128" class="bt" fill="#1976b9">大范围换向：只有 /wayfinder 正面处理</text>
+
+<rect class="next" x="690" y="145" width="455" height="80" rx="8"/>
+<text x="917" y="180" text-anchor="middle" class="bt">destination 重画</text>
+<text x="917" y="204" text-anchor="middle" class="sm">目标本身变了，不是路线走偏了</text>
+<path class="line" marker-end="url(#arrow)" d="M917 225 V241"/>
+<rect class="next" x="690" y="245" width="455" height="80" rx="8"/>
+<text x="917" y="280" text-anchor="middle" class="bt">旧 effort 关闭</text>
+<text x="917" y="304" text-anchor="middle" class="sm">update or delete those tickets</text>
+<path class="line" marker-end="url(#arrow)" d="M917 325 V341"/>
+<rect class="next" x="690" y="345" width="455" height="80" rx="8"/>
+<text x="917" y="380" text-anchor="middle" class="bt">另起一次</text>
+<text x="917" y="404" text-anchor="middle" class="sm">a fresh effort, not a resumption</text>
+
+<rect class="note" x="690" y="440" width="455" height="70" rx="8"/>
+<text x="715" y="468" class="s">out-of-scope 的工作永不 graduate；</text>
+<text x="715" y="492" class="s">想不清楚的问题留在 Not yet specified，不硬塞成 ticket。</text>
+
+<rect class="note" x="55" y="520" width="1090" height="64" rx="8"/>
+<text x="600" y="548" text-anchor="middle" class="bt">漂移可以被允许发生，但必须留下痕迹。</text>
+<text x="600" y="571" text-anchor="middle" class="s">术语改了改 glossary，决定改了改 ADR，范围改了进 out-of-scope，目标重画就关掉旧的、另起一次。</text>
+</svg>

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" role="img" aria-labelledby="title desc">
+<title id="title">context 的生命周期：哪里必须连续，哪里必须重置</title>
+<desc id="desc">主流程中，grilling、to-spec、to-tickets 三步必须保持在同一个不断裂的 context window 里；phase boundary 之后，每个 ticket 用 fresh context 实现，因为 ticket 本身就是 context 的替代输入。底部给出边界上的五个选项及其提问顺序。</desc>
+<style>
+.bg{fill:#fbfcfb}.win{fill:#eef7f5;stroke:#0a6e8a;stroke-width:2}.fresh{fill:#edf5fc;stroke:#1976b9;stroke-width:2}
+.entry{fill:#fff;stroke:#d7e0df;stroke-width:2}.note{fill:#fff;stroke:#d7e0df;stroke-width:2}
+.t{font:600 16px -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Segoe UI",sans-serif;fill:#173238}
+.bt{font:700 17px -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Segoe UI",sans-serif;fill:#173238}
+.s{font:13.5px -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Segoe UI",sans-serif;fill:#4c6266}
+.sm{font:12.5px -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Segoe UI",sans-serif;fill:#4c6266}
+.e{font:700 12px -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Segoe UI",sans-serif;letter-spacing:1.2px;fill:#577075}
+.line{fill:none;stroke:#557075;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.brk{fill:none;stroke:#0a6e8a;stroke-width:2.5;stroke-linecap:round}
+.dash{fill:none;stroke:#b3261e;stroke-width:2.5;stroke-dasharray:8 7}
+</style>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 Z" fill="#557075"/></marker></defs>
+<rect class="bg" width="1200" height="500" rx="12"/>
+<text x="55" y="48" class="e">CONTEXT LIFECYCLE</text>
+<text x="55" y="80" class="t" style="font-size:25px">哪里必须连续，哪里必须重置</text>
+
+<text x="392" y="116" text-anchor="middle" class="t" fill="#0a6e8a">一个不断裂的 context window</text>
+<text x="392" y="137" text-anchor="middle" class="sm">grilling、spec、tickets 建立在同一套思考上</text>
+<path class="brk" d="M175 152 V144 H610 V152"/>
+<text x="175" y="164" text-anchor="middle" class="sm" fill="#0a6e8a">│</text>
+<text x="610" y="164" text-anchor="middle" class="sm" fill="#0a6e8a">│</text>
+
+<rect class="entry" x="55" y="176" width="95" height="76" rx="8"/>
+<text x="102" y="208" text-anchor="middle" class="t" style="font-size:15px">想法</text>
+<text x="102" y="231" text-anchor="middle" class="sm">human entry</text>
+<path class="line" marker-end="url(#arrow)" d="M150 214 H171"/>
+<rect class="win" x="175" y="176" width="150" height="76" rx="8"/>
+<text x="250" y="206" text-anchor="middle" class="t" style="font-size:15px">grill-with-docs</text>
+<text x="250" y="229" text-anchor="middle" class="sm">澄清 + 术语 + ADR</text>
+<path class="line" marker-end="url(#arrow)" d="M325 214 H346"/>
+<rect class="win" x="350" y="176" width="110" height="76" rx="8"/>
+<text x="405" y="206" text-anchor="middle" class="t" style="font-size:15px">to-spec</text>
+<text x="405" y="229" text-anchor="middle" class="sm">稳定意图</text>
+<path class="line" marker-end="url(#arrow)" d="M460 214 H481"/>
+<rect class="win" x="485" y="176" width="125" height="76" rx="8"/>
+<text x="547" y="206" text-anchor="middle" class="t" style="font-size:15px">to-tickets</text>
+<text x="547" y="229" text-anchor="middle" class="sm">可独立验证的切片</text>
+<path class="line" marker-end="url(#arrow)" d="M610 214 H672"/>
+
+<path class="dash" d="M650 158 V296"/>
+<text x="650" y="318" text-anchor="middle" class="t" fill="#b3261e" style="font-size:15px">phase</text>
+<text x="650" y="338" text-anchor="middle" class="t" fill="#b3261e" style="font-size:15px">boundary</text>
+
+<rect class="fresh" x="680" y="176" width="120" height="76" rx="8"/>
+<text x="740" y="206" text-anchor="middle" class="t" style="font-size:15px">implement</text>
+<text x="740" y="229" text-anchor="middle" class="sm">ticket #1</text>
+<path class="line" marker-end="url(#arrow)" d="M800 214 H826"/>
+<rect class="entry" x="830" y="196" width="70" height="36" rx="6"/>
+<text x="865" y="219" text-anchor="middle" class="sm" fill="#b3261e">/clear</text>
+<path class="line" marker-end="url(#arrow)" d="M900 214 H926"/>
+<rect class="fresh" x="930" y="176" width="120" height="76" rx="8"/>
+<text x="990" y="206" text-anchor="middle" class="t" style="font-size:15px">implement</text>
+<text x="990" y="229" text-anchor="middle" class="sm">ticket #2</text>
+<path class="line" marker-end="url(#arrow)" d="M1050 214 H1076"/>
+<text x="1112" y="220" text-anchor="middle" class="t" style="font-size:20px">…</text>
+
+<text x="890" y="286" text-anchor="middle" class="t" fill="#1976b9">每个 ticket 从 fresh context 开始</text>
+<text x="890" y="308" text-anchor="middle" class="sm">ticket 本身就是 context 的替代输入</text>
+
+<rect class="note" x="55" y="360" width="1090" height="115" rx="8"/>
+<text x="600" y="388" text-anchor="middle" class="bt">在边界上按顺序问五个问题，第一个「是」就赢</text>
+<text x="600" y="414" text-anchor="middle" class="sm">① 下一步还用得到它吗 → 继续　② 完全用不到 → /clear　③ 要带走（换 harness / 目录 / 同事）→ /handoff</text>
+<text x="600" y="437" text-anchor="middle" class="sm">④ 能脱手 → 子代理　　⑤ 其余 → /compact（默认，不是第一反应；mid-phase 不要 compact）</text>
+<text x="600" y="462" text-anchor="middle" class="sm" fill="#b3261e">收尾提醒：/retro 要在被复盘的 session 里跑（clear 之前）；已经清了就指向那个 session 的 log</text>
+</svg>

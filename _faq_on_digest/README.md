@@ -16,12 +16,15 @@
 | 全局已经装好，新项目里还要做什么？ | [08：新项目接入](./08_new-project-setup-when-global-installed/answer.md) | [本机全局安装与更新策略](./06_how-to-update-global-and-project-skills/personal-global-setup.md) |
 | 我想做智能体应用，需求还模糊：怎么摸清意图并形成初步计划？ | [09：需求工程的 skill 选择](./09_skills-for-requirements-engineering-of-agent-apps/answer.md) | [Skill Graph](../_digest/patterns/skill-graph.md) |
 | AI 把代码写完了：怎么验收、评估、确保质量？ | [10：验收评估与质量](./10_skills-for-accepting-and-evaluating-ai-built-software/answer.md) | [Decision Gates](../_digest/patterns/decision-gates.md) |
+| spec 和决定越堆越多，context 会腐化、方向会漂移，有没有机理上的预防？ | [11：Context 腐化与方向漂移](./11_spec-accumulation-context-rot-and-direction-drift/answer.md) | [Artifact Boundary](../_digest/patterns/artifact-boundaries.md) |
 
 ## 阅读路径
 
 **只想马上开始。** 先读 [04](./04_the-correct-way-to-install/answer.md)：它会先帮你选分发方式。使用工程流程时，再运行一次 `/setup-matt-pocock-skills`。不知道下一步该走什么流程时，用 `/ask-matt`。
 
 **想理解完整系统。** 先读 [系统总览](../_digest/system/README.md)，再读 [调用模型](../_digest/system/invocation-model.md) 和 [Skill Graph](../_digest/patterns/skill-graph.md)。需要落到具体安装或迁移动作时，回到本目录的相应问题。
+
+**项目在多个迭代里反复换方向，spec 越积越多。** 从 [11](./11_spec-accumulation-context-rot-and-direction-drift/answer.md) 开始。它把"context 腐化"和"方向漂移"拆成两套分开的机制，并明确标出这套工具链没有覆盖的一格：已经发出去的 spec 谁负责判定作废。主回答给结论与总图，[机制详解](./11_spec-accumulation-context-rot-and-direction-drift/mechanisms.md) 把每条规则落到源码位置，[用法清单](./11_spec-accumulation-context-rot-and-direction-drift/playbook.md) 给九个可以照做的动作，[没有主人的那一格](./11_spec-accumulation-context-rot-and-direction-drift/the-gap.md) 给实测证据与补法。要理解机制背后的模式，配读 [Artifact Boundary](../_digest/patterns/artifact-boundaries.md)。
 
 **工作对象不是代码。** 从 [07](./07_can-engineering-skills-transfer-to-office-information-workflows/answer.md) 开始。它区分可直接使用的 skill、应迁移的方法，以及必须为报告、PPT、PDF 等交付物重新设计的质量门。
 
@@ -44,6 +47,12 @@
 
 - **2** [装很多 skill 会不会挤占 context 或误触发？](./02_will-too-many-skills-overload-context/question.md)
 - **3** [skill 是否需要额外配置才能出现在命令界面？](./03_does-skill-need-special-config-for-slash-command/question.md)
+
+### Artifact 生命周期与方向漂移
+
+- **11** [spec 和决定越堆越多，context 会腐化、方向会漂移：这套 skill 有没有机理上的预防？](./11_spec-accumulation-context-rot-and-direction-drift/question.md)
+
+02 与 11 处理的是两种不同的 context 成本：02 是**常驻成本**（安装了多少 skill、多少 description 持续可见），11 是**累积成本**（工作过程中沉淀下来的 spec、决定与交接件怎样不烂掉）。两者不重叠，也不互相替代。
 
 ### 跨领域迁移
 
