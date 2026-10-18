@@ -88,7 +88,7 @@
 
   <rect class="unknown" x="805" y="475" width="500" height="64" rx="6"/>
   <text x="827" y="502" class="box-title" style="font-size:15px">待确认问题清单 / Question log</text>
-  <text x="827" y="524" class="small">问题、为什么重要、下一步动作、owner、预计确认时间</text>
+  <text x="827" y="524" class="small">问题、为什么重要、下一步动作、owner、停止条件</text>
 
   <rect x="45" y="620" width="1260" height="56" rx="7" fill="#ffffff" stroke="#d9e4e3" stroke-width="2"/>
   <text x="70" y="648" class="box-title" style="font-size:15px">升级规则</text>

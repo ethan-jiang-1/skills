@@ -29,17 +29,17 @@ AI 很会把材料整理成一段流畅的话，但它不会自动知道：这�
 
 ## 想实际调用 skill 时，安装一次
 
-阅读和练习本教程不需要安装。只有想实际输入 `/grill-me`、让 AI 调用 `research`，或在换 session 时使用 `handoff` 时，才选择一种安装方式；`05–07` 的可选路线还会按需使用 `teach`、`grill-with-docs` 和 `writing-for-agents`。以后遇到"关键信息在别人脑子里"时用 `/to-questionnaire`、agent 消息没跟上时用 `/wait-what`、需要配共享工作区或数据源时用 `/wizard`——这些都不需要预先安装，用到时再选。
+阅读和练习本教程不需要安装。只有想实际输入 `/grill-me`、让 AI 调用 `research`，或要把上下文带到别处（换 harness、换目录、交给同事）而使用 `handoff` 时，才选择一种安装方式；`05–07` 的可选路线还会按需使用 `teach`、`grill-with-docs` 和 `writing-for-agents`。以后遇到"关键信息在别人脑子里"时用 `/to-questionnaire`、agent 消息没跟上时用 `/wait-what`、需要配共享工作区或数据源时用 `/wizard`——这些都不需要预先安装，用到时再选。
 
 | 你在哪里使用 | 现在做什么 |
 | --- | --- |
 | Claude Code | 在终端运行 `claude plugins install mattpocock-skills`；也可以在会话中输入 `/plugin install mattpocock-skills`。 |
-| Codex 或其他兼容 agent | 运行 `npx skills@latest add mattpocock/skills`；核心路线至少选择 `grill-me`，再按需要选择 `research` 和 `handoff`。以后要走 `05–07` 时，再选择 `teach`、`grill-with-docs` 或 `writing-for-agents`。 |
+| Codex 或其他兼容 agent | 运行 `npx skills@latest add mattpocock/skills`；核心路线至少选择 `grill-me`，再按需要选择 `research` 和 `handoff`，并选上 `setup-matt-pocock-skills`（以后走工程 flow 时需要）。以后要走 `05–07` 时，再选择 `teach`、`grill-with-docs` 或 `writing-for-agents`。 |
 | 只想先理解或手工练习 | 什么都不用装，直接带着原话进入 `01`。 |
 
 插件安装和 `npx` 复制安装二选一；两种都装会得到重复的 skills。完整安装、更新方式和取舍以仓库根目录的 [安装说明](../../README.md#installation-30-second-setup) 为准。
 
-这里直接使用的 skill 不需要先运行 `/setup-matt-pocock-skills`。那个 setup 是给工程 flow 配置 issue tracker、标签和领域文档的位置；当你进入工程手册的相关流程时才需要它。`/teach` 要在专属学习工作区中运行，`/grill-with-docs` 要在团队认可、可安全写入的共享工作区中运行；这两项准备由对应教程说明。
+`/setup-matt-pocock-skills` 是工程 skill 在仓库里的一次性前置（配置 issue tracker、标签和领域文档布局），`/grill-with-docs` 也在内：它要写 `GLOSSARY.md` 和 ADR，所以先在目标仓库跑一次 setup。此外 `/teach` 要在专属学习工作区中运行，`/grill-with-docs` 要在团队认可、可安全写入的共享工作区中运行；这些准备由对应教程说明。
 
 ## 操作卡：验证 `/grill-me` 可用，并取得第一轮澄清
 

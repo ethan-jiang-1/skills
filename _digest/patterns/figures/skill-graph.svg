@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1300" height="680" viewBox="0 0 1300 680" role="img" aria-labelledby="title desc">
   <title id="title">从意图到交付的 skill graph</title>
-  <desc id="desc">Raw idea 经由 Grill-with-docs、To Spec、To Tickets、Implement 和 Code-review 形成多 session 主线；单 session 的改动从 Grill-with-docs 直接进 Implement。To Tickets 之后也可以整份 spec 交给 Implement-spec 一次跑完。Review 之后是收尾：PR 塑形 body，Retro 改进下一次的环境。Triage 直接为 Implement 产出 agent-ready issue；Wayfinder、Prototype 和 Research 的结果先汇入 Resolved input，再进入 To Spec。底部的虚线框是按需可用的共享 vocabulary layer，不表示流程顺序。</desc>
+  <desc id="desc">Raw idea 经由 Grill-with-docs、To Spec、To Tickets、Implement 和 Code-review 形成多 session 主线；单 session 的改动从 Grill-with-docs 直接进 Implement。To Tickets 之后也可以整份 spec 交给 Implement-spec 一次跑完。Review 之后是收尾：PR 塑形 body，Retro 改进下一次的环境。Triage 直接为 Implement 产出 agent-ready issue；Wayfinder 和 Prototype 的结果先汇入 Resolved input，再进入 To Spec；Research 的笔记回到 Grill-with-docs（调研喂养思考，不直接替代规格）。底部的虚线框是按需可用的共享 vocabulary layer，不表示流程顺序。</desc>
   <style>
     .bg { fill: #fbfcfb; }
     .card { fill: #fff; stroke: #d7e0df; stroke-width: 2; }
@@ -89,7 +89,7 @@
   <rect class="probe" x="705" y="400" width="140" height="72" rx="8"/>
   <text x="775" y="431" text-anchor="middle" class="t">Research</text>
   <text x="775" y="454" text-anchor="middle" class="s">primary facts</text>
-  <path class="line" marker-end="url(#arrow)" d="M705 436 H685 V309 H673"/>
+  <path class="line" marker-end="url(#arrow)" d="M705 436 H422 V246"/>
 
   <rect class="layer" x="265" y="535" width="670" height="105" rx="8"/>
   <text x="285" y="560" class="e">SHARED VOCABULARY LAYER · AVAILABLE ON DEMAND</text>

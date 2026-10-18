@@ -225,7 +225,7 @@ AI 的价值是让更多证据、异常模式和交接信息在有限时间内�
 | 关键行为、审查或未关闭风险还没有固定输入 | 当前 fixed point、承诺-证据表、来源 spec、diff、项目标准、评审发现和残余风险 | <mark>**[`/code-review <fixed-point>`](../../skills/engineering/code-review/SKILL.md)**</mark> | 交付结论不能跳过”这份 diff 是否符合承诺与工程标准”；先固定两轴输入，才知道哪些风险仍未关闭 | 当前评审包、承诺证据和明确残余风险；再填写交付风险结论 | 用发布清单覆盖没有完成的验证或评审 |
 | 风险、范围、owner 或恢复条件说不清，且需要面对真实取舍 | 当前暴露范围、候选风险、已有证据、恢复假设、受影响 owner 与有权决策者 | <mark>**[`/grill-with-docs`](../../skills/engineering/grill-with-docs/SKILL.md)**</mark> | 此时缺的不是更多测试名称，而是把”应该可以”转成可接受、可拒绝或待补证的决定 | 风险决定、glossary / ADR / spec 更新或待决问题；再由 owner 形成交付结论 | 让 AI 自己回答业务和风险取舍 |
 | 预检、演练、迁移或观察已出现真实 red | 最小症状、环境、版本、trace、影响范围、已采取的止损和恢复权限 | <mark>**[`/diagnosing-bugs`](../../skills/engineering/diagnosing-bugs/SKILL.md)**</mark> | 发布窗口不应成为无反馈试错窗口；先保全并重放真实 red，才知道该回流哪里 | 失败回流记录、止损和新的验证证据；修复后重新评估交付决定 | 在发布窗口里继续试错，或强行把 red 解释为环境噪声 |
-| 用户影响、自动动作或非目标本身需要改变 | 受影响 spec、运行证据、提出的范围变化、后果与 decision owner | 先用 <mark>**[`/grill-with-docs`](../../skills/engineering/grill-with-docs/SKILL.md)**</mark> 形成决定；共识稳定后用 <mark>**[`/to-spec`](../../skills/engineering/to-spec/SKILL.md)**</mark> | `/to-spec` 不会替团队接受新的产品风险；先确认变化，再让规格和验证线索同步 | 有 owner 的新 spec、非目标和验收线索；重新建立证据与评审 | 用 feature flag 或发布备注暗中改变产品承诺 |
+| 用户影响、自动动作或非目标本身需要改变 | 受影响 spec、运行证据、提出的范围变化、后果与 decision owner | 先用 <mark>**[`/grill-with-docs`](../../skills/engineering/grill-with-docs/SKILL.md)**</mark> 形成决定；共识稳定后用 <mark>**[`/to-spec`](../../skills/engineering/to-spec/SKILL.md)**</mark> | `/to-spec` 不会替团队接受新的产品风险；先确认变化，再让规格和切口同步 | 有 owner 的新 spec、非目标和验收线索；重新建立证据与评审 | 用 feature flag 或发布备注暗中改变产品承诺 |
 | 输入已经齐备，只缺一项有范围的交付决定 | 当前评审包、风险行、暴露限制、观察 / 停止阈值、恢复动作和批准人 | 不输入专用 skill 命令，填写本单元的交付风险结论 | 最后一步是可追责的业务与运行决定，不能委托给”release ready”评分 | 可复核的交付决定、观察和恢复安排；进入首个运行观察窗口 | 自动化的”release ready”分数或无人拥有的 checklist |
 
 ## 质量门：什么时候一项交付结论足以开始暴露
@@ -399,7 +399,7 @@ AI 的价值是让更多证据、异常模式和交接信息在有限时间内�
 - 谁拥有产品、运行、合规或成本方面的下一步决定？
 - 什么研究、原型、用户样本或最小实验会改变方案选择？
 
-**与 OpenSpec 配合**：运行信号是定义阶段的证据，不是 OpenSpec change 或 spec 本身。先让再进入工作卡通过 1.1 - 1.4 的质量门，得到稳定的共同问题、行为、边界、非目标和验证线索；随后再用 to-spec 或 OpenSpec 把这些已确认材料综合为 change 和 spec。直接把一张 dashboard、一次用户抱怨或 Agent trace 塞进 spec，只会把噪声正式化。
+**与 OpenSpec 配合**：运行信号是定义阶段的证据，不是 OpenSpec change 或 spec 本身。先让再进入工作卡通过 1.1 - 1.4 的质量门，得到稳定的共同问题、行为、边界、非目标和切口；随后再用 to-spec 或 OpenSpec 把这些已确认材料综合为 change 和 spec。直接把一张 dashboard、一次用户抱怨或 Agent trace 塞进 spec，只会把噪声正式化。
 
 ### 第 6 步：让每条路线重新进入同一条证据链
 
@@ -464,7 +464,7 @@ AI 可以比人更快地从大量信号中找出候选联系；人必须拒绝�
 | 运行信号已显示真实故障、回归、性能异常或高风险动作 | 已确认症状、影响范围、版本、trace、可用环境、止损动作和恢复权限 | <mark>**[`/diagnosing-bugs`](../../skills/engineering/diagnosing-bugs/SKILL.md)**</mark> | 当前需要的是会 red 的最小回路和可证伪假设，不是从生产日志猜根因 | 最小重放、假设、修复与回归证据；依失败类型回到 4.4 | 直接在生产日志上猜根因，或把一次拒绝当作安全证明 |
 | 信号指向新摩擦或机会，尚未有共同问题与范围 | 运行证据、受影响对象、可能目标、候选非目标、风险与 decision owner | <mark>**[`/grill-with-docs`](../../skills/engineering/grill-with-docs/SKILL.md)**</mark> | 运行数据可以暴露问题，不能自动选择范围或优先级；反问把它转成共同问题 | 变更工作卡、non-goals、owner、术语和待决项；稳定后进入 `/to-spec` | 直接让 AI 从指标生成 backlog 或完整方案 |
 | 信号无法推出正确产品行为，因为状态、角色或责任含义冲突 | 冲突的指标解释、真实例子、glossary / spec、相关角色和 owner | <mark>**[`/domain-modeling`](../../skills/engineering/domain-modeling/SKILL.md)**</mark> | 指标和当前代码不能决定业务含义；先用反例稳定共同语言，才有正确的下一轮行为 | glossary、决定和可观察行为；更新定义或 spec 输入 | 由当前 metric、prompt 或代码默认决定业务含义 |
-| 再进入工作卡已经稳定，准备让跨角色团队继续 | 已确认问题、行为、边界、验证线索、glossary 和决定记录 | <mark>**[`/to-spec`](../../skills/engineering/to-spec/SKILL.md)**</mark> | 此时对话已经有可综合的共同意图；它把运行信号转成可设计、拆分和验证的规格 | 可被设计、拆分和实现消费的 spec；之后按需要 `/to-tickets` | 把原始图表、trace 或单次投诉直接当 spec |
+| 再进入工作卡已经稳定，准备让跨角色团队继续 | 已确认问题、行为、边界、切口、glossary 和决定记录 | <mark>**[`/to-spec`](../../skills/engineering/to-spec/SKILL.md)**</mark> | 此时对话已经有可综合的共同意图；它把运行信号转成可设计、拆分和验证的规格 | 可被设计、拆分和实现消费的 spec；之后按需要 `/to-tickets` | 把原始图表、trace 或单次投诉直接当 spec |
 
 ## 质量门：什么时候一条运行信号可以安全地进入下一步
 

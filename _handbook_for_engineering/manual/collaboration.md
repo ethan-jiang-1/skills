@@ -215,7 +215,7 @@ AI 或 Agent 可以是执行者、研究协作者、验证协作者或只读检�
 | 你现在看到的信号 | 调用前给 AI 什么 | **直接调用的 Skill / Slash Command** | 为什么此刻用它 | 结果回写与下一步 | 不把它当成什么 |
 | --- | --- | --- | --- | --- | --- |
 | 多个角色对目标、非目标、状态词或责任说法不同 | 冲突的说法、真实例子、当前 glossary / spec、受影响 artifact 和 decision owner | <mark>**[`/grill-with-docs`](../../skills/engineering/grill-with-docs/SKILL.md)**</mark> | 分工前缺的是共同决定；它把“大家应该已对齐”拆成可由 owner 接受、拒绝或补证的问题 | 有 owner 的术语、决定和未决问题；稳定后综合为 spec | 让 AI 在没有 owner 的情况下替组织裁决 |
-| 已有足够澄清的输入，需要形成每个角色可共同引用的行为与边界 | 已确认事实、行为、非目标、模块 / interface、验证线索、glossary 和 ADR | <mark>**[`/to-spec`](../../skills/engineering/to-spec/SKILL.md)**</mark> | 当前共识已可综合；spec 让任务包、验证、评审和协作约定引用同一份承诺 | 可被协作 artifact 共同引用的 spec；再进入 `/to-tickets` | 把聊天、原始反馈或互相冲突的草稿直接正式化 |
+| 已有足够澄清的输入，需要形成每个角色可共同引用的行为与边界 | 已确认事实、行为、非目标、模块 / interface、切口、glossary 和 ADR | <mark>**[`/to-spec`](../../skills/engineering/to-spec/SKILL.md)**</mark> | 当前共识已可综合；spec 让任务包、验证、评审和协作约定引用同一份承诺 | 可被协作 artifact 共同引用的 spec；再进入 `/to-tickets` | 把聊天、原始反馈或互相冲突的草稿直接正式化 |
 | 协作约定已经稳定，但不知道怎样让多人领取实际工作 | spec、行为、真实 blocker、写入范围、owner、交接与每包验收条件 | <mark>**[`/to-tickets`](../../skills/engineering/to-tickets/SKILL.md)**</mark> | 它把协作约定落实为有 blocker 的垂直工作包，让并行只发生在真正独立的 frontier | 具备 blocker、验收和交接的 tickets；每位执行者从同一权威输入领取 | 按前端、后端、测试或人员职位横向分工 |
 | 执行中发现共同规则、权限或 interface 尚未决定 | 冲突的任务包、最小反例、共享 artifact、相关 owner 和当前模块 / spec | 缺共同决定时输入 <mark>**[`/grill-with-docs`](../../skills/engineering/grill-with-docs/SKILL.md)**</mark>；缺模块形状时输入 <mark>**[`/codebase-design`](../../skills/engineering/codebase-design/SKILL.md)**</mark> | 两个 agent 的不同输出不是决策机制；先让正确的 owner 修复共享输入 | 更新后的 glossary、spec、模块形状或 blocker；之后重新拆包 / 领取 | 让两个 agent 的不同答案代替决定 |
 | 只需要一个工作包换 harness、换目录 / repo、交给同事或中途分叉，且长期事实已经回写（同 harness 同目录换 session 用 `/compact`） | 权威 artifact 引用、当前状态、未解风险、下一步和脱敏要求 | <mark>**[`/handoff <下一轮要继续的工作>`](../../skills/productivity/handoff/SKILL.md)**</mark> | handoff 跨的是上下文窗口，不是协作协议；它让新参与者从同一事实源继续 | OS 临时目录中的交接文档，指向长期 artifact；新 session 重新读取这些来源 | 用 handoff 代替整个变更的协作约定 |
@@ -289,7 +289,7 @@ AI 或 Agent 可以是执行者、研究协作者、验证协作者或只读检�
 | Git 出现冲突标记 | 选一边代码或让 AI 自动解决 | 被覆盖的分支可能承载另一项仍然有效的行为；或两边本就不兼容 | 先读共同来源与两个完成记录，再区分技术冲突还是语义冲突 |
 | 两条工作线单独测试都通过，组合测试失败 | 为了赶时间先合入，再开一个 bug | 失去了最早、最小的组合反例，问题会扩散到后续交付 | 保全组合失败，按 4.4 路由到实现、设计、定义或验证 |
 | 多个 Agent 都写了“已完成”的总结 | 让另一个 Agent 合并摘要并下结论 | 摘要可能遗漏 fixed point、未验证条件、权限或未接受的决定 | 要求每条工作线提供实际引用、完成记录、验证证据和明确限制 |
-| 参与者换班、换人或换 session | 把上一段聊天原样复制给下一位 | 聊天过期、敏感信息扩散，下一位仍找不到可依赖版本 | 更新权威 artifact 和汇合交接包；必要时用临时 handoff 只压缩入口 |
+| 参与者换 harness、换目录 / repo 或换人 | 把上一段聊天原样复制给下一位 | 聊天过期、敏感信息扩散，下一位仍找不到可依赖版本 | 更新权威 artifact 和汇合交接包；必要时用临时 handoff 只压缩入口 |
 | 集成 owner 能解决代码冲突 | 默认由他决定所有冲突 | 技术能力被误当作产品、政策、权限或风险批准权 | 集成 owner 只接受兼容的组合；语义和责任冲突必须回到对应 owner |
 
 ## 带走什么

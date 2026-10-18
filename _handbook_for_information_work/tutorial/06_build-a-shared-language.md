@@ -3,7 +3,7 @@
 > [!TIP]
 > **这一页只解决一个会让工作走偏的词。** 当“合格供应商”“活跃客户”或“有效转化”在不同人和不同 AI 那里意思不同，先把它问清、写进共享词表，再回到工作。
 >
-> **本页会学到：** [**`/grill-with-docs`**](../../skills/engineering/grill-with-docs/SKILL.md)。它以 [**`/grilling`**](../../skills/productivity/grilling/SKILL.md) 逐轮访谈，并用 [**`/domain-modeling`**](../../skills/engineering/domain-modeling/SKILL.md) 即时维护词表和少量必要的决定记录。
+> **本页会学到：** [**`/grill-with-docs`**](../../skills/engineering/grill-with-docs/SKILL.md)。它以 [**`/grilling`**](../../skills/productivity/grilling/SKILL.md) 逐轮访谈，并用 domain-modeling 的纪律（由 `/grill-with-docs` 内部调用，不单独输入）即时维护词表和少量必要的决定记录。
 
 团队里最耗人的误会，常常不是没有文件，而是同一个词被当作不同的东西。例如，采购说“合格供应商”指材料齐全可进入审核，业务同事以为它已经能合作；运营说“活跃客户”指本月登录过，财务以为它已经产生收入。
 
@@ -58,7 +58,7 @@
 
 **预期输出：** 至少一个经过 owner 确认的词表条目，例如“合格供应商”的定义、适用边界和避免混用的词。大多数运行不会产生 ADR；这是正常的。这里的成功不是把所有术语写满，而是让下一位能用同一个词继续工作。
 
-**结果写回哪里：** 团队共同引用的 `GLOSSARY.md` 是术语的权威位置；若确有高门槛决定，ADR 写在同一工作区的 `docs/adr/`。任务加工单、证据记录和 brief 只链接或采用已确认的词，不以聊天记录取代词表。
+**结果写回哪里：** 团队共同引用的 `GLOSSARY.md` 是术语的权威位置；若确有高门槛决定，ADR 写在同一工作区的 `docs/adr/`。任务加工单、证据台账和 brief 只链接或采用已确认的词，不以聊天记录取代词表。
 
 ## 用一次就够，等下一个冲突再扩展
 
