@@ -1,6 +1,0 @@
-interface:
-  display_name: "Markdown Folder to PDF"
-  short_description: "Batch-convert a Markdown folder into a PDF mirror"
-  default_prompt: "Use $markdown-directory-to-pdf to turn this Markdown directory into a sibling PDF mirror."
-policy:
-  allow_implicit_invocation: false
