@@ -2,7 +2,7 @@
 
 ## 结论
 
-Matt 的 skill 确实会显式使用 subagent，但不是把它当成泛用的“多开几个 agent”。现行模式把子代理限定为五种不同的工作：**正交判断**、**后台事实收集**、**有意分歧的设计探索**、**范围受控的代码库侦察**，以及**实现期的 fan-out**。父 skill 保留前提检查、用户沟通和最终判断；worker 只完成一块输入与输出都封闭的 legwork。
+Matt 的 skill 确实会显式使用 subagent，但不是把它当成泛用的“多开几个 agent”。现行模式把子代理限定为五种不同的工作：**正交判断**、**后台事实收集**、**有意分歧的设计探索**、**范围受控的代码库侦察**，以及**实现期的 fan-out**（wayfinder 的协调 worker 归入后台事实收集；实现期 fan-out 只在下表与正文 §3 出现）。父 skill 保留前提检查、用户沟通和最终判断；worker 只完成一块输入与输出都封闭的 legwork。
 
 ![父 agent 与不同 worker 模式的关系](./figures/subagent-orchestration.svg)
 

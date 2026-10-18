@@ -31,7 +31,7 @@
 |---|---|---|
 | **调用边界** | 谁能触发 skill，以及 context load 和人的记忆成本如何权衡 | [调用模型](./system/invocation-model.md) |
 | **流程与 gate** | agent 何时可以从理解进入行动，何时必须停下补证据 | [Decision Gate](./patterns/decision-gates.md) |
-| **Artifact ownership** | spec、ticket、ADR、handoff 各保存什么，何时可以清空 context | [Artifact Boundary](./patterns/artifact-boundaries.md) |
+| **Artifact Boundary** | spec、ticket、ADR、handoff 各保存什么，何时可以清空 context | [Artifact Boundary](./patterns/artifact-boundaries.md) |
 | **单一来源与按需加载** | 如何复用规则而不复制，如何控制常驻上下文 | [Patterns 总览](./patterns/README.md) |
 
 完整图景见 [系统总览](./system/README.md)。不知道该找哪个 skill 时，直接看 [技能索引](./skills/README.md)。

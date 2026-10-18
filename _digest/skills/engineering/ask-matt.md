@@ -40,7 +40,7 @@ Smart zone 限制：~150k tokens。如果 session 在 `/to-tickets` 之前接近
 ### 匝道（外部输入 → 主流程）
 
 - 积压的 bug/request → `/triage` → agent-ready tickets → `/implement`
-- 东西坏了 → `/diagnosing-bugs` → 建 loop、修复、回归测试。修完在**同一个 session** 里跑 `/retro`，问什么能预防这个 bug（机械的预防变成 check，判断题进 coding standards）；真正的发现是没有好 seam 来锁死 bug 时，才轮到 `/improve-codebase-architecture`。（2026-09 #1121：旧措辞"post-mortem hand off 给 improve-codebase-architecture"已删除——该 hand-off 早在 #880 就从 diagnosing-bugs 中移除，router 在此留痕一年后追平。）
+- 东西坏了 → `/diagnosing-bugs` → 建 loop、修复、回归测试。修完在**同一个 session** 里跑 `/retro`，问什么能预防这个 bug（机械的预防变成 check，判断题进 coding standards）；真正的发现是没有好 seam 来锁死 bug 时，才轮到 `/improve-codebase-architecture`。（2026-09 #1121：旧措辞"post-mortem hand off 给 improve-codebase-architecture"已删除——该 hand-off 早在 #880 就从 diagnosing-bugs 中移除，router 在下一批同步（0005→0006，相隔约两周）就追平了。）
 - **边界**：triage 只处理你没创建、原始进入的东西。`/to-tickets` 产出的 ticket 已经 agent-ready——**不要 triage**。
 
 ### 代码健康

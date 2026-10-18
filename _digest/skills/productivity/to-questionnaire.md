@@ -10,7 +10,7 @@
 
 - **user-invoked**（`disable-model-invocation: true`）
 - 参数：无
-- 手动调用——通常在 `/grill-with-docs` 或 `/to-spec` 过程中发现某个决策依赖外部信息时触发。
+- 手动调用——它是 standalone 入口，不在主流程内；它的产出作为输入回到 `/grill-with-docs` 或 `/to-spec`。
 
 ## 核心机制
 

@@ -47,7 +47,7 @@
 | Skill | 角色 |
 |---|---|
 | [`grilling`](./productivity/grilling.md) **M** | 逐轮 frontier 访谈、带推荐答案的共享访谈协议 |
-| [`tdd`](./engineering/tdd.md) **M** | red-green-refactor 和测试质量纪律 |
+| [`tdd`](./engineering/tdd.md) **M** | red → green 循环纪律（refactor 属 review 阶段）与测试质量 |
 | [`code-review`](./engineering/code-review.md) **M** | Standards / Spec 两轴并行审查 |
 | [`domain-modeling`](./engineering/domain-modeling.md) **M** | 项目领域语言、`GLOSSARY.md` 和 ADR 的单一来源 |
 | [`codebase-design`](./engineering/codebase-design.md) **M** | deep module、interface、seam、locality 等设计词汇 |
