@@ -22,7 +22,7 @@
     </marker>
   </defs>
   <rect class="bg" width="1400" height="760" rx="12"/>
-  <text x="45" y="43" class="eyebrow">05 COLLABORATE AND REVIEW / COLLABORATION AGREEMENT</text>
+  <text x="45" y="43" class="eyebrow">05 COLLABORATION AND HANDOFF / COLLABORATION AGREEMENT</text>
   <text x="45" y="78" class="heading">协作不是共享一堆副本，而是共同维护一个权威结果</text>
   <text x="45" y="105" class="body">开始分工前，明确谁能加工什么、谁确认什么、当前版本在哪里，以及冲突和 blocker 应回到哪里。</text>
 

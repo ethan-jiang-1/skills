@@ -22,7 +22,7 @@
     </marker>
   </defs>
   <rect class="bg" width="1400" height="740" rx="12"/>
-  <text x="45" y="43" class="eyebrow">05 COLLABORATE AND REVIEW / REVIEW RECORD</text>
+  <text x="45" y="43" class="eyebrow">05 COLLABORATION AND HANDOFF / REVIEW RECORD</text>
   <text x="45" y="78" class="heading">审核把“看一眼”变成有依据、可关闭的发现</text>
   <text x="45" y="105" class="body">先锁定审核对象与版本，再分别检查它是否兑现本次承诺，以及每个重要主张是否有支持它的证据和边界。</text>
 

@@ -22,7 +22,7 @@
     </marker>
   </defs>
   <rect class="bg" width="1400" height="760" rx="12"/>
-  <text x="45" y="43" class="eyebrow">05 COLLABORATE AND REVIEW / PARALLEL CONVERGENCE</text>
+  <text x="45" y="43" class="eyebrow">05 COLLABORATION AND HANDOFF / PARALLEL CONVERGENCE</text>
   <text x="45" y="78" class="heading">并行的是可验证的子问题，汇合的是一个有责任的结果</text>
   <text x="45" y="105" class="body">拆分前先共享对象标识、术语、范围、证据字段和完成检查；不同推荐不能被投票平均，而必须回到统一判断和 owner。</text>
 

@@ -27,7 +27,7 @@ Matt 的 skill 确实会显式使用 subagent，但不是把它当成泛用的�
 2. 两个并行 subagent 调用（第 58 行，"Spawn both sub-agents in parallel"）：一个只查 Standards，一个只查 Spec。
 3. 每个 worker 都得到封闭的 brief：共同的 diff/commit list，加上该轴专属的 source 和不超过 400 字的 report schema。第 63 行特别说明 smell baseline 必须全文塞进 prompt，因为“the sub-agent has no other access to it”。
 4. 没有 spec 时不硬凑并行：跳过 Spec worker，并在最终报告中说明（第 72 行）。
-5. 父 agent 只做轻度清理并分栏呈现；“Do **not** merge or rerank findings”（第 76--80 行）。
+5. 父 agent 只做轻度清理并分栏呈现；“Do **not** merge or rerank findings”（第 76 行）。
 
 **何时适用：** 两个判断都读同一个对象，但彼此没有输出依赖，而且混成一个 prompt 会相互抢注意力，例如规范符合性和需求符合性。
 
@@ -39,7 +39,7 @@ Matt 的 skill 确实会显式使用 subagent，但不是把它当成泛用的�
 
 > “Spin up a **background agent** to do the research, so you keep working while it reads.”
 
-它给 worker 的完成契约也只有三件事（第 8--12 行）：只查 primary sources；让每个声明回到拥有它的来源；写出一份逐条 citation 的 Markdown，并遵循当前仓库的笔记位置约定。
+它给 worker 的完成契约也只有三件事（第 10--12 行）：只查 primary sources；让每个声明回到拥有它的来源；写出一份逐条 citation 的 Markdown，并遵循当前仓库的笔记位置约定。
 
 **何时适用：** 要等外部文档、源码、规范或第一方 API 的事实，且主会话可以继续推进其他不依赖该事实的工作。
 
@@ -66,7 +66,7 @@ Matt 的 skill 确实会显式使用 subagent，但不是把它当成泛用的�
 [`DESIGN-IT-TWICE.md`](../../skills/engineering/codebase-design/DESIGN-IT-TWICE.md) 的目标不是更快地产出同一个答案，而是反制“第一想法就是最好”的偏见：
 
 1. 第 9--17 行先把约束、依赖和示意代码讲给用户；用户阅读和思考时，worker 开始并行工作。
-2. 第 21 行要求 3+ 并行 subagent，每人拿到**独立 technical brief**，并分配互相拉开的约束：最小接口、最大弹性、常见调用者优先，必要时 ports-and-adapters。
+2. 第 21 行要求 3+ 并行 subagent，第 23 行再给每人**独立 technical brief**，并分配互相拉开的约束：最小接口、最大弹性、常见调用者优先，必要时 ports-and-adapters。
 3. 所有 worker 都注入 `SKILL.md` 的架构词汇和 `GLOSSARY.md` 的领域词汇（第 30 行），但输出必须是相同的五段 schema：interface、usage、seam 后隐藏的实现、依赖策略、trade-off（第 32--38 行）。
 4. 父 agent 不把候选直接多数表决：第 40--44 行要求顺序展示，按 depth、locality、seam placement 用 prose 比较，随后给有判断的推荐，必要时提出 hybrid。
 

@@ -17,7 +17,7 @@ mattpocock/skills @ GitHub HEAD（上游 main，不是 release）
         └── ~/.pi/agent/skills/<name> → 相对 symlink → PI
 ```
 
-- **27 个 promoted skill**（v1.3.0 起为 27：engineering 20 + productivity 7；三个 skill 毕业、`resolving-merge-conflicts` 删除是 1.3.0 的内容，当日早些时候的初始安装是 25，同步后即为 27），清单以上游 `.claude-plugin/plugin.json` 的 `skills` 数组为准；in-progress / misc / deprecated 不装。
+- **27 个 promoted skill**（v1.3.0 起为 27：engineering 20 + productivity 7；三个 skill 毕业、`resolving-merge-conflicts` 删除是 1.3.0 的内容。2026-09-22 首次安装时装到 25 个，v1.3.0 发布（2026-10-04）后才同步为 27），清单以上游 `.claude-plugin/plugin.json` 的 `skills` 数组为准；in-progress / misc / deprecated 不装。
 - `find-skills`（`~/.agents/skills/` 实体目录）和 `youtube-transcript`（`~/.claude/skills/` 实体目录）是外来户，安装器不碰，保留原状。
 - 每个 skill 只有一个物理 `SKILL.md`（canonical 在 `~/.agents/skills/<name>`），其余入口全部是 symlink 且 realpath 归一——这是[安装器与运行时调查](./skills-installation-research.md)确立的安全共存不变量。
 - 机制核实（`skills@1.7.0`）：`getCanonicalSkillsDir(global) = ~/.agents/skills`；claude-code 全局目录 `~/.claude/skills`；pi 全局目录 `~/.pi/agent/skills`（与 pi 自身源码 `getAgentDir()` 一致）；`-a` 的合法值是全部 agent key（`Object.keys(agents)`），不要求该 agent 已安装；`-a` / `-s` 都是**空格分隔**，不是逗号。
