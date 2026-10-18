@@ -42,7 +42,7 @@
   <path class="line" marker-end="url(#arrow)" d="M600 260 H655"/>
   <rect class="blue-box" x="655" y="185" width="320" height="150" rx="7"/>
   <text x="678" y="216" class="box-title">任务加工单</text>
-  <text x="678" y="244" class="body">使用者：经营负责人、财务、市场</text>
+  <text x="678" y="244" class="body">使用者：CEO、市场负责人、财务负责人</text>
   <text x="678" y="267" class="body">未知：归因窗口与成本口径能否比较</text>
   <text x="678" y="290" class="body">owner：事实 / 决定 / artifact 已具名</text>
   <path class="line" marker-end="url(#arrow)" d="M975 260 H1030"/>

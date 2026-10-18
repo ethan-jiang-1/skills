@@ -45,7 +45,7 @@
 
   <path class="line" marker-end="url(#arrow)" d="M295 257 H338"/>
   <rect class="neutral-box" x="350" y="205" width="250" height="105" rx="7"/>
-  <text x="372" y="235" class="box-title">一轮一问 + 查事实</text>
+  <text x="372" y="235" class="box-title">逐轮澄清：每轮提当前全部可确认的决定 + 查事实</text>
   <text x="372" y="262" class="body">查：既有权限政策、审核角色、</text>
   <text x="372" y="284" class="body">日志要求和当前服务的边界</text>
 
@@ -78,7 +78,7 @@
 
   <path class="line" marker-end="url(#arrow)" d="M295 532 H338"/>
   <rect class="neutral-box" x="350" y="480" width="250" height="105" rx="7"/>
-  <text x="372" y="510" class="box-title">一轮一问 + 查事实</text>
+  <text x="372" y="510" class="box-title">逐轮澄清：每轮提当前全部可确认的决定 + 查事实</text>
   <text x="372" y="537" class="body">查：人工流程、资料来源、</text>
   <text x="372" y="559" class="body">身份匹配和人工审核边界</text>
 

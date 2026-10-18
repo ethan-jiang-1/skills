@@ -68,7 +68,7 @@ Smart zone 限制：~150k tokens。如果 session 在 `/to-tickets` 之前接近
 
 - `/grill-me` — 没有 working directory 时的 interview。只是 `/grill-with-docs` 的 stateless 变体——同一个 interview，不留 paper trail。如果你在 working directory 里，用 `/grill-with-docs` 严格更好。
 - `/grilling` — interview 原语本身：rounds、frontier、fact 是 agent 的工作、decisions 是你的。`/grill-me` 和 `/grill-with-docs` 是两个有名入口；`/triage`、`/wayfinder`、`/improve-codebase-architecture` 内部都跑它。只在不想带 wrapper 时直接调用。
-- `/prototype` — 用 throwaway 代码回答一个设计问题（state model 对不对、UI 长什么样）。LOGIC 分支产出单文件 HTML demo——可直接分享给非开发者。Throwaway 是约束代码怎么写的，不是承诺要删掉；原型保存在 `prototype/<name>` branch 上作为 primary source。
+- `/prototype` — 用 throwaway 代码回答一个设计问题（state model 对不对、UI 长什么样）。LOGIC 分支产出单文件 HTML demo——可直接分享给非开发者。Throwaway 是约束代码怎么写的，不是承诺要删掉；原型提交到 main 之外的 throwaway branch 作为 primary source（路由里记作 `prototype/<name>`，skill 本身不规定分支名）。
 - `/wizard` — 只有人类能做的事：配 credential、点第三方 dashboard、跑一次性迁移。**model-invoked**——agent 碰到人机边界时自动触发，不需要你记得它在。
 - `/to-questionnaire` — 阻塞你的不在你脑子里、不在 codebase 里，在**别人**脑子里——写问卷发出去。`/grill-me` 的反面：不是 interview 你关于 subject，是 interview 你关于 send。
 - `/wait-what` — agent 刚才的消息你没跟上——触发它用简洁英语和 GLOSSARY.md 术语重新表达。事后纠正（`/grill-with-docs` 是事前预防）。

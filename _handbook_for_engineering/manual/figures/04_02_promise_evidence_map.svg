@@ -61,7 +61,7 @@
 
   <rect class="purple" x="395" y="250" width="130" height="60" rx="5"/>
   <text x="412" y="276" class="box-title" style="font-size:14px">承诺与情境</text>
-  <text x="412" y="298" class="small">正常 / 边界 / 失败</text>
+  <text x="412" y="298" class="small">正常 / 规则（权限·边界）/ 失败 / 人工接手</text>
   <rect class="blue" x="535" y="250" width="135" height="60" rx="5"/>
   <text x="552" y="276" class="box-title" style="font-size:14px">seam 与判据</text>
   <text x="552" y="298" class="small">公共观察，独立预期</text>

@@ -52,5 +52,5 @@
   <text x="928" y="326" class="body">下一位从这里引用。</text>
 
   <path d="M198 400 H1002" stroke="#d9e4e3" stroke-width="2" stroke-dasharray="7 8"/>
-  <text x="339" y="432" class="body">大多数问题只留下简短词表；只有少数难以逆转、确有取舍的决定才需要 ADR。</text>
+  <text x="339" y="432" class="body">大多数问题只留下简短词表；只有难以逆转、未来读者会困惑、确有取舍的决定才需要 ADR。</text>
 </svg>

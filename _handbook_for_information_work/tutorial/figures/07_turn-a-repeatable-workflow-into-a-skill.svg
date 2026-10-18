@@ -44,7 +44,7 @@
   <text x="898" y="213" class="strong">下一轮先试运行</text>
   <text x="898" y="240" class="body">owner 审核后才发布</text>
   <path d="M898 258 H1104" stroke="#cce5d7" stroke-width="2"/>
-  <text x="898" y="286" class="body">观察：返工是否更早暴露？</text>
+  <text x="898" y="286" class="body">观察（例如）：返工是否更早暴露？</text>
   <text x="898" y="313" class="body">无效步骤可删除或调整。</text>
 
   <path d="M174 405 H1026" stroke="#d9e4e3" stroke-width="2" stroke-dasharray="7 8"/>

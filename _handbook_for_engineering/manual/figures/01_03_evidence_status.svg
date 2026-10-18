@@ -84,7 +84,7 @@
 
   <rect class="opinion" x="805" y="385" width="500" height="64" rx="6"/>
   <text x="827" y="412" class="box-title" style="font-size:15px">具名决定 / Named decision</text>
-  <text x="827" y="434" class="small">decision owner、选择、理由、范围和做出时间</text>
+  <text x="827" y="434" class="small">决定 owner、选择、理由、范围和做出时间</text>
 
   <rect class="unknown" x="805" y="475" width="500" height="64" rx="6"/>
   <text x="827" y="502" class="box-title" style="font-size:15px">待确认问题清单 / Question log</text>

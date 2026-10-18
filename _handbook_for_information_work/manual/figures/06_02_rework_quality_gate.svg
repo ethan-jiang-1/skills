@@ -67,5 +67,5 @@
   <rect class="green" x="380" y="650" width="310" height="50" rx="7"/>
   <text x="405" y="681" class="box-title">有效：保留或轻量调整</text>
   <rect class="red" x="750" y="650" width="310" height="50" rx="7"/>
-  <text x="775" y="681" class="box-title">无效或代价过高：调整或删除</text>
+  <text x="775" y="681" class="box-title">无效或代价过高：调整、删除或升级</text>
 </svg>

@@ -21,7 +21,7 @@
   <path d="M286 157 V204 H338" fill="#eff7fd" stroke="#bf624e" stroke-width="2.5" stroke-linejoin="round"/>
   <text x="94" y="189" class="label">真实学习使命</text>
   <text x="94" y="223" class="strong">“六周后，我能判断</text>
-  <text x="94" y="249" class="strong">供应商材料缺什么。”</text>
+  <text x="94" y="249" class="strong">供应商材料还缺什么，并把风险正确地升级给 reviewer。”</text>
   <path d="M94 268 H304" stroke="#f1c8bd" stroke-width="2"/>
   <text x="94" y="293" class="body">从一份近期真实材料练习。</text>
 

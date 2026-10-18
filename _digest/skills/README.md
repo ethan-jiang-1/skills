@@ -22,7 +22,7 @@
 | 一次 session 跑完，想改进 agent 的工作环境 | [`retro`](./engineering/retro.md) **U** | 环境改进建议（按严重程度排序）→ 下次构建起步更好 |
 | 需要配外部服务、CI secret 或 dashboard | [`wizard`](./engineering/wizard.md) **M** | 生成交互式 bash 向导，捕获全部分步值 |
 | 需要别人提供信息才能继续 | [`to-questionnaire`](./productivity/to-questionnaire.md) **U** | 产出结构化问卷发给对应的人 |
-| agent 的消息没跟上，需要重新表达 | [`wait-what`](./productivity/wait-what.md) **U** | 用简洁英语和 context 术语 re-pitch |
+| agent 的消息没跟上，需要重新表达 | [`wait-what`](./productivity/wait-what.md) **U** | 用简洁英语和 `GLOSSARY.md` 术语 re-pitch（多份词表时按 `GLOSSARY-MAP.md` 定位） |
 | 想系统学习一个主题 | [`teach`](./productivity/teach.md) **U** | 建立跨 session 的学习工作区 |
 | 想设计或改进 skill 或 agent 文档 | [`writing-for-agents`](./productivity/writing-for-agents.md) **M** | 使用统一词汇检查信息层级和失败模式 |
 

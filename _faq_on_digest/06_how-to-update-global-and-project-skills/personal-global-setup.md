@@ -17,7 +17,7 @@ mattpocock/skills @ GitHub HEAD（上游 main，不是 release）
         └── ~/.pi/agent/skills/<name> → 相对 symlink → PI
 ```
 
-- **27 个 promoted skill**（v1.3.0 起为 27：engineering 20 + productivity 7；三个 skill 毕业、`resolving-merge-conflicts` 删除是 1.3.0 的内容。2026-09-22 首次安装时装到 25 个，v1.3.0 发布（2026-10-04）后才同步为 27），清单以上游 `.claude-plugin/plugin.json` 的 `skills` 数组为准；in-progress / misc / deprecated 不装。
+- **27 个 promoted skill**（v1.3.0 起为 27：engineering 20 + productivity 7；三个 skill 毕业、`resolving-merge-conflicts` 删除是 1.3.0 的内容。2026-09-22 首次安装时装到 25 个，v1.3.0 版本提交（2026-09-29，tag 与 v1.3.1 同日 2026-10-04）后才同步为 27），清单以上游 `.claude-plugin/plugin.json` 的 `skills` 数组为准；in-progress / misc / deprecated 不装。
 - `find-skills`（`~/.agents/skills/` 实体目录）和 `youtube-transcript`（`~/.claude/skills/` 实体目录）是外来户，安装器不碰，保留原状。
 - 每个 skill 只有一个物理 `SKILL.md`（canonical 在 `~/.agents/skills/<name>`），其余入口全部是 symlink 且 realpath 归一——这是[安装器与运行时调查](./skills-installation-research.md)确立的安全共存不变量。
 - 机制核实（`skills@1.7.0`）：`getCanonicalSkillsDir(global) = ~/.agents/skills`；claude-code 全局目录 `~/.claude/skills`；pi 全局目录 `~/.pi/agent/skills`（与 pi 自身源码 `getAgentDir()` 一致）；`-a` 的合法值是全部 agent key（`Object.keys(agents)`），不要求该 agent 已安装；`-a` / `-s` 都是**空格分隔**，不是逗号。
@@ -26,7 +26,7 @@ mattpocock/skills @ GitHub HEAD（上游 main，不是 release）
 
 - 四个主力 harness（Claude Code、Codex、DSH、PI）都要用。plugin 只覆盖 Claude Code 一家，出局。
 - 全局层必须**自持**：研究 checkout（mattpocock-skills，含 `_digest` / `_faq_on_digest` / `_handbook_*`）是实验室，会变、可能被删，不能成为生产依赖。symlink 指向任何本地 checkout 的方案出局。
-- CLI 从上游 **HEAD** 拉取而非 release，比 plugin 新（plugin 停在 v1.2.3 时，HEAD 已含未发版的调用机制变更）。
+- CLI 从上游 **HEAD** 拉取而非 release，比 plugin 新（plugin 还停在 v1.2.3 时（2026-08 的观察），HEAD 已含未发版的调用机制变更）。
 - 官方 CLI、官方更新通道（`skills update -g`）。install-block 文档化的是 skills.sh 那条路线（项目级 `add` / `update <name>`）；`-g` 的用户级全局形态是本机约定，不在 install-block 里。
 
 ## 更新程序（以后就按这个来）

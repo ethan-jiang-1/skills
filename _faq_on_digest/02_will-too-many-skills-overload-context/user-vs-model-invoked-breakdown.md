@@ -21,7 +21,7 @@
 
 `prototype`、`diagnosing-bugs`、`research`、`tdd`、`domain-modeling`、`codebase-design`、`code-review`、`pr`、`grilling`、`wizard`、`writing-for-agents`。
 
-这份清单是 2026-09（v1.3.1，promoted 共 27 个）的快照；要确认当前状态，应以各目录的 [`SKILL.md`](../../skills/engineering/ask-matt/SKILL.md) 与 `agents/openai.yaml` 为准。
+这份清单是 2026-10（v1.3.1，promoted 共 27 个）的快照；要确认当前状态，应以各目录的 [`SKILL.md`](../../skills/engineering/ask-matt/SKILL.md) 与 `agents/openai.yaml` 为准。
 
 ## 读懂“零 context load”
 

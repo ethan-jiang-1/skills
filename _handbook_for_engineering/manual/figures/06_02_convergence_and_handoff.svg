@@ -101,7 +101,7 @@
   <rect class="coral" x="790" y="452" width="520" height="85" rx="6"/>
   <text x="807" y="480" class="box-title" style="font-size:15px">语义、证据或责任冲突</text>
   <text x="807" y="503" class="small">同一状态 / 规则 / 权限含义不同，或组合后的独立 oracle 变 red。</text>
-  <text x="807" y="524" class="small">停止相关合并，交给 artifact 或 decision owner；更新来源后重新提交工作线。</text>
+  <text x="807" y="524" class="small">停止相关合并，交给 artifact 或 决定 owner；更新来源后重新提交工作线。</text>
 
   <path class="line" marker-end="url(#arrow)" d="M1205 580 V650"/>
 

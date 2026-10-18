@@ -53,7 +53,7 @@
 
   <rect class="panel" x="45" y="380" width="365" height="270" rx="8"/>
   <text x="65" y="416" class="box-title">2. 具名的人拥有事实与判断</text>
-  <text x="65" y="441" class="small">Artifact owner、decision owner、运行 / 审核 owner</text>
+  <text x="65" y="441" class="small">Artifact owner、决定 owner、运行 / 审核 owner</text>
 
   <rect class="purple" x="65" y="468" width="325" height="74" rx="6"/>
   <text x="82" y="495" class="box-title" style="font-size:15px">接受可依赖的下一版</text>

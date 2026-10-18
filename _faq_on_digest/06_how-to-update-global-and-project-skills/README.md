@@ -6,7 +6,7 @@
 
 1. 先读[通用手工清理手册](./repair-codex-and-claude-code-skills.md)，并以当前文件系统建立 scope map。不要把案例目录当成当前项目的目录清单。
 2. [本机全局安装与更新策略](./personal-global-setup.md)记录当前全局层的既定形态与更新程序；修复后的目标状态应与它一致（canonical 实体 + symlink 入口，无 local copy）。
-3. 只有需要理解 Codex、Claude Code 或 `skills@1.5.22` 的已核实行为时，再读[安装器与运行时调查](./skills-installation-research.md)。它的目标项目内容是初始快照，不是可复制的路径方案。
+3. 只有需要理解 Codex、Claude Code 或 ``skills@1.5.22` 时代的已核实行为（现行策略按 `skills@1.7.0` 核实，见 personal-global-setup.md）时，再读[安装器与运行时调查](./skills-installation-research.md)。它的目标项目内容是初始快照，不是可复制的路径方案。
 4. [直接回答](./answer.md)解释三种分发方式和更新背景；它不是修复步骤的替代品。
 
 ## 工作目标

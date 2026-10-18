@@ -29,7 +29,7 @@
 | --- | --- |
 | 外部报告还不完整，不知道是否真是 bug 或新需求 | 用 [**`/triage`**](../../skills/engineering/triage/SKILL.md) 先验证、分类并补齐事实。 |
 | 已能重放的真实故障、回归或性能问题 | 用 [**`/diagnosing-bugs`**](../../skills/engineering/diagnosing-bugs/SKILL.md) 先建立紧反馈回路，再找原因。 |
-| 它暴露的是目标、术语、责任或范围不再成立 | 回到 [**`/grill-with-docs`**](../../skills/engineering/grill-with-docs/SKILL.md)，把新的共同问题说清楚，再从第一座山重新开始。 |
+| 它暴露的是目标、术语、责任或范围不再成立 | 由你输入 [**`/grill-with-docs`**](../../skills/engineering/grill-with-docs/SKILL.md)，把新的共同问题说清楚，再从第一座山重新开始。 |
 | 同一种摩擦反复出现，可能需要架构或流程改进 | 先积累独立证据，再按需进入 [手册：交付、运行与演进](../manual/ship-run-evolve.md)。 |
 
 ## 整条路在这里闭环

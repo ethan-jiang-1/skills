@@ -14,7 +14,7 @@ claude plugins install mattpocock-skills
 
 完整安装不是”每个任务都跑一遍全部能力”。它给你的是一个有主流程、入口匝道、旁路和共享词汇层的系统；当前任务只走其中相关的路径。
 
-如果你走 plugin 路径，更新是自动的——Claude Code 官方 marketplace 默认启用 auto-update，而 `sync-plugin-version.mjs`（2026-08 新增）在每次 release 时自动从 `package.json` 同步 plugin version，不再有手动版本不一致的风险。`npx skills` 路径的更新由你手动控制——运行 `npx skills@latest update`。
+如果你走 plugin 路径，更新是自动的——Claude Code 官方 marketplace 默认启用 auto-update，而 `sync-plugin-version.mjs`（2026-08 新增）在每次 release 时自动从 `package.json` 同步 plugin version，不再有手动版本不一致的风险。`npx skills` 路径的更新由你手动控制——运行 `npx skills@latest update <name>`（整包更新见根 README 的 `npx skills update`）。
 
 ## 用流程理解集合
 

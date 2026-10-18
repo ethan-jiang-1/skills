@@ -20,7 +20,7 @@
   <rect class="bg" width="1400" height="760" rx="12"/>
   <text x="45" y="43" class="eyebrow">01 RECEIVE THE WORK / ARTIFACT BRIEF</text>
   <text x="45" y="78" class="heading">brief 把“文件”变成可审核的结果契约</text>
-  <text x="45" y="105" class="body">它不替代事实台账、分析底稿或专业审核；它指出这些内容为什么需要、由谁确认、何时交给谁使用。</text>
+  <text x="45" y="105" class="body">它不替代证据台账、分析底稿或专业审核；它指出这些内容为什么需要、由谁确认、何时交给谁使用。</text>
 
   <rect class="decision" x="85" y="150" width="290" height="135" rx="7"/>
   <text x="110" y="182" class="box-title">使用者与决定</text>

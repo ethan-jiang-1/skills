@@ -19,7 +19,7 @@
 3. **em-dash 全仓清除（#879 #905）**：所有 prose 里的 `—` 按语境改写为逗号/冒号/句号/括号，并写进 CLAUDE.md 成为正式写作规则——这解释了为什么本批 119 个文件里几乎每个 SKILL.md 和 docs 页都有 diff，其中绝大多数是纯排版。
 4. **三个新 in-progress skill**：`implement-spec`、`retro`、`pr`——均未 promoted，不影响解读覆盖，但值得留意毕业动向。
 
-Promoted 集合零变化：没有毕业、删除或改名，仍是 25 个（engineering 18 + productivity 7；0003 毕业三个 skill 后即为此规模，此前记录误写为 22，在此更正）。
+Promoted 集合零变化：没有毕业、删除或改名，仍是 25 个（engineering 18 + productivity 7；0003 毕业三个 skill 后即为此规模，0002 记录的 22 正确；0003 毕业两个、新增 wait-what 后为 25）。
 
 ## 按文件域拆解
 

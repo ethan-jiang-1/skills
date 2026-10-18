@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1400" height="720" viewBox="0 0 1400 720" role="img" aria-labelledby="title desc">
   <title id="title">从最早不可靠的产物进入</title>
-  <desc id="desc">任务在任务加工单、事实台账、分析底稿、交付物、审核和交接之间流动。读者从最早不可靠的产物开始，必要时沿红色回流线修正上游，而不是每次都从头重做。</desc>
+  <desc id="desc">任务在任务加工单、证据台账、分析底稿、交付物、审核和交接之间流动。读者从最早不可靠的产物开始，必要时沿红色回流线修正上游，而不是每次都从头重做。</desc>
   <style>
     .bg { fill: #fbfcfc; }
     .box { fill: #ffffff; stroke: #587077; stroke-width: 2; }
@@ -33,7 +33,7 @@
 
   <path class="line" marker-end="url(#arrow)" d="M265 282 H315"/>
   <rect class="box" x="315" y="220" width="210" height="125" rx="7"/>
-  <text x="338" y="252" class="box-title">事实台账</text>
+  <text x="338" y="252" class="box-title">证据台账</text>
   <text x="338" y="279" class="body">来源、口径、日期、</text>
   <text x="338" y="300" class="body">冲突与待核验项</text>
 

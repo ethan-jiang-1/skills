@@ -75,7 +75,7 @@
   <rect class="card-row" x="770" y="267" width="315" height="35" rx="5"/>
   <text x="785" y="290" class="small">范围、非目标与不可接受的结果</text>
   <rect class="card-row" x="770" y="311" width="315" height="35" rx="5"/>
-  <text x="785" y="334" class="small">工作 owner 与 decision owner</text>
+  <text x="785" y="334" class="small">变更 owner 与 决定 owner</text>
   <rect class="card-row" x="770" y="355" width="315" height="35" rx="5"/>
   <text x="785" y="378" class="small">事实源的链接或指针，不复制正文</text>
   <rect class="card-row" x="770" y="399" width="315" height="35" rx="5"/>

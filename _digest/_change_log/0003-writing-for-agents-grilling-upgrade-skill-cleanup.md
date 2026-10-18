@@ -31,7 +31,7 @@
 
 | 维度 | PR | 变更 | 意义 |
 |---|---|---|---|
-| 删除 7 个 skill | #752 | 删 deprecated/design-an-interface、qa、request-refactor-plan、ubiquitous-language（4 个）；删 in-progress/batch-grill-me（1 个）；删 personal/edit-article、obsidian-vault（2 个）及整个 personal/ bucket | promoted 集合更精简；非 promoted bucket 从 5 个减到 3 个（misc、in-progress、deprecated） |
+| 删除 7 个 skill | #752 | 删 deprecated/design-an-interface、qa、request-refactor-plan、ubiquitous-language（4 个）；删 in-progress/batch-grill-me（1 个）；删 personal/edit-article、obsidian-vault（2 个）及整个 personal/ bucket | promoted 集合更精简；非 promoted bucket 从 4 个减到 3 个（misc、in-progress、deprecated） |
 | wizard 毕业 | #680 | in-progress → engineering；生成交互式 bash 向导，引导人类完成 agent 无法自己做的步骤（配 credential、点第三方 dashboard、跑一次性迁移） | 新增 engineering skill——填补"agent 遇到人类才能过的墙"的场景 |
 | wizard model-invoked | #762 | 设为 model-invoked（agent 碰到人机边界时自动触发） | 不再依赖用户手动调用 |
 | wizard 去时间估算 | #783 | 删除 minutes estimate | 简化输出 |
@@ -60,7 +60,7 @@
 | 维度 | PR | 变更 | 意义 |
 |---|---|---|---|
 | 文档工业化 | #754 #757 #759 #761 #765 #767 | 25 个 docs 页全部按四段标准重写；去掉 Quickstart 块、去掉源码链接；统一中性第三人称；Common questions + "It's working if" 成为页面标配；AI Coding Dictionary 术语首次使用加链接 | 文档从"写得不错"变成"写得一致"——可规模化维护 |
-| 安装故事收束 | #749 | 从三条路径（插件/npx/tinkerer）收束为一条（官方 marketplace） | 不再让用户在三条路径间选择 |
+| 安装故事收束 | #749 | 把安装措辞收束到 `.agents/install-block.md` 单一来源（README 未动，仍是两哲学三入口） | docs 页不再自写安装块 |
 | plugin 版本自动同步 | #769 | 新增 scripts/sync-plugin-version.mjs——release 时自动从 package.json 同步 plugin.json 版本 | 消除手动版本不一致风险 |
 | diagnosing-bugs 脱敏 | #779 | 新增 Redact 步骤：agent 在诊断前先识别并脱敏 API key、token、密码等 | 安全加固 |
 | subagent dispatch 语言 | #781 | dispatch 指令改为 harness-neutral（不再假设特定 harness 的子 agent 语法） | 跨平台兼容 |

@@ -19,13 +19,13 @@
 
   <rect x="62" y="159" width="295" height="128" rx="16" fill="#fff6df" stroke="#a8781b" stroke-width="2.5"/>
   <text x="91" y="191" class="label">调研问题卡</text>
-  <text x="91" y="225" class="strong">S-03 是否足以进入</text>
+  <text x="91" y="225" class="strong">现有材料是否足以让 S-03 进入</text>
   <text x="91" y="251" class="strong">下一轮审核？</text>
   <text x="91" y="275" class="body">停止：足够 / 无法取得 / 升级</text>
   <path class="line" marker-end="url(#arrow)" d="M383 223 H453"/>
 
   <rect x="477" y="142" width="319" height="183" rx="16" fill="#eff7fd" stroke="#2f78b7" stroke-width="2.5"/>
-  <text x="507" y="174" class="label">最小证据记录</text>
+  <text x="507" y="174" class="label">最小证据台账</text>
   <path d="M507 192 H765" stroke="#c9e0f1" stroke-width="2"/>
   <text x="507" y="220" class="strong">主体证照</text>
   <text x="625" y="220" class="body">支持：该日期的资质</text>

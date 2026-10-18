@@ -39,7 +39,7 @@
   <text x="510" y="287" class="box-title" style="font-size:20px">任务术语表（Working Glossary）</text>
   <text x="510" y="322" class="body">定义：当前任务中这个词指什么</text>
   <text x="510" y="347" class="body">反例：它明确不包括什么</text>
-  <text x="510" y="372" class="body">来源、owner 与状态：拟议 / 已确认 / 需审核</text>
+  <text x="510" y="372" class="body">来源、owner 与状态：拟议 / 已确认 / 需要专业审核</text>
   <text x="510" y="407" class="small">例如“可比较结果”或“本次供应商”的边界</text>
 
   <rect class="blue" x="90" y="485" width="280" height="120" rx="7"/>

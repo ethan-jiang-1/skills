@@ -35,7 +35,7 @@
 - **Files** — 涉及的文件
 - **Problem** — 当前架构为什么造成摩擦
 - **Solution** — 平实的英文描述
-- **Benefits** — 用 locality 和 leverage 解释，以及测试怎么改善
+- **Wins**（HTML-REPORT 的字段名，每条 ≤6 词的 bullet，用 locality / leverage 的词汇解释），以及测试怎么改善
 - **Before/After 可视化** — 手绘图，展示浅→深。五种图模式：Mermaid graph、手绘 boxes-and-arrows、cross-section、mass diagram、call-graph collapse。**硬规则：如果图需要一段话才能看懂，重画图。**
 - **Recommendation strength** — Strong / Worth exploring / Speculative
 

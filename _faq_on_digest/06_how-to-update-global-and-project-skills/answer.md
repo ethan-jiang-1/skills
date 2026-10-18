@@ -13,7 +13,7 @@
 | 装了什么 | 全部 promoted skill，托管只读包 | 选的 skill，复制为项目文件 | engineering + productivity + in-progress（deprecated 和 misc 都排除），symlink 回 checkout |
 | 文件在哪 | Claude Code 内部管理 | `<project>/.claude/skills/` 等（加 `-g` 的用户级全局形态落在 `~/.agents/skills`） | `~/.claude/skills/`、`~/.agents/skills/`（全局层） |
 | 谁拥有文件 | 上游发布者 | **你**（项目里的普通文件） | checkout 拥有者 |
-| 如何更新 | **自动**——官方 marketplace 默认 auto-update | **手动**——`npx skills@latest update` | **手动**——`scripts/link-skills.sh` |
+| 如何更新 | **自动**——官方 marketplace 默认 auto-update | **手动**——`npx skills@latest update <name>` | **手动**——`scripts/link-skills.sh` |
 | 更新时机 | 上游发新 plugin version 后自动到达 | 决定什么时候运行 update 命令 | 每次 `git pull` 或 merge upstream 后 |
 | 适合谁 | 想订阅整套、不想管的 Claude Code 用户 | 想挑选、编辑、fork skill 的用户 | 本仓库维护者（`link-skills.sh` 是 dev 脚本，不是受支持的第三条安装路线） |
 

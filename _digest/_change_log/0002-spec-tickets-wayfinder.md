@@ -20,7 +20,7 @@
 
 | 维度 | PR | 变更 | 意义 |
 |---|---|---|---|
-| `to-prd` → `to-spec` | #464 | 重命名，正文最小改动，保留 "(you may know this document as a PRD)" 桥接句 | 术语从 PRD 统一为 spec |
+| `to-prd` → `to-spec` | #464 | 重命名，正文最小改动，保留 "(you may know this document as a PRD)" 桥接句（该句后来在 a2f9333 删除，落在 0003 窗口） | 术语从 PRD 统一为 spec |
 | `to-issues` → `to-tickets` | #464 #469 | 重命名 + 重构：tracer-bullet ticket 显式声明 blocking edges；新增本地文件 tracker（`.scratch/<feature>/issues/`）；wide refactor 走 expand-contract 模式（#469）；每个切片限制在一个 fresh context window；提出 "frontier"（所有 blocker 完成的可领取 ticket）概念 | 从"拆 issues"升级为"拆带依赖图的纵向切片" |
 | `wayfinder` in-progress → engineering | #455 #456 #459 #460 #461 #462 #472 #534 #538 #464 | 重写（20+ commit）：goal→destination、investigation ticket→decision ticket、Fog→Not yet specified、新增 HITL/AFK 分类、"Plan don't do"、map body 增加 Destination / Out of scope、chart 时两次 grilling（先定 destination 再 breadth-first 画 frontier）、no-fog early exit、chart 时 fire research subagents；#464 完成毕业 | 规划大型/迷雾工作流的正式框架 |
 | `ask-matt` 路由更新 | #464 #535 | PRD/issue → spec/ticket；新增 `/wayfinder` on-ramp（"foggy greenfield effort"），与 `/grill-with-docs` 对照；wayfinder 只产 decisions 不构建，map 清晰后交回 `/to-spec` | 路由图随管线重塑 |

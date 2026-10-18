@@ -50,7 +50,7 @@
   <text x="960" y="278" class="body">从一个清楚的结果、blocker 或审核门继续。</text>
   <text x="960" y="308" class="small">不把聊天记录当作事实源。</text>
 
-  <text x="55" y="455" class="box-title" style="font-size:18px">跨 session 临时使用：/handoff</text>
+  <text x="55" y="455" class="box-title" style="font-size:18px">带出上下文时用 /handoff（换 harness / 换目录 / 交同事 / 中途分叉）</text>
   <rect class="purple" x="355" y="480" width="285" height="105" rx="7"/>
   <text x="380" y="513" class="box-title">当前 session</text>
   <text x="380" y="542" class="body">已回写业务 artifact，知道</text>

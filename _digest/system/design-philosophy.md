@@ -41,7 +41,7 @@ SKILL.md body (skill 被调用时加载)
 
 例子：
 - `grilling` 是面试逻辑的 single source of truth——`grill-me` 和 `grill-with-docs` 都不重复它。
-- `SKILL-MECHANICS.md` 是 skill 打包机制（frontmatter、invocation、router）的 single source of truth——`writing-for-agents` 只指向它，不重复定义。
+- `SKILL-MECHANICS.md` 是 skill 写作侧的机制分支（frontmatter、invocation、router）；两套 harness 的身份同步规则（Claude 侧 `disable-model-invocation` 与 Codex 侧 `policy.allow_implicit_invocation`）以 [调用模型](./invocation-model.md) 为准——`writing-for-agents` 只指向它，不重复定义。
 
 ## Leading Words
 
