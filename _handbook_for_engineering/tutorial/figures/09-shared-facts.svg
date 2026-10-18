@@ -36,13 +36,14 @@
   <path class="line" marker-end="url(#arrow)" d="M965 187 C887 187 855 198 788 223"/>
   <path class="line" marker-end="url(#arrow)" d="M969 318 C890 312 856 294 788 266"/>
 
-  <rect x="429" y="154" width="340" height="171" rx="16" fill="#fff" stroke="#4f676d" stroke-width="2.5"/>
+  <rect x="429" y="154" width="340" height="196" rx="16" fill="#fff" stroke="#4f676d" stroke-width="2.5"/>
   <path d="M715 154 V205 H769" fill="#edf8f1" stroke="#4f676d" stroke-width="2.5" stroke-linejoin="round"/>
   <text x="465" y="189" class="label">唯一可信来源</text>
   <text x="465" y="224" class="strong">共同记录</text>
-  <text x="465" y="253" class="body">+ 行为卡 + 完成记录</text>
+  <text x="465" y="253" class="body">+ spec + 行为卡</text>
   <path d="M465 274 H731" stroke="#d9e4e3" stroke-width="2"/>
-  <text x="465" y="300" class="body">下一位从这里开始，而不是猜聊天。</text>
+  <text x="465" y="298" class="body">这次兑现的行为 + 明确不做什么</text>
+  <text x="465" y="326" class="body">下一位从这里开始，而不是猜聊天。</text>
 
   <rect x="269" y="358" width="208" height="55" rx="11" fill="#eff7fd" stroke="#2f78b7" stroke-width="1.5"/>
   <text x="292" y="391" class="body">我能改什么，不能改什么？</text>

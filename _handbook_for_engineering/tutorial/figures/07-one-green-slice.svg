@@ -39,5 +39,5 @@
   <text x="949" y="290" class="body">更多自动化</text>
   <text x="770" y="351" class="body">还没有被反馈要求的内容，先保持灰色。</text>
   <rect x="273" y="367" width="654" height="36" rx="18" fill="#fff" stroke="#d9e4e3" stroke-width="2"/>
-  <text x="313" y="391" class="body">发现词义、权限、接口或范围改变时：停下，写回上游，不在实现里悄悄决定。</text>
+  <text x="313" y="391" class="body">词义或边界变了 → 回 02 / grilling；需要新接口 → 设计与计划；范围变大 → /to-spec + /to-tickets。</text>
 </svg>

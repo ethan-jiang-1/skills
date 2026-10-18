@@ -24,10 +24,11 @@
   <path d="M754 146 V192 H803" fill="#edf8f1" stroke="#70858a" stroke-width="2" stroke-linejoin="round"/>
   <text x="429" y="181" class="label">最小共同记录</text>
   <path d="M429 199 H741" stroke="#d9e4e3" stroke-width="2"/>
-  <circle cx="442" cy="227" r="5" fill="#2f78b7"/><text x="458" y="233" class="strong">要解决的问题</text>
-  <circle cx="442" cy="264" r="5" fill="#397b60"/><text x="458" y="270" class="strong">这次承诺的可观察变化</text>
-  <circle cx="442" cy="301" r="5" fill="#bf624e"/><text x="458" y="307" class="strong">明确不做什么</text>
-  <circle cx="442" cy="338" r="5" fill="#a8781b"/><text x="458" y="344" class="strong">事实、未决项、owner 与下一步</text>
+  <circle cx="442" cy="222" r="5" fill="#2f78b7"/><text x="458" y="228" class="strong">要解决的问题</text>
+  <circle cx="442" cy="252" r="5" fill="#397b60"/><text x="458" y="258" class="strong">这次承诺的可观察变化</text>
+  <circle cx="442" cy="282" r="5" fill="#bf624e"/><text x="458" y="288" class="strong">明确不做什么</text>
+  <circle cx="442" cy="312" r="5" fill="#7857a8"/><text x="458" y="318" class="strong">已确认的术语、事实和来源</text>
+  <circle cx="442" cy="342" r="5" fill="#a8781b"/><text x="458" y="348" class="strong">仍未关闭的问题、owner 与下一步</text>
 
   <path class="line" marker-end="url(#arrow)" d="M262 238 C315 238 329 238 380 238"/>
   <path class="line" marker-end="url(#arrow)" d="M820 286 C864 286 881 258 926 258"/>
