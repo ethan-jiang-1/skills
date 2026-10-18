@@ -63,7 +63,7 @@
 
   <path class="line" marker-end="url(#arrow)" d="M810 321 H848"/>
 
-  <rect class="green" x="860" y="265" width="210" height="112" rx="6"/>
+  <rect x="860" y="265" width="210" height="112" rx="6" style="fill:#f3f5f4;stroke:#778b8b;stroke-width:1.8;"/>
   <text x="878" y="293" class="box-title" style="font-size:15px">4. 可观察结果</text>
   <text x="878" y="317" class="small">状态、权限、审计、</text>
   <text x="878" y="340" class="small">人工任务或性能信号</text>

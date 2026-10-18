@@ -22,14 +22,14 @@
   <text x="45" y="105" class="body">两条说法不一致不一定是谁错，可能是对象、期间、口径或权限不同。先留下差异，再选择最小的区分动作。</text>
 
   <rect class="blue" x="80" y="180" width="250" height="120" rx="7"/>
-  <text x="105" y="212" class="box-title">证据 E-01</text>
-  <text x="105" y="240" class="body">案例 A：平台转化增长</text>
-  <text x="105" y="262" class="body">案例 B：证照仍在有效期</text>
+  <text x="105" y="212" class="box-title">案例 A（蓝色）</text>
+  <text x="105" y="240" class="body">E-01：平台转化增长</text>
+  <text x="105" y="262" class="body">E-02：财务成本上升</text>
 
   <rect class="green" x="80" y="420" width="250" height="120" rx="7"/>
-  <text x="105" y="452" class="box-title">证据 E-02</text>
-  <text x="105" y="480" class="body">案例 A：财务成本上升</text>
-  <text x="105" y="502" class="body">案例 B：登记指向另一主体</text>
+  <text x="105" y="452" class="box-title">案例 B（绿色）</text>
+  <text x="105" y="480" class="body">E-11：证照仍在有效期</text>
+  <text x="105" y="502" class="body">E-12：登记指向另一主体</text>
 
   <path class="line" marker-end="url(#arrow)" d="M330 240 H395 V322 H465"/>
   <path class="line" marker-end="url(#arrow)" d="M330 480 H395 V365 H465"/>

@@ -68,14 +68,14 @@
   <text x="593" y="353" class="small">必须真实失败</text>
   <path class="line" marker-end="url(#arrow)" d="M710 325 H738"/>
 
-  <rect class="yellow" x="750" y="255" width="135" height="140" rx="6"/>
+  <rect class="green" x="750" y="255" width="135" height="140" rx="6"/>
   <text x="768" y="283" class="box-title" style="font-size:15px">3. Green</text>
   <text x="768" y="307" class="small">只做当前行为</text>
   <text x="768" y="330" class="small">需要的最小实现</text>
   <text x="768" y="353" class="small">不提前扩张</text>
   <path class="line" marker-end="url(#arrow)" d="M885 325 H913"/>
 
-  <rect class="green" x="925" y="255" width="125" height="140" rx="6"/>
+  <rect x="925" y="255" width="125" height="140" rx="6" style="fill:#f3f5f4;stroke:#778b8b;stroke-width:1.8;"/>
   <text x="943" y="283" class="box-title" style="font-size:15px">4. 反馈</text>
   <text x="943" y="307" class="small">局部测试</text>
   <text x="943" y="330" class="small">类型检查</text>
