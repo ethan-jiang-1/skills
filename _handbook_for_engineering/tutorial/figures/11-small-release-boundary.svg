@@ -19,7 +19,7 @@
 
   <rect x="70" y="164" width="244" height="177" rx="16" fill="#eff7fd" stroke="#2f78b7" stroke-width="2"/>
   <text x="98" y="197" class="label">已有的证据</text>
-  <text x="98" y="231" class="strong">行为卡 + 验证</text>
+  <text x="98" y="231" class="strong" style="font-size:14px">行为卡 + 验证 + 完成记录</text>
   <text x="98" y="262" class="body">提交后能看见 submitted</text>
   <text x="98" y="289" class="body">已知：失败出口还要观察</text>
   <path d="M98 311 L106 319 L123 300" fill="none" stroke="#397b60" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -45,4 +45,7 @@
   <rect x="936" y="367" width="135" height="37" rx="18" fill="#fff0ed" stroke="#bf624e" stroke-width="2"/>
   <path d="M958 376 V395" stroke="#bf624e" stroke-width="3.5" stroke-linecap="round"/>
   <text x="976" y="392" class="body">停止权已明确</text>
+
+  <rect x="70" y="418" width="1059" height="30" rx="15" fill="#fff" stroke="#d9e4e3" stroke-width="2"/>
+  <text x="94" y="438" class="body">交付决定只选一个：可以按这个边界交付 / 只可受控暴露 / 暂不交付。</text>
 </svg>
