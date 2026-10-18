@@ -49,7 +49,7 @@
 
 ## 依赖关系
 
-- **依赖**：`SKILL.md` 链接的 3 个 format 文件（`MISSION-FORMAT.md`、`RESOURCES-FORMAT.md`、`LEARNING-RECORD-FORMAT.md`）——这些是 disclosed reference，在 skill 目录内。目录里另有 `GLOSSARY-FORMAT.md`，但 `SKILL.md` 已不再链接它（#559），要术语表格式得显式索取。
+- **依赖**：`SKILL.md` 链接的 3 个 format 文件（`MISSION-FORMAT.md`、`RESOURCES-FORMAT.md`、`LEARNING-RECORD-FORMAT.md`）——这些是 disclosed reference，在 skill 目录内。目录里另有 `GLOSSARY-FORMAT.md`，但 `SKILL.md` 已不再链接它（上游 issue #559），要术语表格式得显式索取。
 - **被依赖**：无。
 - **独立可用**：是。整个 skill 目录拷出去就能用。
 
