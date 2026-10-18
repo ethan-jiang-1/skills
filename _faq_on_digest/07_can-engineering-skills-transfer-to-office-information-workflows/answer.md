@@ -31,7 +31,7 @@
 | 现有 skill | 办公场景中的直接用法 |
 | --- | --- |
 | `/grill-me` 与 `/grilling` | 在动笔前澄清决策、受众、成功标准、已知事实和未知事实。 |
-| `/research` | 建一个带来源、结论和未决问题的证据包，而不是让 agent 直接从模糊材料拼一份报告。 |
+| `/research` | 建一个带来源、结论和逐条 citation 的证据包（未决问题是可选的追加项，源码只要求每条主张可溯源），而不是让 agent 直接从模糊材料拼一份报告。 |
 | `/handoff` | 将当前结论、待定事项和下一步压缩给新的 agent session；需要人际协作时，再把结论落进共享 brief 或 review record。 |
 | `/writing-for-agents` | 当某类交付物反复出现时，用它设计一条真正适合该组织的办公 skill，而不是长期依赖通用提示词。 |
 
@@ -52,6 +52,8 @@
 ## 什么时候不值得流程化
 
 不要给每封邮件、一次性通知或十分钟能定下来的小任务加完整的 brief、证据包和审查门。只有当工作至少具备反复出现、多人交接、关键事实需要核验、目标容易分歧或返工代价高等特征时，才值得把它变成一条 flow。流程的目的不是增加文档，而是消灭那些已经反复发生的误解和返工。
+
+> 本文的文件名为最小示例；完整示例里的 canonical 名（`brief.md`、`evidence-register.md`、`storyboard.md`、`review-log.md`）见[季度经营复盘](./concrete-example-quarterly-operating-review.md)。
 
 ## 不要原样搬运的 skill
 
