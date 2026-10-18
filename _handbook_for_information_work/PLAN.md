@@ -23,6 +23,7 @@ README.md
 │   ├── 07_turn-a-repeatable-workflow-into-a-skill.md
 │   └── 08_when-work-hits-a-boundary.md
 └── manual/                   已能命名问题：按需查完整方法
+    ├── README.md
     ├── choose-an-entry.md
     ├── task-and-brief.md
     ├── facts-and-evidence.md

@@ -5,7 +5,7 @@
 对一般使用者而言，先不要从 `cp` 或 symlink 开始，而是先选分发方式：Claude Code plugin 提供托管副本，`npx skills` 提供项目里的可编辑文件。这两条都是支持的用户路径。
 
 | 方式 | 文件归谁维护 | 更新特性 | 适合谁 |
-| --- | --- | --- |
+| --- | --- | --- | --- |
 | Claude Code plugin | 上游 plugin | 跟随发布版本 | 想订阅整套 promoted 集合的人 |
 | `npx skills` 安装的文件 | 当前项目/团队 | 由团队决定何时更新 | 想挑选或修改 skill 的人 |
 | checkout 的 symlink | 本地 checkout | checkout 变化立刻可见 | 仓库维护者与本地开发者 |

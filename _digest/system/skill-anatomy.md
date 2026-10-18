@@ -118,7 +118,7 @@ disclosed / external ref    按需加载
 | Skill | 按需加载的材料 |
 |---|---|
 | `writing-for-agents` | `SKILL-MECHANICS.md` |
-| `teach` | `MISSION-FORMAT.md`、`RESOURCES-FORMAT.md`、`LEARNING-RECORD-FORMAT.md`、`GLOSSARY-FORMAT.md` |
+| `teach` | `MISSION-FORMAT.md`、`RESOURCES-FORMAT.md`、`LEARNING-RECORD-FORMAT.md`（目录里的 `GLOSSARY-FORMAT.md` 当前无 pointer） |
 | `domain-modeling` | `ADR-FORMAT.md`、`GLOSSARY-FORMAT.md` |
 | `codebase-design` | `DEEPENING.md`、`DESIGN-IT-TWICE.md` |
 | `prototype` | `LOGIC.md`、`UI.md` |

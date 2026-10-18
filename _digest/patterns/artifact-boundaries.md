@@ -31,7 +31,7 @@ wayfinder 的 map 只保留“一行 gist + 指向已关闭 ticket 的链接”�
 
 ### 2. Artifact 的粒度必须匹配下一个消费者
 
-`to-tickets` 要求每个 tracer-bullet ticket 能在单个 fresh context 中完成、独立 demo 或验证；`prototype` 则把可执行证据放在 throwaway branch，只把“它回答了什么”带回 implementation issue。 [来源：`to-tickets`](../../skills/engineering/to-tickets/SKILL.md#L25-L40) [来源：`prototype`](../../skills/engineering/prototype/SKILL.md#L19-L26)
+`to-tickets` 要求每个 tracer-bullet ticket 能在单个 fresh context 中完成、独立 demo 或验证；`prototype` 则把可执行证据放在 throwaway branch，只把“它回答了什么”和指向该分支的 context pointer 带回 implementation issue。 [来源：`to-tickets`](../../skills/engineering/to-tickets/SKILL.md#L25-L40) [来源：`prototype`](../../skills/engineering/prototype/SKILL.md#L19-L26)
 
 换句话说，artifact 不是越完整越好，而是要让下游不用猜、不用重建不相关的上游推理。
 

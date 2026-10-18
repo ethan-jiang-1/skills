@@ -8,14 +8,14 @@
 
 这套 skill 有三种安装方式，更新机制完全不同。**先找到你的那条路，再按它的方式更新**——混用会制造混乱。
 
-| | 方式一：Claude Code plugin | 方式二：`npx skills` | 方式三：本地 checkout + symlink |
+| | 方式一：Claude Code plugin | 方式二：`npx skills` | 方式三：本地 checkout + symlink（仅本仓库维护者） |
 |---|---|---|---|
 | 装了什么 | 全部 promoted skill，托管只读包 | 选的 skill，复制为项目文件 | engineering + productivity + in-progress（deprecated 和 misc 都排除），symlink 回 checkout |
-| 文件在哪 | Claude Code 内部管理 | `<project>/.claude/skills/` 等 | `~/.claude/skills/`、`~/.agents/skills/`（全局层） |
+| 文件在哪 | Claude Code 内部管理 | `<project>/.claude/skills/` 等（加 `-g` 的用户级全局形态落在 `~/.agents/skills`） | `~/.claude/skills/`、`~/.agents/skills/`（全局层） |
 | 谁拥有文件 | 上游发布者 | **你**（项目里的普通文件） | checkout 拥有者 |
 | 如何更新 | **自动**——官方 marketplace 默认 auto-update | **手动**——`npx skills@latest update` | **手动**——`scripts/link-skills.sh` |
 | 更新时机 | 上游发新 plugin version 后自动到达 | 决定什么时候运行 update 命令 | 每次 `git pull` 或 merge upstream 后 |
-| 适合谁 | 想订阅整套、不想管的 Claude Code 用户 | 想挑选、编辑、fork skill 的用户 | clone 了仓库、需要 checkout 变更立刻生效的人 |
+| 适合谁 | 想订阅整套、不想管的 Claude Code 用户 | 想挑选、编辑、fork skill 的用户 | 本仓库维护者（`link-skills.sh` 是 dev 脚本，不是受支持的第三条安装路线） |
 
 **不要两条都装进同一个 harness。** plugin + 同名的 `npx skills` 副本会让每个 skill 出现两次。plugin + 同名的 symlink 同理。
 
@@ -158,7 +158,7 @@ bash <checkout>/scripts/link-skills.sh
 | `/plugin install mattpocock-skills` | 方式一 |
 | `npx skills@latest add mattpocock/skills` | 方式二 |
 | `bash scripts/link-skills.sh` 或手动建了 symlink | 方式三 |
-| 不记得了——但 `~/.agents/skills/ask-matt` 是**实体目录**且内容与上游 release 一致 | 方式二 |
+| 不记得了——但 `~/.agents/skills/ask-matt` 是**实体目录**且内容与上游 HEAD 一致 | 方式二 |
 | 不记得了——但 `~/.claude/skills/ask-matt` 是指向 `~/.agents/skills` 的 symlink | 方式二（用户级全局形态）或方式三（指向某个 checkout），用 `readlink` 看目标区分：目标是 `~/.agents/skills` 是方式二，目标是某个仓库路径是方式三 |
 | 不记得了——但 `/plugin list` 能看到 mattpocock-skills | 方式一 |
 

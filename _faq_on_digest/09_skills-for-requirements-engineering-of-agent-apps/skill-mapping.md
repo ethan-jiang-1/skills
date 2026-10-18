@@ -25,7 +25,7 @@
 | --- | --- |
 | `/handoff` | 在主线程和 `/prototype` 之间往返（原型在独立目录，正适合交接）；或要把澄清工作交给同事、开新对话（session）时。它把当前对话压成交接文档，供下一个 agent 无缝接手。 |
 | `/wait-what` | 面试或调研中途，agent 的解释没跟上时，让它用平实英语加 `GLOSSARY.md` 词汇重说。事后纠正，任何技能进行中都能用。 |
-| `/setup-matt-pocock-skills` | 每个 repo 一次的前置：配置 issue tracker、triage 标签词汇和领域文档布局。`/to-spec`、`/to-tickets`、`/triage` 硬依赖它。 |
+| `/setup-matt-pocock-skills` | 每个 repo 一次的前置：配置 issue tracker、triage 标签词汇和领域文档布局。`/to-spec`、`/to-tickets`、`/triage`、`/wayfinder`（以及 `/code-review`、`/implement-spec`）依赖它。 |
 | `/ask-matt` | 忘了下一步该走哪时问它。它是路由，不干活。 |
 
 ## 第三层：不属于需求工程

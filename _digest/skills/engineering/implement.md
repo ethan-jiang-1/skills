@@ -9,7 +9,7 @@
 ## 调用方式
 
 - **user-invoked**（`disable-model-invocation: true`）
-- 参数：无
+- 参数：要实现的 spec 或 tickets（在 prompt 中指明）
 
 ## 核心机制
 

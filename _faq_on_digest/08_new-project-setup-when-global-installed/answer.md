@@ -19,11 +19,11 @@
 | 新项目里要做的事 | 需要的动作 |
 | --- | --- |
 | 只用不读仓库配置的 skill：`/grill-me`、`/to-questionnaire`、`/wait-what`、`/handoff`、`/teach`、`/wizard`、`/research` 等 | 什么都不用做，直接用 |
-| 要跑工程 flow（上面解释的那条链：`/grill-with-docs`、`/domain-modeling`、`/to-spec`、`/to-tickets`、`/triage`、`/code-review`、`/diagnosing-bugs`、`/implement` 等） | 人在 repo 里运行一次 `/setup-matt-pocock-skills`；之后不重复 |
+| 要跑会读写 tracker 与项目配置的工程 flow：`/to-spec`、`/to-tickets`、`/triage`、`/wayfinder`、`/code-review`、`/implement-spec` | 人在 repo 里运行一次 `/setup-matt-pocock-skills`；之后不重复 |
 | monorepo 或多个领域上下文 | 同样只跑一次 setup；它探索后会提出 multi-context 方案（根 `GLOSSARY-MAP.md` 指向多个 `GLOSSARY.md`），不需要预先自己搭 |
 | 不确定该走哪条流程 | 什么都不用配置，先问 `/ask-matt` |
 
-工程手册给的是宽口径（"首次在新代码库调用工程 skill 前先跑一次 setup"），照做也不会错；严格依赖 setup 产物的是第二行那一族。拿不准就跑一次，成本只是一次对话。
+工程手册给的是宽口径（"首次在新代码库调用工程 skill 前先跑一次 setup"），照做也不会错；严格依赖 setup 产物的是第二行那一族。`/grill-with-docs`、`/domain-modeling`、`/diagnosing-bugs`、`/implement` 不读这些配置文件（领域文档由 `/domain-modeling` 按需懒建，`/diagnosing-bugs` 读的是"如果存在"的 `GLOSSARY.md`），跑一次 setup 只是省掉后面补配置。拿不准就跑一次，成本只是一次对话。
 
 ## 三件不要做的事
 

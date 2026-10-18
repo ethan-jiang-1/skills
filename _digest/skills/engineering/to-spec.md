@@ -44,7 +44,7 @@ spec 直接发布到 issue tracker，加上 `ready-for-agent` 标签——意味
 
 ## 依赖关系
 
-- **依赖**：`setup-matt-pocock-skills`（硬依赖——需要知道 issue tracker 在哪、用什么标签）
+- **依赖**：`setup-matt-pocock-skills`（前置配置——需要知道 issue tracker 在哪、用什么标签；未配置时会提示人去跑 setup，不会硬失败）
 - **被依赖**：`to-tickets`（下一步就是把 spec 拆成 tickets）
 - **独立可用**：需要先跑 `setup-matt-pocock-skills`
 

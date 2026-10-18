@@ -10,7 +10,7 @@
 
 - **user-invoked**（`disable-model-invocation: true`）
 - 参数：可选（可以传 spec 路径、issue URL，或直接用当前对话）
-- 硬依赖 `setup-matt-pocock-skills`（需要知道 tracker 配置）
+- 前置配置 `setup-matt-pocock-skills`（需要知道 tracker 配置；未配置时会要求先跑一次 setup，不会硬失败）
 
 ## 核心机制
 

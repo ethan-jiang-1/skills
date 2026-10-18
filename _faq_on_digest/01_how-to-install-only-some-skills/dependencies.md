@@ -11,6 +11,7 @@
 - `/triage`
 - `/to-spec`
 - `/to-tickets`
+- `/implement-spec`
 
 `/code-review` 也会从项目的 issue tracker 配置寻找原始 spec；如果这个配置不存在，它会要求补齐。`/wayfinder` 在没有配置 tracker 时可以退回本地 Markdown tracker，但完整协作体验仍应先完成 setup。
 

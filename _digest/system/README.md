@@ -37,6 +37,7 @@
 |---|---|---|
 | 一个 context 能完成 | `implement` | 保留当前讨论，不额外制造交接成本 |
 | 需要多个 context | `to-spec` → `to-tickets` | 先稳定整体意图，再切成 fresh context 可消费的 vertical slice |
+| 整份 spec 想一次跑完 | `implement-spec` | 把 tickets 当 task graph，在 integration branch 上并发实现并统一收口 |
 | 目标仍处在大范围迷雾中 | `wayfinder` → `to-spec` | 先解决决策问题，不把未知伪装成实施计划 |
 
 `to-spec` 保存整体意图；`to-tickets` 保存可独立验证的切片和 blocking edge。两者不是同一份信息的不同格式，而是面向不同消费者的 artifact。
@@ -46,6 +47,8 @@
 `implement` 是编排层：在预先同意的 seam 上驱动 `tdd`，完成后让 `code-review` 从 Standards 和 Spec 两个正交角度检查，再提交。它不复制测试或审查规则，而是决定何时调用这些共享能力。
 
 多 ticket 工作中，每个 `implement` 从 fresh context 开始。ticket 因而必须足够完整，可以替代上一个聊天窗口；同时又不能复制整个项目历史。
+
+整份 spec 想一次跑完时，`implement-spec` 是同一层的并行替代：tickets 当作 task graph，implementer subagent 跨 ready frontier 并发，最后在 integration branch 上统一跑一次 `code-review`。收尾有两个新动作：写 PR 时 `pr` 负责 body 的形状（Summary / Evidence / Merge Danger），session 结束时 `retro` 把这次摩擦变成下一次更好的环境。
 
 ## 其他起点怎样汇入
 

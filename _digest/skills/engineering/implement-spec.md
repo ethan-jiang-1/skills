@@ -10,7 +10,7 @@
 
 - **user-invoked**（`disable-model-invocation: true`）
 - 参数：一份 spec（且应有与之关联的 tickets）
-- 硬依赖 `setup-matt-pocock-skills`：如果 tracker 没有配置，告诉用户运行 `/setup-matt-pocock-skills`
+- 前置配置 `setup-matt-pocock-skills`：tracker 未配置时，它会让你提示用户运行 `/setup-matt-pocock-skills`（收口环节受影响，但不会硬失败）
 
 ## 核心机制
 

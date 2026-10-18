@@ -4,14 +4,14 @@
 
 ## 直接回答
 
-可以。想选择单个 skill、保留可编辑副本，或在非 Claude Code harness 中使用时，走 `npx skills@latest add mattpocock/skills`；安装器让你选择 skill 和目标 agent。Claude Code plugin 则是托管的整包订阅，发布当前全部 promoted skill，不能从中挑选一部分。
+可以。想选择单个 skill、保留可编辑副本，或在非 Claude Code harness 中使用时，走 `npx skills@latest add mattpocock/skills`；安装器让你选择 skill 和目标 agent，**记得把 `setup-matt-pocock-skills` 一起选中**（工程流程靠它写出的项目配置）。Claude Code plugin 则是托管的整包订阅，发布当前全部 promoted skill，不能从中挑选一部分。
 
 不要在同一个 Claude Code harness 里同时安装 plugin 和同名的 `npx skills` 副本，否则同一个 skill 会出现两次。
 
 | 你的目标 | 选择 | 你得到什么 |
 | --- | --- | --- |
 | 用 Claude Code，并想持续跟随完整上游集合 | `claude plugins install mattpocock-skills` | 由 plugin 托管的完整 promoted 集合 |
-| 只要部分 skill，或想修改它们 | `npx skills@latest add mattpocock/skills` | 项目里的普通、可编辑文件 |
+| 只要部分 skill，或想修改它们 | `npx skills@latest add mattpocock/skills` | 项目里的普通、可编辑文件；选择时把 `setup-matt-pocock-skills` 一起勾上 |
 | 维护这个仓库的 checkout | [`scripts/link-skills.sh`](../../scripts/link-skills.sh) | 仅供维护者的本地 symlink 层 |
 
 ## 选择时不要只看名字

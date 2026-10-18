@@ -40,5 +40,5 @@ user-invoked skill 省 context，但人要记住它们；`writing-for-agents` �
 
 ## 常见误读
 
-- **“这是严格流水线。”** 不是。`ask-matt` 明确保留 standalone、on-ramp 和 prototype/research detour；图有主线，但不是单链。 [来源：`ask-matt`](../../skills/engineering/ask-matt/SKILL.md#L13-L26)
+- **“这是严格流水线。”** 不是。`ask-matt` 明确保留 standalone、on-ramp 和 prototype/research detour；图有主线，但不是单链。 [来源：`ask-matt`（main flow）](../../skills/engineering/ask-matt/SKILL.md#L13-L26) [来源：`ask-matt`（on-ramps，L40）](../../skills/engineering/ask-matt/SKILL.md#L40) [来源：`ask-matt`（standalone，L79）](../../skills/engineering/ask-matt/SKILL.md#L79)
 - **“每个 skill 都该独立完成任务。”** 不是。`grill-with-docs` 只有一行，恰恰因为它复用 `/grilling` 和 `/domain-modeling`，避免两处协议漂移。 [来源：`grill-with-docs`](../../skills/engineering/grill-with-docs/SKILL.md#L1-L7)

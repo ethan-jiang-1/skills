@@ -26,9 +26,9 @@
 
 2. **Map each stage's journey**：为每步写出精确路径——"Dashboard → Developers → API keys → Reveal test key → copy"。不知道当前 UI 时就说不知道，不要编造可能不存在的步骤。
 
-3. **Author the wizard**：copy 模板，逐个写 stage。用 library helper（`stage`、`open_url`、`say`、`ask`/`ask_secret`、`set_var`、`write_env`、`set_secret`、`confirm`、`pause`），每个 stage 清屏只显当前步骤，保持每 stage 一个聚焦任务。
+3. **Author the wizard**：copy 模板，逐个写 stage。用 library helper（`stage`、`open_url`、`say`/`step`、`ask`/`ask_secret`、`set_var`、`write_env`、`set_secret`、`confirm`、`pause`），每个 stage 清屏只显当前步骤，保持每 stage 一个聚焦任务。
 
-4. **Verify and hand off**：`bash -n` 语法检查，静态验证每个值从步骤 1 到落点，`secrets.*` 引用和 `set_secret` 名称完全匹配。告诉用户怎么运行。
+4. **Verify and hand off**：`bash -n` 语法检查，可用时再跑 `shellcheck`；静态验证每个值从步骤 1 到落点，`secrets.*` 引用和 `set_secret` 名称完全匹配，脚本可执行（`chmod +x`）。告诉用户怎么运行；如果这是一条要重复使用的 setup 路径，就提交进 repo 并从 README 链接它。
 
 ### 生命周期
 
@@ -43,7 +43,7 @@
 ## 依赖关系
 
 - **依赖**：自身的 `template.sh`（bash 模板——每个 wizard 的基础设施）
-- **被依赖**：ask-matt 路由中作为 on-ramp 列在 Standalone 区域
+- **被依赖**：ask-matt 路由的 Standalone 区列出它（不在 on-ramp 区）
 - **独立可用**：否——需要 `template.sh` 才能产出可用的向导脚本。
 
 ## 关键洞察

@@ -11,13 +11,13 @@
 | 手头有一件真实工作，想先把它做稳 | [场景教程（tutorial）](./tutorial/README.md) | 围绕一个真实情境，留下一个可直接继续使用的 artifact。 |
 | 已经能说清自己卡在任务、事实、判断、交付、协作或重复返工中的哪里 | [手册（manual）](./manual/README.md) | 按问题查完整方法、模板、质量门和例外。 |
 
-第一次想完整体验一轮时，按教程的 `00 → 01 → 02 → 03 → 04` 走；`00` 说明安装和第一次调用，手头已有明确工作时则可直接进入最像眼前情境的一篇，不必为了编号补读不需要的步骤。核心路径在 `04` 结束；`05–07` 是以后遇到“需要长期学习领域、团队术语反复混淆、稳定工作想沉淀成 skill”时才选择的可选路线，不是一条额外的必修顺序。
+第一次想完整体验一轮时，按教程的 `00 → 01 → 02 → 03 → 04` 走；`00` 说明安装和第一次调用，手头已有明确工作时则可直接进入最像眼前情境的一篇，不必为了编号补读不需要的步骤。核心路径在 `04` 结束；`05–08` 是以后遇到“需要长期学习领域、团队术语反复混淆、稳定工作想沉淀成 skill，或工作卡在够不到的地方”时才选择的可选路线，不是一条额外的必修顺序。
 
 ## 服务对象与范围
 
 读者在组织内部处理调研、材料整理、分析、报告、会议材料、业务决定或跨人协作。例如运营、财务、HR、法务、咨询、采购、客户交付和管理支持等角色，只要工作以信息为主要输入和输出，并可能跨越多人或多个 AI，就属于本手册的范围。
 
-**涵盖**：调研包、证据登记表、分析、报告、PPT、方案、备忘录、会议材料、决策 brief、审核记录、交接材料和可复用工作包。
+**涵盖**：调研包、证据台账、分析、报告、PPT、方案、备忘录、会议材料、决策 brief、审核记录、交接材料和可复用工作包。
 
 **不涵盖**：软件实现、测试、代码评审或 SDLC 管理；以原创表达或审美为主要标准的创作；办公软件基础操作；与信息加工无关的现场流程；组织级 BPM 改造、流程重构或自动化平台建设。
 
@@ -29,7 +29,7 @@ AI 可以收集、整理、起草和检查一致性。事实确认、业务取�
 
 ## Skill 怎样接入工作
 
-Skill 是当前 artifact 被具体缺口卡住时的工具，不是本手册的课程目录。直接适用的包括：[**`/grill-me`**](../skills/productivity/grill-me/SKILL.md) 用于把目标、边界或责任问清；在有共享写入位置时的 [**`/research`**](../skills/engineering/research/SKILL.md) 用于查证；关键信息在别人脑子里的 [**`/to-questionnaire`**](../skills/productivity/to-questionnaire/SKILL.md) 用于把缺口变成结构化问卷；换上下文时的 [**`/handoff`**](../skills/productivity/handoff/SKILL.md) 用于交接；agent 消息没跟上时的 [**`/wait-what`**](../skills/productivity/wait-what/SKILL.md) 用于让 agent 用简易英语重新表达；配共享工作区或数据源时的 [**`/wizard`**](../skills/engineering/wizard/SKILL.md) 用于生成人类才能执行的交互式配置脚本；在专属学习工作区中的 [**`/teach`**](../skills/productivity/teach/SKILL.md) 用于长期学会一个领域；在安全的共享工作区中的 [**`/grill-with-docs`**](../skills/engineering/grill-with-docs/SKILL.md) 用于统一团队语言；以及工作已稳定重复后才使用的 [**`/writing-for-agents`**](../skills/productivity/writing-for-agents/SKILL.md)。
+Skill 是当前 artifact 被具体缺口卡住时的工具，不是本手册的课程目录。直接适用的包括：[**`/grill-me`**](../skills/productivity/grill-me/SKILL.md) 用于把目标、边界或责任问清；在有共享写入位置时的 [**`/research`**](../skills/engineering/research/SKILL.md) 用于查证（共享位置是本手册的约定：源码在仓库没有既定位置时会自己选一个合理位置并说明）；关键信息在别人脑子里的 [**`/to-questionnaire`**](../skills/productivity/to-questionnaire/SKILL.md) 用于把缺口变成结构化问卷；换上下文时的 [**`/handoff`**](../skills/productivity/handoff/SKILL.md) 用于交接；agent 消息没跟上时的 [**`/wait-what`**](../skills/productivity/wait-what/SKILL.md) 用于让 agent 用简易英语重新表达；配共享工作区或数据源时的 [**`/wizard`**](../skills/engineering/wizard/SKILL.md) 用于生成人类才能执行的交互式配置脚本；在专属学习工作区中的 [**`/teach`**](../skills/productivity/teach/SKILL.md) 用于长期学会一个领域；在安全的共享工作区中的 [**`/grill-with-docs`**](../skills/engineering/grill-with-docs/SKILL.md) 用于统一团队语言；以及工作已稳定重复后才使用的 [**`/writing-for-agents`**](../skills/productivity/writing-for-agents/SKILL.md)（使用时机是手册约定，源码只定义文档写法）。
 
 工程专用 skill 不会被伪装成业务工作的快捷键；手册只在需要时借用其问题拆分、证据、审核或交接纪律。每次直接调用都要带着已有 artifact，结果必须回写到权威位置，而不是留在聊天中。
 

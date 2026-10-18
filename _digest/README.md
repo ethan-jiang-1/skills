@@ -13,7 +13,9 @@
   → grill-with-docs：澄清目标、术语和决定
   → 小工作：implement
   → 大工作：to-spec → to-tickets → 每个 ticket 用 fresh context implement
+     （整份 spec 想一次跑完时改用 implement-spec：task graph + frontier 并发 + integration branch）
   → implement 内部：tdd → code-review → commit
+  → 收尾：pr 塑形 PR body；retro 把这次 session 的摩擦变成下一次更好的环境
 ```
 
 其他入口不会另造一套流程，而是在合适的位置汇入：

@@ -2,7 +2,7 @@
 
 ## 结论
 
-Matt 的 skill 确实会显式使用 subagent，但不是把它当成泛用的“多开几个 agent”。现行模式把子代理限定为四种不同的工作：**正交判断**、**后台事实收集**、**有意分歧的设计探索**，以及**范围受控的代码库侦察**。父 skill 保留前提检查、用户沟通和最终判断；worker 只完成一块输入与输出都封闭的 legwork。
+Matt 的 skill 确实会显式使用 subagent，但不是把它当成泛用的“多开几个 agent”。现行模式把子代理限定为五种不同的工作：**正交判断**、**后台事实收集**、**有意分歧的设计探索**、**范围受控的代码库侦察**，以及**实现期的 fan-out**。父 skill 保留前提检查、用户沟通和最终判断；worker 只完成一块输入与输出都封闭的 legwork。
 
 ![父 agent 与不同 worker 模式的关系](./figures/subagent-orchestration.svg)
 
@@ -15,6 +15,7 @@ Matt 的 skill 确实会显式使用 subagent，但不是把它当成泛用的�
 | [`skills/engineering/wayfinder/SKILL.md`](../../skills/engineering/wayfinder/SKILL.md) | 每个 research ticket 一个 `/research` worker，可并行 | ticket、`research/<name>` 分支和 context pointer |
 | [`skills/engineering/improve-codebase-architecture/SKILL.md`](../../skills/engineering/improve-codebase-architecture/SKILL.md) | 一个通用 sub-agent 探索代码库 | 由父流程产出候选并让用户选择 |
 | [`skills/engineering/codebase-design/DESIGN-IT-TWICE.md`](../../skills/engineering/codebase-design/DESIGN-IT-TWICE.md) | 3+ 平行设计 worker | 顺序展示、按固定维度比较、父 agent 给推荐 |
+| [`skills/engineering/implement-spec/SKILL.md`](../../skills/engineering/implement-spec/SKILL.md) | 每个 ticket 一个 implementer subagent，各自独立 worktree 后台并发；merge 交给 merger subagent | 按 task graph 推进 frontier，最终在 integration branch 上跑一次 `code-review` |
 
 最后一项的调度细节不在主 `SKILL.md`：[`codebase-design/SKILL.md`](../../skills/engineering/codebase-design/SKILL.md) 第 114 行用条件明确的 context pointer 把“exploring alternative interfaces”导向 `DESIGN-IT-TWICE.md`。这本身就是组织手法，而不是遗漏。
 
@@ -23,7 +24,7 @@ Matt 的 skill 确实会显式使用 subagent，但不是把它当成泛用的�
 [`code-review/SKILL.md`](../../skills/engineering/code-review/SKILL.md) 第 11 行说两个轴并行是为了让它们“don't pollute each other's context”；第 58--80 行给出了完整的 fork-join 协议：
 
 1. 父 agent 先固定 three-dot diff，并验证 ref 可解析且 diff 非空（第 17--23 行）。这是共享前提的 fail-fast，不让两个 worker 各自白跑一轮。
-2. 两个 `Agent` tool call 并行发出（第 58--60 行，"Spawn both sub-agents in parallel"）：一个只查 Standards，一个只查 Spec。
+2. 两个并行 subagent 调用（第 58 行，"Spawn both sub-agents in parallel"）：一个只查 Standards，一个只查 Spec。
 3. 每个 worker 都得到封闭的 brief：共同的 diff/commit list，加上该轴专属的 source 和不超过 400 字的 report schema。第 63 行特别说明 smell baseline 必须全文塞进 prompt，因为“the sub-agent has no other access to it”。
 4. 没有 spec 时不硬凑并行：跳过 Spec worker，并在最终报告中说明（第 72 行）。
 5. 父 agent 只做轻度清理并分栏呈现；“Do **not** merge or rerank findings”（第 76--80 行）。
@@ -65,7 +66,7 @@ Matt 的 skill 确实会显式使用 subagent，但不是把它当成泛用的�
 [`DESIGN-IT-TWICE.md`](../../skills/engineering/codebase-design/DESIGN-IT-TWICE.md) 的目标不是更快地产出同一个答案，而是反制“第一想法就是最好”的偏见：
 
 1. 第 9--17 行先把约束、依赖和示意代码讲给用户；用户阅读和思考时，worker 开始并行工作。
-2. 第 19--30 行要求 3+ `Agent` tool worker，每人拿到**独立 technical brief**，并分配互相拉开的约束：最小接口、最大弹性、常见调用者优先，必要时 ports-and-adapters。
+2. 第 21 行要求 3+ 并行 subagent，每人拿到**独立 technical brief**，并分配互相拉开的约束：最小接口、最大弹性、常见调用者优先，必要时 ports-and-adapters。
 3. 所有 worker 都注入 `SKILL.md` 的架构词汇和 `GLOSSARY.md` 的领域词汇（第 30 行），但输出必须是相同的五段 schema：interface、usage、seam 后隐藏的实现、依赖策略、trade-off（第 32--38 行）。
 4. 父 agent 不把候选直接多数表决：第 40--44 行要求顺序展示，按 depth、locality、seam placement 用 prose 比较，随后给有判断的推荐，必要时提出 hybrid。
 
@@ -77,7 +78,7 @@ Matt 的 skill 确实会显式使用 subagent，但不是把它当成泛用的�
 
 ## 5. 单个侦察 worker：先收窄，再委派
 
-[`improve-codebase-architecture/SKILL.md`](../../skills/engineering/improve-codebase-architecture/SKILL.md) 第 20--35 行不是并行 fan-out，而是更轻的 Explore delegation：父 agent 先接受用户指向，或用 git history 找 hot spots，先读 `GLOSSARY.md` 和相关 ADR；随后才用 `subagent_type=Explore` 探索代码库。worker 不是漫游式“找所有问题”，而是按 shallow module、泄漏的 seam、缺乏 locality、难测区域和 deletion test 这些 lens 调查。
+[`improve-codebase-architecture/SKILL.md`](../../skills/engineering/improve-codebase-architecture/SKILL.md) 第 20--35 行不是并行 fan-out，而是更轻的 Explore delegation：父 agent 先接受用户指向，或用 git history 找 hot spots，先读 `GLOSSARY.md` 和相关 ADR；随后才派一个探索 subagent 走代码库。worker 不是漫游式“找所有问题”，而是按 shallow module、泄漏的 seam、缺乏 locality、难测区域和 deletion test 这些 lens 调查。
 
 **何时适用：** 父 agent 需要一轮较广的代码库勘察，但还不该做接口决策时。
 

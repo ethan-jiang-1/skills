@@ -8,8 +8,8 @@
 | --- | --- | --- |
 | `engineering/`、`productivity/` | 日常工程与工作流能力 | 是，属于 promoted 集合 |
 | `misc/` | 保留但不推广的工具 | 否 |
-| `in-progress/` | 尚未完成的草稿 | 否 |
-| `deprecated/` | 不再使用的历史能力 | 否，应避免安装 |
+| `in-progress/` | 公开 beta：欢迎试用并反馈，不随 plugin 发布 | 否 |
+| `deprecated/` | 已退役（当前为空：退役即删除，由 changeset 说明替代者） | 否，不应安装 |
 
 `personal/` bucket 在 2026-08 已被删除（连同其中的 edit-article 和 obsidian-vault）。
 

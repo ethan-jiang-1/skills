@@ -9,8 +9,8 @@
 ## 调用方式
 
 - **user-invoked**（`disable-model-invocation: true`）
-- 参数：自然语言描述意图（"Show me anything that needs my attention"、"triage #42"、"move #42 to ready-for-agent"）
-- 硬依赖 `setup-matt-pocock-skills`
+- 参数：自然语言描述意图（"Show me anything that needs my attention"、"Let's look at #42"、"Move #42 to ready-for-agent"）
+- 前置配置 `setup-matt-pocock-skills`（未配置时会要求先跑一次 setup，不会硬失败）
 
 ## 核心机制
 
@@ -53,7 +53,7 @@ unlabeled → needs-triage → needs-info → needs-triage (reporter 回复后)
 
 ## 依赖关系
 
-- **依赖**：`setup-matt-pocock-skills`（硬依赖——issue tracker 配置和 label 映射）、`grilling`（面试阶段）、`domain-modeling`（面试阶段）
+- **依赖**：`setup-matt-pocock-skills`（前置配置——issue tracker 配置和 label 映射）、`grilling`（面试阶段）、`domain-modeling`（面试阶段）
 - **被依赖**：产出 agent-ready issue，供 `implement` 消费
 - **独立可用**：需要先跑 setup
 

@@ -16,7 +16,7 @@
 | 接下来怎么工作 | 够用的记录 | 为什么 |
 | --- | --- | --- |
 | 同一人、同一 session 内完成一个很小的改动 | 一段短的共同记录。 | 重点是让当前实现和验证有一个不能被代码反推的起点。 |
-| 只需换 session 或换 agent，但问题还没有稳定 | 用 [**`/handoff`**](../../skills/productivity/handoff/SKILL.md) 带走当前上下文，并重新引用这份共同记录。 | 它保留对话，不把尚未确认的猜测伪装成 spec。 |
+| 要换 harness、换目录，或把工作交给别人，但问题还没有稳定（同 harness 同目录的普通换 session 用 `/compact`） | 用 [**`/handoff`**](../../skills/productivity/handoff/SKILL.md) 带走当前上下文，并重新引用这份共同记录。 | 它保留对话，不把尚未确认的猜测伪装成 spec。 |
 | 已经达成稳定共识，要跨角色或分多步推进实现 | 用 [**`/to-spec`**](../../skills/engineering/to-spec/SKILL.md) 把已经达成的共识整理成 spec。 | 这条 skill 综合现有结论，不重新采访，也不替你补造事实。 |
 
 换 session 本身不是调用 [**`/to-spec`**](../../skills/engineering/to-spec/SKILL.md) 的理由。[**`/to-spec`**](../../skills/engineering/to-spec/SKILL.md) 不是需求发现工具：还说不清楚时，回到 grilling；答案还缺证据时，回到上一段。只有已经稳定、下一阶段确实要消费的东西才值得交给它固化。
@@ -44,7 +44,7 @@
 现在可以停下来。你已经学会 Matt skills 最先要教会人的能力：
 
 1. 不要求自己先写出完美需求。
-2. 让 AI 一次问一个真正会改变方向的问题。
+2. 让 AI 每轮把当前能确定的问题一起问完。
 3. 用术语、事实和证据约束它的理解。
 4. 把当前共识留下，让下一段工作不用重新猜。
 

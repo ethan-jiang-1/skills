@@ -9,7 +9,7 @@
 ## 调用方式
 
 - **user-invoked**（`disable-model-invocation: true`）
-- 参数：无
+- 参数：可选（指明模块、子系统或痛点方向时按该方向扫描；不指明则从 commit 历史推断热点）
 
 ## 核心机制
 

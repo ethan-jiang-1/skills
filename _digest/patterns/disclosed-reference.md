@@ -21,7 +21,7 @@ Skill 的核心内容在 `SKILL.md` 里，但辅助内容推到同目录的其�
 | `tdd` | `tests.md`, `mocking.md` | 需要测试示例或 mock 指南时 |
 | `triage` | `AGENT-BRIEF.md`, `OUT-OF-SCOPE.md` | 写 agent brief 或处理 `.out-of-scope/` 时 |
 | `domain-modeling` | `ADR-FORMAT.md`, `GLOSSARY-FORMAT.md` | 写 ADR 或更新 GLOSSARY.md 时 |
-| `teach` | 4 个 FORMAT 文件 | 写对应文档时 |
+| `teach` | 3 个 FORMAT 文件（`MISSION-FORMAT.md`、`RESOURCES-FORMAT.md`、`LEARNING-RECORD-FORMAT.md`；目录里另有 `GLOSSARY-FORMAT.md`，但当前没有 pointer） | 写对应文档时 |
 | `setup-matt-pocock-skills` | 5 个 seed template | 选择对应 tracker 类型后 |
 
 ## 什么时候用

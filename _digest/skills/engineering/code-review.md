@@ -39,8 +39,8 @@ Fowler 坏味 baseline 确保即使 repo 没有任何 coding standard 文档，r
 
 ## 依赖关系
 
-- **依赖**：`setup-matt-pocock-skills`（硬依赖——需要 `docs/agents/issue-tracker.md` 来 fetch issue）
-- **被依赖**：`implement` 内部调用它
+- **依赖**：`setup-matt-pocock-skills`（前置配置——需要 `docs/agents/issue-tracker.md` 来 fetch issue；未配置时它会让你先去跑一次 setup，不会硬失败）
+- **被依赖**：`implement` 与 `implement-spec` 内部调用它
 - **独立可用**：需要先跑 setup（或手动提供 issue tracker 信息）。如果没 spec，Spec 轴跳过。
 
 ## 关键洞察

@@ -29,7 +29,7 @@
 
 | 现在发生什么 | 现在做什么 |
 | --- | --- |
-| 只是换一个 session 或 agent，长期事实已经回写 | 用 [**`/handoff`**](../../skills/productivity/handoff/SKILL.md) 带走当前上下文，并让下一位重新读取协作卡指向的来源。 |
+| 要换 harness、换目录，或把工作交给别人，长期事实已经回写（同 harness 同目录的普通换 session 用 `/compact`） | 用 [**`/handoff`**](../../skills/productivity/handoff/SKILL.md) 带走当前上下文，并让下一位重新读取协作卡指向的来源。 |
 | 已有稳定 spec，要拆成几条能独立领取的垂直工作 | 用 [**`/to-tickets`**](../../skills/engineering/to-tickets/SKILL.md)；每张票必须交付一个可验证行为，并写清真实 blocker。 |
 | 两个执行者会碰同一个未决状态、术语或权限规则 | 暂停分工，回到 [**`/grill-with-docs`**](../../skills/engineering/grill-with-docs/SKILL.md) 让 owner 先把共同输入说清。 |
 

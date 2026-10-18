@@ -16,7 +16,7 @@ setup 不是 bash 脚本，也没有任何可执行文件：整个 skill 就是�
 
 | 产物 | 位置 | 作用 |
 | --- | --- | --- |
-| `## Agent skills` 块 | repo 根目录已有的 `CLAUDE.md` 或 `AGENTS.md`（优先改已存在的那个；两者都不存在时会问你要建哪个，不替你选） | 两到三行索引：issue tracker、领域文档布局始终写入，triage 标签行仅当 `triage` skill 已安装时才写入；各自指向 `docs/agents/` 下的详情文件 |
+| `## Agent skills` 块 | repo 根目录已有的 `CLAUDE.md` 或 `AGENTS.md`（优先改 `CLAUDE.md`，其次 `AGENTS.md`；两者都不存在时会问你要建哪个，不替你选） | 两到三行索引：issue tracker、领域文档布局始终写入，triage 标签行仅当 `triage` skill 已安装时才写入；各自指向 `docs/agents/` 下的详情文件 |
 | issue tracker 配置 | `docs/agents/issue-tracker.md` | 记录 issue 放哪：GitHub（`gh` CLI）、GitLab（`glab` CLI）、本地 markdown（`.scratch/<feature>/`），或按你描述记录的其他 tracker；GitHub/GitLab 模板带"PR 作为请求面"开关，默认关 |
 | triage 标签 | `docs/agents/triage-labels.md` | 仅当 `triage` skill 已安装才有此文件；默认五个角色标签（`needs-triage`、`needs-info`、`ready-for-agent`、`ready-for-human`、`wontfix`），可按现有 tracker 的习惯覆盖，避免重复建标签 |
 | 领域文档布局 | `docs/agents/domain.md` | single-context（根 `GLOSSARY.md` + `docs/adr/`，默认，不问）或 multi-context（根 `GLOSSARY-MAP.md` 指向多个 `GLOSSARY.md`；探索到 monorepo 信号才提出并确认） |

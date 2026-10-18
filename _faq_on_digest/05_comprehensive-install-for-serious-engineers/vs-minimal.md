@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | 常见分发方式 | Claude Code plugin | `npx skills` |
 | 文件所有权 | plugin 托管 | 项目或团队拥有 |
-| 更新节奏 | 跟随上游发布 | 团队决定何时 `npx skills update` |
+| 更新节奏 | 跟随上游发布 | 团队决定何时 `npx skills@latest update` |
 | 适合 | 想使用共同流程、减少维护分叉 | 只用少数路径，或需要改写协议 |
 | 不意味着 | 每个任务都调用所有 skill | 只能做简单工作 |
 

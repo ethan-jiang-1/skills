@@ -6,7 +6,7 @@
 
 ## 使用前提：先安装，并确认可被发现
 
-本文提到的技能不是模型内置能力，而是一个个 SKILL.md 文件，必须先安装到你的 agent 运行环境（harness）里。全文假定**用户级全局安装**：技能装在你的主目录下、对所有项目可见，而不是只装进某一个仓库。常见安装路子有三条，选一条装齐本文用到的技能即可（不要两条都装，每条 skill 会出现两遍）：Claude Code 插件；`npx skills@latest add mattpocock/skills`（项目级，加 `-g` 则装成对所有项目可见的用户级全局）；本仓库开发者还可用 `scripts/link-skills.sh` 把 checkout 软链进本机 harness 目录。三条路的适用面与更新机制见 [04](../04_the-correct-way-to-install/answer.md) 与 [06](../06_how-to-update-global-and-project-skills/answer.md)。
+本文提到的技能不是模型内置能力，而是一个个 SKILL.md 文件，必须先安装到你的 agent 运行环境（harness）里。全文假定**用户级全局安装**：技能装在你的主目录下、对所有项目可见，而不是只装进某一个仓库。安装有两条公开路线，选一条装齐本文用到的技能即可（不要两条都装，每条 skill 会出现两遍）：Claude Code 插件；`npx skills@latest add mattpocock/skills`。本机采用的用户级全局形态是在后者上加 `-g`（canonical 落在 `~/.agents/skills`；这是本机约定，不在 install-block 的两条路线内）。本仓库维护者还可用 `scripts/link-skills.sh` 把 checkout 软链进本机 harness 目录（dev-only，仅供维护者本地开发，见 [01](../01_how-to-install-only-some-skills/answer.md)）。两条公开路线与维护者脚本的适用面、更新机制见 [04](../04_the-correct-way-to-install/answer.md) 与 [06](../06_how-to-update-global-and-project-skills/answer.md)。
 
 装完做一次可发现性检查：开个会话输入 `/tdd` 或 `/code-review`，能出现并被执行，就说明 harness 发现了它们；也可以直接问 agent"你有哪些可用技能"。**发现不到就当故障告警，先修安装再继续**：斜杠命令不存在、或 agent 表示不知道某技能时，停下来核对安装，不要硬往下走，更不要让 agent 凭对话印象"假装"执行某个技能，没有协议约束的模仿只会产出普通回答。
 

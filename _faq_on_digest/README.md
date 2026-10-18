@@ -1,6 +1,6 @@
 # Skills FAQ
 
-这里回答的是“现在该怎么做”的具体问题。要理解这套系统为什么这样设计，读 [系统导读](../_digest/README.md)；要确认某个 skill 今天究竟会做什么，回到对应的 [`SKILL.md`](../skills/engineering/README.md) 或 [`SKILL.md`](../skills/productivity/README.md)。三者分工不同：FAQ 给决策，`_digest` 给模型，源码给当前行为。
+这里回答的是“现在该怎么做”的具体问题。要理解这套系统为什么这样设计，读 [系统导读](../_digest/README.md)；要确认某个 skill 今天究竟会做什么，回到对应的 bucket 索引（[engineering](../skills/engineering/README.md)、[productivity](../skills/productivity/README.md)）或它链接的 `SKILL.md`。三者分工不同：FAQ 给决策，`_digest` 给模型，源码给当前行为。
 
 ## 从问题进入
 
@@ -31,17 +31,19 @@
 
 ## 问题的边界
 
+（编号即 FAQ 目录号；下面按主题分组，所以编号不连续。）
+
 ### 安装与所有权
 
-1. [可以只装一部分 skill 吗？如何处理依赖？](./01_how-to-install-only-some-skills/question.md)
-2. [到底应该怎样安装这套 skill？](./04_the-correct-way-to-install/question.md)
-3. [怎样把整套工程工作流用起来？](./05_comprehensive-install-for-serious-engineers/question.md)
-8. [全局已经装好，新项目里还要做什么？](./08_new-project-setup-when-global-installed/question.md)
+1\. [可以只装一部分 skill 吗？如何处理依赖？](./01_how-to-install-only-some-skills/question.md)
+4\. [到底应该怎样安装这套 skill？](./04_the-correct-way-to-install/question.md)
+5\. [怎样把整套工程工作流用起来？](./05_comprehensive-install-for-serious-engineers/question.md)
+8\. [全局已经装好，新项目里还要做什么？](./08_new-project-setup-when-global-installed/question.md)
 
 ### Context 与调用
 
-4. [装很多 skill 会不会挤占 context 或误触发？](./02_will-too-many-skills-overload-context/question.md)
-5. [skill 是否需要额外配置才能出现在命令界面？](./03_does-skill-need-special-config-for-slash-command/question.md)
+2\. [装很多 skill 会不会挤占 context 或误触发？](./02_will-too-many-skills-overload-context/question.md)
+3\. [skill 是否需要额外配置才能出现在命令界面？](./03_does-skill-need-special-config-for-slash-command/question.md)
 
 ### 跨领域迁移
 
@@ -59,7 +61,7 @@
 
 6. [上游更新了，我的 skill 怎么跟上？](./06_how-to-update-global-and-project-skills/question.md)
 
-06 覆盖三种安装方式各自的更新机制：plugin（自动）、`npx skills`（手动 `update`）、本地 checkout symlink（`link-skills.sh`）。**本机的既定做法（2026-09-22 起）是 `npx skills` 的用户级全局形态**（`add -g`，canonical 在 `~/.agents/skills`，四个 harness 全覆盖），架构、更新程序与不变量见 [06 的本机全局安装与更新策略](./06_how-to-update-global-and-project-skills/personal-global-setup.md)。遇到 Codex / Claude Code 的同名副本、嵌套 lock、旧名/断链 skill 或 `$name` 选不中时，先读 [Codex / Claude Code 手工清理入口](./06_how-to-update-global-and-project-skills/README.md)。它以全局 skill 为唯一 owner，处理任意深度目录中的 copy、旧 lock 和旧名；本目录不提供迁移脚本。先确认你走的是哪条路，再按那条路的说明操作。
+06 覆盖两条公开路线（plugin 自动更新、`npx skills` 手动 `update`）的更新机制，另附维护者本地 checkout symlink（`link-skills.sh`，dev-only，不属于公开安装路线）的更新方式。**本机的既定做法（2026-09-22 起）是 `npx skills` 的用户级全局形态**（`add -g`，canonical 在 `~/.agents/skills`，四个 harness 全覆盖；这是本机维护者约定，不在 install-block 的两条公开路线内），架构、更新程序与不变量见 [06 的本机全局安装与更新策略](./06_how-to-update-global-and-project-skills/personal-global-setup.md)。遇到 Codex / Claude Code 的同名副本、嵌套 lock、旧名/断链 skill 或 `$name` 选不中时，先读 [Codex / Claude Code 手工清理入口](./06_how-to-update-global-and-project-skills/README.md)。它以全局 skill 为唯一 owner，处理任意深度目录中的 copy、旧 lock 和旧名；本目录不提供迁移脚本。先确认你走的是哪条路，再按那条路的说明操作。
 
 ## 以后怎样追加问题
 

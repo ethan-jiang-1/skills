@@ -19,7 +19,7 @@
 - Model-invoked → 模型记住 → 付出 context load（description 占窗口）
 - User-invoked → 人记住 → 付出 cognitive load（人的记忆）
 
-每个 skill 的设计起点都是这个选择。而这个体系给出的答案是：**默认 user-invoked，只有模型真的需要自主触达时才 model-invoked。**
+每个 skill 的设计起点都是这个选择。而这个体系给出的答案是：**偏向 user-invoked，只有模型真的需要自主触达（或被其他流程调用）时才 model-invoked。** 注意 `.agents/invocation.md` 的措辞相反：技术默认是 model-invoked（不写 `disable-model-invocation` 即可），"偏向 user-invoked"是这个仓库的取舍，不是机制默认。
 
 这为 thin-wrapper 模式创造了适用场景——共享逻辑保留在可被其他 skill 触发的 model-invoked 引擎中，user-invoked wrapper 则提供一个不新增模型可见 description 的人类入口。
 
@@ -53,7 +53,7 @@ SKILL.md body (skill 被调用时加载)
 
 ## 失败模式即设计约束
 
-`writing-for-agents` 现在有七条失败模式，即七条设计约束（第 7 条 Cache 是 2026-08 #682 增补；最初六条见 0002 记录）：
+`writing-for-agents` 现在有七条失败模式，即七条设计约束（第 7 条 Cache 是 2026-08 #682 增补；记在 0002/0003 两条同步记录里）：
 
 1. **Premature completion** → 每个步骤要有 checkable 的 completion criterion
 2. **Duplication** → single source of truth

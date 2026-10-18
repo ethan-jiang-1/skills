@@ -31,14 +31,14 @@
 > "Merely reading GLOSSARY.md for vocabulary is not this skill: that's a one-line habit any skill can do. This skill is for when you're changing the model, not just consuming it."
 
 关键设计：
-- **ADR 格式极其极简**："An ADR can be a single paragraph." 默认模板没有任何 section——只有标题和 1-3 句话。这是对工业界 heavy ADR 模板（MADR、Nygard 格式）的明确拒绝。哲学："价值在于记录决策被做出了以及为什么——不在于填 section。"
+- **ADR 格式极其极简**："An ADR can be a single paragraph." 默认模板没有任何 section——只有标题和 1-3 句话。与工业界 heavy ADR 模板（MADR、Nygard 格式）形成对照；源码没有点名这些模板，这个对比是解读补充。哲学："价值在于记录决策被做出了以及为什么——不在于填 section。"
 - **GLOSSARY.md 纯粹是 glossary**，不包含实现细节。不是 spec、不是 scratch pad、不是实现决策的仓库。
 - **惰性创建文件**：没有东西要写就不创建。不预先建空目录。
 
 ## 依赖关系
 
 - **依赖**：自身的 `ADR-FORMAT.md` 和 `GLOSSARY-FORMAT.md`（disclosed reference）
-- **被依赖**：`grill-with-docs`、`triage`、`improve-codebase-architecture` 都内部调用它；多个 skill（tdd、diagnosing-bugs、to-tickets、triage 等）都会读它产出的 `GLOSSARY.md`
+- **被依赖**：`grill-with-docs`、`triage`、`improve-codebase-architecture`、`wayfinder` 都内部调用它；多个 skill（tdd、diagnosing-bugs、to-tickets、triage 等）都会读它产出的 `GLOSSARY.md`
 - **独立可用**：是。拷出去就能用。
 
 ## 关键洞察

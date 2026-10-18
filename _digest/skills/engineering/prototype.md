@@ -41,7 +41,7 @@
 
 关键设计选择：
 - **"throwaway from day one"**——不是"先写一个 V1 再慢慢改"。这个心理设定很重要：不能把 prototype 代码当产品代码维护。
-- **纯逻辑模块可提升**——HTML shell 归档，但被页面驱动的纯逻辑模块可以原封不动进入生产。这是 "clean core, throwaway shell" 模式。
+- **纯逻辑模块可提升**——HTML shell 归档，但被页面驱动的纯逻辑模块可以原封不动进入生产。这是"纯逻辑核心 + 一次性外壳"的分层（LOGIC.md 的说法是 "a thin shell over a pure module"）。
 - **归档为 primary source**——原型作为决策证据存入 throwaway branch，并由 context pointer 连接回实现工作。落选变体为什么落选、switcher 怎样支持比较，都保留在证据中。
 - **先判断问题类型**——"getting this wrong wastes the whole prototype"。为逻辑问题建 UI prototype 或反过来，都会完全浪费。
 
@@ -54,7 +54,7 @@
 ## 关键洞察
 
 1. **"throwaway from day one" 是一种心理安全机制**。明确标注"这是一次性的"消除了"但我们已经花了时间写这个，不能扔"的沉没成本谬误。
-2. **LOGIC.md 的 "pure core, throwaway shell" 是巧妙的分层**：不是整个 prototype 都扔掉——纯逻辑部分（最需要验证的部分）可以存活。HTML 页面只是验证的载体。
+2. **LOGIC.md 的 "a thin shell over a pure module" 是巧妙的分层**：不是整个 prototype 都扔掉——纯逻辑部分（最需要验证的部分）可以存活。HTML 页面只是验证的载体。
 3. **单文件 HTML 的设计决定让 prototype 可分享给非开发者**。设计师、PM、领域专家可以双击打开自己操作——不需要安装。guided walkthrough 让场景可复现，不仅是可以自己乱按。
 4. **"capture it when done" 把 prototype 变成决策审计线索**。验证后的答案进入 main，原型连同落选变体归档，让未来的读者能重建当时为什么这样决定。
 5. **UI.md 要求变体"结构上不同"——不是样式不同**。三个颜色不同的按钮网格不算 prototype。结构差异意味着不同的信息架构、不同的交互流、不同的组件树。

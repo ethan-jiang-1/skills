@@ -27,7 +27,7 @@
 | 状态、交互、业务逻辑或 UI 靠讨论无法决定 | [**`/prototype`**](../../skills/engineering/prototype/SKILL.md) | 用一个可观察的最小程序回答一个具体问题。 | 原型结论回写到定义、行为或模块设计。 |
 | 关键信息在某个不在场的人脑子里，查资料或做实验都拿不到 | [**`/to-questionnaire`**](../../skills/productivity/to-questionnaire/SKILL.md) | 不 interview 你关于 subject（你也不知道），而是 interview 你关于 send——发给谁、需要拿回什么。 | `to-questionnaire-<slug>.md` 发出后继续推进其他工作；回信后结论回写工作卡或事实底稿。 |
 | 这是一项巨大、目标可见但路线还看不清的工程 | [**`/wayfinder`**](../../skills/engineering/wayfinder/SKILL.md) | 先清掉阻塞路线的决定，形成可推进的 decision map。 | 稳定后进入 `/to-spec`，而不是直接编码。 |
-| 收到的是外部 bug 报告或功能请求，信息不完整 | [**`/triage <issue-or-PR>`**](../../skills/engineering/triage/SKILL.md) | 先验证、分类和补齐事实，形成 agent-ready issue。 | 确认后的 issue，随后由 `/implement` 接手。 |
+| 收到的是外部 bug 报告或功能请求，信息不完整 | [**`/triage <issue-or-PR>`**](../../skills/engineering/triage/SKILL.md) | 先验证、分类和补齐事实，形成 agent-ready issue（仓库若把外部 PR 当作请求面，`/triage` 也处理 PR；setup 时该开关默认关闭）。 | 确认后的 issue，随后由 `/implement` 接手。 |
 | 已出现真实 bug、回归、偶发错误或性能退化 | [**`/diagnosing-bugs`**](../../skills/engineering/diagnosing-bugs/SKILL.md) | 先建立会 red 的紧反馈回路，再验证假设。 | 最小复现、失败回流记录和回归证据。 |
 | 当前对话已有稳定结论，需要多人、多 session 或 tracker 消费 | [**`/to-spec`**](../../skills/engineering/to-spec/SKILL.md) | 不重开访谈，把已经达成的共识整理为可实现规格。 | spec；多 session 工作再进入 `/to-tickets`。 |
 | spec 已稳定，需要可独立领取、带 blocker 的工作 | [**`/to-tickets`**](../../skills/engineering/to-tickets/SKILL.md) | 把计划拆成可验证的垂直切片，而非按技术层分工。 | tickets；每张由 `/implement` 在新上下文中处理，或整份交给 `/implement-spec` 并行推进。 |
@@ -38,10 +38,10 @@
 | 工作要以 PR 形式提交，需要写 PR body | [**`/pr`**](../../skills/engineering/pr/SKILL.md) | model-invoked，写 PR 时自动触发：改动的最小可视化、before / after 证据、one-way / two-way door 判断。 | Summary + Evidence + Merge Danger 三段 PR body。 |
 | 词义、状态或责任边界互相冲突 | [**`/domain-modeling`**](../../skills/engineering/domain-modeling/SKILL.md) | 主动收紧共同语言，避免实现或测试各自理解业务。 | `GLOSSARY.md`、必要时 ADR 或更新的 spec。 |
 | 模块接口、seam、重复规则或测试切口有问题 | [**`/codebase-design`**](../../skills/engineering/codebase-design/SKILL.md) | 用深模块词汇重新收拢复杂度，并找到真实测试表面。 | 模块形状、接口、不变量与后续行为验证。 |
-| 代码库重复出现维护摩擦，尚不确定最值得改哪里 | [**`/improve-codebase-architecture`**](../../skills/engineering/improve-codebase-architecture/SKILL.md) | 扫描真实热点并提出有证据的改进候选。 | 改进提案；必要时 `/wayfinder` 或 `/to-spec`。 |
+| 代码库重复出现维护摩擦，尚不确定最值得改哪里 | [**`/improve-codebase-architecture`**](../../skills/engineering/improve-codebase-architecture/SKILL.md) | 扫描真实热点并提出有证据的改进候选。 | 候选机会报告（写在 OS 临时目录的 HTML，不进 repo）；选定一个后再进入 `/codebase-design` 或 `/grill-with-docs`。 |
 | 一轮构建结束（尤其跑偏的那种），想让 agent 下次少犯同样的错 | [**`/retro`**](../../skills/engineering/retro/SKILL.md) | 复盘 session 本身，改进对象是 agent 环境：导航指针、自动化检查、coding standards、steering 文件、工具。 | 按严重程度排序的环境改进清单；机械错误变成确定性检查。 |
 | 需要配 CI secret、provision 基础设施、走第三方 dashboard、或执行只有人能做的一次性迁移 / 切换 | [**`/wizard`**](../../skills/engineering/wizard/SKILL.md) | agent 碰到人机边界时自动触发——生成交互式 bash 向导，打开每个 URL、捕获每个值、写入 `.env` 和 GitHub secrets。 | 可运行的向导脚本；跑完后环境前提就绪，工程 skills 可以继续。 |
-| 要换 agent、换 session 或临时中断，但长期事实已回写 | [**`/handoff <next-session-purpose>`**](../../skills/productivity/handoff/SKILL.md) | 压缩当前对话，不复制权威 artifact。 | 临时交接文档；下一 session 重新引用权威来源。 |
+| 要换 harness、换目录 / repo、交给同事或中途分叉，但长期事实已回写（同 harness 同目录的普通换 session 用 `/compact`） | [**`/handoff <next-session-purpose>`**](../../skills/productivity/handoff/SKILL.md) | 压缩当前对话，不复制权威 artifact。 | 临时交接文档；下一 session 重新引用权威来源。 |
 | Git merge / rebase 已出现文本冲突，双方意图已清楚 | 无专门命令（上游 2026-09 v1.3.0 已移除 `/resolving-merge-conflicts`） | 直接让 agent 从两侧来源和意图解决冲突，并运行项目检查。 | 已验证的合并 / rebase；语义冲突则回到定义或 spec。 |
 | agent 刚才的消息没跟上——它用了你不懂的术语、跳过了你缺的上下文，或表达过于复杂 | [**`/wait-what`**](../../skills/productivity/wait-what/SKILL.md) | 人触发后 agent 用 ASD-STE100 简易英语和 GLOSSARY.md 术语重新表达刚才的内容。`/grill-with-docs` 是事前预防（早早共享语言），这是事后纠正。 | 重新表达的清晰消息；如果仍不对，回到 grilling 对齐共同语言。 |
 
