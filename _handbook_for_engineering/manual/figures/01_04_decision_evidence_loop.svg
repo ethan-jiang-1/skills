@@ -66,6 +66,9 @@
   <text x="420" y="463" class="box-title" style="font-size:15px">Named owner：作风险与范围取舍</text>
   <text x="420" y="487" class="small">证据解释后果，不能替人拥有批准权</text>
 
+  <text x="400" y="518" class="small">还有两类：结构化问卷（问不在场的人）、</text>
+  <text x="400" y="537" class="small">受控运行观测（先定义最小观测，再取信号）。</text>
+
   <path class="line" marker-end="url(#arrow)" d="M810 350 H848"/>
 
   <rect class="panel" x="860" y="155" width="495" height="390" rx="8"/>
