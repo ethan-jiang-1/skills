@@ -15,12 +15,14 @@
   <text x="52" y="87" class="title">一条承诺，要让真实使用者和验证者看见同一个结果</text>
   <text x="52" y="115" class="body">先挑一件做错就会影响用户、权限、风险或人工责任的事，而不是把整份需求翻成设计。</text>
 
-  <rect x="75" y="155" width="355" height="218" rx="16" fill="#fff6df" stroke="#a8781b" stroke-width="2"/>
+  <rect x="75" y="155" width="355" height="252" rx="16" fill="#fff6df" stroke="#a8781b" stroke-width="2"/>
   <text x="104" y="190" class="label">行为卡</text>
   <text x="104" y="222" class="strong">给定：员工还没有访问权限</text>
   <text x="104" y="253" class="strong">当：他提交申请</text>
   <text x="104" y="284" class="strong">那么：双方看到 submitted</text>
   <text x="104" y="324" class="body">绝不能：直接显示为已生效</text>
+  <text x="104" y="359" class="body">依据：来自共同记录 / spec /</text>
+  <text x="104" y="381" class="body">已确认事实（不是模型猜测）</text>
   <path class="line" marker-end="url(#arrow)" d="M455 264 H528"/>
 
   <rect x="555" y="145" width="556" height="240" rx="18" fill="#fff" stroke="#70858a" stroke-width="2"/>

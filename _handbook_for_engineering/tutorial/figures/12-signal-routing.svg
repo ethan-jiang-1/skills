@@ -17,13 +17,15 @@
   <text x="52" y="87" class="title">先分开事实和猜测，再让信号回到正确入口</text>
   <text x="52" y="115" class="body">一条告警、反馈或摩擦不是“立刻修”的命令；先让它成为可继续判断的输入。</text>
 
-  <rect x="64" y="163" width="292" height="181" rx="16" fill="#eff7fd" stroke="#2f78b7" stroke-width="2"/>
+  <rect x="64" y="163" width="292" height="240" rx="16" fill="#eff7fd" stroke="#2f78b7" stroke-width="2"/>
   <text x="93" y="196" class="label">运行信号卡</text>
   <text x="93" y="230" class="strong">10 分钟仍是 provisioning</text>
   <path d="M93 250 H327" stroke="#c9e0f1" stroke-width="2"/>
   <text x="93" y="278" class="body">事实：记录、来源、时间</text>
   <text x="93" y="306" class="body">未知：是不是队列问题？</text>
   <text x="93" y="331" class="body">下一步：先取得哪条证据？</text>
+  <text x="93" y="359" class="body">影响：谁受到什么影响、范围多大</text>
+  <text x="93" y="384" class="body">接手：由谁处理，何时重新判断</text>
   <path class="line" marker-end="url(#arrow)" d="M381 253 H468"/>
 
   <circle cx="558" cy="253" r="81" fill="#fff6df" stroke="#a8781b" stroke-width="3"/>
@@ -45,7 +47,7 @@
   <text x="822" y="265" class="body">先建立反馈，再诊断原因</text>
   <rect x="797" y="294" width="330" height="59" rx="12" fill="#edf8f1" stroke="#397b60" stroke-width="1.5"/>
   <text x="822" y="320" class="strong">目标、术语、责任或范围不再成立</text>
-  <text x="822" y="341" class="body">由你输入 /grill-with-docs，重新说清共同问题</text>
+  <text x="822" y="341" class="body">由你输入 /grill-with-docs 重新说清</text>
   <rect x="797" y="370" width="330" height="59" rx="12" fill="#eff7fd" stroke="#2f78b7" stroke-width="1.5"/>
   <text x="822" y="396" class="strong">反复出现的摩擦</text>
   <text x="822" y="417" class="body">积累证据，再决定是否改进</text>
