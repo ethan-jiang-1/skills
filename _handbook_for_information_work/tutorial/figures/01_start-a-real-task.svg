@@ -34,7 +34,7 @@
   <rect x="861" y="145" width="269" height="180" rx="16" fill="#edf8f1" stroke="#397b60" stroke-width="2.5"/>
   <path d="M1081 145 V196 H1130" fill="#eff7fd" stroke="#397b60" stroke-width="2.5" stroke-linejoin="round"/>
   <text x="891" y="177" class="label">任务加工单</text>
-  <text x="891" y="211" class="strong">渠道负责人要决定</text>
+  <text x="891" y="211" class="strong">市场负责人要决定</text>
   <text x="891" y="237" class="strong">哪些投入继续试行</text>
   <path d="M891 253 H1103" stroke="#cce5d7" stroke-width="2"/>
   <text x="891" y="277" class="body">边界：不重算归因模型</text>

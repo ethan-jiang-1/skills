@@ -40,14 +40,14 @@
   <text x="120" y="416" class="body">暂不改变 / 要求材料</text>
   <text x="305" y="392" class="body">保留现有选择，减少过早决定风险</text>
   <text x="570" y="392" class="body">延后可能错过时机；需要指定最小补证</text>
-  <text x="825" y="416" class="small">关键口径、主体或成本仍未确认</text>
+  <text x="825" y="416" class="small">关键口径或主体仍未确认</text>
 
   <rect class="row-red" x="100" y="468" width="860" height="82" rx="5"/>
   <text x="120" y="497" class="box-title">暂停 / 升级</text>
   <text x="120" y="521" class="body">停止推进或交给专业 owner</text>
   <text x="305" y="497" class="body">避免在证据不足或边界不明时承诺</text>
   <text x="570" y="497" class="body">需要明确 blocker、剩余风险和交接方式</text>
-  <text x="825" y="521" class="small">出现高风险冲突或专业审核要求</text>
+  <text x="825" y="521" class="small">出现高风险冲突或需专业审核</text>
 
   <path class="line" marker-end="url(#arrow)" d="M990 380 H1065"/>
   <rect class="decision" x="1065" y="275" width="260" height="210" rx="7"/>
@@ -55,7 +55,7 @@
   <text x="1090" y="340" class="body">选择的是可接受的条件、风险和</text>
   <text x="1090" y="362" class="body">后续复核，不是 AI 的唯一答案。</text>
   <text x="1090" y="397" class="small">蓝色：经营负责人</text>
-  <text x="1090" y="419" class="small">绿色：采购 / 合规负责人</text>
+  <text x="1090" y="419" class="small">绿色：采购 owner 与合规 reviewer</text>
   <text x="1090" y="452" class="small">结果回写：决定、条件、行动与 owner</text>
 
   <rect x="70" y="655" width="1255" height="42" rx="7" fill="#ffffff" stroke="#d9e4e3" stroke-width="2"/>
