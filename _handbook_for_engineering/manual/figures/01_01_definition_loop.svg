@@ -61,7 +61,7 @@
   <text x="1062" y="221" class="box-title">定义质量门</text>
   <text x="1062" y="247" class="body">目标、非目标、责任是否清楚？</text>
   <text x="1062" y="270" class="body">事实源与下一次确认是否可见？</text>
-  <text x="1062" y="301" class="small">通过：进入下一阶段的 spec / 设计</text>
+  <text x="1062" y="301" class="small">通过：to-spec 或直接实现</text>
 
   <rect class="unknown-box" x="660" y="337" width="330" height="28" rx="5"/>
   <text x="675" y="357" class="small">否：把缺失的决定或事实写回工作卡，安排下一轮确认</text>
@@ -94,7 +94,7 @@
   <text x="1062" y="496" class="box-title">定义质量门</text>
   <text x="1062" y="522" class="body">目标、非目标、责任是否清楚？</text>
   <text x="1062" y="545" class="body">事实源与下一次确认是否可见？</text>
-  <text x="1062" y="576" class="small">通过：进入下一阶段的 spec / 设计</text>
+  <text x="1062" y="576" class="small">通过：to-spec 或直接实现</text>
 
   <rect class="unknown-box" x="660" y="612" width="330" height="28" rx="5"/>
   <text x="675" y="632" class="small">否：把缺失的决定或事实写回工作卡，安排下一轮确认</text>

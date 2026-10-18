@@ -43,6 +43,6 @@
 | 需要配 CI secret、provision 基础设施、走第三方 dashboard、或执行只有人能做的一次性迁移 / 切换 | [**`/wizard`**](../../skills/engineering/wizard/SKILL.md) | agent 碰到人机边界时自动触发——生成交互式 bash 向导，打开每个 URL、捕获每个值、写入 `.env` 和 GitHub secrets。 | 可运行的向导脚本；跑完后环境前提就绪，工程 skills 可以继续。 |
 | 要换 harness、换目录 / repo、交给同事或中途分叉，但长期事实已回写（同 harness 同目录的普通换 session 用 `/compact`） | [**`/handoff <next-session-purpose>`**](../../skills/productivity/handoff/SKILL.md) | 压缩当前对话，不复制权威 artifact。 | 临时交接文档；下一 session 重新引用权威来源。 |
 | Git merge / rebase 已出现文本冲突，双方意图已清楚 | 无专门命令（上游 2026-09 v1.3.0 已移除 `/resolving-merge-conflicts`） | 直接让 agent 从两侧来源和意图解决冲突，并运行项目检查。 | 已验证的合并 / rebase；语义冲突则回到定义或 spec。 |
-| agent 刚才的消息没跟上——它用了你不懂的术语、跳过了你缺的上下文，或表达过于复杂 | [**`/wait-what`**](../../skills/productivity/wait-what/SKILL.md) | 人触发后 agent 用 ASD-STE100 简易英语和 GLOSSARY.md 术语重新表达刚才的内容。`/grill-with-docs` 是事前预防（早早共享语言），这是事后纠正。 | 重新表达的清晰消息；如果仍不对，回到 grilling 对齐共同语言。 |
+| agent 刚才的消息没跟上——它用了你不懂的术语、跳过了你缺的上下文，或表达过于复杂 | [**`/wait-what`**](../../skills/productivity/wait-what/SKILL.md) | 人触发后 agent 用 ASD-STE100 简易英语和 GLOSSARY.md 术语重新表达刚才的内容（仓库有多份词表时跟 `GLOSSARY-MAP.md` 找到正确那份）。`/grill-with-docs` 是事前预防（早早共享语言），这是事后纠正。 | 重新表达的清晰消息；如果仍不对，回到 grilling 对齐共同语言。 |
 
 首次在一个新代码库调用工程 skill 前，先运行一次 [**`/setup-matt-pocock-skills`**](../../skills/engineering/setup-matt-pocock-skills/SKILL.md)；它不是每项工作都要重复的步骤。只使用没有代码库的 [**`/grill-me`**](../../skills/productivity/grill-me/SKILL.md) 时，不需要 setup。每篇手册页会把这张总表缩小为当前问题真正需要的命令卡。

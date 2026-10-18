@@ -36,7 +36,7 @@
   <text x="45" y="105" class="body">工作卡不重复聊天记录，也不提前写解决方案；它把下一位参与者需要验证和决定的内容放到明确位置。</text>
 
   <rect class="raw" x="45" y="180" width="245" height="315" rx="8"/>
-  <text x="70" y="215" class="box-title">原始话语与零散材料</text>
+  <text x="70" y="215" class="box-title">原始话语与零散材料（示意；案例 A 的原话见 1.1）</text>
   <text x="70" y="250" class="body">“做个网页就好。”</text>
   <text x="70" y="278" class="body">“最好自动判断。”</text>
   <text x="70" y="306" class="body">“审批人经常找不到。”</text>
