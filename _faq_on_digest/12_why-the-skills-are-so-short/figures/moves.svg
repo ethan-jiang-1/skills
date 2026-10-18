@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="720" viewBox="0 0 1400 720" role="img" aria-labelledby="title desc">
+<title id="title">哪些是官方已经写明的，哪些是他补上的</title>
+<desc id="desc">左栏是 Anthropic 官方文档已经写明的四项：500 行上限、渐进披露、指针要写触发条件、行为变化测试。右栏是官方未记载、Matt 补上的六项：no-op 的命名与逐句执行、单一事实源、主导词、两种负载、按序列切分、目录级禁止增长。底部点出真正的方法论差异：他没有行数目标，只有行为判据。</desc>
+<style>
+.bg{fill:#fbfcfb}
+.t{font:600 25px -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Segoe UI",sans-serif;fill:#173238}
+.e{font:700 12px -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Segoe UI",sans-serif;letter-spacing:1.2px;fill:#577075}
+.s{font:13px -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Segoe UI",sans-serif;fill:#4c6266}
+.n{font:15px -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Segoe UI",sans-serif;fill:#173238}
+.bt{font:700 16px -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Segoe UI",sans-serif;fill:#173238}
+.hd{font:700 17px -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Segoe UI",sans-serif}
+.card{fill:#fff;stroke:#d7e0df;stroke-width:2}
+.off{fill:#edf3fb;stroke:#4d769d;stroke-width:1.8}
+.his{fill:#fff6df;stroke:#a8781b;stroke-width:1.8}
+.q{font:italic 13.5px -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Segoe UI",sans-serif;fill:#435f65}
+</style>
+<rect class="bg" width="1400" height="720" rx="12"/>
+<text x="45" y="46" class="e">WHERE THE INSIGHT ACTUALLY LIVES</text>
+<text x="45" y="80" class="t">一半是官方就有的，一半是他补的</text>
+<text x="45" y="108" class="s">把两边的文档逐条比对之后，结论比「他很会写」更具体：机制是共有的，他补的是命名、判据和围栏。</text>
+
+<rect class="off" x="45" y="140" width="640" height="424" rx="10"/>
+<text x="75" y="176" class="hd" fill="#2b5c85">官方文档已经写明</text>
+<text x="75" y="200" class="s">任何按规范写 skill 的人都能拿到</text>
+
+<text x="75" y="244" class="n">① 行数上限</text>
+<text x="75" y="268" class="q">“Keep your main SKILL.md under 500 lines.”</text>
+<text x="75" y="290" class="s">规范另给 &lt; 5000 token 的建议。只有上限，没有目标。</text>
+
+<text x="75" y="330" class="n">② 渐进披露</text>
+<text x="75" y="354" class="q">“Progressive disclosure is the core design principle…”</text>
+<text x="75" y="376" class="s">连同三级结构：元数据 / 正文 / 按需加载的资源文件。</text>
+
+<text x="75" y="416" class="n">③ 指针要写触发条件</text>
+<text x="75" y="440" class="q">“Read references/api-errors.md if the API returns a non-200…”</text>
+<text x="75" y="462" class="s">比笼统的 “see references/ for details” 更有用。</text>
+
+<text x="75" y="502" class="n">④ 行为变化测试</text>
+<text x="75" y="526" class="q">“Would the agent get this wrong without this instruction?”</text>
+<text x="75" y="548" class="s">官方对 CLAUDE.md 和 skill 都给了这句话，并说“拿不准就测”。</text>
+
+<rect class="his" x="715" y="140" width="640" height="424" rx="10"/>
+<text x="745" y="176" class="hd" fill="#8a6109">官方文档里没有的</text>
+<text x="745" y="200" class="s">我在规范、Claude Code 文档、工程博客里逐页找过，未记载</text>
+
+<text x="745" y="240" class="n">① no-op 的命名与逐句执行</text>
+<text x="745" y="262" class="s">把测试下沉到句子级；并规定争议以「跑一遍」裁定，不以辩论裁定。</text>
+
+<text x="745" y="296" class="n">② 单一事实源</text>
+<text x="745" y="318" class="s">一个含义只住一个地方；重复是最可靠的「这份文档没被测过」的信号。</text>
+
+<text x="745" y="352" class="n">③ 主导词（leading words）</text>
+<text x="745" y="374" class="s">用预训练里已有的紧凑概念锚定行为：tight、red、seam、fog of war。</text>
+
+<text x="745" y="408" class="n">④ 两种负载</text>
+<text x="745" y="430" class="s">context load 与 cognitive load 分开算；后者是人当索引的代价，不该被最小化。</text>
+
+<text x="745" y="464" class="n">⑤ 按序列切分</text>
+<text x="745" y="486" class="s">官方按「相关性」建议拆分；他补了「后续步骤会诱使当前步骤草率完成」这一刀。</text>
+
+<text x="745" y="520" class="n">⑥ 目录级禁止增长</text>
+<text x="745" y="542" class="s">「能由现有 skill 组合出来的行为，不给新 skill。」</text>
+
+<rect class="card" x="45" y="584" width="1310" height="112" rx="10"/>
+<text x="75" y="618" class="bt">真正的分水岭：他没有行数目标，只有行为判据</text>
+<text x="75" y="646" class="s">官方给的是「500 行以内」这条上限；他的做法是逐行问「删掉它，agent 的行为会变吗」。留下的是通过判据的行，所以体量是结果而不是目标。</text>
+<text x="75" y="672" class="s">他自己点破了这件事的陷阱：<tspan class="q">“Agents told to ‘streamline’ optimise for length, because length is the thing they can see. The no-op test checks behaviour, not style.”</tspan></text>
+</svg>

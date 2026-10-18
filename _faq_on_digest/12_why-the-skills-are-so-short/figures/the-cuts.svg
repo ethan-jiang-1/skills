@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="780" viewBox="0 0 1400 780" role="img" aria-labelledby="title desc">
+<title id="title">主张被执行过的证据：三次量的削减与五次删除</title>
+<desc id="desc">tdd 从 111 行降到 38 行，理由是整个 Workflow 段在复述模型已有的循环，同时把 refactor 阶段搬到它的归属地 code-review。grill-with-docs 从 88 行降到 7 行，同时抽出共享的 grilling 引擎，两者合计从 88 行降到 37 行，而引擎被三个入口共用。v1 通过把 skill 改成 user-invoked 并抽出共享引擎，让描述 token 成本下降 63%。另有五个 skill 被整个删除或改名，每次都有具体理由。</desc>
+<style>
+.bg{fill:#fbfcfb}
+.t{font:600 25px -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Segoe UI",sans-serif;fill:#173238}
+.e{font:700 12px -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Segoe UI",sans-serif;letter-spacing:1.2px;fill:#577075}
+.s{font:13px -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Segoe UI",sans-serif;fill:#4c6266}
+.n{font:14.5px -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Segoe UI",sans-serif;fill:#173238}
+.bt{font:700 16px -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Segoe UI",sans-serif;fill:#173238}
+.big{font:700 26px ui-monospace,SFMono-Regular,Menlo,monospace}
+.card{fill:#fff;stroke:#d7e0df;stroke-width:2}
+.cut{fill:#fff0ed;stroke:#bf624e;stroke-width:1.8}
+.keep{fill:#edf8f1;stroke:#397b60;stroke-width:1.8}
+.q{font:italic 12.5px -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Segoe UI",sans-serif;fill:#435f65}
+</style>
+<rect class="bg" width="1400" height="780" rx="12"/>
+<text x="45" y="46" class="e">THE CUTS</text>
+<text x="45" y="80" class="t">这不是写作偏好，是被执行过的动作</text>
+<text x="45" y="108" class="s">每一条都能在 CHANGELOG 与 git 历史里找到时间和理由。共同点：删掉的东西都有去处或明确的「模型已经会了」。</text>
+
+<rect class="card" x="45" y="140" width="424" height="216" rx="10"/>
+<text x="70" y="172" class="bt">tdd：111 行 → 38 行</text>
+<text x="70" y="194" class="s">2026-06-29 一次提交砍掉 66%</text>
+<rect class="cut" x="70" y="210" width="150" height="24" rx="4"/>
+<text x="230" y="229" class="n">111</text>
+<rect class="keep" x="70" y="242" width="51" height="24" rx="4"/>
+<text x="131" y="261" class="n">38</text>
+<text x="70" y="292" class="s">理由原文：红绿重构循环已经被模型自带的</text>
+<text x="70" y="311" class="s">主导词锚定，逐步的 Workflow 段只是在复述它。</text>
+<text x="70" y="336" class="s">同时把 refactor 阶段搬到 code-review——那是它</text>
+<text x="70" y="352" class="s">的单一归属地。</text>
+
+<rect class="card" x="488" y="140" width="424" height="216" rx="10"/>
+<text x="513" y="172" class="bt">合并同类项：88 行 → 37 行</text>
+<text x="513" y="194" class="s">grill-with-docs 88 → 7；同时抽出 grilling 引擎</text>
+<rect class="cut" x="513" y="210" width="119" height="24" rx="4"/>
+<text x="642" y="229" class="n">88</text>
+<rect class="keep" x="513" y="242" width="50" height="24" rx="4"/>
+<text x="573" y="261" class="n">37</text>
+<text x="513" y="292" class="s">包装层只剩一句「调用 grilling」，引擎从 0 长到 30 行。</text>
+<text x="513" y="311" class="s">今天 grilling 被三个入口共用，任何一处改协议都只改一遍。</text>
+<text x="513" y="336" class="s">总量比合并前少 58%，能力反而变多——这就是单一事实源</text>
+<text x="513" y="352" class="s">的可量化红利。</text>
+
+<rect class="card" x="931" y="140" width="424" height="216" rx="10"/>
+<text x="956" y="172" class="bt">描述 token 成本 −63%</text>
+<text x="956" y="194" class="s">v1 公布的数字，机制不是删字</text>
+<text x="956" y="222" class="big" fill="#397b60">−63%</text>
+<text x="956" y="262" class="s">两个动作：把只由人触发的 skill 标成 user-invoked，</text>
+<text x="956" y="281" class="s">description 就不再进入模型的常驻索引；把重复的访谈</text>
+<text x="956" y="300" class="s">循环抽成一个 model-invoked 引擎，不再复制进每个包装层。</text>
+<text x="956" y="330" class="s">省下的是常驻成本，不是正文篇幅。</text>
+
+<rect class="card" x="45" y="386" width="1310" height="268" rx="10"/>
+<text x="70" y="418" class="bt">被整个删掉或改名的 skill，以及当时的理由</text>
+
+<text x="70" y="456" class="n">caveman</text>
+<text x="230" y="456" class="s">「和另一个我在试的 skill 重复，本来就不该公开。」</text>
+
+<text x="70" y="492" class="n">zoom-out</text>
+<text x="230" y="492" class="s">「实际没人用。」</text>
+
+<text x="70" y="528" class="n">write-a-skill</text>
+<text x="230" y="528" class="s">被 writing-great-skills 取代，后者后来又改名 writing-for-agents——名字改成它「一直以来的样子」。</text>
+
+<text x="70" y="564" class="n">resolving-merge-conflicts</text>
+<text x="300" y="564" class="s">「合并冲突是 harness 的事，不是 skill 的事。没人会选择不做它。」删掉，没有替代品。</text>
+
+<text x="70" y="600" class="n">CONTEXT.md</text>
+<text x="230" y="600" class="s">改名 GLOSSARY.md，理由不是审美而是触发失败：「它没能让 agent 在对的时机把文件拉进来，还让人困惑。」</text>
+<text x="230" y="620" class="s">同一段还写着：「这个文件自己也一路缩水，缩到只剩一份术语表。」</text>
+
+<text x="70" y="644" class="s" style="fill:#8c1d18">注意最后两条：删除判据是「它有没有在正确的时机起作用」，不是「它写得好不好」。</text>
+
+<text x="45" y="700" class="s">来源：本仓库 CHANGELOG.md 的 wait-what / tdd / v1.0.0 / v1.3 条目，以及 upstream/main 的 git 历史（tdd 111→38 对应 2026-06-29 的提交，grill-with-docs 88→10 对应 2026-05-31 的提交）。</text>
+<text x="45" y="726" class="bt">短不是目标，是这些动作的副产品；而且它是可以被复查的——每一刀都留了理由。</text>
+<text x="45" y="754" class="s">反过来说：如果你只是把文档改短，却没有「删掉的东西去了哪」或「模型是否已经会了」的答案，你做的不是同一件事。</text>
+</svg>

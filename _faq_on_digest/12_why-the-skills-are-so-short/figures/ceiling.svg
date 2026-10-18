@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="660" viewBox="0 0 1400 660" role="img" aria-labelledby="title desc">
+<title id="title">官方给的是 500 行的上限，不是目标</title>
+<desc id="desc">横轴是 SKILL.md 行数。Anthropic 官方插件市场打包的技能中位 510 行、最大 834 行，中位正好落在官方建议的 500 行上限上。Matt Pocock 的 promoted 集合中位 71 行、最大 170 行，上限只有官方上限的三分之一。下方字节对照显示，Anthropic 官方 skills 仓库的 SKILL.md 中位 9390 字节，Matt 的是 4123 字节。</desc>
+<style>
+.bg{fill:#fbfcfb}
+.t{font:600 25px -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Segoe UI",sans-serif;fill:#173238}
+.e{font:700 12px -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Segoe UI",sans-serif;letter-spacing:1.2px;fill:#577075}
+.s{font:13.5px -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Segoe UI",sans-serif;fill:#4c6266}
+.n{font:14px -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Segoe UI",sans-serif;fill:#173238}
+.bt{font:700 16px -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Segoe UI",sans-serif;fill:#173238}
+.v{font:700 14px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#173238}
+.card{fill:#fff;stroke:#d7e0df;stroke-width:2}
+.ax{stroke:#d9e4e3;stroke-width:1.5}
+</style>
+<rect class="bg" width="1400" height="660" rx="12"/>
+<text x="45" y="46" class="e">THE CEILING</text>
+<text x="45" y="80" class="t">官方给的是上限，不是目标</text>
+<text x="45" y="108" class="s">Claude Code 文档与 Agent Skills 规范都只说一句：把主 SKILL.md 保持在 500 行以内。没有官方最低值，也没有任何官方文字建议远低于它。</text>
+
+<line class="ax" x1="260" y1="380" x2="1290" y2="380"/>
+<g class="s" text-anchor="middle">
+<text x="260" y="402">0</text><text x="375" y="402">100</text><text x="489" y="402">200</text><text x="604" y="402">300</text>
+<text x="718" y="402">400</text><text x="832" y="402">500</text><text x="947" y="402">600</text><text x="1061" y="402">700</text><text x="1175" y="402">800</text><text x="1290" y="402">900</text>
+</g>
+<line x1="832" y1="150" x2="832" y2="392" stroke="#b3261e" stroke-width="2.5" stroke-dasharray="8 7"/>
+<text x="832" y="140" text-anchor="middle" class="bt" fill="#b3261e">官方上限 500 行</text>
+
+<rect x="260" y="196" width="954" height="34" rx="6" fill="#fff6df" stroke="#a8781b" stroke-width="1.8"/>
+<line x1="832" y1="196" x2="832" y2="230" stroke="#a8781b" stroke-width="4"/>
+<text x="1240" y="219" class="v" text-anchor="end" fill="#8a6109">510</text>
+<text x="260" y="182" class="n">Anthropic 官方插件市场（n=10）</text>
+<text x="323" y="262" class="s">最小 55</text>
+<text x="1214" y="262" class="s" text-anchor="end">最大 834</text>
+
+<rect x="268" y="290" width="186" height="34" rx="6" fill="#edf6fd" stroke="#2f78b7" stroke-width="1.8"/>
+<line x1="341" y1="290" x2="341" y2="324" stroke="#2f78b7" stroke-width="4"/>
+<text x="470" y="313" class="v" fill="#155f92">71</text>
+<text x="260" y="276" class="n">Matt 的 promoted 集合（n=27）</text>
+<text x="268" y="356" class="s">最小 7</text>
+<text x="454" y="356" class="s" text-anchor="end">最大 170</text>
+
+<text x="45" y="460" class="bt">换个口径看字节（我实测的两个仓库）</text>
+<rect class="card" x="45" y="480" width="424" height="92" rx="8"/>
+<text x="70" y="512" class="n">Anthropic <tspan class="v">anthropics/skills</tspan>（13 个）</text>
+<text x="70" y="542" class="v" style="font-size:20px">中位 9,390 B</text>
+<text x="70" y="562" class="s">最大 105,146 B，约为官方 5,000 token 预算的十几倍</text>
+
+<rect class="card" x="488" y="480" width="424" height="92" rx="8"/>
+<text x="513" y="512" class="n">Matt 的 promoted 集合（27 个）</text>
+<text x="513" y="542" class="v" style="font-size:20px">中位 4,123 B</text>
+<text x="513" y="562" class="s">最大 12,594 B，没有一个超出 500 行</text>
+
+<rect class="card" x="931" y="480" width="424" height="92" rx="8"/>
+<text x="956" y="512" class="bt" fill="#155f92">2.3 倍</text>
+<text x="956" y="542" class="s">同为官方仓库、同为 SKILL.md，</text>
+<text x="956" y="562" class="s">中位体量差一倍多；按行数与市场包比是 7 倍。</text>
+
+<text x="45" y="612" class="s">口径：行数由 subagent 在对应 checkout 上以 wc -l 实测（anthropics/claude-code @ 75709ea，plugins/*/skills/*/SKILL.md），字节数由我经 GitHub Tree API 与本地 upstream/main @ 49dd158 实测。</text>
+<text x="45" y="634" class="s">结论不是「官方允许 500 所以他写到 71」，而是：同样面对一个上限，他把每一行都拿去过了行为判据，剩下的自然只有这么多。</text>
+</svg>

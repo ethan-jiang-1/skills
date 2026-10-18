@@ -17,12 +17,15 @@
 | 我想做智能体应用，需求还模糊：怎么摸清意图并形成初步计划？ | [09：需求工程的 skill 选择](./09_skills-for-requirements-engineering-of-agent-apps/answer.md) | [Skill Graph](../_digest/patterns/skill-graph.md) |
 | AI 把代码写完了：怎么验收、评估、确保质量？ | [10：验收评估与质量](./10_skills-for-accepting-and-evaluating-ai-built-software/answer.md) | [Decision Gates](../_digest/patterns/decision-gates.md) |
 | spec 和决定越堆越多，context 会腐化、方向会漂移，有没有机理上的预防？ | [11：Context 腐化与方向漂移](./11_spec-accumulation-context-rot-and-direction-drift/answer.md) | [Artifact Boundary](../_digest/patterns/artifact-boundaries.md) |
+| Matt 的 skill 为什么能写得那么短？他是怎么做到的？ | [12：为什么这么短](./12_why-the-skills-are-so-short/answer.md) | [设计哲学](../_digest/system/design-philosophy.md) |
 
 ## 阅读路径
 
 **只想马上开始。** 先读 [04](./04_the-correct-way-to-install/answer.md)：它会先帮你选分发方式。使用工程流程时，再运行一次 `/setup-matt-pocock-skills`。不知道下一步该走什么流程时，用 `/ask-matt`。
 
 **想理解完整系统。** 先读 [系统总览](../_digest/system/README.md)，再读 [调用模型](../_digest/system/invocation-model.md) 和 [Skill Graph](../_digest/patterns/skill-graph.md)。需要落到具体安装或迁移动作时，回到本目录的相应问题。
+
+**想知道这些 skill 为什么写得这么短，或者想自己写成这样。** 从 [12](./12_why-the-skills-are-so-short/answer.md) 开始。它用体量统计、成分分析和 CHANGELOG 里的削减记录回答"怎么做到的"，并给出关键结论：他没有任何行数目标，只有一条行为判据。同时逐条分清哪些手法官方文档已经写明、哪些是他补的（[哪些是他的](./12_why-the-skills-are-so-short/provenance.md)），避免把公共知识当成独家方法。
 
 **项目在多个迭代里反复换方向，spec 越积越多。** 从 [11](./11_spec-accumulation-context-rot-and-direction-drift/answer.md) 开始。它把答案分成三个位置（会话窗口、持久 artifact、agent 环境）加一个横切的漂移，并明确标出这套工具链没有覆盖的一格：已经发出去的 spec 谁负责判定作废。主回答给结论与总图，[机制详解](./11_spec-accumulation-context-rot-and-direction-drift/mechanisms.md) 把每条规则落到源码位置，[用法清单](./11_spec-accumulation-context-rot-and-direction-drift/playbook.md) 给九个可以照做的动作，[没有主人的那一格](./11_spec-accumulation-context-rot-and-direction-drift/the-gap.md) 给实测证据与补法。要理解机制背后的模式，配读 [Artifact Boundary](../_digest/patterns/artifact-boundaries.md)。
 
@@ -53,6 +56,12 @@
 - **11** [spec 和决定越堆越多，context 会腐化、方向会漂移：这套 skill 有没有机理上的预防？](./11_spec-accumulation-context-rot-and-direction-drift/question.md)
 
 02 与 11 处理的是两种不同的 context 成本：02 是**常驻成本**（安装了多少 skill、多少 description 持续可见），11 是**累积成本**（工作过程中沉淀下来的 spec、决定与交接件怎样不烂掉）。两者不重叠，也不互相替代。
+
+### Skill 文档的写作与体量
+
+- **12** [Matt Pocock 的 skill 为什么能写得那么短？他是怎么做到的，背后的思考是什么？](./12_why-the-skills-are-so-short/question.md)
+
+12 与 02 的分工：02 算的是**安装面**的账（多少 skill、多少常驻 description），12 算的是**单份文档内部**的账（每一行为什么留）。两者都用"context 成本"这个词，但不是一个量。
 
 ### 跨领域迁移
 
