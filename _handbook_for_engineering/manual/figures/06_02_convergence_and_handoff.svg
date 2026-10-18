@@ -36,17 +36,17 @@
   <text x="65" y="221" class="small">每条输入都带实际引用，而不是一句 done。</text>
 
   <rect class="blue" x="65" y="248" width="245" height="80" rx="6"/>
-  <text x="82" y="275" class="box-title" style="font-size:15px">工作包 P-1</text>
+  <text x="82" y="275" class="box-title" style="font-size:15px">工作包 1（示例）</text>
   <text x="82" y="298" class="small">行为、实际 diff、验证、限制</text>
   <text x="82" y="318" class="small">读取与更新过的 artifact</text>
 
   <rect class="green" x="65" y="360" width="245" height="80" rx="6"/>
-  <text x="82" y="387" class="box-title" style="font-size:15px">工作包 P-2</text>
+  <text x="82" y="387" class="box-title" style="font-size:15px">工作包 2（示例）</text>
   <text x="82" y="410" class="small">行为、实际 diff、验证、限制</text>
   <text x="82" y="430" class="small">人工确认与未解 blocker</text>
 
   <rect class="yellow" x="65" y="472" width="245" height="80" rx="6"/>
-  <text x="82" y="499" class="box-title" style="font-size:15px">工作包 P-3</text>
+  <text x="82" y="499" class="box-title" style="font-size:15px">工作包 3（示例）</text>
   <text x="82" y="522" class="small">行为、实际 diff、验证、限制</text>
   <text x="82" y="542" class="small">不把 AI 摘要当作完成证据</text>
 
@@ -98,14 +98,16 @@
   <text x="1097" y="377" class="box-title" style="font-size:15px">先读来源再解决</text>
   <text x="1097" y="400" class="small">保留兼容意图，随后联合验证。</text>
 
-  <rect class="coral" x="790" y="452" width="520" height="85" rx="6"/>
-  <text x="807" y="480" class="box-title" style="font-size:15px">语义、证据或责任冲突</text>
-  <text x="807" y="503" class="small">同一状态 / 规则 / 权限含义不同，或组合后的独立 oracle 变 red。</text>
-  <text x="807" y="524" class="small">停止相关合并，交给 artifact 或 决定 owner；更新来源后重新提交工作线。</text>
+  <rect class="coral" x="790" y="452" width="520" height="120" rx="6"/>
+  <text x="807" y="478" class="box-title" style="font-size:15px">冲突的三种去向：先分类，再动手</text>
+  <text x="807" y="500" class="small">同一状态 / 规则 / 权限含义不同，或组合后的独立 oracle 变 red。</text>
+  <text x="807" y="520" class="small">语义冲突（词、边界、非目标）→ artifact / 决定 owner；更新共同来源后重新提交。</text>
+  <text x="807" y="539" class="small">证据冲突（组合出现 red）→ 验证 / 技术 owner；保全最小组合反例，按 4.4 失败回流。</text>
+  <text x="807" y="558" class="small">责任 / 权限冲突 → 权限、风险、产品或运行 owner；更新协作约定。</text>
 
   <path class="line" marker-end="url(#arrow)" d="M1205 580 V650"/>
 
-  <path class="return" marker-end="url(#return-arrow)" d="M1050 537 V616 H185 V580"/>
+  <path class="return" marker-end="url(#return-arrow)" d="M1050 572 V616 H185 V580"/>
   <text x="480" y="604" class="small" style="font-weight:600; fill:#765b98">不是 merge 决策：回到 owner，更新权威 artifact 后再进入收据</text>
 
   <rect class="panel" x="45" y="650" width="1310" height="175" rx="8"/>
