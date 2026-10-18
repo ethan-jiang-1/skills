@@ -38,7 +38,7 @@
 
   <rect class="panel" x="70" y="245" width="215" height="70" rx="6"/>
   <text x="88" y="273" class="box-title" style="font-size:15px">行为地图</text>
-  <text x="88" y="297" class="small">角色、结果、边界与验证线索</text>
+  <text x="88" y="297" class="small">角色、结果、边界与切口</text>
 
   <rect class="panel" x="70" y="340" width="215" height="70" rx="6"/>
   <text x="88" y="368" class="box-title" style="font-size:15px">模块形状卡</text>

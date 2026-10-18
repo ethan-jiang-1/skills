@@ -89,7 +89,7 @@ mattpocock/skills @ GitHub HEAD（上游 main，不是 release）
 
 ## 本次迁移存档（2026-09-22）
 
-- 清除 `~/.claude/skills` 与 `~/.agents/skills` 中指向 grillme-skills 的 70 个旧 symlink；grillme-skills checkout 删除（工作区干净、HEAD 为已推送的 `64b9b8e`、无独有内容；`_ethan_skills` 已存在于研究仓库）。
+- 清除 `~/.claude/skills` 与 `~/.agents/skills` 中指向 grillme-skills 的 70 个旧 symlink；grillme-skills checkout 删除（工作区干净、HEAD 为已推送的 `64b9b8e`、无独有内容；当时的 `_ethan_skills` 已存在于研究仓库，该目录后来于 2026-10 删除）。
 - 以 `skills@1.7.0` 全局安装 25 个 promoted（symlink 模式），source `mattpocock/skills`，agents 为 claude-code 与 pi。
 - 验收通过：三目录计数 26 / 27 / 25；tdd 三入口 realpath 归一；DSH 会话目录实时恢复 model-invoked skill（DSH 只向模型展示 model-invoked skill，14 个 user-invoked 已装但不出现在模型目录，属预期）。
 - **项目层清扫（同日）**：扫描 home 全部顶层目录后清理历史安装残留——删除 7 个项目里 144 个指向已退出全局层的名字的死链（in-progress 6 个、misc 4 个、旧名 writing-great-skills 等）；删除三处 0002 时代的 Matt 副本（`ZZ_projects_extra2/ai_deerflow_deep_research` 嵌套 `deep_research_harness` 的 `.agents`（22 实体）与 `.claude`（22 symlink）两目录、`ai_dev_harness_paper/.agents/skills` 的 22 个实体——混合目录逐项摘除，保留其 13 个自有研究 skill）；删除 5 个纯 Matt 的旧 `skills-lock.json`（ai_study_rsi、ZZ…deep_research ×2、ai_dev_harness_paper、ai_tool_deepresearch）。424 个指向 canonical 的项目级活链接保留（realpath 归一无害）。`ait_exam_docker` 三个已提交的 writing-great-skills 死链已在工作区删除，待该项目自行 commit；其余项目中被 git 跟踪的 lock 删除同理。

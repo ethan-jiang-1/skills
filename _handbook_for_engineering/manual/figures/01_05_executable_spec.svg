@@ -65,7 +65,7 @@
 
   <rect class="green" x="405" y="443" width="470" height="82" rx="6"/>
   <text x="425" y="471" class="box-title" style="font-size:15px">验收证据 / Acceptance evidence</text>
-  <text x="425" y="495" class="small">每个关键承诺都有可观察的验证线索和失败 / 人工接手出口</text>
+  <text x="425" y="495" class="small">每个关键承诺都有可观察的切口和失败 / 人工接手出口</text>
 
   <path class="line" marker-end="url(#arrow)" d="M900 350 H938"/>
 
