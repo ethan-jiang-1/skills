@@ -460,7 +460,7 @@ AI 可以比人更快地从大量信号中找出候选联系；人必须拒绝�
 
 | 你现在看到的信号 | 调用前给 AI 什么 | **直接调用的 Skill / Slash Command** | 为什么此刻用它 | 结果回写与下一步 | 不把它当成什么 |
 | --- | --- | --- | --- | --- | --- |
-| 来自用户、外部贡献者或支持渠道的原始报告信息不足 | issue / PR 引用、报告原文、环境、截图 / trace、现有标签和缺失信息 | <mark>**[`/triage <issue-or-PR>`](../../skills/engineering/triage/SKILL.md)**</mark> | 这是一条外部输入，先要确认类别、资料状态和下一位能否可靠接手 | 有状态的工单、需要的信息或 agent-ready brief；可信故障再用 `/diagnosing-bugs` | 对团队自己已经定义好的 work package 再做一次 triage |
+| 来自用户、外部贡献者或支持渠道的原始报告信息不足 | issue / PR 引用、报告原文、环境、截图 / trace、现有标签和缺失信息 | <mark>**[`/triage`（说明要看的 issue / PR）](../../skills/engineering/triage/SKILL.md)**</mark> | 这是一条外部输入，先要确认类别、资料状态和下一位能否可靠接手 | 有状态的工单、需要的信息或 agent-ready brief；可信故障再用 `/diagnosing-bugs` | 对团队自己已经定义好的 work package 再做一次 triage |
 | 运行信号已显示真实故障、回归、性能异常或高风险动作 | 已确认症状、影响范围、版本、trace、可用环境、止损动作和恢复权限 | <mark>**[`/diagnosing-bugs`](../../skills/engineering/diagnosing-bugs/SKILL.md)**</mark> | 当前需要的是会 red 的最小回路和可证伪假设，不是从生产日志猜根因 | 最小重放、假设、修复与回归证据；依失败类型回到 4.4 | 直接在生产日志上猜根因，或把一次拒绝当作安全证明 |
 | 信号指向新摩擦或机会，尚未有共同问题与范围 | 运行证据、受影响对象、可能目标、候选非目标、风险与 decision owner | <mark>**[`/grill-with-docs`](../../skills/engineering/grill-with-docs/SKILL.md)**</mark> | 运行数据可以暴露问题，不能自动选择范围或优先级；反问把它转成共同问题 | 变更工作卡、non-goals、owner、术语和待决项；稳定后进入 `/to-spec` | 直接让 AI 从指标生成 backlog 或完整方案 |
 | 信号无法推出正确产品行为，因为状态、角色或责任含义冲突 | 冲突的指标解释、真实例子、glossary / spec、相关角色和 owner | <mark>**[`/domain-modeling`](../../skills/engineering/domain-modeling/SKILL.md)**</mark> | 指标和当前代码不能决定业务含义；先用反例稳定共同语言，才有正确的下一轮行为 | glossary、决定和可观察行为；更新定义或 spec 输入 | 由当前 metric、prompt 或代码默认决定业务含义 |
@@ -502,7 +502,7 @@ AI 可以比人更快地从大量信号中找出候选联系；人必须拒绝�
 ### grill-with-docs：把运行摩擦从“改这个”还原成共同问题
 
 1. **它防止的深层风险**：一条图表或用户抱怨被直接翻译成 UI、prompt 或自动化方案，团队从一开始就在解决未被确认的原因。
-2. **它完成的 artifact 转换**：它把运行事实、受影响者、约束和未知项变为逐轮访谈得出的变更工作卡，显式写出共同问题、非目标、owner 和需要的下一份证据。
+2. **它完成的 artifact 转换**：它把运行事实、受影响者、约束和未知项变成逐轮访谈确认的决定，再由人回写变更工作卡，显式写出共同问题、非目标、owner 和需要的下一份证据。
 3. **人仍要承担的事**：人解释真实业务情境、选择优先级、接受新范围并决定哪些用户影响值得投资。
 4. **为什么接到下一步**：共同问题稳定后，to-spec 或 OpenSpec 才能把它压缩为可执行 spec；没有这一步，运行噪声会被错误地正式化。
 

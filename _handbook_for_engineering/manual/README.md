@@ -27,7 +27,7 @@
 | 状态、交互、业务逻辑或 UI 靠讨论无法决定 | [**`/prototype`**](../../skills/engineering/prototype/SKILL.md) | 用一个可观察的最小程序回答一个具体问题。 | 原型结论回写到定义、行为或模块设计。 |
 | 关键信息在某个不在场的人脑子里，查资料或做实验都拿不到 | [**`/to-questionnaire`**](../../skills/productivity/to-questionnaire/SKILL.md) | 不 interview 你关于 subject（你也不知道），而是 interview 你关于 send——发给谁、需要拿回什么。 | `to-questionnaire-<slug>.md` 发出后继续推进其他工作；回信后结论回写工作卡或事实底稿。 |
 | 这是一项巨大、目标可见但路线还看不清的工程 | [**`/wayfinder`**](../../skills/engineering/wayfinder/SKILL.md) | 先清掉阻塞路线的决定，形成可推进的 decision map。 | 稳定后进入 `/to-spec`，而不是直接编码。 |
-| 收到的是外部 bug 报告或功能请求，信息不完整 | [**`/triage <issue-or-PR>`**](../../skills/engineering/triage/SKILL.md) | 先验证、分类和补齐事实，形成 agent-ready issue（仓库若把外部 PR 当作请求面，`/triage` 也处理 PR；setup 时该开关默认关闭）。 | 确认后的 issue，随后由 `/implement` 接手。 |
+| 收到的是外部 bug 报告或功能请求，信息不完整 | [**`/triage`（说明要看的 issue / PR）**](../../skills/engineering/triage/SKILL.md) | 先验证、分类和补齐事实，形成 agent-ready issue（仓库若把外部 PR 当作请求面，`/triage` 也处理 PR；setup 时该开关默认关闭）。 | 确认后的 issue，随后由 `/implement` 接手。 |
 | 已出现真实 bug、回归、偶发错误或性能退化 | [**`/diagnosing-bugs`**](../../skills/engineering/diagnosing-bugs/SKILL.md) | 先建立会 red 的紧反馈回路，再验证假设。 | 最小复现、失败回流记录和回归证据。 |
 | 当前对话已有稳定结论，需要多人、多 session 或 tracker 消费 | [**`/to-spec`**](../../skills/engineering/to-spec/SKILL.md) | 不重开访谈，把已经达成的共识整理为可实现规格。 | spec；多 session 工作再进入 `/to-tickets`。 |
 | spec 已稳定，需要可独立领取、带 blocker 的工作 | [**`/to-tickets`**](../../skills/engineering/to-tickets/SKILL.md) | 把计划拆成可验证的垂直切片，而非按技术层分工。 | tickets；每张由 `/implement` 在新上下文中处理，或整份交给 `/implement-spec` 并行推进。 |

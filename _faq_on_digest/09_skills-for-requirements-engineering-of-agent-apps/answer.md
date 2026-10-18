@@ -8,7 +8,7 @@
 
 本文提到的技能不是模型内置能力，而是一个个 SKILL.md 文件，必须先安装到你的 agent 运行环境（harness）里。全文假定**用户级全局安装**：技能装在你的主目录下、对所有项目可见，而不是只装进某一个仓库。安装有两条公开路线，选一条装齐本文用到的技能即可（不要两条都装，每条 skill 会出现两遍）：Claude Code 插件；`npx skills@latest add mattpocock/skills`。本机采用的用户级全局形态是在后者上加 `-g`（canonical 落在 `~/.agents/skills`；这是本机约定，不在 install-block 的两条路线内）。本仓库维护者还可用 `scripts/link-skills.sh` 把 checkout 软链进本机 harness 目录（dev-only，不是受支持的第三条路线，见 [01](../01_how-to-install-only-some-skills/answer.md)）。两条公开路线与维护者脚本的适用面、更新机制见 [04](../04_the-correct-way-to-install/answer.md) 与 [06](../06_how-to-update-global-and-project-skills/answer.md)。
 
-装完做一次可发现性检查：开个会话输入 `/ask-matt` 或 `/grill-me`，能出现并被执行，就说明 harness 发现了它们；也可以直接问 agent"你有哪些可用技能"。**发现不到就当故障告警，先修安装再继续**：斜杠命令不存在、或 agent 表示不知道某技能时，停下来核对安装（技能目录在不在、harness 的发现机制覆盖没覆盖到它），不要硬往下走，更不要让 agent 凭对话印象"假装"执行某个技能，没有协议约束的模仿只会产出普通回答。
+装完做一次可发现性检查：开个会话输入 `/ask-matt` 或 `/grill-me`，能出现并被执行，就说明 harness 发现了它们；也可以问 agent 它有哪些 model-invoked 技能（user-invoked 技能不在模型目录里，只能靠斜杠命令验证）——原句“直接问 agent”只对前者成立，见下句警告"你有哪些可用技能"。**发现不到就当故障告警，先修安装再继续**：斜杠命令不存在、或 agent 表示不知道某技能时，停下来核对安装（技能目录在不在、harness 的发现机制覆盖没覆盖到它），不要硬往下走，更不要让 agent 凭对话印象"假装"执行某个技能，没有协议约束的模仿只会产出普通回答。
 
 安装和项目配置是两回事：安装（每台机器一次）让 harness 发现技能；每个 repo 再跑一次 `/setup-matt-pocock-skills`（见下文直接回答），让技能发现这个 repo 的 tracker 与文档布局。两者都就位，下文的流程才跑得通。
 

@@ -220,7 +220,7 @@ AI 可以加快探索和整理，但不能替组织拥有目标、批准风险�
 
 | 你现在看到的信号 | 调用前给 AI 什么 | **直接调用的 Skill / Slash Command** | 为什么此刻用它 | 结果回写与下一步 | 不把它当成什么 |
 | --- | --- | --- | --- | --- | --- |
-| 有代码库的新想法还没有共同理解 | 原始请求、当前代码库、工作卡草稿、已知术语与决定 owner | <mark>**[`/grill-with-docs`](../../skills/engineering/grill-with-docs/SKILL.md)**</mark> | 用逐轮 frontier 访谈，把”听起来都同意”变成可以确认的目标、边界与术语 | `GLOSSARY.md`、必要的 ADR、变更工作卡；稳定后 `/to-spec` | 还没确认边界就直接写 spec 或代码 |
+| 有代码库的新想法还没有共同理解 | 原始请求、当前代码库、工作卡草稿、已知术语与决定 owner | <mark>**[`/grill-with-docs`](../../skills/engineering/grill-with-docs/SKILL.md)**</mark> | 用逐轮 frontier 访谈，把”听起来都同意”变成可以确认的目标、边界与术语 | `GLOSSARY.md`、必要的 ADR；把确认的决定回写变更工作卡（由人发布）；稳定后 `/to-spec` | 还没确认边界就直接写 spec 或代码 |
 | 同一个领域词让不同人想到不同对象 | 冲突用法、一个正例和一个反例、相关 owner | <mark>**[`/domain-modeling`](../../skills/engineering/domain-modeling/SKILL.md)**</mark> | 当前风险是词义漂移，不是缺少更多散文 | `GLOSSARY.md` 中的规范词；必要时回写工作卡或 ADR | 把 `GLOSSARY.md` 写成需求草稿或实现笔记 |
 | 缺的是可查的外部事实，而不是人的偏好 | 一个可回答的问题、优先来源、停止条件和研究笔记位置 | <mark>**[`/research`](../../skills/engineering/research/SKILL.md)**</mark> | 它把阅读工作交给后台 agent，并要求每条结论能回到拥有答案的一手来源 | 带引用的研究笔记，再更新事实底稿和工作卡 | 用搜索摘要或模型记忆替代来源 |
 | 一项逻辑、状态或交互问题靠讨论无法决定 | 唯一要回答的问题、必须走过的反例和原型的 throwaway 边界 | <mark>**[`/prototype`](../../skills/engineering/prototype/SKILL.md)**</mark> | 此时缺少可观察行为，最小实验比继续争论更能改变决定 | 原型结论、关键状态与限制回写工作卡；再决定进入设计或定义 | 把未经验证的原型当成生产实现 |
@@ -808,7 +808,7 @@ AI 很适合扩大探索速度，也能很快生成一个供人驱动的原型�
 完成本单元后，应有两种相互配合的 artifact：
 
 1. 一份**可执行规格（executable spec）**：问题、可观察行为、范围与非目标、关键决定、验收证据、责任边界和仍未解决的问题都可被下一位找到。
-2. 一张**规格到验证的对应表（behavior-to-evidence map）**：每项重要行为都知道由什么可观察的接口、状态、页面、事件或人工审核结论来证明。它先不规定测试文件或实现细节，只固定后续必须看见的事实。
+2. 一张**承诺-证据对照表（promise-to-evidence map）**（运行前也叫规格到验证的对应表）：每项重要行为都知道由什么可观察的接口、状态、页面、事件或人工审核结论来证明。它先不规定测试文件或实现细节，只固定后续必须看见的事实。
 
 ![从已确认意图到可执行规格](./figures/01_05_executable_spec.svg)
 
