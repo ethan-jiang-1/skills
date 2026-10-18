@@ -41,5 +41,5 @@ Call the Skill tool with "grilling".
 ## 关键洞察
 
 1. **薄包装不是偷懒，是刻意设计**。一行正文的 `SKILL.md`（`Call the Skill tool with "grilling".`）提供了不新增模型可见 description 的人类入口，同时让 `grilling` 保持可复用，并让两者各自使用适合受众的描述。
-2. **这是整个体系里最干净的 "wrapper-over-primitive" 实例**。理解了这个模式，就理解了 `writing-for-agents` 里 "split by invocation" 的核心思想。
+2. **这是整个体系里最干净的 "wrapper-over-primitive" 实例**。理解了这个模式，就理解了 `writing-for-agents` 的 `SKILL-MECHANICS.md` 里 "Splitting by invocation" 的核心思想。
 3. **grill-me 不是唯一的 wrapper**。`grill-with-docs`（engineering/）也是 `grilling` 的 wrapper——同样的面试引擎，加上写 ADR 和 glossary 的状态化输出。`grilling` 是共享引擎，多个 wrapper 各自给它不同的入口和输出格式。

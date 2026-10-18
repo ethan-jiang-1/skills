@@ -19,7 +19,7 @@
 - 按文件域的变更拆解（具体哪些 skill / 基础设施变了）
 - 对 `_digest/` 三个子目录的影响评估（🟢🟡🔴）
 - 对 `_faq_on_digest/` 的影响评估
-- 对 `_handbook_for_engineering/` 与 `_handbook_for_information_work/` 的影响评估（0005 起补列为固定条目；更早的记录不含）
+- 对 `_handbook_for_engineering/` 与 `_handbook_for_information_work/` 的影响评估（0005 起为固定条目；0004 的该节于 2026-09-22 补记）
 - 优先级建议（先修什么、后修什么）
 
 ## 命名约定

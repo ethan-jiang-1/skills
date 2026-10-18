@@ -9,7 +9,7 @@
 | 路径 | 适用 harness | 安装单位 | 文件所有权 | 更新方式 |
 |---|---|---|---|---|
 | Claude Code 官方 marketplace | Claude Code | 全部 promoted skill | 托管，只读 | 自动 |
-| `npx skills@latest` | Codex 及其他兼容 harness | 安装时选择 | 项目中的普通文件，你拥有 | 手动运行 `npx skills@latest update <name>` |
+| `npx skills@latest` | Codex 及其他兼容 harness | 安装时选择 | 项目中的普通文件，你拥有 | 手动运行 `npx skills@latest update`（只更新单个 skill 时用 `update <name>`） |
 
 上游安装文档已收束为这两条——不再在 README 和各个 docs 页面上写三个版本的安装命令。
 

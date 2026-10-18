@@ -23,7 +23,7 @@
 - [**`/grill-me`**](../../skills/productivity/grill-me/SKILL.md)：人必须确认目标、取舍或授权时，帮助逐轮问清关键决定。
 - [**`/research`**](../../skills/engineering/research/SKILL.md)：需要一手来源和引用，且有约定的共享工作区保存研究笔记时使用。
 - [**`/to-questionnaire`**](../../skills/productivity/to-questionnaire/SKILL.md)：关键信息在别人脑子里——grill the send, not the subject；产出结构化问卷发给对应的人。
-- [**`/handoff`**](../../skills/productivity/handoff/SKILL.md)：换 session 或 agent 时压缩对话上下文；长期事实仍在业务 artifact 中。
+- [**`/handoff`**](../../skills/productivity/handoff/SKILL.md)：要把上下文带到别处（换 harness、换目录、交给同事或中途分叉）时压缩对话；同 harness 同目录只是太长时用 `/compact`，长期事实仍在业务 artifact 中。
 - [**`/wait-what`**](../../skills/productivity/wait-what/SKILL.md)：agent 的消息没跟上——用简易英语和 GLOSSARY.md 术语重新表达刚才的内容。
 - [**`/wizard`**](../../skills/engineering/wizard/SKILL.md)：配共享工作区、数据源或工具访问——只有人能做的配置步骤，生成交互式 bash 向导。
 - [**`/teach`**](../../skills/productivity/teach/SKILL.md)：需要跨多个 session 学会一个会反复用到的业务领域时，在专属学习工作区中使用；见[教程 05](../tutorial/05_learn-a-domain-over-time.md)。

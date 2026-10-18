@@ -281,7 +281,7 @@
 
 工程 skill `to-tickets` 把工程计划发布到配置好的 issue tracker，并要求每张 ticket 是可演示的代码纵切片。信息工作可以迁移其“清楚产出、真实依赖、完成检查”的方法，但**不直接输入** `/to-tickets`，也不把业务任务错误发布成工程 ticket。
 
-当一个 AI 或人即将换 session、换 agent 或暂时收工，并且本包的权威 artifact 已经更新时，才可使用下面的直接命令压缩当前对话：
+当一个 AI 或人要把这份上下文带到别处（换 harness、换目录、交给同事，或中途分叉），并且本包的权威 artifact 已经更新时，才可使用下面的直接命令压缩当前对话（同 harness 同目录、只是太长时用 `/compact`）：
 
 > [!TIP]
 > **直接调用：<mark>**[`/handoff <下一轮要继续的工作>`](../../skills/productivity/handoff/SKILL.md)**</mark>**

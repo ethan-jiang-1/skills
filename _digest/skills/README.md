@@ -18,7 +18,7 @@
 | 需要验证状态模型或看见 UI 才能决定 | [`prototype`](./engineering/prototype.md) **M** | 把答案带回原流程，保留原型 pointer |
 | 需要查官方文档或一手资料 | [`research`](./engineering/research.md) **M** | 带 citation 的 Markdown artifact |
 | 代码越来越难改，想主动维护架构 | [`improve-codebase-architecture`](./engineering/improve-codebase-architecture.md) **U** | 候选 idea → `grill-with-docs` |
-| 当前 session 太长或需要分叉 | [`handoff`](./productivity/handoff.md) **U** | 在 fresh session 读取交接文档 |
+| 要跨 harness、跨目录 repo、交给同事，或 mid-phase 分叉（同 harness 同目录换 session 用 `/compact`） | [`handoff`](./productivity/handoff.md) **U** | 一份可携带的交接文档；在 fresh session 读取 |
 | 一次 session 跑完，想改进 agent 的工作环境 | [`retro`](./engineering/retro.md) **U** | 环境改进建议（按严重程度排序）→ 下次构建起步更好 |
 | 需要配外部服务、CI secret 或 dashboard | [`wizard`](./engineering/wizard.md) **M** | 生成交互式 bash 向导，捕获全部分步值 |
 | 需要别人提供信息才能继续 | [`to-questionnaire`](./productivity/to-questionnaire.md) **U** | 产出结构化问卷发给对应的人 |

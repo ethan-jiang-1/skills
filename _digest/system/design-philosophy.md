@@ -99,5 +99,5 @@ README 的 "Why These Skills Exist" 给出了这个体系被建造的四个动�
 ## 关键洞察
 
 1. **这个体系的设计哲学是一致且自洽的**。从 invocation 模型到信息层级到 dependency 表达方式，每个决策都指向同一个目标：让 agent 的行为可预测。
-2. **"predictability ≠ determinism" 是一个被反复强调的区分**。不是让模型每次都输出同样的内容——那不可能也不应该。而是让模型的**决策路径**每次都一样。
+2. **可预测性不等于确定性，这个区分值得反复强调**。不是让模型每次都输出同样的内容——那不可能也不应该。而是让模型的**决策路径**每次都一样。
 3. **这个体系的方法论是可迁移的**。`writing-for-agents` 定义的写 agent 文档的原则——leading words、progressive disclosure、single source of truth——不只适用于这个 repo，而是任何写 AI agent skill 或文档的人都可以用的。

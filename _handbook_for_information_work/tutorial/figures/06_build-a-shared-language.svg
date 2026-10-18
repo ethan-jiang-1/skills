@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="460" viewBox="0 0 1200 460" role="img" aria-labelledby="title desc">
   <title id="title">从不同理解到共同引用的业务术语</title>
-  <desc id="desc">两位团队成员对合格供应商有不同理解。经过逐轮访谈的边界案例讨论，团队将已确认的定义和避免混用的说法写入共同的 CONTEXT.md。</desc>
+  <desc id="desc">两位团队成员对合格供应商有不同理解。经过逐轮访谈的边界案例讨论，团队将已确认的定义和避免混用的说法写入共同的 GLOSSARY.md。</desc>
   <style>
     .bg { fill: #fbfcfa; }
     .title { font: 600 27px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
@@ -43,7 +43,7 @@
   <path class="line" marker-end="url(#arrow)" d="M807 242 H878"/>
   <rect x="901" y="142" width="239" height="204" rx="16" fill="#edf8f1" stroke="#397b60" stroke-width="2.5"/>
   <path d="M1092 142 V192 H1140" fill="#eff7fd" stroke="#397b60" stroke-width="2.5" stroke-linejoin="round"/>
-  <text x="928" y="174" class="label">CONTEXT.md</text>
+  <text x="928" y="174" class="label">GLOSSARY.md</text>
   <text x="928" y="207" class="strong">合格供应商</text>
   <text x="928" y="234" class="body">满足进入下一轮审核的</text>
   <text x="928" y="257" class="body">最低材料条件。</text>

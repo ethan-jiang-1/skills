@@ -50,4 +50,4 @@ Commit your work to the current branch.
 
 1. **`implement` 的简洁是它最大的优点**。它不重复 `tdd` 或 `code-review` 的内容——它只定义"先做什么、再做什么、什么时候算完"。这是 single source of truth 的实践。
 2. **它是串行路径中唯一会修改代码的步骤**。前面的 `grill-with-docs`、`to-spec`、`to-tickets` 都在产出文档和 ticket——`implement` 是写代码的那个（并行路径里，`implement-spec` 的 implementer subagent 同样写代码，但每个仍内嵌 `/tdd` 纪律）。
-3. **"commit at the end"不是可有可无的**。它关闭了这个 ticket 的工作循环——commit message 中应该包含 spec 和 ticket 的引用，让后续的考古者能追溯到原始需求。
+3. **结束时的提交不是可有可无的**（源码只有一句 `Commit your work to the current branch.`）。它关闭了这个 ticket 的工作循环；把 spec 和 ticket 的引用写进 commit message，后续的考古者才能追溯到原始需求——这是解读给出的实践建议，源码并未强制。

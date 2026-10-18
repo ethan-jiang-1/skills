@@ -184,12 +184,12 @@ AI 可以在审核前检查证据 ID 是否遗漏、找出同一术语的不同�
 
 *图 3：组织交接包让下一位找到权威材料、当前状态和可开始的下一步；临时 handoff 只压缩当前对话，不能承载长期业务事实。*
 
-### Skill 接入点：需要换 session 或 agent 时，使用 `handoff` 压缩对话上下文
+### Skill 接入点：需要把上下文带到别处时，使用 `handoff` 压缩对话
 
 > [!TIP]
 > **直接调用：<mark>**[`/handoff <下一轮要继续的工作>`](../../skills/productivity/handoff/SKILL.md)**</mark>**
 >
-> **何时触发：** 权威 artifact 和业务交接包已经更新，但当前人或 AI 即将换 session、换 agent 或暂时停止。
+> **何时触发：** 权威 artifact 和业务交接包已经更新，而这份上下文需要被带到别处——换 harness、换目录 / repo、交给同事，或中途分叉出去；同 harness 同目录、只是对话太长时用 `/compact`，不要用 `handoff`。
 >
 > **调用前给 AI 什么：** 业务交接包、当前版本和权威 artifact 的路径、未关闭 blocker、下一轮必须达成的一个结果。不要让它从零散聊天内容中猜测这些。
 >

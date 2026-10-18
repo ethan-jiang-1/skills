@@ -17,7 +17,7 @@ Matt 的 skill 确实会显式使用 subagent，但不是把它当成泛用的�
 | [`skills/engineering/codebase-design/DESIGN-IT-TWICE.md`](../../skills/engineering/codebase-design/DESIGN-IT-TWICE.md) | 3+ 平行设计 worker | 顺序展示、按固定维度比较、父 agent 给推荐 |
 | [`skills/engineering/implement-spec/SKILL.md`](../../skills/engineering/implement-spec/SKILL.md) | 每个 ticket 一个 implementer subagent，各自独立 worktree 后台并发；merge 交给 merger subagent | 按 task graph 推进 frontier，最终在 integration branch 上跑一次 `code-review` |
 
-最后一项的调度细节不在主 `SKILL.md`：[`codebase-design/SKILL.md`](../../skills/engineering/codebase-design/SKILL.md) 第 114 行用条件明确的 context pointer 把“exploring alternative interfaces”导向 `DESIGN-IT-TWICE.md`。这本身就是组织手法，而不是遗漏。
+`DESIGN-IT-TWICE.md` 一行的调度细节不在主 `SKILL.md`：[`codebase-design/SKILL.md`](../../skills/engineering/codebase-design/SKILL.md) 第 114 行用条件明确的 context pointer 把“Exploring alternative interfaces”导向 `DESIGN-IT-TWICE.md`。这本身就是组织手法，而不是遗漏。
 
 ## 1. 平行的正交审查：Fork-Join
 

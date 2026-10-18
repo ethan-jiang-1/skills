@@ -41,7 +41,7 @@
 - [x] 建立总入口：按可命名症状列出 `/ask-matt` 与直接命令，并写清 router 的边界。
 - [x] 将所有实战单元改成同一张命令卡，明确输入 artifact、精确 slash command、此刻适用的原因、回写位置和下一质量门。
 - [x] `manual/define.md` 的 1.1 与 1.2 已完成命令卡改写。
-- [x] `manual/define.md` 的 1.3 与 1.4，以及其余五篇手册页的 16 个单元已完成改写。
+- [x] `manual/define.md` 的 1.3 与 1.4，以及其余五篇手册页的 14 个单元已完成改写。
 - [x] 完成全书命令、链接、artifact 回写与 router 边界的交叉审计，并作为稳定检查点提交。
 
 ### 读者反馈闭环 / Reader Feedback Closure
@@ -288,7 +288,7 @@
 | 6.1 | 为同一项变更安排人、AI 与智能体 | 协作约定：artifact owner、审核点、权限、唯一事实源和升级路径 | `grill-with-docs`、`to-spec`、`to-tickets` |
 | 6.2 | 让并行工作重新汇合并可交接 | 汇合与交接包：决定、证据、冲突、当前状态和下一位责任人 | `handoff`、`to-spec`、`diagnosing-bugs`、`pr`（`resolving-merge-conflicts` 已于 2026-09 v1.3.0 被上游移除，冲突处理改为直接指挥 agent 的方法，见 collaboration.md） |
 
-OpenSpec 不拥有单独的正文文件。它会在 1.4 和 5.2 以“与 OpenSpec 配合”小节出现，并在 2.3、4.4 用一句交接说明带过，说明当前 artifact 如何进入、更新或继续一个 OpenSpec change / spec；这些小节不重复 OpenSpec 的操作手册。
+OpenSpec 不拥有单独的正文文件。它会在 1.1 和 1.4 以“与 OpenSpec 配合”小节出现，在 5.2 以一句行内说明带过，4.4 各提到一次 OpenSpec change 的更新；2.3 不涉及。这些位置只说明当前 artifact 如何进入、更新或继续一个 OpenSpec change / spec，不重复 OpenSpec 的操作手册。
 
 ## 5. 图解、命令卡与 Skill 回看规范
 

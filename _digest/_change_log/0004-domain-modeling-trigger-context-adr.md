@@ -1,6 +1,6 @@
 # Sync 0004: domain-modeling 触发词调整（trigger on CONTEXT.md / ADR）
 
-**日期**: 2026-08-08
+**日期**: 2026-08-15
 
 **上游合并范围**: PR #789 ~ PR #848
 

@@ -88,4 +88,4 @@ available via pointers.
 
 1. **frontier 是把 task graph 变成并发调度的钥匙**。`to-tickets` 花那么大力气让 blocking edges 成为 first-class 概念，在这里兑现了：只要依赖图存在，"下一步做什么"就不需要人工排期，frontier 天然给出所有可并行的工作单元。数据结构决定编排能力。
 2. **共享 skill 是并发安全的前提**。多个 implementer 并发工作，如果"怎么写代码"各有一套说法，产出会不可比较。正因为规则收敛在 `tdd` 和 `code-review` 里，编排器才敢放心地复制工人。这印证了那条可迁移原则：**先统一规则，再增加并发**。
-3. **"sparse communication via context pointers" 是 multi-agent 的 context 经济学**。不复制信息，只传指针（spec、tickets、笔记、commit），每个 subagent 按需加载自己的上下文。这和 `to-tickets` "ticket 不写具体文件路径" 是同一逻辑在 orchestration 层的延续——凡是能被指向的，就不要被转述。
+3. **"Communication to and from subagents should be sparse." 是 multi-agent 的 context 经济学**。不复制信息，只传指针（spec、tickets、笔记、commit），每个 subagent 按需加载自己的上下文。这和 `to-tickets` "ticket 不写具体文件路径" 是同一逻辑在 orchestration 层的延续——凡是能被指向的，就不要被转述。

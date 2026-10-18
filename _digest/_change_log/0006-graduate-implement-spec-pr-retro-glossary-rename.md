@@ -1,12 +1,12 @@
 # Sync 0006: implement-spec / pr / retro 毕业 + resolving-merge-conflicts 删除 + CONTEXT.md→GLOSSARY.md 全线改名
 
-**日期**: 2026-09-22
+**日期**: 2026-10-05
 
 **上游合并范围**: PR #876 ~ PR #1160（5 个合并 PR：#876 GLOSSARY 改名、#1120 v1.3.0 主体、#1121 v1.3.1 修复，另有 #849/#1160 两个 changeset-release 合并）
 
 **提交跨度**: `c55ee46` → `24fe0ef`（27 个提交，65 个文件，+503/−258）
 
-**版本标签**: v1.3.0、v1.3.1——0005 时积压的 10 个 changeset 随 v1.3.0 一并清空进 CHANGELOG.md
+**版本标签**: v1.3.0、v1.3.1——发版前共清空 13 个 changeset 进 CHANGELOG.md（其中 0005 批次积压 10 个，v1.3.1 清掉最后 1 个）
 
 **本地合入**: `git fetch upstream main` → main 快进到 `24fe0ef` → `git merge main` 并入 ethan（无冲突）。
 
@@ -43,7 +43,7 @@
 
 | 维度 | PR | 变更 | 意义 |
 |---|---|---|---|
-| changeset 清空 + 发版 | #849 #1160 | 10 个积压 changeset（含 0005 批次全部）并入 CHANGELOG.md，发 v1.3.0/v1.3.1 | 0005 的"新攒 10 个 changeset 未发布"状态结束 |
+| changeset 清空 + 发版 | #849 #1160 | 13 个 changeset 并入 CHANGELOG.md（含 0005 批次积压的 10 个），发 v1.3.0/v1.3.1 | 0005 的"新攒 10 个 changeset 未发布"状态结束 |
 | writing-docs.md 例外条款 | #1120 | CLAUDE.md/AGENTS.md/.agents/writing-docs.md 新增：**promoted skill 被 outright 删除时，docs 页保留并标注 archived** | 文档工业化的补丁：删除也有标准动作 |
 | invocation.md | #876 | "Passive vs active domain work" 一节的 CONTEXT.md 措辞改 GLOSSARY.md | 纯改名随动 |
 | docs 页 | #1120 | 新增 implement-spec/pr/retro 三页（86/79/81 行）；resolving-merge-conflicts 页标注 Archived；grill-with-docs/docs 其余页 GLOSSARY 措辞随动 | docs 树镜像 promoted 集合 |

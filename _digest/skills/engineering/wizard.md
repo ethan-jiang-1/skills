@@ -48,7 +48,7 @@
 
 ## 关键洞察
 
-1. **"Agent can't do this"应该触发一个 skill，不是结束对话**。wizard 把 dead end 变成了下一步的开始。
+1. **"steps only they can perform"应该触发一个 skill，不是结束对话**。wizard 把 dead end 变成了下一步的开始。
 2. **模板的一致性本身就是 feature**。每个 wizard 的用户体验完全相同——阶段编号、确认门控、隐藏输入——用户不需要重新学习每个向导怎么用。
 3. **先读 repo 再问用户**是 agent skill 的标准模式——不冷启动。wizard 尤其如此：`.env.example`、CI workflow 的 `secrets.*` 引用都是"该问什么"的真相源，读完了再列阶段清单给用户确认。
 4. **Ephemeral by default** 是故意为之。wizard 解决一次性问题（"帮我配这个新项目的 CI"），只有被标记为"可重复"时才进入 repo——避免把每个一次性向导都变成维护负担。

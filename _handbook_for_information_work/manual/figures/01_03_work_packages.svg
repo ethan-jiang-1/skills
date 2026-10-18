@@ -58,7 +58,7 @@
   <rect class="green" x="70" y="480" width="205" height="110" rx="7"/>
   <text x="91" y="510" class="box-title">B-01 确认主体与材料</text>
   <text x="91" y="537" class="body">法人实体、来源、有效期</text>
-  <text x="91" y="559" class="small">交出：证据登记表</text>
+  <text x="91" y="559" class="small">交出：证据台账</text>
   <path class="line" marker-end="url(#arrow)" d="M275 535 H330"/>
   <rect class="green" x="330" y="480" width="205" height="110" rx="7"/>
   <text x="351" y="510" class="box-title">B-02 处理冲突与缺口</text>

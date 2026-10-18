@@ -66,7 +66,7 @@ Guidance 一节收尾：视觉放在它支撑的短文字旁边；只保留回�
 
 ## 设计意图
 
-"show, don't tell" 是这个 skill 的灵魂：最小的视觉（一棵 call tree、一个 diff）比一段文字描述更快传达改动的本质。文字要求读者在脑中重建结构，视觉直接给出结构。
+"Pick the smallest view that makes the key point clear." 是这个 skill 的灵魂：最小的视觉（一棵 call tree、一个 diff）比一段文字描述更快传达改动的本质。文字要求读者在脑中重建结构，视觉直接给出结构。
 
 三个 section 各自强制一种诚实：
 

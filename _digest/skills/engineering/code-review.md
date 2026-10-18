@@ -31,7 +31,9 @@
 
 双轴分离是这个 skill 最核心的洞察：
 
-> "A change can pass one axis and fail the other. Reporting them separately stops one axis from masking the other."
+> "A change can pass one axis and fail the other:"
+>
+> "Reporting them separately stops one axis from masking the other."
 
 如果合并报告，代码质量的 nitpick 很容易淹没 spec 正确性的问题（或者反过来）。分开报告意味着两条信息都不会被另一条掩盖。
 

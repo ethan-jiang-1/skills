@@ -59,7 +59,7 @@
 | 需要运行才能回答的设计问题 | `prototype` | 经验证的决定 → 回到原讨论或 spec |
 | 需要一手资料的事实问题 | `research` | 带 citation 的 Markdown artifact → 回到思考流程 |
 | 代码库长期变难改 | `improve-codebase-architecture` | deepening 候选 → `grill-with-docs` |
-| context 接近边界或需要分叉 | `handoff` | 新 session 的最小导览和已有 artifact pointer |
+| 要跨 harness、跨目录 repo、交给同事，或 mid-phase 分叉（同 harness 同目录换 session 用 `/compact`） | `handoff` | 可携带的交接文档，带已有 artifact 的 pointer |
 
 ## 人和 agent 的责任边界
 
