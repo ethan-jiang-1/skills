@@ -84,7 +84,7 @@ Matt 的 skill 确实会显式使用 subagent，但不是把它当成泛用的�
 
 **权衡与 guardrail：** 开放式 Explore 很容易产出泛泛建议，所以 scope 在 spawn 前收紧，结果之后也要交给用户选 candidate（第 60 行）。只有用户选择 candidate 后，才在第 71 行条件性进入前一节的 design-it-twice fan-out。
 
-## 6. Agent Brief 是交接工件，不是 subagent spawn
+## 6. Agent Brief 是交接产物，不是 subagent spawn
 
 “agent”一词出现不代表当前 skill 启动了子代理。Matt 把**为未来 agent 准备工作**和**现在派一个 worker**分得很清楚：
 
