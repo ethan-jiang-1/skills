@@ -10,7 +10,7 @@
 | 承诺已稳定，却不知道怎样形成行为、模块和工作包 | [设计与计划](./design-and-plan.md) | 可观察行为、模块形状、垂直工作包与 blocker 图。 |
 | 已有工作包，要在明确边界内实现 | [构建](./build.md) | 先有反馈的小步实现、任务上下文包和完成记录。 |
 | 测试绿了却不确定是否兑现承诺，或出现真实 red | [验证](./verify.md) | 验证回路、承诺证据、双轴评审与失败回流。 |
-| 要决定是否交付、理解运行信号或减少反复返工 | [交付、运行与演进](./ship-run-evolve.md) | 交付风险结论、运行信号记录与可验证的持续改进。 |
+| 要决定是否交付、理解运行信号、减少反复返工，或处理多轮之后堆积的旧承诺 | [交付、运行与演进](./ship-run-evolve.md) | 交付风险结论、运行信号记录、可验证的持续改进，以及承诺退役记录与上下文计划。 |
 | 多人、人机或多智能体要共同推进、汇合或换手 | [组织内协作](./collaboration.md) | 协作约定、集成收据、汇合与交接包。 |
 
 ## 从问题想到命令
@@ -43,6 +43,7 @@
 | 需要配 CI secret、provision 基础设施、走第三方 dashboard、或执行只有人能做的一次性迁移 / 切换 | [**`/wizard`**](../../skills/engineering/wizard/SKILL.md) | agent 碰到人机边界时自动触发——生成交互式 bash 向导，打开每个 URL、捕获每个值、写入 `.env` 和 GitHub secrets。 | 可运行的向导脚本；跑完后环境前提就绪，工程 skills 可以继续。 |
 | 要换 harness、换目录 / repo、交给同事或中途分叉，但长期事实已回写（同 harness 同目录的普通换 session 用 `/compact`） | [**`/handoff <next-session-purpose>`**](../../skills/productivity/handoff/SKILL.md) | 压缩当前对话，不复制权威 artifact。 | 临时交接文档；下一 session 重新引用权威来源。 |
 | Git merge / rebase 已出现文本冲突，双方意图已清楚 | 无专门命令（上游 2026-09 v1.3.0 已移除 `/resolving-merge-conflicts`） | 直接让 agent 从两侧来源和意图解决冲突，并运行项目检查。 | 已验证的合并 / rebase；语义冲突则回到定义或 spec。 |
+| 项目跑了很多轮，旧 spec 还开着，分不清哪一份还算数 | 无专门命令：给每份承诺写状态、找一个能宣布作废的人 | 退役是一个决定，不是一次编辑；没有 skill 能替你决定哪一份作废，缺的是 owner 而不是命令 | tracker 状态、spec 顶部状态行或索引行；完整方法见 [5.4](./ship-run-evolve.md) |
 | agent 刚才的消息没跟上——它用了你不懂的术语、跳过了你缺的上下文，或表达过于复杂 | [**`/wait-what`**](../../skills/productivity/wait-what/SKILL.md) | 人触发后 agent 用 ASD-STE100 简易英语和 GLOSSARY.md 术语重新表达刚才的内容（仓库有多份词表时跟 `GLOSSARY-MAP.md` 找到正确那份）。`/grill-with-docs` 是事前预防（早早共享语言），这是事后纠正。 | 重新表达的清晰消息；如果仍不对，回到 grilling 对齐共同语言。 |
 
 首次在一个新代码库调用工程 skill 前，先运行一次 [**`/setup-matt-pocock-skills`**](../../skills/engineering/setup-matt-pocock-skills/SKILL.md)；它不是每项工作都要重复的步骤。只使用没有代码库的 [**`/grill-me`**](../../skills/productivity/grill-me/SKILL.md) 时，不需要 setup。每篇手册页会把这张总表缩小为当前问题真正需要的命令卡。

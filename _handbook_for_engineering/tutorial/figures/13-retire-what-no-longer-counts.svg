@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" role="img" aria-labelledby="title desc">
+  <title id="title">先看哪一份还在被读，再让不再算数的退役</title>
+  <desc id="desc">把仍然开着的 spec 列成一份累积清单，标出每份当前的读者和最后一次被引用的位置。按仍在效、已被取代、已作废、从未生效四种状态分诊，各自写清指针、范围、决定人或未生效原因。退役不是删除，而是留下状态，让下一位知道这条路走过并被否了。</desc>
+  <style>
+    .bg { fill: #fbfcfa; }
+    .title { font: 600 27px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .label { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: 1px; fill: #587077; }
+    .body { font: 15px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .strong { font: 600 18px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .line { fill: none; stroke: #4f676d; stroke-width: 2.5; stroke-linecap: round; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 Z" fill="#4f676d"/></marker>
+  </defs>
+  <rect class="bg" width="1200" height="500" rx="16"/>
+  <text x="52" y="47" class="label">TUTORIAL 13 / RETIRE WHAT NO LONGER COUNTS</text>
+  <text x="52" y="87" class="title">先看哪一份还在被读，再让不再算数的退役</text>
+  <text x="52" y="115" class="body">旧承诺不会自己报警；它只会在下一位手里，变成一个按旧方向实现的改动。</text>
+
+  <rect x="64" y="163" width="292" height="240" rx="16" fill="#eff7fd" stroke="#2f78b7" stroke-width="2"/>
+  <text x="93" y="196" class="label">累积清单</text>
+  <text x="93" y="230" class="strong">同一个功能</text>
+  <text x="93" y="255" class="strong">两份 spec 都开着</text>
+  <path d="M93 275 H327" stroke="#c9e0f1" stroke-width="2"/>
+  <text x="93" y="303" class="body">读者：现在是谁在读它？</text>
+  <text x="93" y="331" class="body">引用：最后一次在哪项工作里？</text>
+  <text x="93" y="359" class="body">判据是引用，不是年龄</text>
+  <text x="93" y="384" class="body">已关闭却仍被引用，最危险</text>
+  <path class="line" marker-end="url(#arrow)" d="M381 253 H468"/>
+
+  <circle cx="558" cy="253" r="81" fill="#fff6df" stroke="#a8781b" stroke-width="3"/>
+  <circle cx="558" cy="253" r="45" fill="#fff" stroke="#a8781b" stroke-width="2"/>
+  <rect x="536" y="238" width="44" height="30" rx="4" fill="none" stroke="#a8781b" stroke-width="4"/>
+  <path d="M545 254 L554 263 L575 241" fill="none" stroke="#a8781b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="521" y="317" class="strong">判状态</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M632 211 C696 171 722 172 770 173"/>
+  <path class="line" marker-end="url(#arrow)" d="M642 246 H770"/>
+  <path class="line" marker-end="url(#arrow)" d="M632 294 C696 332 722 333 770 332"/>
+  <path class="line" marker-end="url(#arrow)" d="M603 327 C640 385 693 400 780 397"/>
+
+  <rect x="797" y="142" width="330" height="59" rx="12" fill="#eff7fd" stroke="#2f78b7" stroke-width="1.5"/>
+  <text x="822" y="168" class="strong">仍在效</text>
+  <text x="822" y="189" class="body">一份唯一入口，别处只放指针</text>
+  <rect x="797" y="218" width="330" height="59" rx="12" fill="#fff6df" stroke="#a8781b" stroke-width="1.5"/>
+  <text x="822" y="244" class="strong">已被取代</text>
+  <text x="822" y="265" class="body">写清被什么取代、覆盖哪一部分</text>
+  <rect x="797" y="294" width="330" height="59" rx="12" fill="#fff0ed" stroke="#bf624e" stroke-width="1.5"/>
+  <text x="822" y="320" class="strong">已作废</text>
+  <text x="822" y="341" class="body">写清理由、决定人和日期</text>
+  <rect x="797" y="370" width="330" height="59" rx="12" fill="#edf8f1" stroke="#397b60" stroke-width="1.5"/>
+  <text x="822" y="396" class="strong">从未生效</text>
+  <text x="822" y="417" class="body">写清为什么没生效，别当成没做完</text>
+
+  <path d="M64 452 H1136" stroke="#d9e4e3" stroke-width="2" stroke-dasharray="7 8"/>
+  <text x="600" y="480" text-anchor="middle" class="body">退役不是删除：留下状态，下一位才知道这条路走过并被否了。</text>
+</svg>

@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="830" viewBox="0 0 1400 830" role="img" aria-labelledby="title desc">
+  <title id="title">从累积语料到承诺退役与上下文计划</title>
+  <desc id="desc">多轮迭代留下的承诺带着各自的读者进入累积清单，按是否仍被引用而不是按年龄排序。状态分诊把每一份判为仍在效、已被取代、已作废或从未生效，由具名的人作出作废决定，退役记录把承诺从当前入口摘除。当前 session 的上下文在同一条阶段边界上重新分配：下一段仍需要这段推理时继续，需要带走时交接，不需要时清空，只有都不成立时才压缩。</desc>
+  <style>
+    .bg { fill: #fbfcfc; }
+    .panel { fill: #ffffff; stroke: #70858a; stroke-width: 2; }
+    .blue { fill: #edf6fd; stroke: #2f78b7; stroke-width: 1.8; }
+    .green { fill: #edf8f1; stroke: #397b60; stroke-width: 1.8; }
+    .yellow { fill: #fff6df; stroke: #a8781b; stroke-width: 1.8; }
+    .purple { fill: #f4f0fa; stroke: #765b98; stroke-width: 1.8; }
+    .coral { fill: #fff0ed; stroke: #bf624e; stroke-width: 1.8; }
+    .heading { font: 600 26px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .eyebrow { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #587077; }
+    .box-title { font: 600 16px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #173238; }
+    .body { font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .small { font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #435f65; }
+    .line { fill: none; stroke: #355b63; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#355b63"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1400" height="830"/>
+  <text x="45" y="55" class="eyebrow">EVOLVE / ACCUMULATION AND RETIREMENT</text>
+  <text x="45" y="91" class="heading">把累积的承诺收回来，让上下文按时清空</text>
+  <text x="45" y="119" class="body">风险不在于堆了多少，而在于读的人分不清哪一份仍然算数；退役不是删除，是让下一位查得到这条路走过并被否了。</text>
+
+  <rect class="blue" x="45" y="165" width="330" height="290" rx="8"/>
+  <text x="67" y="200" class="box-title">1. 累积清单</text>
+  <text x="67" y="238" class="small">列出仍然开着的承诺、它们当前的</text>
+  <text x="67" y="262" class="small">读者，以及最后一次被谁在哪个</text>
+  <text x="67" y="286" class="small">工作里引用。</text>
+  <text x="67" y="328" class="small" style="font-weight:600">判据是引用，不是年龄。</text>
+  <text x="67" y="356" class="small">一份两年前的架构决定可能仍在效；</text>
+  <text x="67" y="380" class="small">一份上个月的 spec 可能已作废。</text>
+  <text x="67" y="420" class="small">已关闭却仍被引用的最危险：</text>
+  <text x="67" y="442" class="small">没有人会再去更新它。</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M375 310 H505"/>
+
+  <rect class="yellow" x="515" y="165" width="340" height="290" rx="8"/>
+  <text x="537" y="200" class="box-title">2. 状态分诊</text>
+  <text x="537" y="240" class="small">仍在效：仍是实现与验收的输入</text>
+  <text x="537" y="272" class="small">已被取代：被更新的 spec 覆盖一部分</text>
+  <text x="537" y="304" class="small">已作废：方向变了，整体不再算数</text>
+  <text x="537" y="336" class="small">从未生效：发布过，但从未被接受</text>
+  <text x="537" y="382" class="small" style="font-weight:600">没有状态 = 默认全部有效。</text>
+  <text x="537" y="410" class="small">风险不是内容对错，而是读的人</text>
+  <text x="537" y="432" class="small">无法分辨哪一份算数。</text>
+
+  <path class="line" marker-end="url(#arrow)" d="M855 310 H985"/>
+
+  <rect class="green" x="995" y="165" width="330" height="290" rx="8"/>
+  <text x="1017" y="200" class="box-title">3. 承诺退役记录</text>
+  <text x="1017" y="240" class="small">状态、决定人、日期、取代它的</text>
+  <text x="1017" y="264" class="small">东西、从哪个入口摘除、仍引用</text>
+  <text x="1017" y="288" class="small">它的工作怎么处理。</text>
+  <text x="1017" y="330" class="small" style="font-weight:600">作废是决定，不是编辑。</text>
+  <text x="1017" y="358" class="small">找不到 owner 本身就是发现，</text>
+  <text x="1017" y="382" class="small">按 6.1 补上，不代签。</text>
+  <text x="1017" y="422" class="small" style="font-weight:600">退役不是删除。</text>
+  <text x="1017" y="446" class="small">留下状态，下一位才知道这条路走过并被否了。</text>
+
+  <rect class="panel" x="45" y="510" width="1310" height="285" rx="8"/>
+  <text x="70" y="548" class="box-title">4. 阶段边界：上下文去哪（第一个成立的就停下）</text>
+
+  <rect class="blue" x="75" y="575" width="232" height="110" rx="7"/>
+  <text x="95" y="608" class="small" style="font-weight:600">1 继续</text>
+  <text x="95" y="636" class="small">下一段仍需要这一段</text>
+  <text x="95" y="658" class="small">作为一手来源。</text>
+
+  <rect class="blue" x="325" y="575" width="232" height="110" rx="7"/>
+  <text x="345" y="608" class="small" style="font-weight:600">2 清空</text>
+  <text x="345" y="636" class="small">这段内容对下一步</text>
+  <text x="345" y="658" class="small">完全用不到。</text>
+
+  <rect class="yellow" x="575" y="575" width="232" height="110" rx="7"/>
+  <text x="595" y="608" class="small" style="font-weight:600">3 交接</text>
+  <text x="595" y="636" class="small">需要带走：换 harness、</text>
+  <text x="595" y="658" class="small">换目录、交给同事。</text>
+
+  <rect class="purple" x="825" y="575" width="232" height="110" rx="7"/>
+  <text x="845" y="608" class="small" style="font-weight:600">4 交给 subagent</text>
+  <text x="845" y="636" class="small">这件事能脱手完成，</text>
+  <text x="845" y="658" class="small">不需要你在场。</text>
+
+  <rect class="coral" x="1075" y="575" width="232" height="110" rx="7"/>
+  <text x="1095" y="608" class="small" style="font-weight:600">5 压缩</text>
+  <text x="1095" y="636" class="small">以上都不成立。默认，</text>
+  <text x="1095" y="658" class="small">但不是第一反应。</text>
+
+  <text x="75" y="722" class="small">一手来源信息完整但噪声多、余地小；摘要噪声少、余地大，却有损——“为什么否掉了另一条路”最容易被压平。</text>
+  <text x="75" y="754" class="small" style="font-weight:600">不要在 mid-phase 压缩：线索正是判断一份旧承诺是否还算数的证据。边界上要问的不是窗口还剩多少，而是下一段需不需要这段推理的原话。</text>
+</svg>
