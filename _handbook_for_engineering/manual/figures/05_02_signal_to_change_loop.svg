@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1400" height="830" viewBox="0 0 1400 830" role="img" aria-labelledby="title desc">
   <title id="title">运行信号如何进入下一轮工程工作</title>
-  <desc id="desc">运行信号先带回版本、配置、暴露范围、基线和原始样本，形成运行信号记录。记录把信号分别路由到失败回流、变更定义、观测改进或继续观察。每条路线更新自己的权威材料，之后才重新进入验证、评审和交付循环。</desc>
+  <desc id="desc">运行信号先带回版本、配置、暴露范围、基线和原始样本，形成运行信号记录。记录把信号分别路由到失败回流、变更定义、观测改进或继续观察；当词义、服务边界、风险阈值或批准责任有多种解释时，还要回到定义阶段澄清 spec。每条路线更新自己的权威材料，之后才重新进入验证、评审和交付循环。</desc>
   <style>
     .bg { fill: #fbfcfc; }
     .panel { fill: #ffffff; stroke: #70858a; stroke-width: 2; }
@@ -89,8 +89,9 @@
   <path class="line" marker-end="url(#arrow)" d="M855 600 V680"/>
   <path class="line" marker-end="url(#arrow)" d="M1195 600 V680"/>
 
-  <rect class="panel" x="45" y="680" width="1310" height="95" rx="8"/>
+  <rect class="panel" x="45" y="680" width="1310" height="120" rx="8"/>
   <text x="70" y="714" class="box-title">3. 更新对应 artifact，才重新进入生命周期</text>
   <text x="70" y="742" class="small">失败回流重新经过验证、评审与交付；新问题重新经过定义和 spec；观测改进先证明信号可信；继续观察保留明确条件。</text>
   <text x="70" y="765" class="small" style="font-weight:600">运行不是一条平行的临时流程，而是让真实证据重新进入共同问题、工程证据和交付决定的入口。</text>
+  <text x="70" y="788" class="small" style="font-weight:600; fill:#2f78b7">第五路：词义、服务边界、风险阈值或批准责任有多种解释时，回到 1.2–1.4 澄清定义 / spec，而不是塞进 1.1 或 4.1。</text>
 </svg>
