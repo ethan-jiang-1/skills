@@ -1,4 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" font-family="system-ui, -apple-system, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520" font-family="system-ui, -apple-system, sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">三种边界与对应的工具</title>
+  <desc id="desc">当工作卡在“够不到”时，先判断是哪一种边界：向外到别人的知识（用 /to-questionnaire）、向外到只有人能碰的系统（用 /wizard）、向内到沟通的裂缝（用 /wait-what）。三种边界共享同一个模式：不是方法不对，而是需要换一种工具。</desc>
   <defs>
     <marker id="arrowOut" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
       <path d="M0,0 L8,3 L0,6 Z" fill="#d97706"/>
