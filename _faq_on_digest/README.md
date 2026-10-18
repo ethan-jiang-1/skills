@@ -24,7 +24,7 @@
 
 **想理解完整系统。** 先读 [系统总览](../_digest/system/README.md)，再读 [调用模型](../_digest/system/invocation-model.md) 和 [Skill Graph](../_digest/patterns/skill-graph.md)。需要落到具体安装或迁移动作时，回到本目录的相应问题。
 
-**项目在多个迭代里反复换方向，spec 越积越多。** 从 [11](./11_spec-accumulation-context-rot-and-direction-drift/answer.md) 开始。它把"context 腐化"和"方向漂移"拆成两套分开的机制，并明确标出这套工具链没有覆盖的一格：已经发出去的 spec 谁负责判定作废。主回答给结论与总图，[机制详解](./11_spec-accumulation-context-rot-and-direction-drift/mechanisms.md) 把每条规则落到源码位置，[用法清单](./11_spec-accumulation-context-rot-and-direction-drift/playbook.md) 给九个可以照做的动作，[没有主人的那一格](./11_spec-accumulation-context-rot-and-direction-drift/the-gap.md) 给实测证据与补法。要理解机制背后的模式，配读 [Artifact Boundary](../_digest/patterns/artifact-boundaries.md)。
+**项目在多个迭代里反复换方向，spec 越积越多。** 从 [11](./11_spec-accumulation-context-rot-and-direction-drift/answer.md) 开始。它把答案分成三个位置（会话窗口、持久 artifact、agent 环境）加一个横切的漂移，并明确标出这套工具链没有覆盖的一格：已经发出去的 spec 谁负责判定作废。主回答给结论与总图，[机制详解](./11_spec-accumulation-context-rot-and-direction-drift/mechanisms.md) 把每条规则落到源码位置，[用法清单](./11_spec-accumulation-context-rot-and-direction-drift/playbook.md) 给九个可以照做的动作，[没有主人的那一格](./11_spec-accumulation-context-rot-and-direction-drift/the-gap.md) 给实测证据与补法。要理解机制背后的模式，配读 [Artifact Boundary](../_digest/patterns/artifact-boundaries.md)。
 
 **工作对象不是代码。** 从 [07](./07_can-engineering-skills-transfer-to-office-information-workflows/answer.md) 开始。它区分可直接使用的 skill、应迁移的方法，以及必须为报告、PPT、PDF 等交付物重新设计的质量门。
 

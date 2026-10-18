@@ -1,21 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="570" viewBox="0 0 1200 570" role="img" aria-labelledby="title desc">
-<title id="title">护栏都在写入时，事后对账是空的</title>
-<desc id="desc">左栏列出写入时的五道闸门：ADR 准入三条件、GLOSSARY 只能记术语、spec 与 ticket 不写路径和片段、被否方向写入 .out-of-scope、handoff 只放指针。右栏是空白的周期性对账：没有任何 skill 回头审计已发布的 spec 与 ticket，superseded 状态只给了 ADR 和学习记录。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="580" viewBox="0 0 1200 580" role="img" aria-labelledby="title desc">
+<title id="title">写入时的护栏很密，spec 语料没有回头对账</title>
+<desc id="desc">左栏列出写入时的五道闸门：ADR 准入三条件、GLOSSARY 只能记术语、spec 与 ticket 不写路径和片段、被否方向写入 .out-of-scope、handoff 只放指针。右栏对比三类对象的回头对账：代码有 improve-codebase-architecture，环境有 retro，spec 语料没有，因此过期的 spec 不会出现在任何例行视图里。</desc>
 <style>
 .bg{fill:#fbfcfb}.gate{fill:#eef7f5;stroke:#0a6e8a;stroke-width:2}.note{fill:#fff;stroke:#d7e0df;stroke-width:2}
-.empty{fill:#fff;stroke:#b3261e;stroke-width:2.5;stroke-dasharray:9 8}
+.ok{fill:#edf5fc;stroke:#1976b9;stroke-width:2}
+.miss{fill:#fdecea;stroke:#b3261e;stroke-width:2.5}
 .t{font:600 16px -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Segoe UI",sans-serif;fill:#173238}
 .bt{font:700 17px -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Segoe UI",sans-serif;fill:#173238}
 .s{font:13.5px -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Segoe UI",sans-serif;fill:#4c6266}
 .e{font:700 12px -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Segoe UI",sans-serif;letter-spacing:1.2px;fill:#577075}
-.q{font:700 96px -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Segoe UI",sans-serif;fill:#e8c4c1}
 </style>
-<rect class="bg" width="1200" height="570" rx="12"/>
+<rect class="bg" width="1200" height="580" rx="12"/>
 <text x="55" y="48" class="e">THE GAP</text>
-<text x="55" y="80" class="t" style="font-size:25px">护栏全在写入时，事后对账是空的</text>
+<text x="55" y="80" class="t" style="font-size:25px">写入时的护栏很密，spec 语料没有回头对账</text>
 
 <text x="55" y="128" class="bt" fill="#0a6e8a">写入时：五道闸门，源码里都写死了</text>
-<text x="650" y="128" class="bt" fill="#b3261e">周期性对账：源码里是空的</text>
+<text x="650" y="128" class="bt" fill="#b3261e">回头对账：同类对象里只有它没有</text>
 
 <rect class="gate" x="55" y="145" width="560" height="54" rx="8"/>
 <text x="82" y="178" class="t" fill="#0a6e8a">✓</text>
@@ -33,14 +33,25 @@
 <text x="82" y="434" class="t" fill="#0a6e8a">✓</text>
 <text x="112" y="434" class="s">handoff 只放 pointer，不复制已有 artifact 的正文</text>
 
-<rect class="empty" x="650" y="145" width="495" height="310" rx="8"/>
-<text x="897" y="300" text-anchor="middle" class="q">?</text>
-<text x="897" y="352" text-anchor="middle" class="bt" fill="#8c1d18">没有任何 skill 回头审计</text>
-<text x="897" y="377" text-anchor="middle" class="bt" fill="#8c1d18">已发布的 spec 与 ticket</text>
-<text x="897" y="410" text-anchor="middle" class="s" fill="#8c1d18">superseded by 只给了 ADR 与 learning record</text>
-<text x="897" y="434" text-anchor="middle" class="s" fill="#8c1d18">to-tickets 明写：不许关闭或修改 parent issue</text>
+<rect class="ok" x="650" y="145" width="495" height="76" rx="8"/>
+<text x="678" y="178" class="t" fill="#1976b9">✓</text>
+<text x="708" y="178" class="bt">代码库</text>
+<text x="708" y="203" class="s">/improve-codebase-architecture：随时有空就跑一次</text>
 
-<rect class="note" x="55" y="480" width="1090" height="64" rx="8"/>
-<text x="600" y="508" text-anchor="middle" class="bt">结果：防腐落在「写入时」，不落在「周期性对账」。</text>
-<text x="600" y="531" text-anchor="middle" class="s">所以「哪份 spec 还算数」没有 owner；这一格要你自己补，做法见《没有主人的那一格》。</text>
+<rect class="ok" x="650" y="233" width="495" height="76" rx="8"/>
+<text x="678" y="266" class="t" fill="#1976b9">✓</text>
+<text x="708" y="266" class="bt">agent 环境</text>
+<text x="708" y="291" class="s">/retro：把这次 session 的摩擦变成检查与标准</text>
+
+<rect class="miss" x="650" y="321" width="495" height="134" rx="8"/>
+<text x="678" y="354" class="t" fill="#b3261e">✗</text>
+<text x="708" y="354" class="bt" fill="#8c1d18">spec 与 ticket 语料</text>
+<text x="708" y="379" class="s" fill="#8c1d18">没有任何 skill 回头审计已发布的那一批</text>
+<text x="708" y="402" class="s" fill="#8c1d18">superseded by 只给了 ADR 与 learning record</text>
+<text x="708" y="425" class="s" fill="#8c1d18">to-tickets：不许关闭或修改 parent issue</text>
+<text x="708" y="448" class="s" fill="#8c1d18">spec 带 ready-for-agent 标签，不在 triage 的三个桶里</text>
+
+<rect class="note" x="55" y="480" width="1090" height="76" rx="8"/>
+<text x="600" y="510" text-anchor="middle" class="bt">缺的不是「对账」这个动作，而是对账对象里没有 spec 语料这一格。</text>
+<text x="600" y="536" text-anchor="middle" class="s">所以「哪份 spec 还算数」没有 owner；这一格要你自己补，做法见《没有主人的那一格》。</text>
 </svg>

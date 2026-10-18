@@ -2,9 +2,9 @@
 
 > [FAQ 首页](../README.md) · [主回答](./answer.md) · [没有主人的那一格](./the-gap.md)
 
-这一页回答"为什么"。主回答给你四条结论，这里把每条结论摊回源码：规则原文、它在哪个文件、它防的是什么。四节按腐烂类型排列，可以只读你需要的那一节。
+这一页回答"为什么"。主回答把答案分成**三个位置（会话窗口 / 持久 artifact / agent 环境）加一个横切（漂移）**，这里把每一条摊回源码：规则原文、它在哪个文件、它防的是什么。四节按这个顺序排：机制一至机制三是三个位置，机制四是横切的漂移，可以只读你需要的那一节。
 
-判断依据是上游源码 `skills/**/SKILL.md`（当前同步到 v1.3.1）。本仓库的解读层（`_digest/`、`_faq_on_digest/`）只是读法，与源码冲突时以源码为准。
+判断依据是上游源码 `skills/**/SKILL.md`，即本地 checkout 的 v1.3.1 快照。`upstream/main` 之后又前进了 46 个 commit，其中触及本文引用文件的四处改动已逐条核对，结论不受影响，明细见[主回答的"结论的边界"](./answer.md)。本仓库的解读层（`_digest/`、`_faq_on_digest/`）只是读法，与源码冲突时以源码为准。
 
 ## 机制一：context 是工作内存，重置点固定在 phase 边界
 
@@ -45,7 +45,20 @@
 
 **这一层为什么有效。** 文档腐烂的主要来源不是写得不好，而是写进了本来就会变的东西。文件路径会变、代码片段会变、环境会变，而目标、取舍理由、被验证过的决定相对稳定。所以它的做法是：把易变的东西从 artifact 里赶出去，让 artifact 只剩下不易变的结论。粒度契约则是同一条思路的延伸：一个 ticket 的大小由"下一个 context 能不能独立消费"决定，不由"信息全不全"决定。
 
-## 机制三：方向漂移有正式的表达方式
+## 机制三：`/retro` 治理的是 agent 的环境
+
+harness 层的治理对应 [`retro`](../../skills/engineering/retro/SKILL.md)，它是主流程末端最新补上的一环（v1.3.0/1.3.1 这一批从 in-progress 毕业，见 [`_change_log/0006`](../../_digest/_change_log/0006-graduate-implement-spec-pr-retro-glossary-rename.md)）。它的治理对象明写是 **agent 的 environment，不是这次的代码**：
+
+| 机制 | 位置 | 要点 |
+| --- | --- | --- |
+| 机械与判断二分 | [`:19`](../../skills/engineering/retro/SKILL.md#L19) | 机械违规（固定语法模式、被禁 API、导入形状、文件位置规则）一律做成确定性检查，"Default to building the check over writing the rule"；`CODING_STANDARDS.md` 只留真正的判断题 |
+| 找 no-op | [`:22`](../../skills/engineering/retro/SKILL.md#L22) | 专门找 steering 文件里"不改变 agent 行为"的指令：占 context 却不产生效果 |
+| 常驻文件纪律 | [`:41`](../../skills/engineering/retro/SKILL.md#L41) | `CLAUDE.md`/`AGENTS.md` 会被推送给每一个在该仓库工作的 agent，所以"used **incredibly sparingly**, usually only for navigation pointers" |
+| 把规则放在压力最小处 | [:31–35](../../skills/engineering/retro/SKILL.md#L31-L35) | 实现 agent 的 context pressure 最大、review agent 最小，所以标准应由 review agent 承担 |
+
+同一个治理思路也出现在上游仓库自己的决策里。有人要求给 setup skill 加一个 verify 模式，用来检查 `docs/agents/*.md` 是否和 seed template 发生了漂移，Matt 拒绝并给出替代：[`.out-of-scope/setup-skill-verify-mode.md`](../../.out-of-scope/setup-skill-verify-mode.md) 的措辞是改用自然语言 scope 一次 verification pass，"don't rewrite anything, just check my existing files against the current seed templates and **report drift**"。**他拒绝的是"为漂移检查再造一个 skill"，不是拒绝检查漂移。**
+
+## 机制四：方向漂移有正式的表达方式
 
 这是最贴"项目左晃右晃"的一层。它分三档，越往下改起来越贵。
 
@@ -72,35 +85,25 @@
 
 **这一层为什么是这个形状。** 漂移本身不是错误，敏捷迭代里换方向是正常的。这套体系不试图阻止它，而是要求每次漂移都在某个 artifact 上留下痕迹：术语改了改 glossary，决定改了改 ADR，范围改了进 out-of-scope，目标重画就关掉旧的。痕迹的作用不是记录历史，而是**让下一次讨论不用从零开始**。
 
-## 机制四：`/retro` 治理的是 agent 的环境
-
-harness 层的治理对应 [`retro`](../../skills/engineering/retro/SKILL.md)，它是主流程末端最新补上的一环（v1.3.0/1.3.1 这一批从 in-progress 毕业，见 [`_change_log/0006`](../../_digest/_change_log/0006-graduate-implement-spec-pr-retro-glossary-rename.md)）。它的治理对象明写是 **agent 的 environment，不是这次的代码**：
-
-| 机制 | 位置 | 要点 |
-| --- | --- | --- |
-| 机械与判断二分 | [`:19`](../../skills/engineering/retro/SKILL.md#L19) | 机械违规（固定语法模式、被禁 API、导入形状、文件位置规则）一律做成确定性检查，"Default to building the check over writing the rule"；`CODING_STANDARDS.md` 只留真正的判断题 |
-| 找 no-op | [`:22`](../../skills/engineering/retro/SKILL.md#L22) | 专门找 steering 文件里"不改变 agent 行为"的指令：占 context 却不产生效果 |
-| 常驻文件纪律 | [`:41`](../../skills/engineering/retro/SKILL.md#L41) | `CLAUDE.md`/`AGENTS.md` 会被推送给每一个在该仓库工作的 agent，所以"used **incredibly sparingly**, usually only for navigation pointers" |
-| 把规则放在压力最小处 | [:31–35](../../skills/engineering/retro/SKILL.md#L31-L35) | 实现 agent 的 context pressure 最大、review agent 最小，所以标准应由 review agent 承担 |
-
-同一个治理思路也出现在上游仓库自己的决策里。有人要求给 setup skill 加一个 verify 模式，用来检查 `docs/agents/*.md` 是否和 seed template 发生了漂移，Matt 拒绝并给出替代：[`.out-of-scope/setup-skill-verify-mode.md`](../../.out-of-scope/setup-skill-verify-mode.md) 的措辞是改用自然语言 scope 一次 verification pass，"don't rewrite anything, just check my existing files against the current seed templates and **report drift**"。**他拒绝的是"为漂移检查再造一个 skill"，不是拒绝检查漂移。**
-
-## 四个机制怎么接成一条线
+## 三个位置和一个横切怎么接起来
 
 ```text
-写入时        ADR 三条件、glossary 只是 glossary、ticket 不写路径、被否方向进档案
-                     ↓ 少写会烂的东西
-边界上        phase boundary 五选一：继续 / clear / handoff / subagent / compact
-                     ↓ 每段 context 都有死亡时刻
-收尾          /retro 把这次摩擦变成下一次的环境（检查、标准、导航）
-                     ↓ 下一次的写入时闸门更准
+写入时        持久 artifact：ADR 三条件、glossary 只是 glossary、ticket 不写路径
+                      ↓ 少写会烂的东西
+边界上        会话窗口：phase boundary 五选一，每段 context 都有死亡时刻
+                      ↓ 不带着上一段的噪声开工
+收尾          agent 环境：/retro 把这次摩擦变成下一次的检查、标准、导航
+                      ↓ 下一次的写入时闸门更准
+横切          漂移：术语进 glossary、决定进 ADR、范围进 out-of-scope、目标重画就另起一次
 ```
 
-三者构成闭环：`retro` 改的是下次"写入时"的闸门，边界重置保证每次开工都不带着上一段的噪声。这也是它不设"周期性对账"的原因：**在它看来，对账的收益已经被前两处的节流拿走了。**
+前三条构成闭环：`retro` 改的是下次"写入时"的闸门，边界重置保证每次开工都不带着上一段的噪声。横切的漂移不靠"防"而靠"留痕"：漂移允许发生，但每次都要落在某个 artifact 上，好让下一次讨论不从零开始。
+
+**这套体系并不排斥回头对账。** 代码有 `/improve-codebase-architecture`（"随时有空就跑一次"，[`ask-matt`:58](../../skills/engineering/ask-matt/SKILL.md#L58)），环境有 `/retro`。缺的既不是"对账"这个动作，也不是意愿，而是**对账的对象里没有 spec 语料这一格**。见[没有主人的那一格](./the-gap.md)。
 
 ## 继续阅读
 
-- [主回答](./answer.md)：四条结论与总图
+- [主回答](./answer.md)：三个位置、一个横切、一个缺口
 - [没有主人的那一格](./the-gap.md)：这套机制没覆盖的地方
 - [用法清单](./playbook.md)：九个可执行动作
 - 技能源文件：[ask-matt](../../skills/engineering/ask-matt/SKILL.md)、[PHASE-BOUNDARIES](../../skills/engineering/ask-matt/PHASE-BOUNDARIES.md)、[writing-for-agents](../../skills/productivity/writing-for-agents/SKILL.md)、[domain-modeling](../../skills/engineering/domain-modeling/SKILL.md)、[wayfinder](../../skills/engineering/wayfinder/SKILL.md)、[retro](../../skills/engineering/retro/SKILL.md)

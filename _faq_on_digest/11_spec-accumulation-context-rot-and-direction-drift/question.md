@@ -16,3 +16,5 @@
 这里的"skill"指 Matt Pocock 的 agent 技能体系（以斜杠命令调用、或由模型按描述自动调用的 SKILL.md 技能，分 engineering 与 productivity 两组）。默认你已经在用它们，因此不重复 09、10 的安装前提，装法见 [04](../04_the-correct-way-to-install/answer.md) 与 [06](../06_how-to-update-global-and-project-skills/answer.md)。
 
 相关但不属于本问题：需求怎么摸清是 [09](../09_skills-for-requirements-engineering-of-agent-apps/answer.md)，做完怎么验收是 [10](../10_skills-for-accepting-and-evaluating-ai-built-software/answer.md)。
+
+本目录四个文件按需取用：[主回答](./answer.md) 给结论与总图（三个位置、一个横切、一个缺口）；[机制详解](./mechanisms.md) 把每条规则落到具体文件与行号；[没有主人的那一格](./the-gap.md) 给实测出的缺口、对比证据与你要补的动作；[用法清单](./playbook.md) 给九个可以照做的动作，附按症状查的速查表。各页自包含，术语在首次出现处就地解释。

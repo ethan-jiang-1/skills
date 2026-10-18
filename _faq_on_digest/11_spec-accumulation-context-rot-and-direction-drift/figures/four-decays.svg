@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
-<title id="title">四种腐烂、四个对策，以及一个没有主人的格子</title>
-<desc id="desc">上半部分四行分别对应 context 腐化、artifact 腐化、方向漂移和 harness 自身，每行给出负责的机制与对策；最后一行用红色标出缺口：已经发出的 spec 和 ticket 没有任何 skill 负责回头审计。底部说明防腐的落点在写入时与 session 边界，不落在周期性对账。</desc>
+<title id="title">三个位置各有对策，横切的漂移漏了一格</title>
+<desc id="desc">前三行是三个位置：会话窗口、持久 artifact、agent 环境，各有对应的防腐机制。第四行是横切的漂移，有术语、决定、范围、目标四种出口。第五行用红色标出缺口：spec 与 ticket 的漂移没有任何 skill 负责回头对账。底部说明代码与环境都有定期对账，只有 spec 语料没有。</desc>
 <style>
 .bg{fill:#fbfcfb}.card{fill:#fff;stroke:#d7e0df;stroke-width:2}
 .ctx{fill:#eef7f5;stroke:#0a6e8a;stroke-width:2}.artifact{fill:#fff6df;stroke:#bb8311;stroke-width:2}
-.hub{fill:#f5f0fa;stroke:#765aa6;stroke-width:2}.next{fill:#edf5fc;stroke:#1976b9;stroke-width:2}
+.next{fill:#edf5fc;stroke:#1976b9;stroke-width:2}.hub{fill:#f5f0fa;stroke:#765aa6;stroke-width:2}
 .gap{fill:#fdecea;stroke:#b3261e;stroke-width:2.5}
 .note{fill:#fff;stroke:#d7e0df;stroke-width:2}
 .t{font:600 16px -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Segoe UI",sans-serif;fill:#173238}
@@ -21,25 +21,25 @@
 </defs>
 <rect class="bg" width="1200" height="700" rx="12"/>
 <text x="55" y="48" class="e">CONTEXT ROT &amp; DRIFT</text>
-<text x="55" y="80" class="t" style="font-size:25px">四种腐烂、四个对策，以及一个没有主人的格子</text>
+<text x="55" y="80" class="t" style="font-size:25px">三个位置各有对策，横切的漂移漏了一格</text>
 
-<text x="200" y="128" text-anchor="middle" class="h">腐烂</text>
-<text x="585" y="128" text-anchor="middle" class="h">机制与所有者</text>
+<text x="200" y="128" text-anchor="middle" class="h">位置 / 层</text>
+<text x="585" y="128" text-anchor="middle" class="h">谁负责</text>
 <text x="985" y="128" text-anchor="middle" class="h">对策</text>
 
 <rect class="ctx" x="55" y="155" width="290" height="74" rx="8"/>
-<text x="80" y="187" class="bt">context 腐化</text>
-<text x="80" y="211" class="s">窗口里堆着过期与重复的东西</text>
+<text x="80" y="187" class="bt">会话窗口</text>
+<text x="80" y="211" class="s">过期、重复的东西堆在 context 里</text>
 <path class="line" marker-end="url(#arrow)" d="M355 192 H405"/>
 <text x="420" y="187" class="t">session 生命周期</text>
-<text x="420" y="211" class="s">选择点固定在 phase 边界</text>
+<text x="420" y="211" class="s">ask-matt 的 context hygiene</text>
 <path class="line" marker-end="url(#arrow)" d="M760 192 H815"/>
 <rect class="card" x="825" y="155" width="320" height="74" rx="8" stroke="#0a6e8a"/>
 <text x="850" y="187" class="bt">边界重置</text>
 <text x="850" y="211" class="s">继续 / 清空 / 交接 / 子代理 / 压缩</text>
 
 <rect class="artifact" x="55" y="247" width="290" height="74" rx="8"/>
-<text x="80" y="279" class="bt">artifact 腐化</text>
+<text x="80" y="279" class="bt">持久 artifact</text>
 <text x="80" y="303" class="s">spec 与 ticket 越写越多、越旧</text>
 <path class="line" marker-end="url(#arrow)" d="M355 284 H405"/>
 <text x="420" y="279" class="t">单一来源 + 粒度契约</text>
@@ -49,30 +49,30 @@
 <text x="850" y="279" class="bt">规定「不写什么」</text>
 <text x="850" y="303" class="s">文件路径、代码片段、环境的复述</text>
 
-<rect class="hub" x="55" y="339" width="290" height="74" rx="8"/>
-<text x="80" y="371" class="bt">方向漂移</text>
-<text x="80" y="395" class="s">术语、决定、范围各自往前走</text>
+<rect class="next" x="55" y="339" width="290" height="74" rx="8"/>
+<text x="80" y="371" class="bt">agent 环境</text>
+<text x="80" y="395" class="s">AGENTS.md、标准、自动化检查</text>
 <path class="line" marker-end="url(#arrow)" d="M355 376 H405"/>
-<text x="420" y="371" class="t">GLOSSARY / ADR / 否决档案</text>
-<text x="420" y="395" class="s">domain-modeling 与 triage</text>
+<text x="420" y="371" class="t">retro</text>
+<text x="420" y="395" class="s">治理 agent 的环境，不是这次的代码</text>
 <path class="line" marker-end="url(#arrow)" d="M760 376 H815"/>
-<rect class="card" x="825" y="339" width="320" height="74" rx="8" stroke="#765aa6"/>
-<text x="850" y="371" class="bt">supersede 语义</text>
-<text x="850" y="395" class="s">冲突当场对质；被否方向归档</text>
+<rect class="card" x="825" y="339" width="320" height="74" rx="8" stroke="#1976b9"/>
+<text x="850" y="371" class="bt">机械转确定性检查</text>
+<text x="850" y="395" class="s">判断题才写进标准；常驻文件只留指针</text>
 
-<rect class="next" x="55" y="431" width="290" height="74" rx="8"/>
-<text x="80" y="463" class="bt">harness 自身</text>
-<text x="80" y="487" class="s">AGENTS.md、标准、自动化检查</text>
+<rect class="hub" x="55" y="431" width="290" height="74" rx="8"/>
+<text x="80" y="463" class="bt">横切：漂移</text>
+<text x="80" y="487" class="s">术语、决定、范围、目标分叉</text>
 <path class="line" marker-end="url(#arrow)" d="M355 468 H405"/>
-<text x="420" y="463" class="t">retro</text>
-<text x="420" y="487" class="s">治理 agent 的环境，不是这次的代码</text>
+<text x="420" y="463" class="t">GLOSSARY / ADR / 档案 / map</text>
+<text x="420" y="487" class="s">domain-modeling、triage、wayfinder</text>
 <path class="line" marker-end="url(#arrow)" d="M760 468 H815"/>
-<rect class="card" x="825" y="431" width="320" height="74" rx="8" stroke="#1976b9"/>
-<text x="850" y="463" class="bt">机械转确定性检查</text>
-<text x="850" y="487" class="s">判断题才写进标准；常驻文件只留指针</text>
+<rect class="card" x="825" y="431" width="320" height="74" rx="8" stroke="#765aa6"/>
+<text x="850" y="463" class="bt">留痕，不是阻止</text>
+<text x="850" y="487" class="s">supersede 语义；被否方向归档；重画另起</text>
 
 <rect class="gap" x="55" y="523" width="290" height="74" rx="8"/>
-<text x="80" y="555" class="bt" fill="#8c1d18">已发出的 spec / ticket</text>
+<text x="80" y="555" class="bt" fill="#8c1d18">spec 与 ticket 的漂移</text>
 <text x="80" y="579" class="s" fill="#8c1d18">过时或互相矛盾，没人回头看</text>
 <path class="gline" marker-end="url(#garrow)" d="M355 560 H405"/>
 <text x="420" y="555" class="t" fill="#8c1d18">没有任何 skill 负责</text>
@@ -83,6 +83,6 @@
 <text x="850" y="579" class="s" fill="#8c1d18">方向重画时，哪份 spec 还算数？</text>
 
 <rect class="note" x="55" y="617" width="1090" height="62" rx="8"/>
-<text x="600" y="645" text-anchor="middle" class="t" style="font-size:16px">防腐的落点是「写入时」与「每个 session 边界」，不是「周期性对账」。</text>
+<text x="600" y="645" text-anchor="middle" class="t" style="font-size:16px">代码与环境都有定期对账（/improve-codebase-architecture、/retro），spec 语料没有。</text>
 <text x="600" y="668" text-anchor="middle" class="s">所以最后一格要你自己补：方向重画时，明确宣布旧 spec 作废，并指定由谁宣布。</text>
 </svg>
