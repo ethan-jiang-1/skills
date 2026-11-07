@@ -4,17 +4,17 @@
 
 ## 直接回答
 
-如果你在 Claude Code 中想订阅完整体系，安装 plugin：
+2026-10（v1.3.2）之后，托管路线覆盖四个 harness。Claude Code：
 
 ```bash
-claude plugins install mattpocock-skills
+claude plugin install mattpocock-skills@claude-plugins-official
 ```
 
-如果你需要在项目中拥有并修改这些文件，使用 `npx skills@latest add mattpocock/skills`，并选择整套要使用的 promoted skill 和目标 harness。无论走哪条路径，第一次在一个 repo 中使用工程工作流前，都运行一次 `/setup-matt-pocock-skills`。
+Codex、Copilot CLI、VS Code 从本仓库自己的 marketplace 安装，命令见[安装与分发](../../_digest/system/installation.md#六条路线)。如果需要在项目中拥有并修改这些文件，或想只选一部分，使用 `npx skills@latest add mattpocock/skills`；Gemini CLI 走 `gemini skills install` 的复制安装。无论走哪条路径，第一次在一个 repo 中使用工程工作流前，都运行一次 `/setup-matt-pocock-skills`。
 
 完整安装不是”每个任务都跑一遍全部能力”。它给你的是一个有主流程、入口匝道、旁路和共享词汇层的系统；当前任务只走其中相关的路径。
 
-如果你走 plugin 路径，更新是自动的——Claude Code 官方 marketplace 默认启用 auto-update，而 `sync-plugin-version.mjs`（2026-08 新增）在每次 release 时自动从 `package.json` 同步 plugin version，不再有手动版本不一致的风险。`npx skills` 路径的更新由你手动控制——运行 `npx skills@latest update <name>`（整包更新见根 README 的 `npx skills update`）。
+托管路线的更新是自动的：Claude Code 官方 marketplace 默认 auto-update；本仓库 marketplace 的三条路线在 `plugin.json` 版本变化时重装。`sync-plugin-version.mjs` 在每次 release 时从 `package.json` 同步 plugin version，所以“合并 version 提交”就是“用户拿到新版”。复制安装（Gemini、`npx skills`）的更新由你手动控制——重跑命令，或运行 `npx skills@latest update`（整包更新见根 README）。
 
 ## 用流程理解集合
 

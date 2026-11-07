@@ -6,9 +6,9 @@
 
 | 维度 | 完整 promoted 集合 | 选择性文件集合 |
 | --- | --- | --- |
-| 常见分发方式 | Claude Code plugin | `npx skills` |
-| 文件所有权 | plugin 托管 | 项目或团队拥有 |
-| 更新节奏 | 跟随上游发布 | 团队决定何时 `npx skills@latest update <name>` |
+| 常见分发方式 | 托管 marketplace（Claude Code 官方，或 Codex / Copilot / VS Code 用的本仓库 marketplace） | `npx skills` 或 Gemini CLI 的复制安装 |
+| 文件所有权 | 上游托管只读 | 项目或团队拥有 |
+| 更新节奏 | 自动跟随上游发布（`plugin.json` 版本变化时重装） | 团队决定何时 `npx skills@latest update` / 重跑 `gemini skills install` |
 | 适合 | 想使用共同流程、减少维护分叉 | 只用少数路径，或需要改写协议 |
 | 不意味着 | 每个任务都调用所有 skill | 只能做简单工作 |
 

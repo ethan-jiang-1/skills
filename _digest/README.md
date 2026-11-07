@@ -53,7 +53,7 @@
 1. [调用模型](./system/invocation-model.md)：user-invoked 与 model-invoked 如何塑造依赖图。
 2. [设计哲学](./system/design-philosophy.md)：predictability、progressive disclosure 和 single source of truth。
 3. [SKILL.md 结构解剖](./system/skill-anatomy.md)：这些原则怎样落到文件结构和 prompt 组织上。
-4. [安装机制](./system/installation.md)：同一组 skill 如何以托管包或可编辑文件分发。
+4. [安装机制](./system/installation.md)：同一组 skill 如何按 harness 的自动更新能力分发。
 
 ## 按问题找入口
 

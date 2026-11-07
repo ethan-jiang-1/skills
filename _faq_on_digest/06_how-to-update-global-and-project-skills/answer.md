@@ -6,68 +6,107 @@
 
 ## 先确认你走的是哪条路
 
-这套 skill 有两条公开安装路线（另外还有维护者专用的 checkout symlink），更新机制完全不同。**先找到你的那条路，再按它的方式更新**——混用会制造混乱。
+2026-10（v1.3.2）之后，公开路线按「能否自我更新」分成两类，另外还有维护者专用的 checkout symlink。更新机制完全不同，**先找到自己的那条路，再按它的方式更新**。
 
-| | 方式一：Claude Code plugin | 方式二：`npx skills` | 方式三：本地 checkout + symlink（仅本仓库维护者） |
+| 路线 | 怎么装的 | 更新方式 | 谁拥有文件 |
 |---|---|---|---|
-| 装了什么 | 全部 promoted skill，托管只读包 | 选的 skill，复制为项目文件 | engineering + productivity + in-progress（deprecated 和 misc 都排除），symlink 回 checkout |
-| 文件在哪 | Claude Code 内部管理 | `<project>/.claude/skills/` 等（加 `-g` 的用户级全局形态落在 `~/.agents/skills`） | `~/.claude/skills/`、`~/.agents/skills/`（全局层） |
-| 谁拥有文件 | 上游发布者 | **你**（项目里的普通文件） | checkout 拥有者 |
-| 如何更新 | **自动**——官方 marketplace 默认 auto-update | **手动**——`npx skills@latest update <name>` | **手动**——`scripts/link-skills.sh` |
-| 更新时机 | 上游发新 plugin version 后自动到达 | 决定什么时候运行 update 命令 | 每次 `git pull` 或 merge upstream 后 |
-| 适合谁 | 想订阅整套、不想管的 Claude Code 用户 | 想挑选、编辑、fork skill 的用户 | 本仓库维护者（`link-skills.sh` 是 dev 脚本，不是受支持的第三条安装路线） |
+| Claude Code 官方 marketplace | `claude plugin install mattpocock-skills@claude-plugins-official` | **自动**（默认） | 上游，托管只读 |
+| Codex，本仓库 marketplace | `codex plugin marketplace add mattpocock/skills` + `codex plugin add mattpocock-skills@mattpocock` | **自动**（启动时） | 上游，托管只读 |
+| Copilot CLI，本仓库 marketplace | `copilot plugin marketplace add mattpocock/skills` + `copilot plugin install mattpocock-skills@mattpocock`，再在 `~/.copilot/settings.json` 打开 `autoUpdate` | **自动**（一次性 opt-in 后） | 上游，托管只读 |
+| VS Code | 命令面板 **Chat: Install Plugin From Source**，输入仓库 URL | **自动**（每日） | 上游，托管只读 |
+| Gemini CLI | `gemini skills install https://github.com/mattpocock/skills.git --path skills/engineering`（productivity 同理） | **手动**：重跑命令 | 复制到本地的文件 |
+| 其他 agent / 想编辑或选子集 | `npx skills@latest add mattpocock/skills -a <agent>` | **手动**：`npx skills@latest update`，再 `add` 取新 skill | **你**（项目里的普通文件） |
+| 本地 checkout + symlink（仅维护者） | `bash scripts/link-skills.sh` | **手动**：`git pull` / merge 后重跑 | checkout 拥有者 |
 
-**不要两条都装进同一个 harness。** plugin + 同名的 `npx skills` 副本会让每个 skill 出现两次。plugin + 同名的 symlink 同理。
+**不要在同一套 harness 里混装**：托管路线 + 同名的复制文件会让每个 skill 出现两次；plugin + 同名 symlink 同理。
 
-**本机策略（2026-09-22 起）：方式二的用户级全局形态。** 全局层由官方 skills CLI 管理——canonical 实体在 `~/.agents/skills`（安装器所有），Claude Code 与 PI 走 symlink，Codex 与 DSH 原生读 canonical；完整的架构、更新程序与不变量见[本机全局安装与更新策略](./personal-global-setup.md)。项目和任意深度子目录仍不得把共享 skill 重装为 local copy；plugin 不装（会与本层同名双宿主）。
-
-下面逐个展开。
+**本机策略（2026-09-22 起）：全部走 skills.sh 的用户级全局形态。** 全局层由官方 skills CLI 管理——canonical 实体在 `~/.agents/skills`（安装器所有），Claude Code 与 PI 走 symlink，Codex 与 DSH 原生读 canonical；完整的架构、更新程序与不变量见[本机全局安装与更新策略](./personal-global-setup.md)。项目和任意深度子目录仍不得把共享 skill 重装为 local copy；plugin 不装（会与本层同名双宿主）。
 
 ---
 
-## 方式一：Claude Code plugin
+## 方式一：托管路线（自动更新）
 
-### 安装
+### Claude Code
 
 ```bash
-claude plugins install mattpocock-skills
+claude plugin install mattpocock-skills@claude-plugins-official
 ```
 
 或在 session 内：
 
+```text
+/plugin install mattpocock-skills@claude-plugins-official
 ```
-/plugin install mattpocock-skills
-```
 
-这个 skill 集合已收录在 Claude Code 的**官方 marketplace**（每个 Claude Code 安装自带，不需要先添加 marketplace）。
+Claude Code 自带官方 marketplace，不需要先 `marketplace add`。**更新不需要做任何事**：官方 marketplace 的 plugin 默认启用 auto-update，上游发布新版本时自动拉取。
 
-### 更新
+确认版本：
 
-**不需要做任何事。** 官方 marketplace 的 plugin 默认启用 auto-update。上游发布新版本时，plugin version 变化，Claude Code 自动拉取。
-
-### 确认当前版本
-
-```
+```text
 /plugin list
 ```
 
-### 这条路的约束
+### Codex
 
-- 不能选子集——整包安装。
+```bash
+codex plugin marketplace add mattpocock/skills
+codex plugin add mattpocock-skills@mattpocock
+```
+
+`marketplace add` 只需一次。之后 **Codex 启动时检查更新**，本仓库 marketplace 指向新的 `plugin.json` 版本时会重装。Codex 会丢弃 symlink，所以它读的是 marketplace 安装出的实体副本。
+
+### Copilot CLI
+
+```bash
+copilot plugin marketplace add mattpocock/skills
+copilot plugin install mattpocock-skills@mattpocock
+```
+
+然后在 `~/.copilot/settings.json` 加一次：
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "mattpocock": {
+      "source": { "source": "github", "repo": "mattpocock/skills" },
+      "autoUpdate": true
+    }
+  }
+}
+```
+
+没有这一步，Copilot 也能用，但不会自动更新。
+
+### VS Code
+
+命令面板运行 **Chat: Install Plugin From Source**，输入 `https://github.com/mattpocock/skills`。它每日检查更新。
+
+### 托管路线的约束
+
+- 不能选子集——marketplace 发布的是全部 promoted skill。
 - 文件是只读的——不能编辑 skill 协议。想改就用方式二。
-- 只在 Claude Code 中可用。Codex 或其他 harness 走方式二。
+- 更新时机由 marketplace 看到新 `plugin.json` 版本决定，不是 tag 一打就到位；不要期待“立刻”。
 
 ---
 
-## 方式二：`npx skills`（文件安装器）
+## 方式二：手动复制（Gemini CLI / skills.sh）
 
-### 安装
+### Gemini CLI
 
 ```bash
-npx skills@latest add mattpocock/skills
+gemini skills install https://github.com/mattpocock/skills.git --path skills/engineering
+gemini skills install https://github.com/mattpocock/skills.git --path skills/productivity
 ```
 
-安装器让你选择装哪些 skill、装到哪个 agent。文件复制进项目目录后就是**你的文件**——可以编辑、只装一部分、决定何时更新。
+这是复制安装，**更新要重跑这两条命令**。Gemini 要变成托管路线需要一个 flat `skills/<name>/` 布局，目前没有做。
+
+### skills.sh（其他 agent，或想编辑、选子集）
+
+```bash
+npx skills@latest add mattpocock/skills -a <agent>
+```
+
+省略 `-a` 会让安装器问你。安装器让你选择装哪些 skill、装到哪个 agent；文件复制进项目目录后就是**你的文件**，可以编辑、只装一部分、决定何时更新。
 
 装单个 skill：
 
@@ -75,7 +114,7 @@ npx skills@latest add mattpocock/skills
 npx skills@latest add mattpocock/skills --skill=<name>
 ```
 
-### 更新
+更新：
 
 ```bash
 npx skills@latest update
@@ -87,15 +126,15 @@ npx skills@latest update
 npx skills@latest update <name>
 ```
 
-更新是**手动的**——不运行就不会变。上游发了新版之后，自己决定什么时候跟进。
+更新是**手动的**——不运行就不会变。上游发了新版之后，自己决定什么时候跟进；新加入的 skill 需要再跑一次 `add` 才会出现。
 
 ### 这条路的约束
 
 - 文件和项目代码一起提交——更新是项目级决策，不是全局开关。
-- Codex 目前通过这条路径安装。
+- 它仍是唯一能**选子集**、能**编辑**、能覆盖未验证 harness（Auggie、Droid、Qwen、Goose 等）的路线。
 - 在 Claude Code 中不要和 plugin 混装（同名 skill 会重复）。
 
-当一个项目同时需要 Codex 和 Claude Code 时，安装时明确选择这两个 agent，并选择 **Symlink** 安装方式：`.agents/skills/` 是 canonical copy，`.claude/skills/` 应是它的入口链接。 `skills-lock.json` 只记录来源和 hash，不能自己消除历史 copy 或判断父/子项目哪个 lock 应拥有同一套 skill。当前 `experimental_install` 只从当前目录的 lock 恢复 universal `.agents/skills/`，不是跨 harness 的去重或修复命令；具体检查和人工恢复步骤见[手工清理手册](./repair-codex-and-claude-code-skills.md)。
+当一个项目同时需要 Codex 和 Claude Code 时，安装时明确选择这两个 agent，并选择 **Symlink** 安装方式：`.agents/skills/` 是 canonical copy，`.claude/skills/` 应是它的入口链接。`skills-lock.json` 只记录来源和 hash，不能自己消除历史 copy 或判断父/子项目哪个 lock 应拥有同一套 skill。当前 `experimental_install` 只从当前目录的 lock 恢复 universal `.agents/skills/`，不是跨 harness 的去重或修复命令；具体检查和人工恢复步骤见[手工清理手册](./repair-codex-and-claude-code-skills.md)。
 
 这段只描述**刻意选择方式二**时的行为。它不适用于本机的全局 owner 策略：这里不能在项目中运行该安装步骤，因为它会重新生成 local copy 和 lock。
 
@@ -154,12 +193,16 @@ bash <checkout>/scripts/link-skills.sh
 
 | 运行过的命令 | 走的是 |
 |---|---|
-| `claude plugins install mattpocock-skills` | 方式一 |
-| `/plugin install mattpocock-skills` | 方式一 |
-| `npx skills@latest add mattpocock/skills` | 方式二 |
+| `claude plugin install mattpocock-skills@claude-plugins-official` | 方式一（Claude Code） |
+| `/plugin install mattpocock-skills@claude-plugins-official` | 方式一（Claude Code） |
+| `codex plugin add mattpocock-skills@mattpocock` | 方式一（Codex） |
+| `copilot plugin install mattpocock-skills@mattpocock` | 方式一（Copilot CLI） |
+| Chat: Install Plugin From Source | 方式一（VS Code） |
+| `gemini skills install ... --path skills/...` | 方式二（Gemini CLI） |
+| `npx skills@latest add mattpocock/skills` | 方式二（skills.sh） |
 | `bash scripts/link-skills.sh` 或手动建了 symlink | 方式三 |
-| 不记得了——但 `~/.agents/skills/ask-matt` 是**实体目录**且内容与上游 HEAD 一致 | 方式二 |
-| 不记得了——但 `~/.claude/skills/ask-matt` 是指向 `~/.agents/skills` 的 symlink | 方式二（用户级全局形态）或方式三（指向某个 checkout），用 `readlink` 看目标区分：目标是 `~/.agents/skills` 是方式二，目标是某个仓库路径是方式三 |
-| 不记得了——但 `/plugin list` 能看到 mattpocock-skills | 方式一 |
+| 不记得了——但 `~/.agents/skills/ask-matt` 是**实体目录**且内容与上游 HEAD 一致 | 方式二（用户级全局形态） |
+| 不记得了——但 `~/.claude/skills/ask-matt` 是指向 `~/.agents/skills` 的 symlink | 方式二或方式三，用 `readlink` 看目标区分：目标是 `~/.agents/skills` 是方式二，目标是某个仓库路径是方式三 |
+| 不记得了——但 `/plugin list` 能看到 mattpocock-skills | 方式一（Claude Code） |
 
 还是不确定？看 [04：正确安装方式](../04_the-correct-way-to-install/answer.md)，它会帮先选分发方式。

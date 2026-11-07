@@ -20,6 +20,8 @@
 
 行为骨架由 `template.sh` 提供——阶段式进度、确认门控、跨平台 URL 打开（含 WSL）、隐藏式 secret 输入、幂等 `.env` upsert、`gh secret`/`gh variable` 写入、关闭摘要。**模板的 library 部分是固定的**——每个 wizard 都完全一样，这是一致性的关键。skill 的工作只是确定 procedure 和编写阶段。
 
+2026-10（v1.3.2，#1198 #1237）集中修了一批模板问题：`ask` 改走 Readline（方向键可用）、`write_env` 用单引号写值（空格、`#`、`$`、引号能活过 `source`）、`_existing` 解开双引号、stage 在 `run_wizard` 内运行（中途编辑脚本不会错位）、EOF 处理、opener 缺失时的警告。这些修复让“library 固定”这个承诺真正成立。
+
 ### 四步流程
 
 1. **Scope the procedure**：先读 repo（`.env`、`.env.example`、`README`、CI workflows 中的 `secrets.*` 引用等），确定每一步和每步产出的值——它从哪来、写到哪、是不是 secret。然后和用户确认。

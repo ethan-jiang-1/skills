@@ -17,18 +17,21 @@
 
 ```
 Implement the work described by the user in the spec or tickets.
-Use /tdd where possible, at pre-agreed seams.
+If the user passes a ticket reference, fetch it from the issue tracker
+and state its title before starting. If the reference is ambiguous, ask.
+Call the Skill tool with "tdd" where possible, at pre-agreed seams.
 Run typechecking regularly, single test files regularly,
 and the full test suite once at the end.
-Once done, use /code-review to review the work.
+Once done, call the Skill tool with "code-review" to review the work.
 Commit your work to the current branch.
 ```
 
 这是一个**编排器（orchestrator）**——它自己不定义怎么做，而是组织子 skill 的执行顺序：
-1. `/tdd` → red-green 循环，一次一个切片
+0. 解析传入的 ticket 引用：先 fetch，再报出标题；引用有歧义就问（2026-10 #1196 新增）
+1. `/tdd` → red-green 循环，一次一个切片（经 Skill tool 调用）
 2. 持续 typecheck + 单文件测试（经常跑）
 3. 结束时**跑一次完整测试套件**（全量只在最后）
-4. `/code-review` → Standards + Spec 两轴审查
+4. `/code-review` → Standards + Spec 两轴审查（经 Skill tool 调用）
 5. commit
 
 ## 设计意图

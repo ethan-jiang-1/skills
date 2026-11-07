@@ -24,10 +24,10 @@ mattpocock/skills @ GitHub HEAD（上游 main，不是 release）
 
 ## 为什么是这条路
 
-- 四个主力 harness（Claude Code、Codex、DSH、PI）都要用。plugin 只覆盖 Claude Code 一家，出局。
+- 四个主力 harness（Claude Code、Codex、DSH、PI）都要用。托管 plugin 到 2026-10 覆盖 Claude Code、Codex 两家，仍不覆盖 DSH 和 PI；而且本机要求四个 harness 共用同一份 canonical 实体，托管包做不到。
 - 全局层必须**自持**：研究 checkout（mattpocock-skills，含 `_digest` / `_faq_on_digest` / `_handbook_*`）是实验室，会变、可能被删，不能成为生产依赖。symlink 指向任何本地 checkout 的方案出局。
 - CLI 从上游 **HEAD** 拉取而非 release，比 plugin 新（plugin 还停在 v1.2.3 时（2026-08 的观察），HEAD 已含未发版的调用机制变更）。
-- 官方 CLI、官方更新通道（`skills update -g`）。install-block 文档化的是 skills.sh 那条路线（项目级 `add` / `update <name>`）；`-g` 的用户级全局形态是本机约定，不在 install-block 里。
+- 官方 CLI、官方更新通道（`skills update -g`）。install-block 现在的首要路线是 managed marketplace，skills.sh 被标注为 manual updates 的兜底；`-g` 的用户级全局形态仍是本机约定，不在 install-block 里。
 
 ## 更新程序（以后就按这个来）
 

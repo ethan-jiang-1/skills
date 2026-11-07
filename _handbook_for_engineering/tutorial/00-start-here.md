@@ -58,12 +58,13 @@
 
 ## 0.5 只在需要时安装和启用 skills
 
-阅读这本手册或练习它的思路，不需要安装任何东西。想实际调用 skill 时再选择对应入口（两条路线二选一；同时安装会让每个 skill 出现两份）：
+阅读这本手册或练习它的思路，不需要安装任何东西。想实际调用 skill 时再按你的 harness 选择入口（同一个 harness 只装一条；装两条会让每个 skill 出现两份）：
 
 | 你的情况 | 现在要做什么 |
 | --- | --- |
-| 在 Claude Code 中使用整套托管 skills | 运行 `claude plugins install mattpocock-skills`。 |
-| 在 Codex 或其他兼容 agent 中选择性安装 skills | 运行 `npx skills@latest add mattpocock/skills`，并包含 `setup-matt-pocock-skills`。 |
+| 在 Claude Code 中使用整套托管 skills | 运行 `claude plugin install mattpocock-skills@claude-plugins-official`，默认自动更新。 |
+| 在 Codex / Copilot CLI / VS Code 中使用整套托管 skills | Codex：`codex plugin marketplace add mattpocock/skills`，再 `codex plugin add mattpocock-skills@mattpocock`；Copilot 与 VS Code 的命令见仓库安装说明。三条路线都会自动更新。 |
+| 在其他 agent 中选择性安装，或想编辑 skill 文件 | 运行 `npx skills@latest add mattpocock/skills`，并包含 `setup-matt-pocock-skills`；Gemini CLI 用 `gemini skills install`。 |
 
 完整的安装选项、更新方式和取舍以仓库根目录的 [安装说明](../../README.md#installation-30-second-setup) 为准。安装后，若你要在一个代码库里使用 [**`/grill-with-docs`**](../../skills/engineering/grill-with-docs/SKILL.md) 或其他工程 skill，先在这个仓库运行一次 [**`/setup-matt-pocock-skills`**](../../skills/engineering/setup-matt-pocock-skills/SKILL.md)。它配置当前仓库，而不是每次接到任务都要重新执行的步骤。只用没有代码库的 [**`/grill-me`**](../../skills/productivity/grill-me/SKILL.md) 时，不需要这一步。
 

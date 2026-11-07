@@ -44,6 +44,8 @@ user to run `/setup-matt-pocock-skills`.
 8. **收口**：有 draft PR 就标记 ready for review；否则按 tracker 关闭工作的方式逐个 resolve ticket，并报告 integration branch。
 9. **清理所有 implementer subagent 的 worktrees**。
 
+每个 subagent（exploration、每个 implementer、merger）都以**全新的 context window** 启动，不是 fork 当前对话（2026-10 v1.3.2，#1341）。Codex 等 harness 默认 fork，会继承父上下文，正好抵消 subagent 的意义。
+
 贯穿全程的沟通纪律：
 
 ```

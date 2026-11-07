@@ -23,14 +23,14 @@ Wayfinder 的核心隐喻是**地图**。用户带来一个模糊的想法，age
 1. 用 `/grilling` + `/domain-modeling` **命名 destination**——先定终点，终点锁定范围
 2. **广度优先**（breadth-first）画 frontier，浮出所有待决策问题。**No-fog early exit**：如果画图过程没浮出任何迷雾（路线已经清晰），停下来问用户要不要继续——不需要地图
 3. 创建 map issue，body 含五个 section
-4. 为可明确表述的问题创建子 ticket，第二轮接线 blocking edges
-5. **并行 fire `/research` subagent**——所有 research ticket 一起解决
+4. 为可明确表述的问题创建子 ticket，第二轮接线 blocking edges；交叉引用也在这轮写，且只用真实 issue id——占位 `#<n>` 会自动链到无关 issue
+5. **并行 fire `/research` subagent**——所有 research ticket 一起解决，每个 subagent 用全新 context window；research 分支只 push，**不开 PR**，它永远不会被 merge
 6. 停——charting 一个 session 内不解决任何 ticket
 
 **Work through the map（沿着地图走，5 步）：**
 1. 加载 map（低分辨率视图）
 2. 挑选并 **claim** 一个 frontier ticket（第一个无 blocker、未分配的子 ticket）
-3. 解决它——按需 zoom 进相关 ticket，调用 Notes 里写的 skill
+3. 解决它——先按 `wayfinder:<type>` 标签判断这是 research / prototype / grilling / task 中的哪一种（正文不写类型），再按需 zoom 进相关 ticket，调用 Notes 里写的 skill
 4. 记录答案到 resolution comment，close issue，追加到 Decisions-so-far
 5. 把迷雾 graduate 成新 ticket；超出 destination 的 ticket 标记 out of scope
 
@@ -54,6 +54,8 @@ Wayfinder 的核心隐喻是**地图**。用户带来一个模糊的想法，age
 | task | HITL 或 AFK | 阻塞某个决策的手动工作 |
 
 HITL（human in the loop）vs AFK（away from keyboard）是 wayfinder 引入的治理概念：哪些决策 agent 可以自己定，哪些必须有真人参与。**一个 grilling agent 自己回答自己的问题就是越界了。**
+
+2026-10（v1.3.2，#1181）明确了一条标签纪律：map 和 ticket 只带 `wayfinder:` 系列标签，**绝不打 `ready-for-agent` 之类的 triage 标签**——它们是决策，不是实现工作。解 ticket 时也要先读 `wayfinder:<type>` 标签判断类型，因为正文从不声明类型。
 
 ## 设计意图
 

@@ -33,11 +33,12 @@ AI 很会把材料整理成一段流畅的话，但它不会自动知道：这�
 
 | 你在哪里使用 | 现在做什么 |
 | --- | --- |
-| Claude Code | 在终端运行 `claude plugins install mattpocock-skills`；也可以在会话中输入 `/plugin install mattpocock-skills`。 |
-| Codex 或其他兼容 agent | 运行 `npx skills@latest add mattpocock/skills`；核心路线至少选择 `grill-me`，再按需要选择 `research` 和 `handoff`，并选上 `setup-matt-pocock-skills`（以后走工程 flow 时需要）。以后要走 `05–07` 时，再选择 `teach`、`grill-with-docs` 或 `writing-for-agents`。 |
+| Claude Code | 在终端运行 `claude plugin install mattpocock-skills@claude-plugins-official`；也可以在会话中输入 `/plugin install mattpocock-skills@claude-plugins-official`。 |
+| Codex / Copilot CLI / VS Code | 从仓库自己的 marketplace 安装，命令见仓库根目录安装说明；这三条都会自动更新。 |
+| Gemini CLI 或其他兼容 agent，或想选子集 | Gemini 用 `gemini skills install`；其他用 `npx skills@latest add mattpocock/skills`。核心路线至少选择 `grill-me`，再按需要选择 `research` 和 `handoff`，并选上 `setup-matt-pocock-skills`（以后走工程 flow 时需要）。以后要走 `05–07` 时，再选择 `teach`、`grill-with-docs` 或 `writing-for-agents`。 |
 | 只想先理解或手工练习 | 什么都不用装，直接带着原话进入 `01`。 |
 
-插件安装和 `npx` 复制安装二选一；两种都装会得到重复的 skills。完整安装、更新方式和取舍以仓库根目录的 [安装说明](../../README.md#installation-30-second-setup) 为准。
+托管安装和复制安装二选一；两种都装会得到重复的 skills。完整安装、更新方式和取舍以仓库根目录的 [安装说明](../../README.md#installation-30-second-setup) 为准。
 
 `/setup-matt-pocock-skills` 是工程 skill 在仓库里的一次性前置（配置 issue tracker、标签和领域文档布局），`/grill-with-docs` 也在内：它要写 `GLOSSARY.md` 和 ADR，所以先在目标仓库跑一次 setup。此外 `/teach` 要在专属学习工作区中运行，`/grill-with-docs` 要在团队认可、可安全写入的共享工作区中运行；这些准备由对应教程说明。
 

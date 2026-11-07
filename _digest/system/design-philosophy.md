@@ -82,6 +82,21 @@ README 的 "Why These Skills Exist" 给出了这个体系被建造的四个动�
 
 `engineering` 和 `productivity` 都是 promoted，不存在谁比谁更成熟。一个 skill 从 `in-progress` 进入其中之一，才同时发生“生命周期毕业”和“归入工作领域”。promoted 是发布与质量承诺的边界，不代表其他目录中的 skill 在技术上不可运行。
 
+## 范围治理：把“不做”也写成可引用文件
+
+2026-10（v1.3.2，PR #1179）上游第一次建立治理层。`SCOPE.md` 给提案立了双重门槛，两条都过才留下：
+
+1. **观测到的失败**。必须描述真实会话里发生了什么：你跑了什么、skill 做了什么、你期待什么。假设性的“如果……会更好”不算。
+2. **符合既定哲学**。不能撞上 `.out-of-scope/` 里已拒绝的概念，不能是配置项、某个 harness 的特例、或为单个人工作流做的微调；那些属于你自己的 `CLAUDE.md` / `AGENTS.md`，或者一个 fork。
+
+大小无关：一个词的修正和一次重写过同一道门槛；reactions 和 +1 不计数。`.out-of-scope/` 一个概念一份文件，写清拒绝理由和历史请求，提案前要求先读。misc bucket 冻结，新 skill 提案整体关闭（能由现有 skill 组合出来的行为不配新 skill）。无法判断的 issue 给一轮提问并打 `needs-info`，14 天无回复关闭；拒绝标 not planned。
+
+这不是行政文档，而是同一套 single source of truth 原则的延伸：**过去反复争论的“要不要加 X”，现在有一个可指向的文件。拒绝本身也是一种需要唯一来源的决策。** 它同时把边界说清了：仓库只维护作者每天用的那套 skill，个性化需求应该去 fork 或自己的配置，而不是把特例塞进上游。
+
+## 分发主轴：从所有权到更新能力
+
+同一批（v1.3.2）把安装故事从“订阅 vs fork”改成“managed installs first”。判断一条路线是否优先的标准变成：**用户需不需要运行命令才能拿到更新**。Claude Code 官方 marketplace、Codex / Copilot / VS Code 的本仓库 marketplace 属于 managed；skills.sh 和 Gemini CLI 的复制安装属于手动，必须明确标注。所有权差异（只读托管包 vs 你可编辑的文件）仍然存在，但退到第二位。这与 predictability 同向：减少用户必须记住的更新动作。细节见 [安装与分发](./installation.md)。
+
 ## Dependency 表达：命名调用 over 物理路径
 
 来自 `invocation.md`（2026-09 #878 成文）：
@@ -101,3 +116,4 @@ README 的 "Why These Skills Exist" 给出了这个体系被建造的四个动�
 1. **这个体系的设计哲学是一致且自洽的**。从 invocation 模型到信息层级到 dependency 表达方式，每个决策都指向同一个目标：让 agent 的行为可预测。
 2. **可预测性不等于确定性，这个区分值得反复强调**。不是让模型每次都输出同样的内容——那不可能也不应该。而是让模型的**决策路径**每次都一样。
 3. **这个体系的方法论是可迁移的**。`writing-for-agents` 定义的写 agent 文档的原则——leading words、progressive disclosure、single source of truth——不只适用于这个 repo，而是任何写 AI agent skill 或文档的人都可以用的。
+4. **“不做”也需要单一来源。** 治理层把拒绝的理由固定成文件，和把行为固定成 skill 是同一个动作的两面：可预测性既来自“每次都走同一条路”，也来自“不会每次重新讨论要不要开路”。

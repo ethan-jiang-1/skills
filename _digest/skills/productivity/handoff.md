@@ -13,7 +13,7 @@
 
 ## 核心机制
 
-交接文档写入操作系统的临时目录（不在当前 workspace），包含几个关键设计：
+交接文档写入操作系统的临时目录（不在当前 workspace）：`$TMPDIR`，没有就用 `/tmp`，Windows 用 `%TEMP%`；写完还要报告最终路径（2026-10 #1184 把这条写死，agent 不再猜）。包含几个关键设计：
 
 1. **建议 skill 列表**：文档中有一个 "suggested skills" 部分，告诉接手 agent 应该 invoke 哪些 skill。这是一个很细的设计——不只是传信息，还传方法。
 2. **去重**：不重复写已经被其他 artifact 捕获的内容（spec、plan、ADR、issue、commit、diff）。用路径或 URL 引用即可。避免信息腐烂。

@@ -4,14 +4,14 @@
 
 ## 直接回答
 
-可以。想选择单个 skill、保留可编辑副本，或在非 Claude Code harness 中使用时，走 `npx skills@latest add mattpocock/skills`；安装器让你选择 skill 和目标 agent，**记得把 `setup-matt-pocock-skills` 一起选中**（工程流程靠它写出的项目配置）。Claude Code plugin 则是托管的整包订阅，发布当前全部 promoted skill，不能从中挑选一部分。
+可以，但**只在复制安装的路线成立**。Claude Code、Codex、Copilot CLI、VS Code 的托管路线发布整包，不能挑选子集；想选单个 skill、保留可编辑副本，或在 Gemini CLI / 其他 harness 中使用时，走 `npx skills@latest add mattpocock/skills`（或 `gemini skills install --path skills/...`）。安装器让你选择 skill 和目标 agent，**记得把 `setup-matt-pocock-skills` 一起选中**（工程流程靠它写出的项目配置）。
 
-不要在同一个 Claude Code harness 里同时安装 plugin 和同名的 `npx skills` 副本，否则同一个 skill 会出现两次。
+不要在同一个 harness 里同时安装托管路线和同名的复制副本，否则同一个 skill 会出现两次。
 
 | 你的目标 | 选择 | 你得到什么 |
 | --- | --- | --- |
-| 用 Claude Code，并想持续跟随完整上游集合 | `claude plugins install mattpocock-skills` | 由 plugin 托管的完整 promoted 集合 |
-| 只要部分 skill，或想修改它们 | `npx skills@latest add mattpocock/skills` | 项目里的普通、可编辑文件；选择时把 `setup-matt-pocock-skills` 一起勾上 |
+| 用 Claude Code / Codex / Copilot / VS Code，跟随完整上游集合 | `claude plugin install mattpocock-skills@claude-plugins-official`，或对应 harness 的 marketplace 命令 | 托管、只读、自动更新的完整 promoted 集合 |
+| 只要部分 skill，或想修改它们 | `npx skills@latest add mattpocock/skills`（或 Gemini 的 `gemini skills install`） | 项目里的普通、可编辑文件；选择时把 `setup-matt-pocock-skills` 一起勾上 |
 | 维护这个仓库的 checkout | [`scripts/link-skills.sh`](../../scripts/link-skills.sh) | 仅供维护者的本地 symlink 层 |
 
 ## 选择时不要只看名字

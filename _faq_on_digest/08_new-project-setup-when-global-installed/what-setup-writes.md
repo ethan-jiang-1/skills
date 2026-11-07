@@ -18,8 +18,15 @@ setup 不是 bash 脚本，也没有任何可执行文件：整个 skill 就是�
 | --- | --- | --- |
 | `## Agent skills` 块 | repo 根目录已有的 `CLAUDE.md` 或 `AGENTS.md`（优先改 `CLAUDE.md`，其次 `AGENTS.md`；两者都不存在时会问你要建哪个，不替你选） | 两到三行索引：issue tracker、领域文档布局始终写入，triage 标签行仅当 `triage` skill 已安装时才写入；各自指向 `docs/agents/` 下的详情文件 |
 | issue tracker 配置 | `docs/agents/issue-tracker.md` | 记录 issue 放哪：GitHub（`gh` CLI）、GitLab（`glab` CLI）、本地 markdown（`.scratch/<feature>/`），或按你描述记录的其他 tracker；GitHub/GitLab 模板带"PR 作为请求面"开关，默认关 |
-| triage 标签 | `docs/agents/triage-labels.md` | 仅当 `triage` skill 已安装才有此文件；默认五个角色标签（`needs-triage`、`needs-info`、`ready-for-agent`、`ready-for-human`、`wontfix`），可按现有 tracker 的习惯覆盖，避免重复建标签 |
+| triage 标签 | `docs/agents/triage-labels.md` | 仅当 `triage` skill 已安装才有此文件；默认五个角色标签（`needs-triage`、`needs-info`、`ready-for-agent`、`ready-for-human`、`wontfix`），可按现有 tracker 的习惯覆盖。Section B 在 GitHub/GitLab 上跑过时，还会用 `gh label create` / `glab label create` 把缺失的标签真的建出来（2026-10 #1197） |
 | 领域文档布局 | `docs/agents/domain.md` | single-context（根 `GLOSSARY.md` + `docs/adr/`，默认，不问）或 multi-context（根 `GLOSSARY-MAP.md` 指向多个 `GLOSSARY.md`；探索到 monorepo 信号才提出并确认） |
+
+## 写文件之前还会检查什么
+
+2026-10（v1.3.2）加了两个前置动作，它们不产生文件，但会让 setup 停下来：
+
+- **remote 可达性**：选了 GitHub/GitLab tracker 却没有指向该 host 的 `git remote` 时，setup 会先要仓库 URL 并 `git remote add origin`，直到 `gh repo view` / `glab repo view` 能打印项目；否则直接告诉你缺什么，而不是写一份指向不可达仓库的配置。
+- **legacy 域文档**：发现 `CONTEXT.md` / `CONTEXT-MAP.md` 时，提供 `git mv` 到 `GLOSSARY.md` / `GLOSSARY-MAP.md`，并改写 `docs/agents/domain.md` 里的名字。
 
 ## 之后的维护
 

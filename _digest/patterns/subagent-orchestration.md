@@ -4,6 +4,8 @@
 
 Matt 的 skill 确实会显式使用 subagent，但不是把它当成泛用的“多开几个 agent”。现行模式把子代理限定为五种不同的工作：**正交判断**、**后台事实收集**、**有意分歧的设计探索**、**范围受控的代码库侦察**，以及**实现期的 fan-out**（wayfinder 的协调 worker 归入后台事实收集；实现期 fan-out 只在下表与正文 §3 出现）。父 skill 保留前提检查、用户沟通和最终判断；worker 只完成一块输入与输出都封闭的 legwork。
 
+2026-10（v1.3.2，#1341）之后，这条边界有了一条统一写法：**每个 dispatch 都要求以全新的 context window 启动，而不是 fork 当前对话**。八个 skill（`implement-spec`、`code-review`、`codebase-design`、`improve-codebase-architecture`、`wayfinder`、`research`、`grilling`、`chief-of-staff`）都写上了这句。理由不是洁癖：部分 harness（Codex 是明确的一例）默认 fork 父对话，fork 会继承父上下文，恰好抵消了 subagent 存在的意义。CLAUDE.md 也把这条列为仓库规则。
+
 ![父 agent 与不同 worker 模式的关系](./figures/subagent-orchestration.svg)
 
 在当前 promoted buckets（`engineering/`、`productivity/`）中，直接或条件性地调度 worker 的一手材料是：
@@ -32,6 +34,8 @@ Matt 的 skill 确实会显式使用 subagent，但不是把它当成泛用的�
 **何时适用：** 两个判断都读同一个对象，但彼此没有输出依赖，而且混成一个 prompt 会相互抢注意力，例如规范符合性和需求符合性。
 
 **权衡与 guardrail：** 并行会重复传入上下文，也会放大错误的共同假设。因此先 pin 输入、让每个 worker 引用自己的证据、限制输出格式。这里的“汇总”不是投票或折叠成一个分数；保留两个轴，才不会让代码风格问题掩盖需求错误，反之亦然。
+
+2026-10（#1208）把这条协议收紧了一步：两个 sub-agent 调用**同批发出、在前台运行**，父流程消费它们返回的报告。并行修饰的是彼此独立，不是“扔到后台不管”——后台化只适合 `research` 那种父流程可以继续做别的事的叶子任务。
 
 ## 2. 后台叶子任务：把事实沉淀为 artifact
 
@@ -106,3 +110,4 @@ Matt 的 skill 确实会显式使用 subagent，但不是把它当成泛用的�
 4. **为不同目标选择不同收敛方式。** 审查保持分栏，研究留下可引用文件，长任务回写 ticket/branch/pointer，设计探索由 parent 比较并推荐。不要把所有返回拼成一段无结构总结。
 5. **把罕见编排分支下沉。** 主 `SKILL.md` 保留每次都需要的流程和 vocabulary；把只在特定条件触发的复杂 prompt 放进 sibling reference，并写清触发 pointer。这既降低 context load，也让子代理协议有单一来源。
 6. **真实的 dispatch 是 context boundary。** [`writing-for-agents/SKILL.md`](../../skills/productivity/writing-for-agents/SKILL.md#L49) 指出，只有跨真实 context 边界（a hand-off or a subagent dispatch）才能真正隐藏后续步骤，抑制 premature completion；inline call 会把后续步骤留在 context 里，什么也清不掉。因此，不要仅为了拆文本而伪造 subagent，应该在确有独立工作和上下文边界时才派发。
+7. **派发时要主动要一个新窗口，而不是继承当前对话。** 边界是“新 context”才成立；fork 把父上下文原样带进去，边界就名存实亡。2026-10 #1341 把这条写成所有 dispatch 点的一致措辞，正是为了防止 harness 的默认行为悄悄破坏设计。

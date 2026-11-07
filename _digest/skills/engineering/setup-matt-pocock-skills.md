@@ -16,13 +16,13 @@
 
 这是一个 **prompt-driven** 的配置向导，不是确定性的脚本。它分五步：
 
-1. **Explore** — 探查 repo 的当前状态（git remote、有无 CLAUDE.md/AGENTS.md 及其中是否已有 `## Agent skills` 块、有无 GLOSSARY.md/GLOSSARY-MAP.md、有无 docs/adr/、有无 `docs/agents/`、有无 `.scratch/`），并检查两个会改变向导分支的信号：**`triage` skill 是否已安装**（决定 Section B 是否执行）和 **monorepo 信号**（`pnpm-workspace.yaml`、package.json 的 workspaces、有 src/ 的 packages/*）。
+1. **Explore** — 探查 repo 的当前状态（git remote、有无 CLAUDE.md/AGENTS.md 及其中是否已有 `## Agent skills` 块、有无 GLOSSARY.md/GLOSSARY-MAP.md **以及 legacy 的 `CONTEXT.md` / `CONTEXT-MAP.md`**、有无 docs/adr/、有无 `docs/agents/`、有无 `.scratch/`），并检查两个会改变向导分支的信号：**`triage` skill 是否已安装**（决定 Section B 是否执行）和 **monorepo 信号**（`pnpm-workspace.yaml`、package.json 的 workspaces、有 src/ 的 packages/*）。
 2. **Present and ask** — 每个 section **先给推荐答案**（用户一个字就能接受），只在选择真正分叉时才给一行 explainer。整节在探索阶段已确定时直接跳过：
-   - **A: Issue tracker** — GitHub（gh CLI）、GitLab（glab CLI）、本地 markdown、还是其他。"PRs as a request surface" 在模板中默认关闭。
+   - **A: Issue tracker** — GitHub（gh CLI）、GitLab（glab CLI）、本地 markdown、还是其他。"PRs as a request surface" 在模板中默认关闭。选 GitHub/GitLab 时还要求 remote 可达：没有指向该 host 的 remote 就先拿到 URL 并 `git remote add origin`，直到 `gh repo view` / `glab repo view` 能打印项目，否则停下来说缺什么（2026-10 #1228）。
    - **B: Triage label vocabulary** — **`triage` 未安装则整节跳过**。安装时只问一个问题（"Do you want to keep the default triage labels? (recommended: yes)"）。triage 的五个角色定义在 `triage/SKILL.md`；seed template（`triage-labels.md`）承载的是角色到标签的映射表。
    - **C: Domain docs** — **默认 single-context**（根目录一个 GLOSSARY.md + docs/adr/），不提问；只有发现 monorepo 信号才提供多上下文选项。
 3. **Confirm and edit** — 给用户看草稿，允许修改。
-4. **Write** — 编辑 `CLAUDE.md` 或 `AGENTS.md`（优先已存在的那个；两者都不存在时问用户要创建哪一个），写入 `## Agent skills` 块。**如果该块已存在，就地更新而不是追加重复**——不要覆盖用户对周围 section 的编辑。然后创建 `docs/agents/issue-tracker.md`，`docs/agents/triage-labels.md` 条件性创建（依赖 triage 安装）、`docs/agents/domain.md`。
+4. **Write** — 编辑 `CLAUDE.md` 或 `AGENTS.md`（优先已存在的那个；两者都不存在时问用户要创建哪一个），写入 `## Agent skills` 块。**如果该块已存在，就地更新而不是追加重复**——不要覆盖用户对周围 section 的编辑。然后创建 `docs/agents/issue-tracker.md`，`docs/agents/triage-labels.md` 条件性创建（依赖 triage 安装）、`docs/agents/domain.md`。如果 Section B 在 GitHub/GitLab 上跑过，还要用 `gh label create` / `glab label create` 把配置里缺的标签真的建出来（#1197）；发现 legacy `CONTEXT.md` 时提供 `git mv` 到 `GLOSSARY.md`（#1228）。
 5. **Done** — 告诉用户哪些 skill 现在会读这些文件。
 
 ## 设计意图

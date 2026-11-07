@@ -16,6 +16,8 @@
 
 `ask-matt` 把体系中所有 user-invoked skill 组织成一张路线图。2026-08 的更新新增了 phase boundary decision tree、三个 standalone 入口（wizard、to-questionnaire、wait-what）、`/grilling` 的直接入口，并收紧了 `/handoff` 的使用场景。2026-09 的更新（v1.3）给主流程装上了"实现的并行分支"（`/implement-spec`）与收尾两件套（`/pr`、`/retro`），并删除了 `/resolving-merge-conflicts`。
 
+2026-10（v1.3.2，#1194）加了一条路由纪律：**在断言某个 skill 做什么、或建议跳过其中某步之前，先读那个 skill 的 SKILL.md**。路由里的一行摘要只用于定位，不作为事实来源。
+
 ### 主流程（idea → ship）
 
 1. `/grill-with-docs` — 在有 working directory 时启动 interview + 建领域模型
@@ -90,6 +92,8 @@ Smart zone 限制：~150k tokens。如果 session 在 `/to-tickets` 之前接近
 - 不是简单列表——而是编排成**流（flow）**，描述 skill 之间的关系和先后顺序
 
 2026-08 新增的 `PHASE-BOUNDARIES.md` 把另一个模糊决策——"阶段之间该做什么"——也结构化了。这张决策树和 skill 路由图是同一种设计：不是给答案，是给**按顺序排列的问题**——问完就知道该走哪条路。
+
+#1194 的读 SKILL.md 规则，本质上是在承认 router 自己的摘要也是会腐化的二手信息。这个仓库已经吃过一次亏：`diagnosing-bugs` 的 post-mortem hand-off 在 #880 被删除，`ask-matt` 的措辞却滞后了两周才在 #1121 追平（见 0005 的记录）。让 router 在关键判断前回到一手文件，比要求它永远保持摘要最新更可靠。
 
 ## 依赖关系
 

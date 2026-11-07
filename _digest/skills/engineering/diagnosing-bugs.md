@@ -42,7 +42,7 @@
 - Phase 2: Reproduce + minimise（缩到最小复现）
 - Phase 3: Hypothesise（3-5 个可证伪假设，排序，给用户看）
 - Phase 4: Instrument（一次只改一个变量，debug log 打 tag）。**Perf branch**：性能回归时日志通常误导——直接建 baseline 测量（timing harness、performance.now()、profiler、query plan），然后 bisect。**先测后修**，不是先打日志。
-- Phase 5: Fix + regression test（在正确的 seam 上写回归测试）
+- Phase 5: Fix + regression test（在正确的 seam 上写回归测试）。如果这个 red 是**强制变异**造出来的，先和原始副本 `diff`，证明变异真的落地，再相信这个失败
 - Phase 6: Cleanup（删 debug log、扔 prototype、在 commit message 里记录正确假设）
 
 ## 设计意图
@@ -52,6 +52,7 @@
 几个关键设计选择：
 - **不建 loop 就不准往前走**。Phase 1 有正式的完成标准 checklist（red-capable、deterministic、fast、agent-runnable）。
 - **假设必须是可证伪的**。格式："如果 X 是原因，那么改变 Y 会让 bug 消失 / 改变 Z 会让它更糟。"不能表述预测的假设是 vibe——丢弃或 sharpen。
+- **红必须是真的红**。2026-10（#1209）补的那句 diff 检查，针对的是一类很隐蔽的假阳性：你以为自己改坏了代码，实际上编辑没生效或改错了文件，于是测试的失败来自别的原因。先证明变异落地，再让它充当证据。
 
 > 历史：Phase 6 原为 "Cleanup + post-mortem"——修复后追问"什么能预防这个 bug"，架构类答案 hand off 给 `improve-codebase-architecture`。2026-09（#880）删除了这段 hand-off：它的实现方式是 Skill tool 调用一个 user-invoked skill（机制上不可达），且发生在无人值守的修 bug 流程里，实践中极少触发。删比软化好。"这个 bug 是否暴露了架构问题"的思考仍然成立，只是不再有自动的 hand-off 动作。
 
