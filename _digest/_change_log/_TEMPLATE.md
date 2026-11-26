@@ -1,14 +1,18 @@
 # Sync NNNN: {descriptor}
 
 > 复制本文件为新一条变更记录，替换所有占位符。编号递增。
+>
+> **前置条件：本批必须对应一个正式 tag。**没有新发版就没有这一条，写到版本标签时必须能填出一个具体的 `vX.Y.Z`。
 
 **日期**: YYYY-MM-DD
 
+**版本标签**: `vX.Y.Z`（release commit `{hash}`）。必填，填不出来说明不该写这条记录
+
 **上游合并范围**: PR #{first-unsynced} ~ PR #{last-synced}
 
-**提交跨度**: `{start_hash_short}` → `{end_hash_short}`（共 N 个合并提交）
+**提交跨度**: `{previous_tag}` → `{new_tag}`（`{start_hash_short}` → `{end_hash_short}`，共 N 个提交）
 
-**本地合入**: {如何执行同步，如 "fetch upstream → merge main → merge ethan"}
+**本地合入**: {如何执行同步，如 "`git fetch upstream --tags` → `git merge --ff-only vX.Y.Z^{}` → `git merge main`"}（只合 tag，不合 `upstream/main`）
 
 ## 核心主题
 
